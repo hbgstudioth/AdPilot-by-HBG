@@ -9156,7 +9156,8 @@ function convCsv(){const q=v=>'"'+String(v==null?'':v).replace(/"/g,'""')+'"';
 /* ---------- R321 which ad each customer came from: Meta webhook -> Supabase Edge Function (adref) -> here.
    Reads with the Page token, so only people who manage the Page can see it. ---------- */
 const ADR_K='ap-adref-url',ADR={},ADRT={},ADM={};
-const adrBase=()=>{try{return(localStorage.getItem(ADR_K)||'').trim().replace(/\/+$/,'');}catch(e){return'';}};
+const ADR_DEF='https://qbujdwwmeuyrpjklhkzj.supabase.co';
+const adrBase=()=>{let v=null;try{v=localStorage.getItem(ADR_K);}catch(e){}return(v==null?ADR_DEF:v).trim().replace(/\/+$/,'');};
 const adrFn=()=>{const b=adrBase();return b?(/\/functions\/v1\//.test(b)?b:b+'/functions/v1/adref'):'';};
 const adOf=c=>{const L=ADR[c.pid]&&ADR[c.pid][c.cust.id];return L&&L[0]||null;};
 const adsOf=c=>(ADR[c.pid]&&ADR[c.pid][c.cust.id])||[];
