@@ -8507,9 +8507,9 @@ const COLS=['#6c4df6','#e0699a','#1f9e8a','#d9822b','#3b82f6','#a855f7','#c23b4e
 const colOf=s=>{let h=0;for(const c of String(s))h=(h*31+c.charCodeAt(0))|0;return COLS[Math.abs(h)%COLS.length];};
 const ini=n=>{const w=String(n||'').trim().split(/\s+/).map(x=>(x.match(/[A-Za-z0-9\u0E01-\u0E2E]/)||[''])[0]).filter(Boolean);if(!w.length)return'?';return/[\u0E01-\u0E2E]/.test(w[0])?w[0]:w[0]+(w[1]||'');};
 /* R313 customer profile pictures (Messenger User Profile API), cached 3 days; initials stay underneath as the fallback */
-const AVK='ap-avpic',AVT={},AVQ=new Set();let AVC={},AVB=0,AVS=0;try{AVC=JSON.parse(localStorage.getItem(AVK)||'{}');}catch(e){}
+const AVK='ap-avpic2',AVT={},AVQ=new Set();let AVC={},AVB=0,AVS=0;try{AVC=JSON.parse(localStorage.getItem(AVK)||'{}');}catch(e){}
 const avTok=(id,tok)=>{if(id&&tok)AVT[id]=tok;};
-const avOk=id=>{const c=AVC[id];return c&&(c.u?Date.now()-c.t<3*864e5:Date.now()-c.t<864e5);};
+const avOk=id=>{const c=AVC[id];return c&&(c.u?Date.now()-c.t<3*864e5:Date.now()-c.t<36e5);};
 const avImg=id=>{const c=AVC[id];return c&&c.u&&avOk(id)?'<img src="'+esc(c.u)+'" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">':'';};
 const av=(n,id,sm)=>'<span class="cx-av'+(sm?' sm':'')+'" style="--c:'+colOf(id||n)+'"'+(id?' data-u="'+esc(id)+'"':'')+'>'+esc(ini(n).toUpperCase())+avImg(id)+'</span>';
 function avSave(){clearTimeout(AVS);AVS=setTimeout(()=>{try{const k=Object.keys(AVC);if(k.length>3000)k.sort((x,y)=>AVC[x].t-AVC[y].t).slice(0,k.length-3000).forEach(x=>delete AVC[x]);localStorage.setItem(AVK,JSON.stringify(AVC));}catch(e){}},800);}
