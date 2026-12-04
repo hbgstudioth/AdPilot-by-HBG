@@ -4801,6 +4801,7 @@ html:not(#_) .pf-bar>.pf-qf,html:not(#_) .pf-bar>.pdf-btn,html:not(#_) .pf-bar>.
 <main id="v-chatrep" class="view pad" hidden>
   <div class="hd"><div><h1>รายงานแชท</h1><p class="mut">ภาพรวมแชทลูกค้า การตอบ และจุดที่ควรปรับ จากข้อความจริงใน Messenger ของเพจที่บัญชีโฆษณาใช้</p></div><div class="d-r"><div class="rg" id="crRg"></div></div></div>
   <div class="cr-pages" id="crPages" data-noi18n></div>
+  <div class="dtabs crtabs" id="crTabs" role="tablist" aria-label="หมวดรายงานแชท" hidden></div>
   <div id="crBody"></div>
 </main>
 
@@ -8160,6 +8161,7 @@ window.__apWelcome=function(name){try{if(sessionStorage.getItem('ap-wel'))return
 .cx-it:hover{background:var(--sf)}.cx-it.on{background:var(--blue-s);border-left-color:var(--blue)}
 .cx-it.new{animation:cxNew 1.6s ease}@keyframes cxNew{0%{background:var(--warn-s)}100%{background:transparent}}
 .cx-av{width:38px;height:38px;border-radius:50%;flex:none;display:grid;place-items:center;color:#fff;font-weight:600;font-size:15px;background:var(--c,#6c4df6)}
+.cx-av{position:relative;overflow:hidden}.cx-av>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:inherit;background:var(--c,#6c4df6)}
 .cx-av.sm{width:28px;height:28px;font-size:12px}
 .cx-m{flex:1;min-width:0}
 .cx-t{display:flex;gap:6px;align-items:baseline}.cx-t b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600;font-size:14px}.cx-t small{color:var(--mut);font-size:12px;flex:none}
@@ -8369,6 +8371,12 @@ html #dTabs .ib-t[aria-expanded=true]{box-shadow:0 0 0 2px var(--blue)!important
 .aw-gd{display:flex;flex-wrap:wrap;gap:4px;margin:2px 0 6px}.aw-gd span{display:inline-flex;align-items:center;gap:3px;font-size:11px;padding:2px 7px;border-radius:999px;background:color-mix(in srgb,#6c4df6 10%,transparent);color:#5b3fd6}.aw-gd .vi{width:11px;height:11px}
 .aw2 .bc2-k .aw-sc{background:color-mix(in srgb,#6c4df6 14%,var(--bg))!important}.aw2 .aw-sc b{color:#5b3fd6}.aw2 .aw-sc.l b{color:var(--mut)}
 .aw-ft{display:block;margin-top:5px}.aw-few{margin:0 0 8px;display:flex;gap:6px;align-items:center}
+/* R314 chat report sub-tabs */
+html #v-chatrep>.crtabs{width:auto;position:sticky;top:var(--crT,84px);z-index:21;margin:4px 0 14px}
+html #v-chatrep>.crtabs.stuck{--sb:light-dark(#f4f2fb,#0c0b11);background:light-dark(#fff,#16141f)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;box-shadow:0 0 0 10px var(--sb),0 calc(-1 * var(--crT,84px)) 0 22px var(--sb),0 calc(-.5 * var(--crT,84px)) 0 22px var(--sb),0 18px 16px -8px light-dark(rgba(60,40,140,.18),rgba(0,0,0,.5))!important}
+.crtabs button{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;border:0;background:none;padding:8px 14px;border-radius:999px;font:inherit;font-size:13.5px;color:var(--mut);cursor:pointer}
+.crtabs button.on{background:light-dark(#efeafe,#2a2740);color:light-dark(#5b3fd6,#c9bcff);font-weight:600}
+#crBody>[hidden]{display:none!important}
 /* R311 dashboard tabs pinned to the top bar */
 html #v-dashboard>.dtabs{top:var(--dtT,84px)}
 #v-dashboard>.dtabs.stuck::before{display:none!important}
@@ -8461,7 +8469,17 @@ const pct=(a,b)=>b?Math.round(a/b*100):null;
 const COLS=['#6c4df6','#e0699a','#1f9e8a','#d9822b','#3b82f6','#a855f7','#c23b4e','#64748b'];
 const colOf=s=>{let h=0;for(const c of String(s))h=(h*31+c.charCodeAt(0))|0;return COLS[Math.abs(h)%COLS.length];};
 const ini=n=>{const w=String(n||'').trim().split(/\s+/).map(x=>(x.match(/[A-Za-z0-9\u0E01-\u0E2E]/)||[''])[0]).filter(Boolean);if(!w.length)return'?';return/[\u0E01-\u0E2E]/.test(w[0])?w[0]:w[0]+(w[1]||'');};
-const av=(n,id,sm)=>'<span class="cx-av'+(sm?' sm':'')+'" style="--c:'+colOf(id||n)+'">'+esc(ini(n).toUpperCase())+'</span>';
+/* R313 customer profile pictures (Messenger User Profile API), cached 3 days; initials stay underneath as the fallback */
+const AVK='ap-avpic',AVT={},AVQ=new Set();let AVC={},AVB=0,AVS=0;try{AVC=JSON.parse(localStorage.getItem(AVK)||'{}');}catch(e){}
+const avTok=(id,tok)=>{if(id&&tok)AVT[id]=tok;};
+const avOk=id=>{const c=AVC[id];return c&&(c.u?Date.now()-c.t<3*864e5:Date.now()-c.t<864e5);};
+const avImg=id=>{const c=AVC[id];return c&&c.u&&avOk(id)?'<img src="'+esc(c.u)+'" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">':'';};
+const av=(n,id,sm)=>'<span class="cx-av'+(sm?' sm':'')+'" style="--c:'+colOf(id||n)+'"'+(id?' data-u="'+esc(id)+'"':'')+'>'+esc(ini(n).toUpperCase())+avImg(id)+'</span>';
+function avSave(){clearTimeout(AVS);AVS=setTimeout(()=>{try{const k=Object.keys(AVC);if(k.length>3000)k.sort((x,y)=>AVC[x].t-AVC[y].t).slice(0,k.length-3000).forEach(x=>delete AVC[x]);localStorage.setItem(AVK,JSON.stringify(AVC));}catch(e){}},800);}
+function avPaint(id){const c=AVC[id];if(!c||!c.u)return;document.querySelectorAll('.cx-av[data-u="'+CSS.escape(id)+'"]').forEach(el=>{if(!el.querySelector('img'))el.insertAdjacentHTML('beforeend',avImg(id));});}
+function avScan(){document.querySelectorAll('.cx-av[data-u]:not(:has(img))').forEach(el=>{const id=el.dataset.u;if(avOk(id)){avPaint(id);return;}if(AVT[id])AVQ.add(id);});if(AVQ.size&&!AVB)avRun();}
+async function avRun(){AVB=1;try{while(AVQ.size){const L=[...AVQ].slice(0,4);L.forEach(id=>AVQ.delete(id));await Promise.all(L.map(async id=>{try{const j=await gj(GV+id+'?'+qs({fields:'profile_pic',access_token:AVT[id]}));AVC[id]={u:j.profile_pic||'',t:Date.now()};}catch(e){AVC[id]={u:'',t:Date.now()};}avPaint(id);}));}}finally{AVB=0;avSave();}}
+{let tm=0;new MutationObserver(()=>{clearTimeout(tm);tm=setTimeout(avScan,250);}).observe(document.body,{childList:true,subtree:true});}
 const T=s=>new Date(s).getTime();
 function dur(ms){if(ms==null)return'-';const s=ms/1e3;if(s<60)return Math.max(1,Math.round(s))+' วิ';const m=s/60;if(m<60)return Math.round(m)+' นาที';const h=m/60;if(h<24)return(h<10?h.toFixed(1).replace(/\.0$/,''):Math.round(h))+' ชม.';return(h/24).toFixed(1).replace(/\.0$/,'')+' วัน';}
 function ago(t){const d=Date.now()-T(t);if(d<60e3)return'เมื่อกี้';if(d<36e5)return Math.round(d/6e4)+' นาที';if(d<864e5)return Math.round(d/36e5)+' ชม.';const x=new Date(t);return x.getDate()+'/'+(x.getMonth()+1);}
@@ -8495,7 +8513,7 @@ async function loadPages(force){if(CH.pages&&!force)return CH.pages;const t=tok(
  if(!CH.pages.length)throw new Error(W?'ยังไม่พบเพจที่บัญชีโฆษณานี้ใช้ยิงแอด และคุณดูแลอยู่':'ไม่พบเพจที่คุณดูแล');return CH.pages;}
 const pageOf=id=>(CH.pages||[]).find(p=>p.id===id);
 function fillPageSel(){['chPg'].forEach(id=>{const s=$(id);if(!s)return;const v=s.value;s.innerHTML='<option value="all">ทุกเพจ ('+CH.pages.length+')</option>'+CH.pages.map(p=>'<option value="'+esc(p.id)+'">'+esc(p.name)+'</option>').join('');s.value=[...s.options].some(o=>o.value===v)?v:'all';});}
-function normConv(c,p){const cu=((c.participants&&c.participants.data)||[]).find(x=>x.id!==p.id)||{};const m=((c.messages&&c.messages.data)||[])[0]||{};
+function normConv(c,p){const cu=((c.participants&&c.participants.data)||[]).find(x=>x.id!==p.id)||{};avTok(cu.id,p.tok);const m=((c.messages&&c.messages.data)||[])[0]||{};
  const fromPage=m.from?m.from.id===p.id:false;
  return{id:c.id,pid:p.id,cust:{id:cu.id||'',name:cu.name||'ลูกค้า'},upd:c.updated_time,unread:c.unread_count||0,n:c.message_count||0,canReply:c.can_reply!==false,link:c.link||'',
   last:{text:m.message||(m.attachments?'[ไฟล์แนบ]':m.sticker?'[สติกเกอร์]':'')||c.snippet||'',fromPage,t:m.created_time||c.updated_time}};}
@@ -8655,7 +8673,7 @@ async function fetchRep(r){const K=r.since+'|'+r.until;const hit=RP.data[K];if(h
   await Promise.all(Array.from({length:Math.min(6,tot)},worker));}
  setProg(1);
  const out={t:Date.now(),a,e,pa:since,convs,errs,partial:convs.filter(c=>!c.full).length};RP.data[K]=out;return out;}
-function conv2(c,p){const cu=((c.participants&&c.participants.data)||[]).find(x=>x.id!==p.id)||{};
+function conv2(c,p){const cu=((c.participants&&c.participants.data)||[]).find(x=>x.id!==p.id)||{};avTok(cu.id,p.tok);
  const M=((c.messages&&c.messages.data)||[]).map(m=>({t:T(m.created_time),c:!(m.from&&m.from.id===p.id),text:m.message||''})).sort((x,y)=>x.t-y.t);
  const full=(c.message_count||0)<=M.length;const fc=M.find(m=>m.c);
  return{id:c.id,pid:p.id,tok:p.tok,page:p.name,name:cu.name||'ลูกค้า',cid:cu.id||'',link:c.link?'https://business.facebook.com'+c.link:'',n:c.message_count||M.length,msgs:M,full,more:!full&&c.messages&&c.messages.paging&&c.messages.paging.next||null,first:full&&fc?fc.t:null,last:M.length?M[M.length-1].t:T(c.updated_time)};}
@@ -8692,6 +8710,19 @@ const lines=(c,m,from,to,mark,notes)=>m.slice(from,to).map((y,i)=>{const k=from+
  '<div class="fl '+(y.c?'c':'a')+(bad?' bad':'')+'"><span'+(y.c?'':' style="--ac:'+admColor(adm)+'"')+'>'+(y.c?'ลูกค้า':isAutoMsg(y.text,c.name)?'ระบบ':'แอดมิน'+(adm==='ไม่ระบุ'?'':esc(adm)))+'</span><p>'+(y.text.trim()?esc(y.text.replace(/\s+/g,' ').slice(0,160)):'<i class="mut">(ไฟล์แนบ / รูป / สติกเกอร์)</i>')+(bad?'<em class="why">'+esc(bad)+'</em>':'')+'</p><i>'+fmtWhen(y.t)+'</i></div>';}).join('');
 const custRow=(c,extra)=>'<div class="cr-row">'+av(c.name,c.cid,1)+'<span class="cx-m"><b>'+esc(c.name)+'</b><button type="button" class="cp-nm" data-cpn="'+esc(c.name)+'" title="คัดลอกชื่อ" aria-label="คัดลอกชื่อ '+esc(c.name)+'"><svg class="vi"><use href="#i-copy"/></svg></button> '+(extra||'')+'<br><small>'+esc(c.page)+'</small></span>'+openBtn(c)+'</div>';
 
+/* R314 chat report split into sub-tabs by topic */
+const CRT=[['ov','chart','ภาพรวม'],['cust','cart','ลูกค้าและการซื้อ'],['beh','msg','พฤติกรรมการคุย'],['adm','users','แอดมินและการตอบ']];
+let CRK='ov';try{const v=localStorage.getItem('ap-crtab');if(CRT.some(x=>x[0]===v))CRK=v;}catch(e){}
+function crTabOf(c){if(c.matches('.cr-hint,.cr-note,.cr-load'))return'';const h=[...c.querySelectorAll('h2')].map(x=>x.textContent).join(' ');
+ if(c.matches('.o1,.o2,.o3,.o6'))return'beh';if(c.matches('.o4,.o5'))return'adm';
+ if(/ชำระเงิน|รายชื่อลูกค้า|ที่มาและช่องทาง|ตัดสินใจซื้อ/.test(h))return'cust';if(/ช่วงเวลาที่ลูกค้าทัก|ความเร็วในการตอบ/.test(h))return'adm';return'ov';}
+function crTabsApply(){const el=$('crBody'),tb=$('crTabs');if(!el||!tb)return;const K=[...el.children];K.forEach(c=>{const t=crTabOf(c);c.dataset.crt=t;});
+ const has=CRT.filter(x=>K.some(c=>c.dataset.crt===x[0]));tb.hidden=has.length<2;if(!has.some(x=>x[0]===CRK))CRK='ov';
+ tb.innerHTML=has.map(([k,ic,t])=>'<button type="button" role="tab" data-crt="'+k+'" class="'+(k===CRK?'on':'')+'" aria-selected="'+(k===CRK)+'"><svg class="vi s"><use href="#i-'+ic+'"/></svg>'+t+'</button>').join('');
+ K.forEach(c=>{c.hidden=tb.hidden?false:!!c.dataset.crt&&c.dataset.crt!==CRK;});}
+$('crTabs').addEventListener('click',e=>{const b=e.target.closest('[data-crt]');if(!b)return;CRK=b.dataset.crt;try{localStorage.setItem('ap-crtab',CRK);}catch(_){}crTabsApply();const tb=$('crTabs');if(tb.classList.contains('stuck'))scrollTo({top:Math.max(0,tb.getBoundingClientRect().top+scrollY-(parseFloat(getComputedStyle(tb).top)||0)),behavior:'smooth'});window.dispatchEvent(new Event('resize'));});
+const crT=()=>{const t=document.querySelector('header.top');let v=8;if(t&&getComputedStyle(t).position==='sticky')v=(parseFloat(getComputedStyle(t).top)||0)+t.offsetHeight+8;document.documentElement.style.setProperty('--crT',v+'px');};crT();addEventListener('resize',crT);addEventListener('hashchange',()=>setTimeout(crT,50));try{new ResizeObserver(crT).observe(document.querySelector('header.top'));}catch(e){}
+addEventListener('scroll',()=>{const tb=$('crTabs');if(!tb||!tb.offsetParent)return;tb.classList.toggle('stuck',scrollY>0&&tb.getBoundingClientRect().top<=(parseFloat(getComputedStyle(tb).top)||0)+.5);},{passive:true});
 function renderRep(D){const el=$('crBody');RP.D=D;
  const pages=[...new Set(D.convs.map(c=>c.page))].sort();if(RP.pg&&!pages.includes(RP.pg))RP.pg='';
  const C=D.convs.filter(c=>!RP.pg||c.page===RP.pg),a=D.a,e=D.e,pa=D.pa;RP.C=C;
@@ -8875,6 +8906,7 @@ document.addEventListener('click',e=>{const box=$('crRg');if(!box)return;const t
  const nv=t.closest('[data-crnav]');if(nv){e.stopPropagation();const d=new Date(CRC.cm+'-01T00:00:00');d.setMonth(d.getMonth()+(+nv.dataset.crnav));CRC.cm=crYmd(d).slice(0,7);return crCal();}
  const dd=t.closest('[data-crd]');if(dd){e.stopPropagation();const k=dd.dataset.crd;if(!CRC.cs||CRC.cu){CRC.cs=k;CRC.cu='';}else if(k<CRC.cs){CRC.cu=CRC.cs;CRC.cs=k;}else CRC.cu=k;return crCal();}},true);
 document.addEventListener('mouseover',e=>{const dd=e.target.closest&&e.target.closest('#crRg [data-crd]');if(!dd||!CRC.cs||CRC.cu||CRC.hv===dd.dataset.crd)return;CRC.hv=dd.dataset.crd;crCal();});
+{const _rr=renderRep;renderRep=function(D){const r=_rr.apply(this,arguments);try{crTabsApply();}catch(e){console.warn(e);}return r;};}
 async function report(force){if(RP.busy)return;if(!RP.d)RP.d=crInit();crRG();RP.busy=true;const el=$('crBody');const K=RP.d.since+'|'+RP.d.until;if(force)delete RP.data[K];
  if(!RP.data[K])el.innerHTML='<div class="card cr-load"><span id="crStep">กำลังดึงแชทจากทุกเพจเพื่อคำนวณรายงาน...</span><div class="cr-bar"><i id="crProg" style="width:2%"></i></div><div class="cr-pct" id="crPct"></div></div>';
  RPG.t0=Date.now();RPG.f=0;RPG.end=0;clearInterval(RPG.tm);RPG.tm=setInterval(tickProg,1e3);tickProg();
