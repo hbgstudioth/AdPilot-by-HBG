@@ -8273,7 +8273,20 @@ button.cr-dr{border:0;background:transparent;color:inherit;font:inherit;text-ali
 #crBody .cr-list{max-height:250px}
 #crBody .cr-row{padding:6px 2px}
 #crBody .cr-dist{gap:4px;margin-top:8px}
-#crBody .cr-dr .t{height:10px}
+#crBody .cr-dist,#crModal .cr-dist{gap:2px}
+#crBody .cr-dr,#crModal .cr-dr{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"l n" "t t";column-gap:12px;row-gap:5px;padding:7px 8px;border-radius:10px;font-size:13.5px}
+#crBody .cr-dr>span:first-child,#crModal .cr-dr>span:first-child{grid-area:l;line-height:1.35;display:flex;align-items:center;gap:6px;min-width:0}
+#crBody .cr-dr>.t,#crModal .cr-dr>.t{grid-area:t;height:4px;border-radius:2px;background:color-mix(in srgb,var(--line) 70%,transparent)}
+#crBody .cr-dr>.t i,#crModal .cr-dr>.t i{border-radius:2px;background:color-mix(in srgb,var(--c) 55%,var(--bg))}
+#crBody .cr-dr>em,#crModal .cr-dr>em{grid-area:n;align-self:center;font-weight:600;color:inherit;white-space:nowrap;font-size:13px}
+#crBody .cr-dr>em small,#crModal .cr-dr>em small{font-weight:400;color:var(--mut);font-size:11.5px;margin-left:6px}
+#crBody .cr-dr .fxn{flex:none}
+#crBody .cr-dr.z{opacity:.45}
+.cr-dr .fxn,.cr-tb .fxn{color:#fff}
+.cp-nm{display:inline-grid;place-items:center;width:22px;height:22px;margin-left:4px;vertical-align:-5px;border:0;border-radius:6px;background:transparent;color:var(--mut);cursor:pointer;padding:0}
+.cp-nm .vi{width:13px;height:13px;color:currentColor}
+.cp-nm:hover{background:var(--blue-s);color:var(--blue-d)}
+.cp-nm.ok{color:var(--ok);background:color-mix(in srgb,var(--ok) 12%,transparent)}
 #crBody .ds3{gap:8px;margin-top:8px}#crBody .ds3>div,#crBody .ds3>button{padding:8px 10px}#crBody .ds3 b{font-size:18px}
 #crBody .fxcats{margin-top:8px}
 #crBody .cr-tb{margin-top:10px}#crBody .cr-tb td,#crBody .cr-tb th{padding:6px 8px}
@@ -8529,7 +8542,7 @@ function modal(title,sub,body){let ic='';title=String(title).replace(/^@(\w+)\|/
  $('crmT').innerHTML=(ic?crI(ic)+' ':'')+esc(title);$('crmS').innerHTML=sub||'';$('crmC').innerHTML=body;m.hidden=false;}
 const lines=(c,m,from,to,mark,notes)=>m.slice(from,to).map((y,i)=>{const k=from+i,bad=mark&&mark.get(k),adm=adminOf(c);return(notes&&notes.has(k)?'<div class="fl-gap">'+crI('clock')+' '+esc(notes.get(k))+'</div>':'')+
  '<div class="fl '+(y.c?'c':'a')+(bad?' bad':'')+'"><span'+(y.c?'':' style="--ac:'+admColor(adm)+'"')+'>'+(y.c?'ลูกค้า':isAutoMsg(y.text,c.name)?'ระบบ':'แอดมิน'+(adm==='ไม่ระบุ'?'':esc(adm)))+'</span><p>'+(y.text.trim()?esc(y.text.replace(/\s+/g,' ').slice(0,160)):'<i class="mut">(ไฟล์แนบ / รูป / สติกเกอร์)</i>')+(bad?'<em class="why">'+esc(bad)+'</em>':'')+'</p><i>'+fmtWhen(y.t)+'</i></div>';}).join('');
-const custRow=(c,extra)=>'<div class="cr-row">'+av(c.name,c.cid,1)+'<span class="cx-m"><b>'+esc(c.name)+'</b> '+(extra||'')+'<br><small>'+esc(c.page)+'</small></span>'+openBtn(c)+'</div>';
+const custRow=(c,extra)=>'<div class="cr-row">'+av(c.name,c.cid,1)+'<span class="cx-m"><b>'+esc(c.name)+'</b><button type="button" class="cp-nm" data-cpn="'+esc(c.name)+'" title="คัดลอกชื่อ" aria-label="คัดลอกชื่อ '+esc(c.name)+'"><svg class="vi"><use href="#i-copy"/></svg></button> '+(extra||'')+'<br><small>'+esc(c.page)+'</small></span>'+openBtn(c)+'</div>';
 
 function renderRep(D){const el=$('crBody');RP.D=D;
  const pages=[...new Set(D.convs.map(c=>c.page))].sort();if(RP.pg&&!pages.includes(RP.pg))RP.pg='';
@@ -8580,7 +8593,7 @@ function renderRep(D){const el=$('crBody');RP.D=D;
   vbars(arr,labs,order.length?order[0][1]:-1,null,v=>(v/tot*100<1?'<1':(v/tot*100).toFixed(0))+'%')+'</section>'+
   '<section class="card"><div class="ch-h"><h2><svg class="vi"><use href="#i-bolt"/></svg>ความเร็วในการตอบ</h2></div><p class="xs mut">'+fN(cur.length)+' ครั้งที่ลูกค้าทักแล้วแอดมิน'+(RP.spAdm&&RP.spAdm!=='ไม่ระบุ'?esc(RP.spAdm):'')+'ตอบ · ค่ากลาง '+fmtDur(medOf(cur))+' · ไม่นับข้อความต้อนรับอัตโนมัติ</p>'+
   (adms.length?'<div class="spadm">'+['',...adms].map(k=>'<button type="button" data-sa="'+esc(k)+'" class="'+((RP.spAdm||'')===k?'on':'')+'" style="--ac:'+(k?admColor(k):'var(--blue)')+'">'+(k?'<i></i>'+esc(k):'ทุกคน')+' <small>'+(k?fmtDur(medOf(RT[k])):fN(RT[''].length))+'</small></button>').join('')+'</div>':'')+
-  '<div class="cr-dist">'+SB.map(([l,lo,hi,col])=>{const n=cur.filter(v=>v>lo&&v<=hi||(lo===0&&v<=hi)).length;return'<div class="cr-dr"><span>'+l+'</span><span class="t"><i style="width:'+(n/nR*100)+'%;--c:'+col+'"></i></span><em>'+fN(n)+' ('+(n/nR*100).toFixed(0)+'%)</em></div>';}).join('')+'</div></section></div>';
+  '<div class="cr-dist">'+SB.map(([l,lo,hi,col])=>{const n=cur.filter(v=>v>lo&&v<=hi||(lo===0&&v<=hi)).length;return'<div class="cr-dr'+(n?'':' z')+'"><span>'+l+'</span><span class="t"><i style="width:'+(n/nR*100)+'%;--c:'+col+'"></i></span><em>'+fN(n)+'<small>'+(n/nR*100).toFixed(0)+'%</small></em></div>';}).join('')+'</div></section></div>';
  /* customer list + source */
  const custs=C.filter(c=>c.msgs.some(m=>m.c&&m.t>=a&&m.t<e)).map(c=>{let ph='';for(const m of c.msgs)if(m.c){const x=m.text.replace(/[\s\-.()]/g,'').match(PHONE_RE);if(x){ph=x[0];break;}}const L=c.msgs[c.msgs.length-1];return{c,ph,wait:L&&L.c};}).sort((x,y)=>y.c.last-x.c.last);
  RP.custs=custs;const cf=RP.custF,CL=custs.filter(x=>cf==='all'||(cf==='wait'?x.wait:!!x.ph));const nPh=custs.filter(x=>x.ph).length;
@@ -8615,7 +8628,7 @@ function renderRep(D){const el=$('crBody');RP.D=D;
  /* FAQ */
  const qRooms=CHAT_Q.map(()=>[]);C.forEach(c=>{const tx=c.msgs.filter(m=>m.c&&m.t>=a&&m.t<e&&m.text.trim());CHAT_Q.forEach((q,i)=>{const hit=tx.find(m=>q[2].test(m.text));if(hit)qRooms[i].push({c,m:hit});});});RP.qRooms=qRooms;
  const qmx=Math.max(1,...qRooms.map(r=>r.length));
- h+='<section class="card cr-h o2"><div class="ch-h"><h2><svg class="vi"><use href="#i-help"/></svg>ลูกค้าถามอะไรบ่อย</h2></div><p class="xs mut">นับจากคำในข้อความลูกค้า นับเป็นห้อง (1 ห้องนับได้หลายเรื่อง) · กดเพื่อดูตัวอย่างข้อความ</p><div class="cr-dist">'+CHAT_Q.map((q,i)=>'<button type="button" class="cr-dr lw" data-q="'+i+'"><span>'+q[0]+'</span><span class="t"><i style="width:'+(qRooms[i].length/qmx*100)+'%;--c:'+(qmx&&qRooms[i].length===qmx?'var(--blue)':'color-mix(in srgb,var(--blue) 50%,var(--bg))')+'"></i></span><em>'+fN(qRooms[i].length)+' ('+(S.active?(qRooms[i].length/S.active*100).toFixed(0):0)+'%)</em></button>').join('')+'</div></section>';
+ h+='<section class="card cr-h o2"><div class="ch-h"><h2><svg class="vi"><use href="#i-help"/></svg>ลูกค้าถามอะไรบ่อย</h2></div><p class="xs mut">นับจากคำในข้อความลูกค้า นับเป็นห้อง (1 ห้องนับได้หลายเรื่อง) · กดเพื่อดูตัวอย่างข้อความ</p><div class="cr-dist">'+CHAT_Q.map((q,i)=>'<button type="button" class="cr-dr lw'+(qRooms[i].length?'':' z')+'" data-q="'+i+'"><span>'+q[0]+'</span><span class="t"><i style="width:'+(qRooms[i].length/qmx*100)+'%;--c:'+(qmx&&qRooms[i].length===qmx?'var(--blue)':'color-mix(in srgb,var(--blue) 50%,var(--bg))')+'"></i></span><em>'+fN(qRooms[i].length)+' ห้อง<small>'+(S.active?(qRooms[i].length/S.active*100).toFixed(0):0)+'%</small></em></button>').join('')+'</div></section>';
  /* chats worth improving */
  const fix=fixItems(C,a,e);RP.fix=fix;const fcnt=k=>fix.filter(x=>x.why.some(w=>w.k===k)).length;
  const fixAdm=[...new Set(fix.map(x=>x.admin))].map(n=>({n,list:fix.filter(x=>x.admin===n)})).sort((p,q)=>(p.n==='ไม่ระบุ')-(q.n==='ไม่ระบุ')||q.list.length-p.list.length);
@@ -8627,7 +8640,7 @@ function renderRep(D){const el=$('crBody');RP.D=D;
  const lAdm=[...new Set(lg.map(x=>x.admin))].map(n=>{const L=lg.filter(x=>x.admin===n),O=L.filter(x=>!x.order);return{n,all:L.length,won:L.length-O.length,open:O.length,why:Object.fromEntries(LONG_WHY.map(w=>[w.k,O.filter(x=>x.why.some(y=>y.k===w.k)).length]))};}).sort((p,q)=>(p.n==='ไม่ระบุ')-(q.n==='ไม่ระบุ')||q.all-p.all);
  h+='<section class="card cr-h o6 cr-w"><div class="ch-h"><h2><svg class="vi"><use href="#i-msg"/></svg>แชทคุยยาว (โต้ตอบมากกว่า 10 รอบ)</h2></div><p class="xs mut">พร้อมวิเคราะห์เหตุผลแชทที่ปิดไม่ได้ · ระบบอ่านเนื้อหาแชทเพื่อหาว่าติดที่อะไร</p>'+
   (lg.length?'<div class="ds3"><button type="button" class="lgb" data-lst="all"><small>คุยกันเกิน 10 รอบ</small><b>'+fN(lg.length)+'</b><em>ห้อง · กดดูรายชื่อ</em></button><button type="button" class="lgb" data-lst="won"><small>คุยเยอะ-ปิดจองได้ (Tracking)</small><b class="okc">'+fN(won)+'</b><em>'+(won/lg.length*100).toFixed(0)+'% ›</em></button><button type="button" class="lgb" data-lst="open"><small>คุยเยอะ-ปิดจองไม่ได้</small><b class="badc">'+fN(open.length)+'</b><em>'+(open.length/lg.length*100).toFixed(0)+'% ›</em></button></div>'+
-   (open.length?'<div class="xs mut" style="margin-top:10px">ทำไมคุยเยอะแต่ปิดจองไม่ได้ ('+fN(open.length)+' ห้อง · 1 ห้องอาจมีหลายเหตุผล · กดเพื่อดูแชท)</div><div class="cr-dist">'+LONG_WHY.map((w,i)=>{const n=lc(w.k);return n?'<button type="button" class="cr-dr lw" data-lw="'+w.k+'"><span><em class="fxn" style="--fc:'+w.color+'">'+(i+1)+'</em> '+w.name+'</span><span class="t"><i style="width:'+(n/lmx*100)+'%;--c:'+w.color+'"></i></span><em>'+fN(n)+' ('+(n/open.length*100).toFixed(0)+'%)</em></button>':'';}).join('')+'</div>':'')+
+   (open.length?'<div class="xs mut" style="margin-top:10px">ทำไมคุยเยอะแต่ปิดจองไม่ได้ ('+fN(open.length)+' ห้อง · 1 ห้องอาจมีหลายเหตุผล · กดเพื่อดูแชท)</div><div class="cr-dist">'+LONG_WHY.map((w,i)=>{const n=lc(w.k);return n?'<button type="button" class="cr-dr lw" data-lw="'+w.k+'"><span><em class="fxn" style="--fc:'+w.color+'">'+(i+1)+'</em> '+w.name+'</span><span class="t"><i style="width:'+(n/lmx*100)+'%;--c:'+w.color+'"></i></span><em>'+fN(n)+' ห้อง<small>'+(n/open.length*100).toFixed(0)+'%</small></em></button>':'';}).join('')+'</div>':'')+
    '<table class="cr-tb"><thead><tr><th>แอดมิน</th><th>คุยยาว</th><th>ปิดจองได้</th><th>ปิดไม่ได้</th>'+LONG_WHY.map((w,i)=>'<th title="'+w.name+'"><em class="fxn" style="--fc:'+w.color+'">'+(i+1)+'</em></th>').join('')+'</tr></thead><tbody>'+lAdm.map(A=>'<tr><td><span class="admpill" style="--ac:'+admColor(A.n)+'">'+esc(A.n)+'</span></td><td><button type="button" class="lnk" data-lst="all" data-adm="'+esc(A.n)+'">'+A.all+'</button></td><td>'+A.won+'</td><td>'+(A.open?'<button type="button" class="lnk" data-lst="open" data-adm="'+esc(A.n)+'">'+A.open+'</button>':'-')+'</td>'+LONG_WHY.map(w=>'<td>'+(A.why[w.k]?'<button type="button" class="lnk" data-lw="'+w.k+'" data-adm="'+esc(A.n)+'">'+A.why[w.k]+'</button>':'<span class="mut">-</span>')+'</td>').join('')+'</tr>').join('')+'</tbody></table>':'<p class="mut">ยังไม่มีแชทที่คุยกันเกิน 10 รอบในช่วงนี้</p>')+'</section>';
  h+='<p class="cr-note o7">แชทใหม่ = ห้องที่ข้อความแรกของลูกค้าอยู่ในช่วงที่เลือก (ดึงข้อความย้อนหลังถึงข้อความแรกของทุกแชทที่คุยในช่วงนี้ สูงสุด 2,100 ข้อความต่อแชท) · เวลาตอบกลับ = จากข้อความแรกของลูกค้าที่ยังไม่ได้ตอบ ถึงข้อความถัดไปของเพจ · แชทจากโฆษณา = Message จาก Meta Ads ของบัญชีที่เลือก ÷ แชทใหม่ (ประมาณ) · แอดมิน = ชื่อที่แนะนำตัวในแชท ("แอดมิน… ผู้ให้คำปรึกษา") ห้องที่ไม่มีการแนะนำตัวแสดงเป็น "ไม่ระบุ" · ดึงสดจาก Meta สูงสุด 500 แชทต่อเพจ ไม่ได้เก็บไว้ที่ไหน</p>';
  el.innerHTML=h;}
@@ -8722,6 +8735,8 @@ function phonesCsv(){const L=(RP.custs||[]).filter(x=>x.ph);return'name,phone,pa
 /* ---------- wiring ---------- */
 window.__chatRoute=v=>{if(CH.pages&&CH.accKey!==curAccs().join(',')){CH.pages=null;CH.convs={};CH.cursor={};CH.sel=null;CH.msgs={};RP.data={};const th=$('chThread');if(th)th.innerHTML='<div class="cx-empty"><p>เลือกแชทด้านซ้ายเพื่อดูรายละเอียดและตอบกลับ</p></div>';}if(v==='chat'){inbox(true);startPoll();}else{stopPoll();$('cx')&&$('cx').classList.remove('open');}if(v==='chatrep')report();};
 document.addEventListener('click',async e=>{const t=e.target;let b;
+ if((b=t.closest&&t.closest('.cp-nm[data-cpn]'))){e.stopPropagation();const v=b.dataset.cpn;let ok=false;try{await navigator.clipboard.writeText(v);ok=true;}catch(_){const ta=document.createElement('textarea');ta.value=v;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();try{ok=document.execCommand('copy');}catch(__){}ta.remove();}
+  if(ok){b.classList.add('ok');b.innerHTML='<svg class="vi"><use href="#i-check"/></svg>';b.title='คัดลอกแล้ว';clearTimeout(b._t);b._t=setTimeout(()=>{b.classList.remove('ok');b.innerHTML='<svg class="vi"><use href="#i-copy"/></svg>';b.title='คัดลอกชื่อ';},1400);}return;}
  if((b=t.closest('#chList [data-cid]')))return openConv(b.dataset.cid);
  if((b=t.closest('#chFl [data-f]'))){CH.f=b.dataset.f;$('chFl').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));return renderList();}
  if(t.closest('#chRef'))return inbox();
