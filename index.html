@@ -8277,7 +8277,7 @@ button.cr-dr{border:0;background:transparent;color:inherit;font:inherit;text-ali
 #crBody .cr-dr,#crModal .cr-dr{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"l n" "t t";column-gap:12px;row-gap:5px;padding:7px 8px;border-radius:10px;font-size:13.5px}
 #crBody .cr-dr>span:first-child,#crModal .cr-dr>span:first-child{grid-area:l;line-height:1.35;display:flex;align-items:center;gap:6px;min-width:0}
 #crBody .cr-dr>.t,#crModal .cr-dr>.t{grid-area:t;height:4px;border-radius:2px;background:color-mix(in srgb,var(--line) 70%,transparent)}
-#crBody .cr-dr>.t i,#crModal .cr-dr>.t i{border-radius:2px;background:color-mix(in srgb,var(--c) 55%,var(--bg))}
+#crBody .cr-dr>.t i,#crModal .cr-dr>.t i{border-radius:2px;background:color-mix(in srgb,var(--c) 80%,var(--bg))}
 #crBody .cr-dr>em,#crModal .cr-dr>em{grid-area:n;align-self:center;font-weight:600;color:inherit;white-space:nowrap;font-size:13px}
 #crBody .cr-dr>em small,#crModal .cr-dr>em small{font-weight:400;color:var(--mut);font-size:11.5px;margin-left:6px}
 #crBody .cr-dr .fxn{flex:none}
@@ -8459,11 +8459,11 @@ const PAY=/linksplus\.omise\.co/i,ORDER=/you created an order|คุณร้อ
 const FU_BTN=/^\s*(รับข้อเสนอ|get offer|claim offer)\s*$/i;
 const fuRealC=y=>y.c&&String(y.text||'').trim()&&!FU_BTN.test(y.text)&&!FIX_SYS.test(y.text||'');
 const FIX_CATS=[
- {k:'unans',name:'ลูกค้าถามแล้วไม่มีคนตอบ',color:'#c4321f',tip:'ลูกค้าส่งข้อความสุดท้ายแล้วไม่มีใครตอบ กลุ่มนี้คือลูกค้าที่ยังสนใจอยู่'},
- {k:'price',name:'ถามราคาซ้ำแต่ยังไม่ได้ตัวเลข',color:'#d9822b',tip:'ลูกค้าถามราคาตั้งแต่ 2 ครั้ง แปลว่าเริ่มรอไม่ไหว'},
- {k:'dup',name:'แอดมินส่งข้อความเดิมซ้ำติดกัน',color:'#a855f7',tip:'แอดมินส่งข้อความเดิมซ้ำโดยที่ลูกค้ายังไม่ได้ตอบ (ภายใน 30 นาที) มักเกิดจากกดส่งซ้ำหรือแอดมิน 2 คนตอบห้องเดียวกัน'},
- {k:'slow',name:'ตอบครั้งแรกช้าเกิน 1 ชม. (เวลาทำการ)',color:'#3b82f6',tip:'ลูกค้าทักในเวลาทำการ (09:00–21:00) แต่ได้คำตอบแรกจากแอดมินช้ากว่า 1 ชม.'},
- {k:'early',name:'ขอเบอร์/รูปทันทีหลังถามราคา',color:'#0e7490',tip:'ลูกค้าถามราคาแต่แอดมินขอเบอร์หรือรูปก่อนให้ข้อมูล'}];
+ {k:'unans',name:'ลูกค้าถามแล้วไม่มีคนตอบ',color:'var(--blue)',tip:'ลูกค้าส่งข้อความสุดท้ายแล้วไม่มีใครตอบ กลุ่มนี้คือลูกค้าที่ยังสนใจอยู่'},
+ {k:'price',name:'ถามราคาซ้ำแต่ยังไม่ได้ตัวเลข',color:'var(--blue)',tip:'ลูกค้าถามราคาตั้งแต่ 2 ครั้ง แปลว่าเริ่มรอไม่ไหว'},
+ {k:'dup',name:'แอดมินส่งข้อความเดิมซ้ำติดกัน',color:'var(--blue)',tip:'แอดมินส่งข้อความเดิมซ้ำโดยที่ลูกค้ายังไม่ได้ตอบ (ภายใน 30 นาที) มักเกิดจากกดส่งซ้ำหรือแอดมิน 2 คนตอบห้องเดียวกัน'},
+ {k:'slow',name:'ตอบครั้งแรกช้าเกิน 1 ชม. (เวลาทำการ)',color:'var(--blue)',tip:'ลูกค้าทักในเวลาทำการ (09:00–21:00) แต่ได้คำตอบแรกจากแอดมินช้ากว่า 1 ชม.'},
+ {k:'early',name:'ขอเบอร์/รูปทันทีหลังถามราคา',color:'var(--blue)',tip:'ลูกค้าถามราคาแต่แอดมินขอเบอร์หรือรูปก่อนให้ข้อมูล'}];
 const FIX_HOW={
  unans:{todo:['ตอบกลับทันทีที่เห็น พร้อมขอโทษที่ให้รอ','ตอบเรื่องที่ลูกค้าถามล่าสุดก่อน (ส่วนใหญ่คือราคา)','ปิดท้ายด้วยคำถามง่าย ๆ ให้ลูกค้าตอบต่อ'],sample:'ขออภัยที่ให้รอนะคะ 🙏 เรื่องที่คุณลูกค้าถาม แอดมินแจ้งให้เลยค่ะ … สะดวกให้แอดมินแนะนำโปรที่เหมาะเพิ่มไหมคะ'},
  price:{todo:['บอกช่วงราคาเริ่มต้นก่อนเสมอเมื่อลูกค้าถามซ้ำ','แล้วค่อยถามคัดกรองต่อในข้อความเดียวกัน','ไม่ต้องยกเลิกการคัดกรอง แค่สลับลำดับ'],sample:'เริ่มต้น xx,xxx บาทค่ะ ราคาสุดท้ายขึ้นกับเทคนิคที่เหมาะกับคุณลูกค้า ขอทราบเพิ่มนิดนึงนะคะ …'},
@@ -8471,14 +8471,14 @@ const FIX_HOW={
  slow:{todo:['ตั้งเป้าตอบครั้งแรกภายใน 15 นาทีในเวลาทำการ','ช่วงที่ห้องค้าง เพิ่มคนดูแลหรือส่งข้อความชั่วคราวพร้อมราคาเริ่มต้น/รีวิว','ตอบแล้วขอโทษที่ให้รอ'],sample:'สวัสดีค่ะ ขออภัยที่ให้รอนะคะ 🙏 แอดมินส่งราคาเริ่มต้นและรีวิวเคสจริงให้ดูก่อนค่ะ …'},
  early:{todo:['ให้ข้อมูลที่ลูกค้าถามก่อน (ช่วงราคา/โปร)','ค่อยขอเบอร์หรือรูป พร้อมบอกเหตุผลว่าจะช่วยอะไรลูกค้า'],sample:'เริ่มต้น xx,xxx บาทค่ะ ถ้าสะดวกส่งรูปด้านข้างมา คุณหมอจะประเมินให้ฟรีว่าเหมาะกับเทคนิคไหนนะคะ'}};
 const LONG_WHY=[
- {k:'noreply',name:'ลูกค้าพิมพ์ล่าสุด ยังไม่มีคนตอบ',color:'#c4321f'},
- {k:'price',name:'ติดเรื่องราคา / งบ',color:'#d9822b',re:/แพง|ลดได้|ลดหน่อย|งบ|ส่วนลด|ถูกกว่า|ผ่อน|ราคาสุดท้าย|ต่อรอง|เกินงบ/},
- {k:'fear',name:'กังวลความปลอดภัย / ผลข้างเคียง',color:'#a855f7',re:/กลัว|เจ็บ|บวม|อันตราย|ดมยา|ผลข้างเคียง|ทะลุ|อักเสบ|ติดเชื้อ|เสี่ยง|พักฟื้น|หายกี่วัน/},
- {k:'compare',name:'ยังเปรียบเทียบ / ขอดูความมั่นใจ',color:'#3b82f6',re:/ที่อื่น|เทียบ|รีวิว|เคสจริง|ผลงาน|ขอดูรูป|ขอดูเคส|คลินิกไหน|ไว้ใจ/},
- {k:'notready',name:'ยังไม่พร้อม (เวลา / ระยะทาง / เก็บเงิน)',color:'#0e7490',re:/ไกล|ต่างจังหวัด|ไม่สะดวก|ยังไม่ว่าง|ไม่ว่าง|มีนัด|ลางาน|ปีหน้า|เดือนหน้า|ขอคิด|คิดก่อน|เก็บเงิน|ปรึกษาแฟน|ปรึกษาที่บ้าน|ไว้ก่อน/},
- {k:'assess',name:'รอประเมิน / ส่งรูปแล้วยังไม่สรุป',color:'#f59e0b',re:/ส่งรูป|ประเมิน|เหมาะไหม|เหมาะมั้ย|ทรงไหนดี|ปรึกษาหมอ|ถามหมอ|ให้หมอดู/},
- {k:'wantdate',name:'สนใจนัดแล้ว แต่ยังไม่ได้มัดจำ',color:'#6c4df6',re:/^(?!.*(ไม่ว่าง|มีนัด|ไม่สะดวก)).*(อยากนัด|ขอนัด|นัดได้|นัดวัน|นัดเข้า|ว่างวัน|วันไหนว่าง|คิวว่าง|จองคิว|เข้าไปวัน|ไปได้วัน|สะดวกวัน)/},
- {k:'nocta',name:'แอดมินยังไม่ชวนนัด / มัดจำ',color:'#64748b'}];
+ {k:'noreply',name:'ลูกค้าพิมพ์ล่าสุด ยังไม่มีคนตอบ',color:'var(--blue)'},
+ {k:'price',name:'ติดเรื่องราคา / งบ',color:'var(--blue)',re:/แพง|ลดได้|ลดหน่อย|งบ|ส่วนลด|ถูกกว่า|ผ่อน|ราคาสุดท้าย|ต่อรอง|เกินงบ/},
+ {k:'fear',name:'กังวลความปลอดภัย / ผลข้างเคียง',color:'var(--blue)',re:/กลัว|เจ็บ|บวม|อันตราย|ดมยา|ผลข้างเคียง|ทะลุ|อักเสบ|ติดเชื้อ|เสี่ยง|พักฟื้น|หายกี่วัน/},
+ {k:'compare',name:'ยังเปรียบเทียบ / ขอดูความมั่นใจ',color:'var(--blue)',re:/ที่อื่น|เทียบ|รีวิว|เคสจริง|ผลงาน|ขอดูรูป|ขอดูเคส|คลินิกไหน|ไว้ใจ/},
+ {k:'notready',name:'ยังไม่พร้อม (เวลา / ระยะทาง / เก็บเงิน)',color:'var(--blue)',re:/ไกล|ต่างจังหวัด|ไม่สะดวก|ยังไม่ว่าง|ไม่ว่าง|มีนัด|ลางาน|ปีหน้า|เดือนหน้า|ขอคิด|คิดก่อน|เก็บเงิน|ปรึกษาแฟน|ปรึกษาที่บ้าน|ไว้ก่อน/},
+ {k:'assess',name:'รอประเมิน / ส่งรูปแล้วยังไม่สรุป',color:'var(--blue)',re:/ส่งรูป|ประเมิน|เหมาะไหม|เหมาะมั้ย|ทรงไหนดี|ปรึกษาหมอ|ถามหมอ|ให้หมอดู/},
+ {k:'wantdate',name:'สนใจนัดแล้ว แต่ยังไม่ได้มัดจำ',color:'var(--blue)',re:/^(?!.*(ไม่ว่าง|มีนัด|ไม่สะดวก)).*(อยากนัด|ขอนัด|นัดได้|นัดวัน|นัดเข้า|ว่างวัน|วันไหนว่าง|คิวว่าง|จองคิว|เข้าไปวัน|ไปได้วัน|สะดวกวัน)/},
+ {k:'nocta',name:'แอดมินยังไม่ชวนนัด / มัดจำ',color:'var(--blue)'}];
 const LONG_NEXT={noreply:'ตอบทันที ขอโทษที่ให้รอ แล้วตอบคำถามสุดท้ายให้ครบในข้อความเดียว ปิดท้ายด้วยการชวนนัด',wantdate:'เสนอ 2 วันเวลาให้เลือก แล้วส่งลิงก์มัดจำในข้อความเดียวกัน',price:'ยอมรับว่าลูกค้าคิดเรื่องงบ แล้วยื่นทางเลือกที่ทำได้จริง: ผ่อน 0% กี่เดือน / โปรถึงวันไหน / เทคนิคที่เหมาะกับงบ',fear:'ส่งรีวิวเคสใกล้เคียง 2–3 เคส + ไทม์ไลน์พักฟื้นจริง และชวนเข้ามาคุยกับคุณหมอก่อนตัดสินใจ',assess:'สรุปผลประเมินใน 3 บรรทัด (เทคนิค / ราคา / พักฟื้น) แล้วชวนนัดวันที่แน่นอน',compare:'ส่งเคสก่อน-หลังที่ทรงใกล้กับที่ลูกค้าอยากได้ + 3 เหตุผลที่ต่างจากที่อื่น',notready:'ถามว่าพร้อมช่วงไหน แล้วนัดทักกลับตามวันนั้น พร้อมบอกโปรที่ยังทันในช่วงนั้น',nocta:'ปิดทุกข้อความด้วยคำถามที่ตอบง่าย: “สะดวกเข้ามาปรึกษาคุณหมอวันไหนดีคะ”'};
 const LONG_PRI=['noreply','wantdate','price','fear','assess','compare','notready','nocta'];
 const LONG_CTA=/นัด|จอง|มัดจำ|วันไหน|สะดวก(เข้า|มา|วัน)|คิว|ลิงก์ชำระ|โอน/;
@@ -8587,7 +8587,7 @@ function renderRep(D){const el=$('crBody');RP.D=D;
   if(wait==null||isAutoMsg(m.text,c.name)||IS_SYS.test(m.text))continue;if(wait>=a&&wait<e){const v=m.t-wait;RT[''].push(v);(RT[who]=RT[who]||[]).push(v);}wait=null;}});
  const adms=Object.keys(RT).filter(k=>k&&k!=='ไม่ระบุ').sort((p,q)=>RT[q].length-RT[p].length);if(RT['ไม่ระบุ'])adms.push('ไม่ระบุ');if(RP.spAdm&&!RT[RP.spAdm])RP.spAdm='';
  const cur=RT[RP.spAdm||''],nR=cur.length||1,medOf=v=>{if(!v.length)return null;const x=v.slice().sort((p,q)=>p-q);return x[x.length>>1];};
- const SB=[['≤ 5 นาที',0,3e5,'var(--ok)'],['5–15 นาที',3e5,9e5,'#1f9e8a'],['15–60 นาที',9e5,36e5,'var(--warn)'],['1–4 ชม.',36e5,144e5,'#d9822b'],['4–24 ชม.',144e5,864e5,'var(--bad)'],['> 1 วัน',864e5,Infinity,'#8a1f12']];
+ const SB=[['≤ 5 นาที',0,3e5,'var(--blue)'],['5–15 นาที',3e5,9e5,'color-mix(in srgb,var(--blue) 75%,var(--bg))'],['15–60 นาที',9e5,36e5,'color-mix(in srgb,var(--blue) 50%,var(--bg))'],['1–4 ชม.',36e5,144e5,'color-mix(in srgb,var(--blue) 30%,var(--bg))'],['4–24 ชม.',144e5,864e5,'color-mix(in srgb,var(--bad) 55%,var(--bg))'],['> 1 วัน',864e5,Infinity,'var(--bad)']];
  h+='<div class="cr-g2"><section class="card"><div class="ch-h"><h2><svg class="vi"><use href="#i-clock"/></svg>ช่วงเวลาที่ลูกค้าทัก</h2><span class="seg sm" id="crHm"><button type="button" data-hm="h" class="'+(isH?'on':'')+'">รายชั่วโมง</button><button type="button" data-hm="wd" class="'+(isH?'':'on')+'">รายวัน</button></span><span class="seg sm" id="crHu"><button type="button" data-hu="room" class="'+(unitMsg?'':'on')+'">จำนวนแชท</button><button type="button" data-hu="msg" class="'+(unitMsg?'on':'')+'">จำนวนข้อความ</button></span></div>'+
   '<div class="pk">ช่วงที่ลูกค้าทักมากสุด <small>('+(unitMsg?'นับข้อความ':'นับแชท')+')</small> '+order.map(([v,i],k)=>'<span class="'+(k?'':'top')+'"><b>'+(isH?labs[i]+':00–'+String((i+1)%24).padStart(2,'0')+':00':labs[i])+'</b> '+fN(v)+' · '+(v/tot*100).toFixed(0)+'%</span>').join('')+'</div>'+
   vbars(arr,labs,order.length?order[0][1]:-1,null,v=>(v/tot*100<1?'<1':(v/tot*100).toFixed(0))+'%')+'</section>'+
