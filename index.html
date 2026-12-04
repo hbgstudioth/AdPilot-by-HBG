@@ -4829,7 +4829,7 @@ html:not(#_) .pf-bar>.pf-qf,html:not(#_) .pf-bar>.pdf-btn,html:not(#_) .pf-bar>.
 
 <!-- ============ SPY ADS ============ -->
 <main id="v-spy" class="view pad" hidden>
-  <div class="hd"><div><h1>Spy Ads</h1><p class="mut">ส่องแอดคู่แข่งจากคลังโฆษณา Meta ว่ารันอยู่กี่ตัว ตัวไหนรันนาน ใช้โปรอะไร Claude ดึงข้อมูลและสรุปให้ทุกเช้า</p></div><div class="d-r"><span class="spy-up mut xs" id="spUp"></span><button class="btn sec sm" id="spRf" title="โหลดข้อมูลล่าสุด"><svg class="vi s"><use href="#i-repeat"/></svg>รีเฟรช</button></div></div>
+  <div class="hd"><div><h1>Spy Ads</h1><p class="mut">ส่องแอดคู่แข่งจากคลังโฆษณา Meta ว่ารันอยู่กี่ตัว ตัวไหนรันนาน ใช้โปรอะไร Claude ดึงข้อมูลและสรุปให้ทุกวันจันทร์</p></div><div class="d-r"><span class="spy-up mut xs" id="spUp"></span><button class="btn sec sm" id="spRf" title="โหลดข้อมูลล่าสุด"><svg class="vi s"><use href="#i-repeat"/></svg>รีเฟรช</button></div></div>
   <div class="spy-sb"><label class="spy-q"><svg class="vi s"><use href="#i-search"/></svg><input id="spQ" type="search" placeholder="ค้นหาชื่อคลินิกหรือเพจ เช่น The Art" autocomplete="off" aria-label="ค้นหาคู่แข่ง"></label><div class="spy-cs" id="spCs" data-noi18n></div></div>
   <div id="spBody" data-noi18n></div>
 </main>
@@ -9691,7 +9691,7 @@ function render(){const B=$('spBody');if(!B)return;const d=S.d;
  const TB=[['ov','ภาพรวม'],['nw','แอดใหม่ 24 ชม. ('+fN(nads.length)+')'],['tm','ราคา · เวลา · แนวโน้ม'],['al','แอดทั้งหมดที่เจอ ('+fN(ads.length)+')']];if(!sec[S.tab])S.tab='ov';
  B.innerHTML=(S.err?'<p class="spy-note">'+I('alert','s')+' โหลดข้อมูลใหม่ไม่สำเร็จ แสดงข้อมูลที่จำไว้ ('+esc(S.err)+')</p>':'')+
  '<div class="spy-h"><div><h2>'+esc(c.name)+'</h2></div></div>'+
- '<details class="spy-why"><summary>'+I('help','s')+'ข้อมูลในหน้านี้มาจากไหน ทำไมเห็นแค่บางส่วน</summary><ul><li><b>จำนวนแอดที่รันอยู่ ('+fN(c.active)+' ตัว) และแยกตามเพจ/หมวด</b> เป็นตัวเลขจริงจากคลังโฆษณา Meta</li><li><b>รายละเอียดรายแอด</b> (หัวข้อ เวลาเริ่ม ราคา วัตถุประสงค์) Meta ให้ดึงได้ครั้งละไม่เกิน 50 ตัว เรียงจากใหม่ไปเก่า และไปหน้าถัดไปไม่ได้ ตอนนี้เลยมีรายละเอียด '+fN(ads.length)+' จาก '+fN(c.active)+' ตัว (ส่วนใหญ่เป็นแอดใหม่) จะสะสมเพิ่มทุกเช้า</li><li><b>ไม่มีให้ดู:</b> รูป/วิดีโอ แคปชัน ปุ่ม CTA งบ อิมเพรสชัน และวัตถุประสงค์จริง (เราคาดจากหัวข้อลิงก์) ดูรูปได้จากลิงก์ ดูรูป/วิดีโอ</li><li><b>ป้ายหมวด</b> (เช่น หน้าอก) มาจากคำที่ค้นแล้วแอดนั้นติดผล เป็นการคาดการณ์</li></ul></details>'+
+ '<details class="spy-why"><summary>'+I('help','s')+'ข้อมูลในหน้านี้มาจากไหน ทำไมเห็นแค่บางส่วน</summary><ul><li><b>จำนวนแอดที่รันอยู่ ('+fN(c.active)+' ตัว) และแยกตามเพจ/หมวด</b> เป็นตัวเลขจริงจากคลังโฆษณา Meta</li><li><b>รายละเอียดรายแอด</b> (หัวข้อ เวลาเริ่ม ราคา วัตถุประสงค์) Meta ให้ดึงได้ครั้งละไม่เกิน 50 ตัว เรียงจากใหม่ไปเก่า และไปหน้าถัดไปไม่ได้ ตอนนี้เลยมีรายละเอียด '+fN(ads.length)+' จาก '+fN(c.active)+' ตัว (ส่วนใหญ่เป็นแอดใหม่) จะสะสมเพิ่มทุกสัปดาห์ (วันจันทร์)</li><li><b>ไม่มีให้ดู:</b> รูป/วิดีโอ แคปชัน ปุ่ม CTA งบ อิมเพรสชัน และวัตถุประสงค์จริง (เราคาดจากหัวข้อลิงก์) ดูรูปได้จากลิงก์ ดูรูป/วิดีโอ</li><li><b>ป้ายหมวด</b> (เช่น หน้าอก) มาจากคำที่ค้นแล้วแอดนั้นติดผล เป็นการคาดการณ์</li></ul></details>'+
  '<div class="kpis">'+
   '<div class="kpi"><span class="kl">แอดที่รันอยู่</span><div class="v num">'+fN(c.active)+'</div><small>'+(dl!=null?(dl>=0?'+':'')+fN(dl)+' จากรอบก่อน · ':'')+pages.length+' เพจ</small></div>'+
   '<div class="kpi spy-kc" data-spt="nw"><span class="kl">แอดใหม่ 24 ชม.</span><div class="v num">'+fN(nads.length)+'</div><small>จาก '+gk.length+' เพจ · กดดู</small></div>'+
