@@ -5,7 +5,8 @@
 import { createClient } from "npm:@supabase/supabase-js@2";
 
 const GV = "https://graph.facebook.com/v27.0/";
-const sb = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!, { auth: { persistSession: false } });
+const KEY = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") || (() => { try { const o = JSON.parse(Deno.env.get("SUPABASE_SECRET_KEYS") ?? "{}"); return o.default ?? Object.values(o)[0]; } catch { return ""; } })();
+const sb = createClient(Deno.env.get("SUPABASE_URL")!, KEY as string, { auth: { persistSession: false } });
 const SECRET = Deno.env.get("META_APP_SECRET") ?? "";
 const VERIFY = Deno.env.get("META_VERIFY_TOKEN") ?? "";
 const CORS = { "Access-Control-Allow-Origin": "*", "Access-Control-Allow-Headers": "content-type,x-page-token", "Access-Control-Allow-Methods": "GET,POST,OPTIONS" };
