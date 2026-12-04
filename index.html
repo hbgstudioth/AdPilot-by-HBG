@@ -4798,7 +4798,8 @@ html:not(#_) .pf-bar>.pf-qf,html:not(#_) .pf-bar>.pdf-btn,html:not(#_) .pf-bar>.
 
 <!-- ============ CHAT REPORT ============ -->
 <main id="v-chatrep" class="view pad" hidden>
-  <div class="hd"><div><h1>รายงานแชท</h1><p class="mut">การตอบแชทดีหรือไม่ดีแค่ไหน วัดจากข้อความจริงใน Messenger ของทุกเพจ</p></div><div class="d-r"><div class="seg" id="crRg"><button type="button" data-d="1">วันนี้</button><button type="button" data-d="7" class="on">7 วัน</button><button type="button" data-d="14">14 วัน</button><button type="button" data-d="30">30 วัน</button></div><select class="inp cr-pg" id="crPg" aria-label="เลือกเพจ"><option value="all">ทุกเพจ</option></select></div></div>
+  <div class="hd"><div><h1>รายงานแชท</h1><p class="mut">ภาพรวมแชทลูกค้า การตอบ และจุดที่ควรปรับ จากข้อความจริงใน Messenger ของเพจที่บัญชีโฆษณาใช้</p></div><div class="d-r"><div class="seg" id="crRg"><button type="button" data-d="1">วันนี้</button><button type="button" data-d="7" class="on">7 วัน</button><button type="button" data-d="14">14 วัน</button><button type="button" data-d="30">30 วัน</button></div></div></div>
+  <div class="cr-pages" id="crPages" data-noi18n></div>
   <div id="crBody"></div>
 </main>
 
@@ -8161,6 +8162,77 @@ window.__apWelcome=function(name){try{if(sessionStorage.getItem('ap-wel'))return
 .cr-cmp{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
 .cr-cmp div{background:var(--sf);border-radius:10px;padding:10px 12px}.cr-cmp small{color:var(--mut);font-size:12px;display:block}.cr-cmp b{font-size:18px;display:block;margin-top:2px}.cr-cmp span{font-size:12px;color:var(--mut)}
 .cr-note{font-size:12px;color:var(--mut);margin-top:14px;line-height:1.6}
+/* R302 chat report in the ONE layout */
+.cr-pages{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.cr-pages button{border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:5px 12px;font-size:13px;cursor:pointer;color:inherit;display:inline-flex;align-items:center;gap:6px}
+.cr-pages button i{width:8px;height:8px;border-radius:50%;background:var(--pc)}.cr-pages button small{color:var(--mut)}
+.cr-pages button.on{background:var(--blue-s);border-color:var(--blue);color:var(--blue-d);font-weight:600}
+.cr-hint{font-size:12px;color:var(--mut);margin-top:10px}
+.kcs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:12px}
+.kc{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:3px}
+.kc.hero{background:linear-gradient(135deg,color-mix(in srgb,#5e662d 14%,var(--bg)),var(--bg));border-color:color-mix(in srgb,#5e662d 35%,var(--line))}
+.kc .l{font-size:12px;color:var(--mut)}.kc .l select{font:inherit;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:inherit;padding:0 2px}
+.kc .v{font-size:24px;font-weight:600}.kc .v .u{font-size:12px;font-weight:400;color:var(--mut)}.kc .s{font-size:12px;color:var(--mut)}
+.dp{font-size:11.5px;font-weight:600;display:inline-flex;gap:4px;align-items:baseline}.dp em{font-style:normal;font-weight:400;color:var(--mut)}.dp.g{color:var(--ok)}.dp.b{color:var(--bad)}.dp.n{color:var(--mut)}
+.ch-h{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.ch-h h2{margin:0;flex:1;min-width:180px;display:flex;align-items:center;gap:8px}
+.seg.sm button{min-height:28px;padding:3px 10px;font-size:12.5px}.seg.sm button small{color:var(--mut)}
+.cr-lg{display:flex;gap:12px;font-size:12px;color:var(--mut)}.cr-lg i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px;vertical-align:-1px}
+.dd2{display:flex;align-items:flex-end;gap:4px;height:190px;margin-top:10px;padding-bottom:20px}
+.dd2>span{flex:1;min-width:0;height:100%;display:flex;flex-direction:column;position:relative}
+.dd2 .pr{flex:1;display:flex;align-items:flex-end;gap:2px;justify-content:center;padding-top:16px}
+.dd2 .pr i{flex:1;max-width:22px;border-radius:4px 4px 0 0;position:relative;min-height:1px}
+.dd2 .pr i b{position:absolute;bottom:100%;left:50%;transform:translateX(-50%);font-size:10px;font-weight:700;color:var(--mut)}
+.dd2 small{position:absolute;bottom:-18px;left:50%;transform:translateX(-50%);font-size:10px;color:var(--mut);white-space:nowrap}
+.vb{display:flex;align-items:flex-end;gap:4px;height:170px;margin-top:12px;padding:16px 0 34px}
+.vb>span{flex:1;min-width:0;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;position:relative}
+.vb>span i{width:100%;max-width:38px;background:rgba(124,154,109,.55);border-radius:4px 4px 0 0;min-height:1px}
+.vb>span.hi i{background:#4f7a2e}.vb>span b{font-size:10.5px;font-weight:600;color:var(--mut)}.vb>span.hi b{color:#4f7a2e}
+.vb>span small{position:absolute;top:100%;font-size:10.5px;color:var(--mut);white-space:nowrap;margin-top:3px}
+.vb>span em{position:absolute;top:100%;margin-top:17px;font-size:10px;font-style:normal;color:var(--mut);white-space:nowrap}
+.vb.click>span{cursor:pointer}.vb.click>span:hover i{filter:brightness(.9)}
+.pk{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:12.5px;margin-top:8px}.pk small{color:var(--mut)}
+.pk span{background:var(--sf);border-radius:999px;padding:2px 10px}.pk span.top{background:color-mix(in srgb,#4f7a2e 15%,var(--bg));color:#4f7a2e}
+.ds3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
+.ds3>div,.ds3>button{background:var(--sf);border-radius:10px;padding:10px 12px;border:0;text-align:left;color:inherit;font:inherit}
+.ds3>button{cursor:pointer}.ds3>button:hover{outline:1px solid var(--blue)}
+.ds3 small{display:block;font-size:12px;color:var(--mut)}.ds3 b{font-size:20px;display:block}.ds3 em{font-style:normal;font-size:11.5px;color:var(--mut)}
+.okc{color:var(--ok)}.badc{color:var(--bad)}
+.spadm{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.spadm button{border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:3px 10px;font-size:12px;cursor:pointer;color:inherit;display:inline-flex;gap:5px;align-items:center}
+.spadm button i{width:7px;height:7px;border-radius:50%;background:var(--ac)}.spadm button.on{border-color:var(--ac);background:color-mix(in srgb,var(--ac) 12%,var(--bg))}.spadm small{color:var(--mut)}
+.cr-list{max-height:340px;overflow-y:auto;margin-top:8px}
+.cr-row{display:flex;align-items:center;gap:10px;padding:8px 2px;border-bottom:1px solid var(--line)}
+.cr-row .cx-m{flex:1;min-width:0}.cr-row .cx-m b{font-size:13.5px}.cr-row .cx-m small{color:var(--mut);font-size:11.5px}
+.ob-b{display:flex;gap:4px;flex:none}.btn.xs-b{min-height:28px;padding:3px 10px;font-size:12px;border-radius:7px}
+.cr-ex{display:flex;gap:6px}
+.ob{display:block;height:8px;background:var(--sf);border-radius:4px;overflow:hidden;margin:6px 0}.ob.big{height:12px}.ob i{display:block;height:100%;border-radius:4px}
+.adsrc .top{display:flex;justify-content:space-between;gap:10px;font-size:13.5px;margin-top:8px}.adsrc .top b{font-size:18px}
+.chlist{display:flex;flex-direction:column;gap:4px;margin-top:12px}
+.chlist>div{display:grid;grid-template-columns:20px 1fr auto 40px;gap:6px;align-items:center;font-size:13px;padding:5px 8px;background:var(--sf);border-radius:8px}
+.chlist span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.chlist small{color:var(--mut);text-align:right}
+button.cr-dr{border:0;background:transparent;color:inherit;font:inherit;text-align:left;cursor:pointer;padding:2px 0;width:100%}button.cr-dr:hover{background:var(--sf)}
+.fxcats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:10px}
+.fxc{border:1px solid var(--line);border-top:3px solid var(--fc);background:var(--bg);border-radius:10px;padding:10px;text-align:left;cursor:pointer;color:inherit;font:inherit;display:flex;flex-direction:column;gap:3px}
+.fxc .h{font-size:12.5px;font-weight:500}.fxc b{font-size:22px}.fxc small{font-size:11px;color:var(--mut)}.fxc u{font-size:11.5px;color:var(--fc);text-decoration:none}
+.fxn{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;background:var(--fc);color:#fff;font-size:10.5px;font-style:normal;font-weight:600}
+.fxc .h em{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;background:var(--fc);color:#fff;font-size:10.5px;font-style:normal;margin-right:5px}
+.admpill{display:inline-block;font-size:11.5px;padding:1px 8px;border-radius:999px;background:color-mix(in srgb,var(--ac) 14%,var(--bg));color:var(--ac);border:1px solid color-mix(in srgb,var(--ac) 35%,transparent)}
+.lnk{border:0;background:none;color:var(--blue-d);text-decoration:underline;cursor:pointer;font:inherit;padding:0}
+.crm{position:fixed;inset:0;background:rgba(20,18,30,.45);z-index:9999;display:flex;align-items:center;justify-content:center;padding:20px}.crm[hidden]{display:none}
+.crm-b{background:var(--bg);border-radius:14px;width:min(860px,100%);max-height:88vh;display:flex;flex-direction:column;box-shadow:0 20px 50px rgba(0,0,0,.3)}
+.crm-h{display:flex;gap:10px;align-items:flex-start;padding:14px 16px;border-bottom:1px solid var(--line)}.crm-h>div{flex:1}.crm-h b{font-size:16px;display:block}.crm-h small{font-size:12px;color:var(--mut)}
+.crm-c{overflow-y:auto;padding:12px 16px}
+.fxguide{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;background:color-mix(in srgb,var(--fc) 8%,var(--bg));border:1px solid color-mix(in srgb,var(--fc) 30%,transparent);border-radius:10px;padding:12px;font-size:13px;margin-bottom:10px}
+.fxguide p,.fxguide ol{margin:4px 0 0;padding-left:16px}.fxguide p{padding-left:0}.fxguide .smp{background:var(--bg);border-radius:8px;padding:6px 8px}
+.fxr{border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin-top:8px}
+.fxfound{font-size:12.5px;border-left:3px solid var(--fc);padding:4px 8px;margin:6px 0;background:var(--sf);border-radius:0 6px 6px 0}
+.fxex{display:flex;flex-direction:column;gap:3px;margin-top:4px}
+.fl{display:grid;grid-template-columns:70px 1fr auto;gap:8px;font-size:12.5px;align-items:baseline;padding:3px 6px;border-radius:6px}
+.fl>span{font-size:11px;color:var(--mut)}.fl.a>span{color:var(--ac,var(--blue))}.fl p{margin:0}.fl>i{font-size:10.5px;color:var(--mut);font-style:normal}
+.fl.c{background:var(--sf)}.fl.bad{background:var(--bad-s)}.fl .why{display:block;font-style:normal;color:var(--bad);font-size:11px}
+.fl-gap{font-size:11px;color:var(--warn);text-align:center}
+@media (max-width:1100px){.kcs{grid-template-columns:repeat(2,minmax(0,1fr))}.fxcats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.ds3,.fxguide{grid-template-columns:1fr}.cr-row{flex-wrap:wrap}}
 @media (max-width:860px){.cr-top,.cr-g2{grid-template-columns:1fr}.cr-hm,.cr-hr{grid-template-columns:28px repeat(24,1fr)}.cr-hm div,.cr-hr div{height:14px}}
 </style>
 <script>
@@ -8211,7 +8283,7 @@ async function loadPages(force){if(CH.pages&&!force)return CH.pages;const t=tok(
  CH.pages=out.filter(p=>p.access_token&&(!W||W.has(p.id))).map(p=>({id:p.id,name:p.name||p.id,tok:p.access_token}));CH.accKey=A.join(',');fillPageSel();
  if(!CH.pages.length)throw new Error(W?'ยังไม่พบเพจที่บัญชีโฆษณานี้ใช้ยิงแอด และคุณดูแลอยู่':'ไม่พบเพจที่คุณดูแล');return CH.pages;}
 const pageOf=id=>(CH.pages||[]).find(p=>p.id===id);
-function fillPageSel(){['chPg','crPg'].forEach(id=>{const s=$(id);if(!s)return;const v=s.value;s.innerHTML='<option value="all">ทุกเพจ ('+CH.pages.length+')</option>'+CH.pages.map(p=>'<option value="'+esc(p.id)+'">'+esc(p.name)+'</option>').join('');s.value=[...s.options].some(o=>o.value===v)?v:'all';});}
+function fillPageSel(){['chPg'].forEach(id=>{const s=$(id);if(!s)return;const v=s.value;s.innerHTML='<option value="all">ทุกเพจ ('+CH.pages.length+')</option>'+CH.pages.map(p=>'<option value="'+esc(p.id)+'">'+esc(p.name)+'</option>').join('');s.value=[...s.options].some(o=>o.value===v)?v:'all';});}
 function normConv(c,p){const cu=((c.participants&&c.participants.data)||[]).find(x=>x.id!==p.id)||{};const m=((c.messages&&c.messages.data)||[])[0]||{};
  const fromPage=m.from?m.from.id===p.id:false;
  return{id:c.id,pid:p.id,cust:{id:cu.id||'',name:cu.name||'ลูกค้า'},upd:c.updated_time,unread:c.unread_count||0,n:c.message_count||0,canReply:c.can_reply!==false,link:c.link||'',
@@ -8294,111 +8366,259 @@ async function send(){const cid=CH.sel,c=CH.convs[cid],inp=$('cxIn');const text=
   await gj(GV+p.id+'/messages',{method:'POST',body});m._pend=0;c.last={text,fromPage:true,t:m.created_time};c.upd=m.created_time;renderMsgs();renderList();setTimeout(()=>loadThread(cid,true),1500);}
  catch(e){m._pend=0;m._fail=e.sub===2018278||/outside of allowed window/i.test(e.message)?'เกินหน้าต่าง 24 ชม.':permErr(e)?'ไม่มีสิทธิ์ pages_messaging':e.message;inp.value=text;renderMsgs();}}
 
-/* ---------- report ---------- */
-const RP={d:7,pg:'all',data:{},busy:false};
-const RFIELDS='id,updated_time,message_count,participants,messages.limit(60){from,created_time,message}';
+/* ---------- report (R302: same layout and rules as the ONE dashboard's chat page, fed by the Graph API) ---------- */
+const RP={d:7,pg:'',data:{},busy:false,deep:10,hm:'h',hu:'room',payF:'all',custF:'all',spAdm:'',gapM:''};
+const RFIELDS='id,updated_time,message_count,link,participants,messages.limit(100){from,created_time,message}';
+const PHONE_RE=/(?:\+?66|0)[689]\d{8}|0[2-7]\d{7}/;
+const fmtDur=ms=>{if(ms==null)return'-';const m=ms/6e4;return m<1?'<1 นาที':m<60?Math.round(m)+' นาที':m<60*48?(m/60).toFixed(1)+' ชม.':(m/1440).toFixed(1)+' วัน';};
+const TH=['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'];
+const fmtWhen=t=>{t=new Date(t);const d=new Date(),y0=new Date(d.getFullYear(),d.getMonth(),d.getDate()),h=String(t.getHours()).padStart(2,'0')+':'+String(t.getMinutes()).padStart(2,'0');return t>=y0?h:t>=y0-864e5?'เมื่อวาน '+h:t.getDate()+' '+TH[t.getMonth()]+' '+h;};
+const CHAT_Q=[
+ ['ราคา / ค่าใช้จ่าย','#c08a3e',/ราคา|เท่า(ไร|ไหร่|หร่)|กี่บาท|ค่าใช้จ่าย|งบ|price|how much|แพง|ถูก/i],
+ ['โปรโมชั่น / ผ่อนชำระ','#b5654a',/โปร|ส่วนลด|ลดราคา|ผ่อน|บัตรเครดิต|0%|แพ็กเกจ|แพคเกจ|promotion/i],
+ ['นัดหมาย / คิว / ปรึกษา','#3f6f9e',/นัด|คิว|จอง|ว่าง(ไหม|มั้ย)|วันไหน|เข้าไป|ปรึกษา|consult|ประเมิน|ตรวจ/i],
+ ['เทคนิค / วัสดุ','#7d5a8a',/ซิลิ|กระดูก|เนื้อเยื่อ|ผิวหนัง|open|close|เปิด|ปลายจมูก|สันจมูก|ปีกจมูก|เทคนิค|วัสดุ|แบบไหน|ทรง|3d|โด่ง/i],
+ ['พักฟื้น / ผลข้างเคียง','#5f9a8f',/บวม|เจ็บ|ปวด|พักฟื้น|กี่วัน|ตัดไหม|หาย|ช้ำ|อักเสบ|ติดเชื้อ|แผล|ดมยา|ฉีดยาชา|หลังทำ/i],
+ ['แก้ไข / ทำซ้ำ','#8a6a43',/แก้(?!ม|ว|ไข้)|ทำมาแล้ว|เคยทำ|ซ่อม|ทะลุ|เอียง|ถอด|เปลี่ยนซิ/i],
+ ['แพทย์','#356e6b',/หมอ|แพทย์|doctor|ศัลย/i],
+ ['รีวิว / ผลงาน','#a3864a',/รีวิว|ผลงาน|ขอดูรูป|ขอรูป|ก่อนหลัง|before|after|ตัวอย่าง(งาน|เคส)/i],
+ ['ที่ตั้ง / การเดินทาง','#4f7a2e',/อยู่(ที่)?ไหน|สาขา|แผนที่|ที่จอด|ใกล้|bts|mrt|location|map|ทาง(ไป|มา)/i],
+ ['มัดจำ / การชำระเงิน','#9a7aa8',/มัดจำ|โอน|ชำระ|จ่าย|บัญชี|สลิป|qr|พร้อมเพย์/i]];
+const IS_SYS=/ตอบกลับโฆษณา|replied to (an|your) ad|ตอบกลับความคิดเห็น/i;
+const FIX_SYS=/ตอบกลับโฆษณา|replied to|ตอบกลับความคิดเห็น|คุณกำลังตอบกลับ|ต้องการส่งข้อความถึงคุณ|ถูกย้ายไปยัง|moved to spam|you are responding|you're responding/i;
+const FIX_AUTO=/ยินดีให้บริการค่ะ\s*💚\s*$|มีอะไรให้เราช่วยไหม/;
+const isAutoMsg=(t,cname)=>{t=String(t||'').trim();if(FIX_AUTO.test(t))return true;if(/แอดมิน|ที่ปรึกษา|ผู้ให้คำปรึกษา|ผู้ให้คําปรึกษา/.test(t))return false;if(/ยินดีให้บริการ/.test(t)&&t.length<90)return true;
+ const f=String(cname||'').trim().split(/\s+/)[0];return!!(f&&f.length>=2&&/^สวัสดี/.test(t)&&t.includes(f)&&t.length<140);};
+const FIX_PRICE=/ราคา|เท่า(ไร|ไหร่|หร่)|กี่บาท|ค่าใช้จ่าย/i,FIX_HASPRICE=/\d{1,3}(,\d{3})+|\d{4,}|\d+\s*(บาท|k\b)|฿/i,FIX_ASK=/เบอร์|โทร|ไลน์|line|ส่งรูป|ขอรูป|ภาพถ่าย/i;
+const PAY=/linksplus\.omise\.co/i,ORDER=/you created an order|คุณร้องขอไป|คุณสร้างคำสั่งซื้อ/i,ORD_ANY=/you created an order|คุณร้องขอไป|คุณสร้างคำสั่งซื้อ|linksplus/i;
+const FU_BTN=/^\s*(รับข้อเสนอ|get offer|claim offer)\s*$/i;
+const fuRealC=y=>y.c&&String(y.text||'').trim()&&!FU_BTN.test(y.text)&&!FIX_SYS.test(y.text||'');
+const FIX_CATS=[
+ {k:'unans',name:'ลูกค้าถามแล้วไม่มีคนตอบ',color:'#b5473a',tip:'ลูกค้าส่งข้อความสุดท้ายแล้วไม่มีใครตอบ กลุ่มนี้คือลูกค้าที่ยังสนใจอยู่'},
+ {k:'price',name:'ถามราคาซ้ำแต่ยังไม่ได้ตัวเลข',color:'#c08a3e',tip:'ลูกค้าถามราคาตั้งแต่ 2 ครั้ง แปลว่าเริ่มรอไม่ไหว'},
+ {k:'dup',name:'แอดมินส่งข้อความเดิมซ้ำติดกัน',color:'#7d5a8a',tip:'แอดมินส่งข้อความเดิมซ้ำโดยที่ลูกค้ายังไม่ได้ตอบ (ภายใน 30 นาที) มักเกิดจากกดส่งซ้ำหรือแอดมิน 2 คนตอบห้องเดียวกัน'},
+ {k:'slow',name:'ตอบครั้งแรกช้าเกิน 1 ชม. (เวลาทำการ)',color:'#3f6f9e',tip:'ลูกค้าทักในเวลาทำการ (09:00–21:00) แต่ได้คำตอบแรกจากแอดมินช้ากว่า 1 ชม.'},
+ {k:'early',name:'ขอเบอร์/รูปทันทีหลังถามราคา',color:'#356e6b',tip:'ลูกค้าถามราคาแต่แอดมินขอเบอร์หรือรูปก่อนให้ข้อมูล'}];
+const FIX_HOW={
+ unans:{todo:['ตอบกลับทันทีที่เห็น พร้อมขอโทษที่ให้รอ','ตอบเรื่องที่ลูกค้าถามล่าสุดก่อน (ส่วนใหญ่คือราคา)','ปิดท้ายด้วยคำถามง่าย ๆ ให้ลูกค้าตอบต่อ'],sample:'ขออภัยที่ให้รอนะคะ 🙏 เรื่องที่คุณลูกค้าถาม แอดมินแจ้งให้เลยค่ะ … สะดวกให้แอดมินแนะนำโปรที่เหมาะเพิ่มไหมคะ'},
+ price:{todo:['บอกช่วงราคาเริ่มต้นก่อนเสมอเมื่อลูกค้าถามซ้ำ','แล้วค่อยถามคัดกรองต่อในข้อความเดียวกัน','ไม่ต้องยกเลิกการคัดกรอง แค่สลับลำดับ'],sample:'เริ่มต้น xx,xxx บาทค่ะ ราคาสุดท้ายขึ้นกับเทคนิคที่เหมาะกับคุณลูกค้า ขอทราบเพิ่มนิดนึงนะคะ …'},
+ dup:{todo:['ก่อนส่งข้อความสำเร็จรูป ดูว่าในห้องส่งไปแล้วหรือยัง','ให้ห้องหนึ่งมีแอดมินดูแลคนเดียว ไม่ตอบชนกัน','ถ้าลูกค้ายังไม่ตอบ ใช้ข้อความสั้น ๆ ทักตามแทนการส่งข้อความเดิม'],sample:'ไม่ทราบว่าคุณลูกค้าสะดวกตอบตอนนี้ไหมคะ หรือให้แอดมินส่งราคาเริ่มต้นให้ดูก่อนก็ได้ค่ะ 😊'},
+ slow:{todo:['ตั้งเป้าตอบครั้งแรกภายใน 15 นาทีในเวลาทำการ','ช่วงที่ห้องค้าง เพิ่มคนดูแลหรือส่งข้อความชั่วคราวพร้อมราคาเริ่มต้น/รีวิว','ตอบแล้วขอโทษที่ให้รอ'],sample:'สวัสดีค่ะ ขออภัยที่ให้รอนะคะ 🙏 แอดมินส่งราคาเริ่มต้นและรีวิวเคสจริงให้ดูก่อนค่ะ …'},
+ early:{todo:['ให้ข้อมูลที่ลูกค้าถามก่อน (ช่วงราคา/โปร)','ค่อยขอเบอร์หรือรูป พร้อมบอกเหตุผลว่าจะช่วยอะไรลูกค้า'],sample:'เริ่มต้น xx,xxx บาทค่ะ ถ้าสะดวกส่งรูปด้านข้างมา คุณหมอจะประเมินให้ฟรีว่าเหมาะกับเทคนิคไหนนะคะ'}};
+const LONG_WHY=[
+ {k:'noreply',name:'ลูกค้าพิมพ์ล่าสุด ยังไม่มีคนตอบ',color:'#b5473a'},
+ {k:'price',name:'ติดเรื่องราคา / งบ',color:'#c08a3e',re:/แพง|ลดได้|ลดหน่อย|งบ|ส่วนลด|ถูกกว่า|ผ่อน|ราคาสุดท้าย|ต่อรอง|เกินงบ/},
+ {k:'fear',name:'กังวลความปลอดภัย / ผลข้างเคียง',color:'#7d5a8a',re:/กลัว|เจ็บ|บวม|อันตราย|ดมยา|ผลข้างเคียง|ทะลุ|อักเสบ|ติดเชื้อ|เสี่ยง|พักฟื้น|หายกี่วัน/},
+ {k:'compare',name:'ยังเปรียบเทียบ / ขอดูความมั่นใจ',color:'#3f6f9e',re:/ที่อื่น|เทียบ|รีวิว|เคสจริง|ผลงาน|ขอดูรูป|ขอดูเคส|คลินิกไหน|ไว้ใจ/},
+ {k:'notready',name:'ยังไม่พร้อม (เวลา / ระยะทาง / เก็บเงิน)',color:'#356e6b',re:/ไกล|ต่างจังหวัด|ไม่สะดวก|ยังไม่ว่าง|ไม่ว่าง|มีนัด|ลางาน|ปีหน้า|เดือนหน้า|ขอคิด|คิดก่อน|เก็บเงิน|ปรึกษาแฟน|ปรึกษาที่บ้าน|ไว้ก่อน/},
+ {k:'assess',name:'รอประเมิน / ส่งรูปแล้วยังไม่สรุป',color:'#a3864a',re:/ส่งรูป|ประเมิน|เหมาะไหม|เหมาะมั้ย|ทรงไหนดี|ปรึกษาหมอ|ถามหมอ|ให้หมอดู/},
+ {k:'wantdate',name:'สนใจนัดแล้ว แต่ยังไม่ได้มัดจำ',color:'#4f7a2e',re:/^(?!.*(ไม่ว่าง|มีนัด|ไม่สะดวก)).*(อยากนัด|ขอนัด|นัดได้|นัดวัน|นัดเข้า|ว่างวัน|วันไหนว่าง|คิวว่าง|จองคิว|เข้าไปวัน|ไปได้วัน|สะดวกวัน)/},
+ {k:'nocta',name:'แอดมินยังไม่ชวนนัด / มัดจำ',color:'#8c8172'}];
+const LONG_NEXT={noreply:'ตอบทันที ขอโทษที่ให้รอ แล้วตอบคำถามสุดท้ายให้ครบในข้อความเดียว ปิดท้ายด้วยการชวนนัด',wantdate:'เสนอ 2 วันเวลาให้เลือก แล้วส่งลิงก์มัดจำในข้อความเดียวกัน',price:'ยอมรับว่าลูกค้าคิดเรื่องงบ แล้วยื่นทางเลือกที่ทำได้จริง: ผ่อน 0% กี่เดือน / โปรถึงวันไหน / เทคนิคที่เหมาะกับงบ',fear:'ส่งรีวิวเคสใกล้เคียง 2–3 เคส + ไทม์ไลน์พักฟื้นจริง และชวนเข้ามาคุยกับคุณหมอก่อนตัดสินใจ',assess:'สรุปผลประเมินใน 3 บรรทัด (เทคนิค / ราคา / พักฟื้น) แล้วชวนนัดวันที่แน่นอน',compare:'ส่งเคสก่อน-หลังที่ทรงใกล้กับที่ลูกค้าอยากได้ + 3 เหตุผลที่ต่างจากที่อื่น',notready:'ถามว่าพร้อมช่วงไหน แล้วนัดทักกลับตามวันนั้น พร้อมบอกโปรที่ยังทันในช่วงนั้น',nocta:'ปิดทุกข้อความด้วยคำถามที่ตอบง่าย: “สะดวกเข้ามาปรึกษาคุณหมอวันไหนดีคะ”'};
+const LONG_PRI=['noreply','wantdate','price','fear','assess','compare','notready','nocta'];
+const LONG_CTA=/นัด|จอง|มัดจำ|วันไหน|สะดวก(เข้า|มา|วัน)|คิว|ลิงก์ชำระ|โอน/;
+const ADM_PAL=['#5e662d','#b5654a','#3f6f9e','#7d5a8a','#356e6b','#a3864a','#c08a3e'];
+const admColor=n=>{if(n==='ไม่ระบุ')return'#9a9384';let h=0;for(const ch of String(n))h=(h*31+ch.charCodeAt(0))>>>0;return ADM_PAL[h%ADM_PAL.length];};
+/* the admin who introduced themselves in the room ("…แอดมินพิ้ง ผู้ให้คำปรึกษา…"), else ไม่ระบุ */
+function adminOf(c){if(c._adm)return c._adm;let r='ไม่ระบุ';for(const m of c.msgs){if(m.c)continue;const t=m.text||'';if(!/สวัสดี|ที่ปรึกษา|ผู้ให้ค[ำํ]าปรึกษา|ยินดีให้บริการ/.test(t))continue;
+  const x=t.match(/แอดมิน\s*([ก-๙A-Za-z]{2,12})/);if(!x)continue;let n=x[1].replace(/(ยินดี|สวัสดี|ค่ะ|คะ|นะ|เป็น|ที่ปรึกษา|ผู้|ขอ|ได้|ให้).*$/,'');
+  if(n.length<2||/^(รบกวน|แจ้ง|จะ|ส่ง|ลง|ทำ|ยืนยัน|ตรวจ|เช็ค|สอบถาม|ฝาก|อีก|หน่อย|กี่)/.test(n))continue;r=n;break;}
+ c._adm=r;return r;}
+function dupPairs(m,cname){const out=[],seen=new Map();m.forEach((y,k)=>{if(y.c){seen.clear();return;}const t=y.text.trim();if(t.length<=15||/https?:\/\/|www\./i.test(t)||isAutoMsg(t,cname))return;
+ if(seen.has(t)&&y.t-m[seen.get(t)].t<=30*6e4)out.push([seen.get(t),k]);else seen.set(t,k);});return out;}
+
+/* data: conversations active since the start of the previous period (for the % change pills) */
 async function fetchRep(days){const K=days+'';const hit=RP.data[K];if(hit&&Date.now()-hit.t<5*6e4)return hit;
- const P=await loadPages();const since=days===1?(()=>{const x=new Date();x.setHours(0,0,0,0);return x.getTime();})():Date.now()-days*864e5;
+ const P=await loadPages();const now=new Date(),e=+now;let a;if(days===1){const x=new Date();x.setHours(0,0,0,0);a=+x;}else a=e-days*864e5;const since=a-(e-a);
  const convs=[],errs=[];let done=0;const prog=()=>{const b=$('crProg');if(b)b.style.width=Math.round(done/P.length*100)+'%';};
- await Promise.all(P.map(async p=>{try{let url=GV+p.id+'/conversations?'+qs({platform:'messenger',fields:RFIELDS,limit:25,access_token:p.tok}),n=0;
-  while(url&&n<400){const j=await gj(url);const L=j.data||[];let stop=false;for(const c of L){if(T(c.updated_time)<since){stop=true;break;}convs.push(conv2(c,p));n++;}url=!stop&&j.paging&&j.paging.next;}}
-  catch(e){errs.push([p,e]);}finally{done++;prog();}}));
- const out={t:Date.now(),since,convs,errs};RP.data[K]=out;return out;}
+ await Promise.all(P.map(async p=>{try{let lim=25,url=GV+p.id+'/conversations?'+qs({platform:'messenger',fields:RFIELDS,limit:lim,access_token:p.tok}),n=0;
+  while(url&&n<500){let j;try{j=await gj(url);}catch(er){if(lim>5&&/reduce the amount|too much data|code 1\b/i.test(er.message+' code '+er.code)){lim=5;url=url.replace(/([?&]limit=)\d+/,'$1'+lim);continue;}throw er;}
+   const L=j.data||[];let stop=false;for(const c of L){if(T(c.updated_time)<since){stop=true;break;}convs.push(conv2(c,p));n++;}url=!stop&&j.paging&&j.paging.next;}}
+  catch(er){errs.push([p,er]);}finally{done++;prog();}}));
+ const out={t:Date.now(),a,e,pa:since,convs,errs};RP.data[K]=out;return out;}
 function conv2(c,p){const cu=((c.participants&&c.participants.data)||[]).find(x=>x.id!==p.id)||{};
- const M=((c.messages&&c.messages.data)||[]).map(m=>({t:T(m.created_time),me:!!(m.from&&m.from.id===p.id),tx:m.message||''})).sort((a,b)=>a.t-b.t);
- return{id:c.id,pid:p.id,name:cu.name||'ลูกค้า',cid:cu.id||'',n:c.message_count||M.length,M,full:(c.message_count||0)<=M.length};}
-/* customer "turns": a customer message waiting for the page; answered by the first page message (minGap skips instant auto-replies) */
-function turns(M,minGap){const out=[];let st=null;for(const m of M){if(!m.me){if(st==null)st=m.t;}else if(st!=null&&(m.t-st)/1e3>minGap){out.push({s:st,rt:m.t-st});st=null;}}if(st!=null)out.push({s:st,rt:null});return out;}
-const med=a=>{if(!a.length)return null;const s=a.slice().sort((x,y)=>x-y),k=s.length>>1;return s.length%2?s[k]:(s[k-1]+s[k])/2;};
-const pctl=(a,p)=>{if(!a.length)return null;const s=a.slice().sort((x,y)=>x-y);return s[Math.min(s.length-1,Math.floor(p*s.length))];};
-const LEAD=/(?:\+?66|0)[\s-]?[689]\d(?:[\s-]?\d){7}|line\s*(?:id)?\s*[:：]?\s*@?[a-z0-9._-]{3,}|ไลน์\s*[:：]?\s*@?[a-z0-9._-]{3,}/i;
-const TOPICS=[['ถามราคา / โปร','ราคา|เท่าไ|กี่บาท|โปร|ส่วนลด|price|ผ่อน'],['จองคิว / นัดหมาย','จอง|คิว|นัด|ว่างไหม|ว่างวัน|book'],['ที่อยู่ / การเดินทาง','อยู่ไหน|ที่ไหน|สาขา|แผนที่|เดินทาง|จอดรถ|โลเคชั่น'],['ถามรายละเอียดบริการ','ทำยังไง|เจ็บไหม|กี่ครั้ง|ผลลัพธ์|อยู่ได้นาน|ปลอดภัย|รีวิว'],['ไม่พอใจ / ร้องเรียน','ช้า|ไม่ตอบ|แย่|ผิดหวัง|ไม่พอใจ|โกง|คืนเงิน|ร้องเรียน']].map(([n,r])=>[n,new RegExp(r,'i')]);
-function analyze(D,pg){const now=Date.now(),since=D.since,C=D.convs.filter(c=>pg==='all'||c.pid===pg);
- const A={conv:0,newc:0,cin:0,pout:0,turns:0,ans:0,sla:0,frt:[],frtH:[],rts:[],wait:[],lost:0,lead:0,ghost:0,follow:0,day:{},hmIn:{},hrRt:{},biz:[],off:[],topic:TOPICS.map(()=>0),page:{}};
- const P=pid=>A.page[pid]||(A.page[pid]={conv:0,cin:0,turns:0,ans:0,sla:0,frt:[],wait:0,w1:0,lead:0});
- for(const c of C){const inR=c.M.filter(m=>m.t>=since);if(!inR.length)continue;const pp=P(c.pid);A.conv++;pp.conv++;
-  const ci=inR.filter(m=>!m.me);A.cin+=ci.length;pp.cin+=ci.length;A.pout+=inR.length-ci.length;
-  if(c.full&&c.M.length&&c.M[0].t>=since)A.newc++;
-  ci.forEach(m=>{const x=new Date(m.t),k=x.getDay()+'_'+x.getHours();A.hmIn[k]=(A.hmIn[k]||0)+1;const dk=dkey(m.t),o=A.day[dk]||(A.day[dk]={in:0,un:0});o.in++;});
-  const allTx=ci.map(m=>m.tx).join(' \n ');if(LEAD.test(allTx)){A.lead++;pp.lead++;}TOPICS.forEach(([,r],i)=>{if(r.test(allTx))A.topic[i]++;});
-  const TU=turns(c.M,0).filter(u=>u.s>=since),TH=turns(c.M,AUTO_S).filter(u=>u.s>=since);
-  TU.forEach((u,i)=>{A.turns++;pp.turns++;const x=new Date(u.s),h=x.getHours();
-   if(u.rt!=null){A.ans++;pp.ans++;A.rts.push(u.rt);if(u.rt<=SLA_M*6e4){A.sla++;pp.sla++;}(A.hrRt[h]=A.hrRt[h]||[]).push(u.rt);const wd=x.getDay();((wd>0&&wd<6&&h>=9&&h<18)?A.biz:A.off).push(u.rt);}
-   else{const dk=dkey(u.s);if(A.day[dk])A.day[dk].un++;}
-   if(i===0){if(u.rt!=null){A.frt.push(u.rt);pp.frt.push(u.rt);}}});
-  if(TH[0]&&TH[0].rt!=null)A.frtH.push(TH[0].rt);
-  const last=c.M[c.M.length-1];
-  if(last&&!last.me){const w=now-(TU.length&&TU[TU.length-1].rt==null?TU[TU.length-1].s:last.t);A.wait.push({c,w});pp.wait++;if(w>36e5)pp.w1++;if(w>864e5)A.lost++;}
-  else if(last&&last.me&&now-last.t>864e5&&now-last.t<7*864e5&&!LEAD.test(allTx))A.follow++;
-  if(ci.length===1&&!inR.some(m=>m.me))A.ghost++;}
- A.rate=pct(A.ans,A.turns);A.slaR=pct(A.sla,A.turns);A.medF=med(A.frt);A.medFH=med(A.frtH);A.p90=pctl(A.rts,.9);A.leadR=pct(A.lead,A.conv);
- A.wait.sort((a,b)=>b.w-a.w);A.score=score(A);return A;}
-function score(A){if(!A.turns)return null;const parts=[];
- const r=A.rate||0,s=A.slaR||0,m=A.medF==null?1e9:A.medF/6e4,w=A.wait.filter(x=>x.w>36e5).length,wr=A.conv?w/A.conv:0;
- const sR=Math.min(30,r/100*30),sS=Math.min(30,s/100*30),sM=m<=5?20:m<=15?16:m<=30?12:m<=60?8:m<=240?4:0,sW=Math.max(0,20-wr*100);
- const tot=Math.round(sR+sS+sM+sW);const g=tot>=85?'A':tot>=70?'B':tot>=55?'C':tot>=40?'D':'F';return{tot,g,parts:{sR,sS,sM,sW}};}
-const GC={A:'#16865a',B:'#3f9a72',C:'#c8933a',D:'#e07a4f',F:'#c4321f'};
-const tone=(v,good,ok,lowBetter)=>v==null?'':lowBetter?(v<=good?'ok':v<=ok?'w':'bad'):(v>=good?'ok':v>=ok?'w':'bad');
-const TC={ok:'var(--ok)',w:'var(--warn)',bad:'var(--bad)','':'var(--line)'};
-function verdicts(A){const v=[];const g=(c,t)=>v.push([c,t]);
- if(A.rate!=null)g(tone(A.rate,95,85),'ตอบแชท '+A.rate+'% ของข้อความที่ลูกค้าทัก'+(A.rate<95?' ยังมี '+fN(A.turns-A.ans)+' ครั้งที่ลูกค้าทักแล้วไม่มีใครตอบ':' ดีมาก'));
- if(A.medF!=null)g(tone(A.medF/6e4,5,15,1),'ลูกค้าทักครั้งแรก รอคำตอบเฉลี่ย (มัธยฐาน) '+dur(A.medF)+(A.medFH!=null&&A.medFH-A.medF>6e4?' ถ้าไม่นับข้อความตอบอัตโนมัติ คนตอบจริงใช้เวลา '+dur(A.medFH):''));
- if(A.slaR!=null)g(tone(A.slaR,80,60),'ตอบภายใน '+SLA_M+' นาที '+A.slaR+'% ของทั้งหมด'+(A.slaR<80?' ยิ่งตอบช้า ลูกค้ายิ่งหลุดไปทักร้านอื่น':''));
- const bm=med(A.biz),om=med(A.off);if(bm!=null&&om!=null&&om>bm*3&&om>30*6e4)g('w','นอกเวลางาน (หลัง 18:00 และเสาร์-อาทิตย์) ตอบช้ากว่าในเวลางานมาก ('+dur(om)+' เทียบกับ '+dur(bm)+') ควรมีคนดูแชทช่วงนี้ หรือตั้งข้อความตอบอัตโนมัติที่ขอเบอร์ไว้');
- const w1=A.wait.filter(x=>x.w>36e5).length;if(w1)g('bad','ตอนนี้มี '+w1+' แชทที่ลูกค้ารอเกิน 1 ชม.'+(A.lost?' และ '+A.lost+' แชทเกิน 24 ชม. แล้ว (ส่งข้อความปกติไม่ได้)':''));else if(A.wait.length)g('w','ตอนนี้มี '+A.wait.length+' แชทรอตอบ');else g('ok','ไม่มีแชทค้างรอตอบ');
- if(A.leadR!=null)g(tone(A.leadR,30,15),'ได้เบอร์โทรหรือไลน์ลูกค้า '+A.leadR+'% ของแชท ('+fN(A.lead)+' แชท)'+(A.leadR<30?' ลองขอเบอร์ให้เร็วขึ้นในข้อความแรกๆ':''));
- if(A.follow)g('w',A.follow+' แชทที่เราตอบไปแล้วลูกค้าเงียบ 1-7 วัน และยังไม่ได้เบอร์ ควรทักติดตาม');
- return v;}
-function kt(lbl,val,sub,cls){return'<div class="cr-kt" style="--c:'+TC[cls||'']+'"><small>'+lbl+'</small><b>'+val+'</b>'+(sub?'<span>'+sub+'</span>':'')+'</div>';}
-function renderRep(D){const el=$('crBody');const A=analyze(D,RP.pg);
- if(!A.conv){el.innerHTML='<div class="card cr-load">ไม่มีแชทในช่วงนี้'+errNote(D)+'</div>';return;}
- const S=A.score,G=S?S.g:'-';
- let h='<div class="cr-top"><section class="card cr-grade" style="--gc:'+(GC[G]||'var(--mut)')+'"><div class="g">'+G+'</div><b>คะแนนการตอบแชท '+(S?S.tot:'-')+'/100</b><div class="s">ตอบครบ 30 · ตอบใน '+SLA_M+' นาที 30 · ความเร็ว 20 · ไม่มีแชทค้าง 20</div></section>'+
-  '<section class="card cr-ver"><h2><svg class="vi"><use href="#i-bulb"/></svg>สรุปว่าการตอบแชทเป็นยังไง</h2><ul>'+verdicts(A).map(([c,t])=>'<li style="--c:'+TC[c]+'"><i></i><span>'+t+'</span></li>').join('')+'</ul></section></div>';
- h+='<div class="cr-k">'+
-  kt('แชทที่มีความเคลื่อนไหว',fN(A.conv),'แชทใหม่ '+fN(A.newc))+
-  kt('ข้อความจากลูกค้า',fN(A.cin),'เพจตอบ '+fN(A.pout)+' ข้อความ')+
-  kt('อัตราการตอบ',A.rate==null?'-':A.rate+'%',fN(A.ans)+'/'+fN(A.turns)+' ครั้งที่ลูกค้าทัก',tone(A.rate,95,85))+
-  kt('เวลาตอบครั้งแรก',dur(A.medF),'มัธยฐาน · ไม่นับบอท '+dur(A.medFH),tone(A.medF==null?null:A.medF/6e4,5,15,1))+
-  kt('ตอบภายใน '+SLA_M+' นาที',A.slaR==null?'-':A.slaR+'%','P90 ของเวลาตอบ '+dur(A.p90),tone(A.slaR,80,60))+
-  kt('รอตอบตอนนี้',fN(A.wait.length),'เกิน 1 ชม. '+A.wait.filter(x=>x.w>36e5).length+' · เกิน 24 ชม. '+A.lost,A.wait.length?(A.wait.some(x=>x.w>36e5)?'bad':'w'):'ok')+
-  kt('ได้เบอร์ / ไลน์',A.leadR==null?'-':A.leadR+'%',fN(A.lead)+' แชท',tone(A.leadR,30,15))+
-  kt('ทักครั้งเดียวไม่มีใครตอบ',fN(A.ghost),'ลูกค้าส่ง 1 ข้อความแล้วไม่ได้คำตอบ',A.ghost?'bad':'ok')+'</div>';
- /* response time distribution */
- const B=[['ไม่เกิน 5 นาที',0,5,'var(--ok)'],['5-15 นาที',5,15,'#3f9a72'],['15-60 นาที',15,60,'var(--warn)'],['1-4 ชม.',60,240,'#e07a4f'],['4-24 ชม.',240,1440,'var(--bad)'],['เกิน 24 ชม.',1440,1e12,'#8a1f12']];
- const bc=B.map(b=>A.rts.filter(r=>r/6e4>=b[1]&&r/6e4<b[2]).length),un=A.turns-A.ans,mx=Math.max(1,...bc,un);
- const dist=B.map((b,i)=>'<div class="cr-dr"><span>'+b[0]+'</span><span class="t"><i style="width:'+(bc[i]/mx*100)+'%;--c:'+b[3]+'"></i></span><em>'+fN(bc[i])+' ('+(pct(bc[i],A.turns)||0)+'%)</em></div>').join('')+
-  '<div class="cr-dr"><span>ยังไม่ได้ตอบ</span><span class="t"><i style="width:'+(un/mx*100)+'%;--c:var(--mut)"></i></span><em>'+fN(un)+' ('+(pct(un,A.turns)||0)+'%)</em></div>';
- const bm=med(A.biz),om=med(A.off);
- h+='<div class="cr-g2"><section class="card"><h2><svg class="vi"><use href="#i-clock"/></svg>ลูกค้ารอนานแค่ไหนกว่าจะได้คำตอบ</h2><div class="cr-dist">'+dist+'</div>'+
-  '<div class="cr-cmp"><div><small>ในเวลางาน (จ-ศ 09:00-18:00)</small><b>'+dur(bm)+'</b><span>มัธยฐาน · '+fN(A.biz.length)+' ครั้ง</span></div><div><small>นอกเวลางาน</small><b>'+dur(om)+'</b><span>มัธยฐาน · '+fN(A.off.length)+' ครั้ง</span></div></div></section>';
- /* waiting list */
- h+='<section class="card"><h2><svg class="vi"><use href="#i-alert"/></svg>แชทที่รอตอบนานที่สุด</h2>'+(A.wait.length?'<div class="cr-wl" data-noi18n>'+A.wait.slice(0,8).map(x=>{const p=pageOf(x.c.pid);return'<button type="button" data-open="'+esc(x.c.id)+'">'+av(x.c.name,x.c.cid,1)+'<span class="cx-m"><b>'+esc(x.c.name)+'</b><br><small>'+esc(p?p.name:'')+'</small></span><span class="cx-tag '+(x.w>36e5?'bad':'w')+'">รอ '+dur(x.w)+'</span></button>';}).join('')+'</div>':'<p class="mut">ไม่มีแชทค้าง</p>')+'</section></div>';
- /* daily volume */
- const days=[];for(let t=new Date(D.since);t.getTime()<=Date.now();t.setDate(t.getDate()+1))days.push(dkey(t));
- const dm=Math.max(1,...days.map(k=>(A.day[k]||{}).in||0));
- h+='<section class="card"><h2><svg class="vi"><use href="#i-chart"/></svg>ข้อความลูกค้ารายวัน</h2><div class="cr-days">'+days.map((k,i)=>{const o=A.day[k]||{in:0,un:0},x=new Date(k+'T00:00');const lbl=days.length<=14||i%Math.ceil(days.length/10)===0?x.getDate()+'/'+(x.getMonth()+1):'';
-  return'<div class="cr-day" title="'+x.getDate()+'/'+(x.getMonth()+1)+': ข้อความลูกค้า '+o.in+' · ทักแล้วยังไม่ได้ตอบ '+o.un+'"><i style="height:'+((o.in-o.un)/dm*100)+'%"></i><i class="u" style="height:'+(o.un/dm*100)+'%;order:-1"></i><small>'+lbl+'</small></div>';}).join('')+'</div>'+
-  '<div class="cr-lg"><span><i style="background:var(--blue)"></i>ข้อความลูกค้า</span><span><i style="background:var(--bad)"></i>ครั้งที่ทักแล้วยังไม่ได้ตอบ</span></div></section>';
- /* heatmap */
- const hmx=Math.max(1,...Object.values(A.hmIn));let hmH='<div></div>'+Array.from({length:24},(_,i)=>'<div>'+(i%3?'':i)+'</div>').join('');
- [1,2,3,4,5,6,0].forEach(d=>{hmH+='<div>'+DOW[d]+'</div>';for(let i=0;i<24;i++){const n=A.hmIn[d+'_'+i]||0;hmH+='<div class="c" style="--a:'+(n?0.15+0.85*n/hmx:0).toFixed(2)+'" title="'+DOW[d]+' '+i+':00 · '+n+' ข้อความ"></div>';}});
- let hr='<div>ตอบ</div>';for(let i=0;i<24;i++){const m=med(A.hrRt[i]||[]);const c=m==null?'var(--sf)':m<=5*6e4?'var(--ok)':m<=15*6e4?'#3f9a72':m<=60*6e4?'var(--warn)':'var(--bad)';hr+='<div style="background:'+c+'" title="'+i+':00 · ตอบเฉลี่ย '+dur(m)+'">'+(m==null?'':Math.round(m/6e4)>99?'99+':Math.round(m/6e4))+'</div>';}
- h+='<section class="card"><h2><svg class="vi"><use href="#i-age"/></svg>ลูกค้าทักช่วงไหน และช่วงไหนตอบช้า</h2><p class="xs mut">สีเข้ม = ลูกค้าทักเยอะ · แถวล่าง = เวลาตอบเฉลี่ยของแต่ละชั่วโมง (นาที) เขียว = เร็ว แดง = ช้า</p><div class="cr-hm">'+hmH+'</div><div class="cr-hr">'+hr+'</div></section>';
- /* per page */
- if(RP.pg==='all'&&(CH.pages||[]).length>1){const R=Object.entries(A.page).map(([pid,o])=>{const p=pageOf(pid),r=pct(o.ans,o.turns),s=pct(o.sla,o.turns),m=med(o.frt),sc=score({turns:o.turns,rate:r,slaR:s,medF:m,conv:o.conv,wait:Array(o.w1).fill({w:4e6})});return{p,o,r,s,m,sc};}).sort((a,b)=>b.o.cin-a.o.cin);
-  h+='<section class="card"><h2><svg class="vi"><use href="#i-building"/></svg>เทียบแต่ละเพจ</h2><div class="scroll"><table class="cr-tb"><thead><tr><th>เพจ</th><th>แชท</th><th>ข้อความลูกค้า</th><th>อัตราตอบ</th><th>ตอบครั้งแรก</th><th>ใน '+SLA_M+' นาที</th><th>รอตอบตอนนี้</th><th>ได้เบอร์</th><th>เกรด</th></tr></thead><tbody>'+
-   R.map(x=>'<tr><td data-noi18n>'+esc(x.p?x.p.name:'')+'</td><td>'+fN(x.o.conv)+'</td><td>'+fN(x.o.cin)+'</td><td class="'+tone(x.r,95,85)+'">'+(x.r==null?'-':x.r+'%')+'</td><td class="'+tone(x.m==null?null:x.m/6e4,5,15,1)+'">'+dur(x.m)+'</td><td class="'+tone(x.s,80,60)+'">'+(x.s==null?'-':x.s+'%')+'</td><td class="'+(x.o.wait?'bad':'ok')+'">'+x.o.wait+'</td><td>'+(pct(x.o.lead,x.o.conv)||0)+'%</td><td>'+(x.sc?'<span class="cr-gp" style="--gc:'+GC[x.sc.g]+'">'+x.sc.g+'</span>':'-')+'</td></tr>').join('')+'</tbody></table></div></section>';}
- /* topics */
- const tm=Math.max(1,...A.topic);
- h+='<section class="card"><h2><svg class="vi"><use href="#i-tag"/></svg>ลูกค้าทักมาเรื่องอะไร</h2><p class="xs mut">นับจากคำในข้อความลูกค้า หนึ่งแชทนับได้หลายเรื่อง</p><div class="cr-dist">'+TOPICS.map(([n],i)=>'<div class="cr-dr"><span>'+n+'</span><span class="t"><i style="width:'+(A.topic[i]/tm*100)+'%;--c:'+(i===4?'var(--bad)':'var(--blue)')+'"></i></span><em>'+fN(A.topic[i])+' ('+(pct(A.topic[i],A.conv)||0)+'%)</em></div>').join('')+'</div></section>';
- h+='<p class="cr-note">วิธีคิด: ดึงแชท Messenger ที่มีความเคลื่อนไหวในช่วงที่เลือก (สูงสุด 400 แชทต่อเพจ และ 60 ข้อความล่าสุดต่อแชท) · "ครั้งที่ลูกค้าทัก" = ข้อความลูกค้าที่รอเพจตอบ ข้อความติดกันนับเป็นครั้งเดียว · เวลาตอบ = จากข้อความแรกของลูกค้าถึงข้อความแรกของเพจ · "ไม่นับบอท" ตัดข้อความที่เพจตอบภายใน '+AUTO_S+' วินาที (ตอบอัตโนมัติ) · ได้เบอร์ = ลูกค้าพิมพ์เบอร์มือถือหรือไลน์ไอดีในแชท · Meta ไม่บอกว่าแอดมินคนไหนตอบ จึงยังแยกรายคนไม่ได้ · ข้อมูลดึงสดจาก Meta ไม่ได้เก็บไว้ที่ไหน'+errNote(D)+'</p>';
+ const M=((c.messages&&c.messages.data)||[]).map(m=>({t:T(m.created_time),c:!(m.from&&m.from.id===p.id),text:m.message||''})).sort((x,y)=>x.t-y.t);
+ const full=(c.message_count||0)<=M.length;const fc=M.find(m=>m.c);
+ return{id:c.id,pid:p.id,page:p.name,name:cu.name||'ลูกค้า',cid:cu.id||'',link:c.link?'https://business.facebook.com'+c.link:'',n:c.message_count||M.length,msgs:M,first:full&&fc?fc.t:null,last:M.length?M[M.length-1].t:T(c.updated_time)};}
+
+/* everything the page shows for one period [a, e) — same rules as ONE's chatStats */
+function chatStats(C,a,e){const inR=t=>t>=a&&t<e,deepN=RP.deep;
+ const o={active:0,neu:0,cust:0,admin:0,replied:0,deep:0,phone:0,rts:[],hours:Array(24).fill(0),wd:Array(7).fill(0),hoursR:Array(24).fill(0),wdR:Array(7).fill(0),dayActive:{},dayNew:{},pages:{}};
+ for(const c of C){let hasC=false,firstCin=null,nIn=0,gotPhone=false,rep=false,wait=null;const hS=new Set(),wS=new Set();
+  for(const m of c.msgs){const r=inR(m.t);if(r)nIn++;const d=new Date(m.t);
+   if(m.c){if(r){o.cust++;hasC=true;if(!firstCin)firstCin=m.t;o.hours[d.getHours()]++;o.wd[(d.getDay()+6)%7]++;hS.add(d.getHours());wS.add((d.getDay()+6)%7);
+     const dk=dkey(m.t);(o.dayActive[dk]=o.dayActive[dk]||new Set()).add(c.id);if(!gotPhone&&PHONE_RE.test(m.text.replace(/[\s\-.()]/g,'')))gotPhone=true;}
+    if(wait==null)wait=m.t;}
+   else{if(r)o.admin++;if(wait!=null){if(inR(wait))o.rts.push(m.t-wait);wait=null;}if(firstCin&&m.t>firstCin)rep=true;}}
+  hS.forEach(h=>o.hoursR[h]++);wS.forEach(w=>o.wdR[w]++);
+  if(hasC){o.active++;if(rep)o.replied++;if(nIn>deepN)o.deep++;if(gotPhone)o.phone++;o.pages[c.page]=(o.pages[c.page]||0)+1;}
+  if(c.first&&inR(c.first)){o.neu++;const dk=dkey(c.first);o.dayNew[dk]=(o.dayNew[dk]||0)+1;}}
+ const rs=o.rts.slice().sort((x,y)=>x-y);o.median=rs.length?rs[Math.floor(rs.length/2)]:null;o.mean=rs.length?rs.reduce((t,v)=>t+v,0)/rs.length:null;o.in15=rs.length?rs.filter(v=>v<=9e5).length/rs.length:null;
+ const per=C.map(c=>c.msgs.filter(m=>m.c&&inR(m.t)).length).filter(n=>n>0).sort((x,y)=>x-y);o.pavg=per.length?per.reduce((t,n)=>t+n,0)/per.length:null;o.pmed=per.length?per[Math.floor(per.length/2)]:null;o.pone=per.length?per.filter(n=>n===1).length/per.length:null;
+ return o;}
+function dpill(cur,prev,better){if(cur==null||prev==null||!isFinite(cur)||!isFinite(prev)||prev===0)return'';const d=(cur-prev)/Math.abs(prev)*100;
+ if(Math.abs(d)<0.05)return'<span class="dp n">• 0%<em>จากช่วงก่อน</em></span>';const good=(better||'up')==='up'?d>0:d<0;
+ return'<span class="dp '+(good?'g':'b')+'">'+(d>0?'▲':'▼')+' '+Math.abs(d).toFixed(1)+'%<em>จากช่วงก่อน</em></span>';}
+/* chats started by ads in [a,e): Meta's "messaging conversations started" for the ad accounts in view (approximate) */
+function adsMsgs(a,e){const D=(window.__REAL&&window.__REAL.daily)||[];if(!D.length)return null;const s=dkey(a),u=dkey(e-1);const L=D.filter(x=>x.d>=s&&x.d<=u);if(!L.length)return null;return L.reduce((t,x)=>t+(+x.chat||0),0);}
+const bar=(v,mx,col)=>'<span class="ob"><i style="width:'+(mx?Math.max(v?2:0,v/mx*100):0).toFixed(1)+'%;background:'+col+'"></i></span>';
+const vbars=(arr,labels,hiIdx,col,fmt)=>{const mx=Math.max(1,...arr);return'<div class="vb">'+arr.map((v,i)=>'<span class="'+(i===hiIdx?'hi':'')+'" title="'+esc(labels[i])+' · '+fN(v)+'"><b>'+(v?(fmt?fmt(v):fN(v)):'')+'</b><i style="height:'+(v/mx*100).toFixed(1)+'%;'+(col?'background:'+col:'')+'"></i><small>'+esc(labels[i])+'</small></span>').join('')+'</div>';};
+const openBtn=c=>'<span class="ob-b"><button type="button" class="btn sec xs-b" data-open="'+esc(c.id)+'">เปิดแชท</button>'+(c.link?'<a class="btn sec xs-b" href="'+esc(c.link)+'" target="_blank" rel="noopener">Meta</a>':'')+'</span>';
+function modal(title,sub,body){let m=$('crModal');if(!m){document.body.insertAdjacentHTML('beforeend','<div class="crm" id="crModal" hidden><div class="crm-b"><div class="crm-h"><div><b id="crmT"></b><small id="crmS"></small></div><button type="button" class="ibtn" id="crmX" aria-label="ปิด"><svg class="vi"><use href="#i-x"/></svg></button></div><div class="crm-c" id="crmC" data-noi18n></div></div></div>');m=$('crModal');}
+ $('crmT').textContent=title;$('crmS').innerHTML=sub||'';$('crmC').innerHTML=body;m.hidden=false;}
+const lines=(c,m,from,to,mark,notes)=>m.slice(from,to).map((y,i)=>{const k=from+i,bad=mark&&mark.get(k),adm=adminOf(c);return(notes&&notes.has(k)?'<div class="fl-gap">⏱ '+esc(notes.get(k))+'</div>':'')+
+ '<div class="fl '+(y.c?'c':'a')+(bad?' bad':'')+'"><span'+(y.c?'':' style="--ac:'+admColor(adm)+'"')+'>'+(y.c?'ลูกค้า':isAutoMsg(y.text,c.name)?'ระบบ':'แอดมิน'+(adm==='ไม่ระบุ'?'':esc(adm)))+'</span><p>'+(y.text.trim()?esc(y.text.replace(/\s+/g,' ').slice(0,160)):'<i class="mut">(ไฟล์แนบ / รูป / สติกเกอร์)</i>')+(bad?'<em class="why">'+esc(bad)+'</em>':'')+'</p><i>'+fmtWhen(y.t)+'</i></div>';}).join('');
+const custRow=(c,extra)=>'<div class="cr-row">'+av(c.name,c.cid,1)+'<span class="cx-m"><b>'+esc(c.name)+'</b> '+(extra||'')+'<br><small>'+esc(c.page)+'</small></span>'+openBtn(c)+'</div>';
+
+function renderRep(D){const el=$('crBody');RP.D=D;
+ const pages=[...new Set(D.convs.map(c=>c.page))].sort();if(RP.pg&&!pages.includes(RP.pg))RP.pg='';
+ const C=D.convs.filter(c=>!RP.pg||c.page===RP.pg),a=D.a,e=D.e,pa=D.pa;RP.C=C;
+ const pp=$('crPages');if(pp)pp.innerHTML='<button type="button" data-pg="" class="'+(RP.pg?'':'on')+'">ทุกเพจ <small>'+pages.length+'</small></button>'+pages.map(p=>'<button type="button" data-pg="'+esc(p)+'" class="'+(p===RP.pg?'on':'')+'" style="--pc:'+colOf(p)+'"><i></i>'+esc(p)+' <small>'+fN(D.convs.filter(c=>c.page===p).length)+'</small></button>').join('');
+ if(!C.length){el.innerHTML='<div class="card cr-load">ไม่มีแชทในช่วงนี้'+errNote(D)+'</div>';return;}
+ const S=chatStats(C,a,e),P=chatStats(C,pa,a),am=adsMsgs(a,e),pam=adsMsgs(pa,a);
+ const rate=S.active?S.replied/S.active:null,prate=P.active?P.replied/P.active:null;
+ let h='<div class="cr-hint">นับจาก Messenger ของเพจที่บัญชีโฆษณาที่เลือกใช้ · '+fmtWhen(a)+' – '+fmtWhen(e)+' · เทียบกับช่วงก่อนหน้าที่ยาวเท่ากัน'+errNote(D)+'</div>';
+ const kc=(l,v,s,p,hero)=>'<div class="kc'+(hero?' hero':'')+'"><div class="l">'+l+'</div><div class="v">'+v+'</div><div class="s">'+s+'</div>'+(p||'')+'</div>';
+ h+='<div class="kcs">'+
+  kc('แชททั้งหมด',fN(S.active),'ลูกค้าทัก '+fN(S.active)+' ห้อง',dpill(S.active,P.active),1)+
+  kc('แชทใหม่',fN(S.neu),'Message จากโฆษณา (Meta) '+(am==null?'-':fN(am)),dpill(S.neu,P.neu))+
+  kc('ข้อความจากลูกค้า',fN(S.cust),'เพจตอบ '+fN(S.admin)+' ข้อความ',dpill(S.cust,P.cust))+
+  kc('ลูกค้าส่งข้อความ (เฉลี่ย)',(S.pavg==null?'-':S.pavg.toFixed(1))+' <small class="u">ครั้ง/คน</small>',S.pmed==null?'':'ส่วนใหญ่ '+S.pmed+' · ครั้งเดียว '+(S.pone*100).toFixed(0)+'%',dpill(S.pavg,P.pavg))+
+  kc('อัตราการตอบ',rate==null?'-':(rate*100).toFixed(1)+'%','ตอบแล้ว '+fN(S.replied)+' จาก '+fN(S.active)+' ห้อง',dpill(rate,prate))+
+  kc('เวลาตอบกลับ (มัธยฐาน)',fmtDur(S.median),S.mean==null?'':'เฉลี่ย '+fmtDur(S.mean)+' · ตอบใน 15 นาที '+(S.in15*100).toFixed(0)+'%',dpill(S.median,P.median,'down'))+
+  kc('แชทคุย &gt; <select id="crDeep" aria-label="จำนวนข้อความ">'+[5,10,20,30].map(n=>'<option'+(n===RP.deep?' selected':'')+'>'+n+'</option>').join('')+'</select> ข้อความ',fN(S.deep),(S.active?(S.deep/S.active*100).toFixed(1):'0.0')+'% ของแชททั้งหมด',dpill(S.deep,P.deep))+
+  kc('ได้เบอร์โทร',fN(S.phone),(S.active?(S.phone/S.active*100).toFixed(1):'0.0')+'% ของแชททั้งหมด',dpill(S.phone,P.phone))+'</div>';
+ /* daily */
+ const days=[];for(let t=new Date(a);+t<e;t.setDate(t.getDate()+1))days.push(dkey(t));
+ const act=days.map(k=>(S.dayActive[k]||new Set()).size),nw=days.map(k=>S.dayNew[k]||0),mxD=Math.max(1,...act,...nw);
+ h+='<section class="card"><div class="ch-h"><h2>💬 แชทรายวัน</h2><span class="cr-lg"><span><i style="background:#7c9a6d"></i>แชทที่มีการคุย</span><span><i style="background:#a9824f"></i>แชทใหม่</span></span></div><div class="dd2">'+days.map((k,i)=>{const x=new Date(k+'T00:00');
+  return'<span title="'+x.getDate()+' '+TH[x.getMonth()]+' · คุย '+act[i]+' · ใหม่ '+nw[i]+'"><span class="pr"><i style="height:'+(act[i]/mxD*100)+'%;background:#7c9a6dd9"><b>'+(act[i]||'')+'</b></i><i style="height:'+(nw[i]/mxD*100)+'%;background:#a9824fd9"><b>'+(nw[i]||'')+'</b></i></span><small>'+(days.length<=8?DOW[x.getDay()]+' '+x.getDate():x.getDate()+' '+TH[x.getMonth()])+'</small></span>';}).join('')+'</div></section>';
+ /* paid + days to decide */
+ const paidAll=C.map(c=>{const pm=c.msgs.filter(m=>!m.c&&PAY.test(m.text)&&m.t>=a&&m.t<e);if(!pm.length)return null;const om=c.msgs.filter(m=>ORDER.test(m.text));
+  const amt=om.length?(om[om.length-1].text.match(/฿\s?([\d,]+(?:\.\d+)?)/)||om[om.length-1].text.match(/มูลค่า\s*฿?\s*([\d,]+(?:\.\d+)?)/)||[])[1]:null;
+  let days=null;if(om.length&&c.first&&om[0].t>=c.first){const f=new Date(c.first),o=new Date(om[0].t);days=Math.round((new Date(o.getFullYear(),o.getMonth(),o.getDate())-new Date(f.getFullYear(),f.getMonth(),f.getDate()))/864e5);}
+  return{c,last:pm[pm.length-1],track:om.length>0,amt,days};}).filter(Boolean).sort((x,y)=>y.last.t-x.last.t);
+ RP.track=new Set(paidAll.filter(x=>x.track).map(x=>x.c.id));const nT=RP.track.size,pf=RP.payF;
+ const paid=paidAll.filter(x=>pf==='all'||(pf==='track'?x.track:!x.track));
+ const Dd=paidAll.filter(x=>x.track&&x.days!=null).map(x=>x.days).sort((p,q)=>p-q);
+ const BR=[['วันเดียวกับที่ทัก',0,0],['1–3 วันถัดมา',1,3],['4–7 วันถัดมา',4,7],['8–30 วันถัดมา',8,30],['เกิน 30 วัน',31,1e9]],Bc=BR.map(([,lo,hi])=>Dd.filter(n=>n>=lo&&n<=hi).length);
+ h+='<div class="cr-g2"><section class="card"><div class="ch-h"><h2>💳 รายชื่อลูกค้าที่ชำระเงินแล้ว <small class="pill">'+paidAll.length+'</small></h2><div class="seg sm" id="crPayF">'+[['all','ทั้งหมด',paidAll.length],['track','Tracking',nT],['wait','รอติดTag/รอโอน',paidAll.length-nT]].map(([k,l,n])=>'<button type="button" data-pf="'+k+'" class="'+(pf===k?'on':'')+'">'+l+' <small>'+n+'</small></button>').join('')+'</div></div><p class="xs mut">ตรวจจากลิงก์ชำระเงิน Omise ที่เพจส่งในแชท · Tracking = มีข้อความสร้างคำสั่งซื้อในห้อง</p>'+
+  '<div class="cr-list" data-noi18n>'+(paid.length?paid.map(x=>custRow(x.c,'<span class="cx-tag '+(x.track?'ok':'w')+'">'+(x.track?'Tracking':'รอติดTag/รอโอน')+'</span>'+(x.amt?' <span class="cx-tag">฿'+esc(x.amt.replace(/\.00$/,''))+'</span>':'')+(x.days!=null?' <span class="cx-tag">⏱ '+(x.days?x.days+' วัน':'วันเดียวกัน')+'</span>':''))).join(''):'<p class="mut">'+(paidAll.length?'ไม่มีรายชื่อในกลุ่มนี้':'ยังไม่มีลิงก์ชำระเงินในช่วงนี้')+'</p>')+'</div></section>'+
+  '<section class="card"><div class="ch-h"><h2>⏱ ลูกค้าใช้เวลากี่วันถึงตัดสินใจซื้อ</h2></div><p class="xs mut">นับจากทักครั้งแรก → สร้างคำสั่งซื้อ (ลูกค้า Tracking) · ทักวันนี้ ซื้อพรุ่งนี้ = 1 วันถัดมา</p>'+
+  (Dd.length?'<div class="ds3"><div><small>เฉลี่ย</small><b>'+(Dd.reduce((t,n)=>t+n,0)/Dd.length).toFixed(1)+'</b><em>วัน</em></div><div><small>ส่วนใหญ่ (ค่ากลาง)</small><b>'+Dd[Dd.length>>1]+'</b><em>วัน</em></div><div><small>ซื้อภายใน 3 วัน</small><b>'+(Dd.filter(n=>n<=3).length/Dd.length*100).toFixed(0)+'%</b><em>'+Dd.filter(n=>n<=3).length+' จาก '+Dd.length+' คน</em></div></div>'+vbars(Bc,BR.map(b=>b[0]),-1,'#7c9a6d'):'<p class="mut">ยังไม่มีลูกค้า Tracking ในช่วงนี้</p>')+'</section></div>';
+ /* busy hours + reply speed */
+ const isH=RP.hm!=='wd',unitMsg=RP.hu==='msg',arr=isH?(unitMsg?S.hours:S.hoursR):(unitMsg?S.wd:S.wdR),tot=arr.reduce((t,v)=>t+v,0)||1;
+ const labs=isH?arr.map((_,i)=>String(i).padStart(2,'0')):['จ.','อ.','พ.','พฤ.','ศ.','ส.','อา.'];const order=arr.map((v,i)=>[v,i]).sort((x,y)=>y[0]-x[0]).filter(x=>x[0]>0).slice(0,3);
+ const RT={'':[]};C.forEach(c=>{const who=adminOf(c);let wait=null;for(const m of c.msgs){if(m.c){if(wait==null&&m.text.trim()&&!IS_SYS.test(m.text))wait=m.t;continue;}
+  if(wait==null||isAutoMsg(m.text,c.name)||IS_SYS.test(m.text))continue;if(wait>=a&&wait<e){const v=m.t-wait;RT[''].push(v);(RT[who]=RT[who]||[]).push(v);}wait=null;}});
+ const adms=Object.keys(RT).filter(k=>k&&k!=='ไม่ระบุ').sort((p,q)=>RT[q].length-RT[p].length);if(RT['ไม่ระบุ'])adms.push('ไม่ระบุ');if(RP.spAdm&&!RT[RP.spAdm])RP.spAdm='';
+ const cur=RT[RP.spAdm||''],nR=cur.length||1,medOf=v=>{if(!v.length)return null;const x=v.slice().sort((p,q)=>p-q);return x[x.length>>1];};
+ const SB=[['≤ 5 นาที',0,3e5,'#4f7a2e'],['5–15 นาที',3e5,9e5,'#7c9a6d'],['15–60 นาที',9e5,36e5,'#c08a3e'],['1–4 ชม.',36e5,144e5,'#d07a4a'],['4–24 ชม.',144e5,864e5,'#b5654a'],['> 1 วัน',864e5,Infinity,'#b5473a']];
+ h+='<div class="cr-g2"><section class="card"><div class="ch-h"><h2>🕘 ช่วงเวลาที่ลูกค้าทัก</h2><span class="seg sm" id="crHm"><button type="button" data-hm="h" class="'+(isH?'on':'')+'">รายชั่วโมง</button><button type="button" data-hm="wd" class="'+(isH?'':'on')+'">รายวัน</button></span><span class="seg sm" id="crHu"><button type="button" data-hu="room" class="'+(unitMsg?'':'on')+'">จำนวนแชท</button><button type="button" data-hu="msg" class="'+(unitMsg?'on':'')+'">จำนวนข้อความ</button></span></div>'+
+  '<div class="pk">ช่วงที่ลูกค้าทักมากสุด <small>('+(unitMsg?'นับข้อความ':'นับแชท')+')</small> '+order.map(([v,i],k)=>'<span class="'+(k?'':'top')+'"><b>'+(isH?labs[i]+':00–'+String((i+1)%24).padStart(2,'0')+':00':labs[i])+'</b> '+fN(v)+' · '+(v/tot*100).toFixed(0)+'%</span>').join('')+'</div>'+
+  vbars(arr,labs,order.length?order[0][1]:-1,null,v=>(v/tot*100<1?'<1':(v/tot*100).toFixed(0))+'%')+'</section>'+
+  '<section class="card"><div class="ch-h"><h2>⚡ ความเร็วในการตอบ</h2></div><p class="xs mut">'+fN(cur.length)+' ครั้งที่ลูกค้าทักแล้วแอดมิน'+(RP.spAdm&&RP.spAdm!=='ไม่ระบุ'?esc(RP.spAdm):'')+'ตอบ · ค่ากลาง '+fmtDur(medOf(cur))+' · ไม่นับข้อความต้อนรับอัตโนมัติ</p>'+
+  (adms.length?'<div class="spadm">'+['',...adms].map(k=>'<button type="button" data-sa="'+esc(k)+'" class="'+((RP.spAdm||'')===k?'on':'')+'" style="--ac:'+(k?admColor(k):'#5e662d')+'">'+(k?'<i></i>'+esc(k):'ทุกคน')+' <small>'+(k?fmtDur(medOf(RT[k])):fN(RT[''].length))+'</small></button>').join('')+'</div>':'')+
+  '<div class="cr-dist">'+SB.map(([l,lo,hi,col])=>{const n=cur.filter(v=>v>lo&&v<=hi||(lo===0&&v<=hi)).length;return'<div class="cr-dr"><span>'+l+'</span><span class="t"><i style="width:'+(n/nR*100)+'%;--c:'+col+'"></i></span><em>'+fN(n)+' ('+(n/nR*100).toFixed(0)+'%)</em></div>';}).join('')+'</div></section></div>';
+ /* customer list + source */
+ const custs=C.filter(c=>c.msgs.some(m=>m.c&&m.t>=a&&m.t<e)).map(c=>{let ph='';for(const m of c.msgs)if(m.c){const x=m.text.replace(/[\s\-.()]/g,'').match(PHONE_RE);if(x){ph=x[0];break;}}const L=c.msgs[c.msgs.length-1];return{c,ph,wait:L&&L.c};}).sort((x,y)=>y.c.last-x.c.last);
+ RP.custs=custs;const cf=RP.custF,CL=custs.filter(x=>cf==='all'||(cf==='wait'?x.wait:!!x.ph));const nPh=custs.filter(x=>x.ph).length;
+ const newRooms=C.filter(c=>c.first&&c.first>=a&&c.first<e).length,adsPct=am!=null&&newRooms?Math.min(1,am/newRooms):null;const pgs=Object.entries(S.pages).sort((x,y)=>y[1]-x[1]);
+ h+='<div class="cr-g2"><section class="card"><div class="ch-h"><h2>👥 รายชื่อลูกค้า <small class="pill">'+fN(custs.length)+'</small></h2><span class="xs mut">คุยในช่วงที่เลือก · ล่าสุดก่อน</span><span class="cr-ex"><button type="button" class="btn sec xs-b" id="crPhCsv">⬇ เบอร์ CSV ('+nPh+')</button><button type="button" class="btn sec xs-b" id="crPhCopy">⧉ คัดลอกเบอร์</button></span></div>'+
+  '<div class="seg sm" id="crCustF">'+[['all','ทั้งหมด',custs.length],['wait','รอตอบ',custs.filter(x=>x.wait).length],['phone','มีเบอร์',nPh]].map(([k,l,n])=>'<button type="button" data-cf="'+k+'" class="'+(cf===k?'on':'')+'">'+l+' <small>'+n+'</small></button>').join('')+'</div>'+
+  '<div class="cr-list" data-noi18n>'+(CL.length?CL.slice(0,200).map(x=>custRow(x.c,(x.wait?'<span class="cx-tag bad">รอตอบ '+dur(Date.now()-x.c.last)+'</span> ':'')+(x.ph?'<span class="cx-tag ok">'+esc(x.ph)+'</span> ':'')+'<span class="cx-tag">'+fmtWhen(x.c.last)+'</span>')).join(''):'<p class="mut">ไม่มีรายชื่อในกลุ่มนี้</p>')+'</div></section>'+
+  '<section class="card"><div class="ch-h"><h2>📣 ที่มาและช่องทาง</h2></div><div class="adsrc"><div class="top"><span>แชทใหม่ที่มาจากโฆษณา (ประมาณ)</span><b>'+(adsPct==null?'-':(adsPct*100).toFixed(0)+'%')+'</b></div><span class="ob big">'+(adsPct==null?'':'<i style="width:'+(adsPct*100).toFixed(1)+'%;background:#5e662d"></i>')+'</span><small class="mut">Meta Ads นับ Message '+(am==null?'-':fN(am))+(pam!=null&&am!=null?' '+dpill(am,pam):'')+' · แชทใหม่ทั้งหมด '+fN(newRooms)+'</small></div>'+
+  '<div class="chlist">'+pgs.map(([k,v])=>'<div title="'+esc(k)+'">📄<span data-noi18n>'+esc(k)+'</span><b>'+fN(v)+'</b><small>'+(v/(S.active||1)*100).toFixed(0)+'%</small></div>').join('')+'</div></section></div>';
+ /* messages per chat */
+ const CNT=[['1',1,1],['2',2,2],['3',3,3],['4',4,4],['5',5,5],['6–10',6,10],['11–20',11,20],['21–30',21,30],['31–50',31,50],['50+',51,1e9]];
+ const rows=[];C.forEach(c=>{const n=c.msgs.filter(m=>m.c&&m.t>=a&&m.t<e&&m.text.trim()&&!IS_SYS.test(m.text)).length;if(n)rows.push({c,n,paid:RP.track.has(c.id)});});
+ RP.cntB=CNT.map(([l,lo,hi])=>({l,list:rows.filter(r=>r.n>=lo&&r.n<=hi)}));const cv=rows.map(r=>r.n).sort((p,q)=>p-q);
+ h+='<section class="card"><div class="ch-h"><h2>✉️ ลูกค้าพิมพ์มากี่ข้อความต่อแชท</h2>'+(cv.length?'<span class="xs mut">ค่ากลาง '+cv[cv.length>>1]+' · เฉลี่ย '+(cv.reduce((t,x)=>t+x,0)/cv.length).toFixed(1)+' ข้อความ</span>':'')+'</div><p class="xs mut">นับข้อความที่ลูกค้าพิมพ์ในช่วงที่เลือก (ไม่นับข้อความระบบ/สติกเกอร์) · 1 แชท = 1 ลูกค้า · กดแท่งเพื่อดูรายชื่อ</p>'+
+  '<div class="vb click" id="crCnt">'+(()=>{const mx=Math.max(1,...RP.cntB.map(b=>b.list.length));return RP.cntB.map((b,i)=>{const n=b.list.length,p=b.list.filter(x=>x.paid).length;return'<span data-cb="'+i+'" title="กดเพื่อดูรายชื่อ"><b>'+(n||'')+'</b><i style="height:'+(n/mx*100).toFixed(1)+'%"></i><small>'+b.l+'</small><em>'+(rows.length?(n/rows.length*100).toFixed(0)+'%':'')+(p?' · 💳'+p:'')+'</em></span>';}).join('');})()+'</div></section>';
+ /* gap: away > 1 day and came back */
+ const fu=fuItems(C,a,e);RP.fu=fu;const FU=new Map(fu.filter(x=>x.reply).map(x=>[x.c.id,x]));const gap=[];
+ C.forEach(c=>{if(FU.has(c.id))return;const cm=c.msgs.filter(fuRealC);let best=null;for(let i=1;i<cm.length;i++){if(cm[i].t<a||cm[i].t>=e)continue;const d=(cm[i].t-cm[i-1].t)/864e5;if(d>1&&(!best||d>best.d))best={d,from:cm[i-1].t,back:cm[i].t};}
+  if(best)gap.push({c,...best,by:'self',paid:RP.track.has(c.id)});});
+ FU.forEach(f=>gap.push({c:f.c,d:(f.reply.t-f.quiet.t)/864e5,from:f.quiet.t,back:f.reply.t,by:'admin',paid:!!(f.order&&f.order.t>=f.fu.t)}));
+ const nSelf=gap.filter(x=>x.by==='self').length,gm=RP.gapM,G=gm?gap.filter(x=>x.by===gm):gap,GD=G.map(x=>x.d).sort((p,q)=>p-q);
+ const GB=[['1–2 วัน',1,2],['2–3 วัน',2,3],['3–7 วัน',3,7],['1–2 สัปดาห์',7,14],['2–4 สัปดาห์',14,30],['เกิน 30 วัน',30,1e9]];RP.gapB=GB.map(([l,lo,hi])=>({l,list:G.filter(x=>x.d>lo&&x.d<=hi)}));
+ h+='<section class="card"><div class="ch-h"><h2>🔁 ลูกค้าหายไปแล้วกลับมาคุย</h2><span class="seg sm" id="crGapM">'+[['','ทั้งหมด',gap.length],['self','ลูกค้าทักมาเอง',nSelf],['admin','แอดมินทักก่อน แล้วลูกค้าตอบ',gap.length-nSelf]].map(([k,l,n])=>'<button type="button" data-gm="'+k+'" class="'+(gm===k?'on':'')+'">'+l+' <small>'+n+'</small></button>').join('')+'</span></div><p class="xs mut">ลูกค้าเงียบไปเกิน 1 วัน (24 ชม.) แล้วกลับมาส่งข้อความในช่วงที่เลือก · นับช่วงที่หายไปนานที่สุดของแต่ละคน · กดแท่งเพื่อดูรายชื่อ</p>'+
+  (G.length?'<div class="ds3"><div><small>กลับมาคุยอีกครั้ง</small><b>'+fN(G.length)+'</b><em>คน · '+(S.active?(G.length/S.active*100).toFixed(0):0)+'% ของคนที่ทักในช่วงนี้</em></div><div><small>ส่วนใหญ่หายไป (ค่ากลาง)</small><b>'+GD[GD.length>>1].toFixed(1)+'</b><em>วัน</em></div><div><small>💳 ในนี้ชำระเงินแล้ว (Tracking)</small><b>'+G.filter(x=>x.paid).length+'</b><em>คน</em></div></div>'+
+   '<div class="vb click" id="crGap">'+(()=>{const mx=Math.max(1,...RP.gapB.map(b=>b.list.length));return RP.gapB.map((b,i)=>'<span data-gb="'+i+'"><b>'+(b.list.length||'')+'</b><i style="height:'+(b.list.length/mx*100).toFixed(1)+'%"></i><small>'+b.l+'</small><em>'+(b.list.filter(x=>x.paid).length?'💳 '+b.list.filter(x=>x.paid).length:'')+'</em></span>').join('');})()+'</div>':'<p class="mut">ยังไม่มีลูกค้าที่หายไปเกิน 1 วันแล้วกลับมาในช่วงนี้</p>')+'</section>';
+ /* admin follow-ups */
+ const rep=fu.filter(x=>x.reply),buy=rep.filter(x=>x.order&&x.order.t>=x.fu.t),hrs=rep.map(x=>(x.reply.t-x.fu.t)/36e5).sort((p,q)=>p-q);
+ const fadm=[...new Set(fu.map(x=>x.admin))].map(n=>{const L=fu.filter(x=>x.admin===n),R2=L.filter(x=>x.reply);return{n,all:L.length,rep:R2.length,buy:R2.filter(x=>x.order&&x.order.t>=x.fu.t).length};}).sort((p,q)=>(p.n==='ไม่ระบุ')-(q.n==='ไม่ระบุ')||q.all-p.all);
+ h+='<section class="card"><div class="ch-h"><h2>📣 แอดมินทักกลับ แล้วลูกค้าคุยต่อ</h2></div><p class="xs mut">ลูกค้าเงียบไปเกิน 1 วัน แล้วแอดมินเป็นฝ่ายทักไปก่อน (ในช่วงที่เลือก) · ไม่นับข้อความอัตโนมัติ · ปิดการขาย = มีคำสั่งซื้อ/ลิงก์ชำระเงินหลังแอดมินทัก</p>'+
+  (fu.length?'<div class="ds3"><div><small>แอดมินทักกลับ</small><b>'+fN(fu.length)+'</b><em>ห้อง</em></div><div><small>ลูกค้าคุยต่อ</small><b>'+fN(rep.length)+'</b><em>'+(rep.length/fu.length*100).toFixed(0)+'% · ตอบกลับใน '+(hrs.length?fmtDur(hrs[hrs.length>>1]*36e5):'-')+' (ค่ากลาง)</em></div><div><small>💳 ปิดการขายได้</small><b>'+fN(buy.length)+'</b><em>'+(rep.length?(buy.length/rep.length*100).toFixed(0):0)+'% ของคนที่คุยต่อ</em></div></div>'+
+   '<table class="cr-tb"><thead><tr><th>แอดมิน</th><th>ทักกลับ</th><th>ลูกค้าคุยต่อ</th><th>ปิดการขาย</th></tr></thead><tbody>'+fadm.map(A=>'<tr><td><span class="admpill" style="--ac:'+admColor(A.n)+'">'+esc(A.n)+'</span></td><td><button type="button" class="lnk" data-fua="'+esc(A.n)+'">'+A.all+'</button></td><td>'+A.rep+' <small class="mut">'+(A.rep/A.all*100).toFixed(0)+'%</small></td><td>'+A.buy+'</td></tr>').join('')+'</tbody></table>':'<p class="mut">ไม่มีกรณีที่แอดมินทักกลับหลังลูกค้าเงียบเกิน 1 วันในช่วงนี้</p>')+'</section>';
+ /* FAQ */
+ const qRooms=CHAT_Q.map(()=>[]);C.forEach(c=>{const tx=c.msgs.filter(m=>m.c&&m.t>=a&&m.t<e&&m.text.trim());CHAT_Q.forEach((q,i)=>{const hit=tx.find(m=>q[2].test(m.text));if(hit)qRooms[i].push({c,m:hit});});});RP.qRooms=qRooms;
+ const qmx=Math.max(1,...qRooms.map(r=>r.length));
+ h+='<section class="card"><div class="ch-h"><h2>💬 ลูกค้าถามอะไรบ่อย</h2></div><p class="xs mut">นับจากคำในข้อความลูกค้า นับเป็นห้อง (1 ห้องนับได้หลายเรื่อง) · กดเพื่อดูตัวอย่างข้อความ</p><div class="cr-dist">'+CHAT_Q.map((q,i)=>'<button type="button" class="cr-dr lw" data-q="'+i+'"><span>'+q[0]+'</span><span class="t"><i style="width:'+(qRooms[i].length/qmx*100)+'%;--c:'+q[1]+'"></i></span><em>'+fN(qRooms[i].length)+' ('+(S.active?(qRooms[i].length/S.active*100).toFixed(0):0)+'%)</em></button>').join('')+'</div></section>';
+ /* chats worth improving */
+ const fix=fixItems(C,a,e);RP.fix=fix;const fcnt=k=>fix.filter(x=>x.why.some(w=>w.k===k)).length;
+ const fixAdm=[...new Set(fix.map(x=>x.admin))].map(n=>({n,list:fix.filter(x=>x.admin===n)})).sort((p,q)=>(p.n==='ไม่ระบุ')-(q.n==='ไม่ระบุ')||q.list.length-p.list.length);
+ h+='<section class="card"><div class="ch-h"><h2>🛠 แชทที่ควรปรับปรุง</h2></div><p class="xs mut">ห้องที่คุยกัน 1–4 รอบ ยังไม่มีคำสั่งซื้อ · ไม่นับการถามคัดกรองก่อนบอกราคา · กดหมวดหรือตัวเลขเพื่อดูแชทและคำแนะนำ</p>'+
+  (fix.length?'<div class="fxcats">'+FIX_CATS.map((f,i)=>'<button type="button" class="fxc" data-fx="'+f.k+'" style="--fc:'+f.color+'"><span class="h"><em>'+(i+1)+'</em>'+f.name+'</span><b>'+fN(fcnt(f.k))+'</b><small>ห้อง · '+(S.active?(fcnt(f.k)/S.active*100).toFixed(1):0)+'% ของห้องที่คุย</small><u>ดูแชท ›</u></button>').join('')+'</div>'+
+   '<table class="cr-tb"><thead><tr><th>แอดมิน</th>'+FIX_CATS.map((f,i)=>'<th title="'+f.name+'"><em class="fxn" style="--fc:'+f.color+'">'+(i+1)+'</em></th>').join('')+'<th>รวมห้อง</th></tr></thead><tbody>'+fixAdm.map(A=>'<tr><td><span class="admpill" style="--ac:'+admColor(A.n)+'">'+esc(A.n)+'</span></td>'+FIX_CATS.map(f=>{const n=A.list.filter(x=>x.why.some(w=>w.k===f.k)).length;return'<td>'+(n?'<button type="button" class="lnk" data-fx="'+f.k+'" data-adm="'+esc(A.n)+'">'+n+'</button>':'<span class="mut">-</span>')+'</td>';}).join('')+'<td><b>'+A.list.length+'</b></td></tr>').join('')+'</tbody></table>':'<p class="mut">ไม่พบแชทที่เข้าหมวดในช่วงนี้</p>')+'</section>';
+ /* long chats */
+ const lg=longItems(C,a,e);RP.long=lg;const open=lg.filter(x=>!x.order),won=lg.length-open.length,lc=k=>open.filter(x=>x.why.some(w=>w.k===k)).length,lmx=Math.max(1,...LONG_WHY.map(w=>lc(w.k)));
+ const lAdm=[...new Set(lg.map(x=>x.admin))].map(n=>{const L=lg.filter(x=>x.admin===n),O=L.filter(x=>!x.order);return{n,all:L.length,won:L.length-O.length,open:O.length,why:Object.fromEntries(LONG_WHY.map(w=>[w.k,O.filter(x=>x.why.some(y=>y.k===w.k)).length]))};}).sort((p,q)=>(p.n==='ไม่ระบุ')-(q.n==='ไม่ระบุ')||q.all-p.all);
+ h+='<section class="card"><div class="ch-h"><h2>💬 แชทคุยยาว (โต้ตอบมากกว่า 10 รอบ)</h2></div><p class="xs mut">พร้อมวิเคราะห์เหตุผลแชทที่ปิดไม่ได้ · ระบบอ่านเนื้อหาแชทเพื่อหาว่าติดที่อะไร</p>'+
+  (lg.length?'<div class="ds3"><button type="button" class="lgb" data-lst="all"><small>คุยกันเกิน 10 รอบ</small><b>'+fN(lg.length)+'</b><em>ห้อง · กดดูรายชื่อ</em></button><button type="button" class="lgb" data-lst="won"><small>คุยเยอะ-ปิดจองได้ (Tracking)</small><b class="okc">'+fN(won)+'</b><em>'+(won/lg.length*100).toFixed(0)+'% ›</em></button><button type="button" class="lgb" data-lst="open"><small>คุยเยอะ-ปิดจองไม่ได้</small><b class="badc">'+fN(open.length)+'</b><em>'+(open.length/lg.length*100).toFixed(0)+'% ›</em></button></div>'+
+   (open.length?'<div class="xs mut" style="margin-top:10px">ทำไมคุยเยอะแต่ปิดจองไม่ได้ ('+fN(open.length)+' ห้อง · 1 ห้องอาจมีหลายเหตุผล · กดเพื่อดูแชท)</div><div class="cr-dist">'+LONG_WHY.map((w,i)=>{const n=lc(w.k);return n?'<button type="button" class="cr-dr lw" data-lw="'+w.k+'"><span><em class="fxn" style="--fc:'+w.color+'">'+(i+1)+'</em> '+w.name+'</span><span class="t"><i style="width:'+(n/lmx*100)+'%;--c:'+w.color+'"></i></span><em>'+fN(n)+' ('+(n/open.length*100).toFixed(0)+'%)</em></button>':'';}).join('')+'</div>':'')+
+   '<table class="cr-tb"><thead><tr><th>แอดมิน</th><th>คุยยาว</th><th>ปิดจองได้</th><th>ปิดไม่ได้</th>'+LONG_WHY.map((w,i)=>'<th title="'+w.name+'"><em class="fxn" style="--fc:'+w.color+'">'+(i+1)+'</em></th>').join('')+'</tr></thead><tbody>'+lAdm.map(A=>'<tr><td><span class="admpill" style="--ac:'+admColor(A.n)+'">'+esc(A.n)+'</span></td><td><button type="button" class="lnk" data-lst="all" data-adm="'+esc(A.n)+'">'+A.all+'</button></td><td>'+A.won+'</td><td>'+(A.open?'<button type="button" class="lnk" data-lst="open" data-adm="'+esc(A.n)+'">'+A.open+'</button>':'-')+'</td>'+LONG_WHY.map(w=>'<td>'+(A.why[w.k]?'<button type="button" class="lnk" data-lw="'+w.k+'" data-adm="'+esc(A.n)+'">'+A.why[w.k]+'</button>':'<span class="mut">-</span>')+'</td>').join('')+'</tr>').join('')+'</tbody></table>':'<p class="mut">ยังไม่มีแชทที่คุยกันเกิน 10 รอบในช่วงนี้</p>')+'</section>';
+ h+='<p class="cr-note">แชทใหม่ = ห้องที่ข้อความแรกของลูกค้าอยู่ในช่วงที่เลือก (ห้องที่มีข้อความเกิน 100 ข้อความ ดูข้อความแรกไม่ได้ จึงไม่นับเป็นแชทใหม่) · เวลาตอบกลับ = จากข้อความแรกของลูกค้าที่ยังไม่ได้ตอบ ถึงข้อความถัดไปของเพจ · แชทจากโฆษณา = Message จาก Meta Ads ของบัญชีที่เลือก ÷ แชทใหม่ (ประมาณ) · แอดมิน = ชื่อที่แนะนำตัวในแชท ("แอดมิน… ผู้ให้คำปรึกษา") ห้องที่ไม่มีการแนะนำตัวแสดงเป็น "ไม่ระบุ" · ดึงสดจาก Meta สูงสุด 500 แชทต่อเพจ และ 100 ข้อความล่าสุดต่อแชท ไม่ได้เก็บไว้ที่ไหน</p>';
  el.innerHTML=h;}
+function fuItems(C,a,e){const items=[];C.forEach(c=>{const m=c.msgs.filter(x=>!FIX_SYS.test(x.text));let lastC=null;const eps=[];
+  for(let i=0;i<m.length;i++){const y=m[i];if(y.c){if(fuRealC(y))lastC=y;continue;}if(!lastC)continue;const gap=(y.t-lastC.t)/864e5;
+   if(gap>1&&y.t>=a&&y.t<e&&y.text.trim().replace(/[^ก-๙A-Za-z0-9]/g,'').length>=5&&!isAutoMsg(y.text,c.name)&&!ORD_ANY.test(y.text)){if(eps.length&&eps[eps.length-1].quiet===lastC)continue;
+    eps.push({c,gap,fu:y,reply:m.slice(i+1).find(fuRealC),order:m.slice(i+1).find(z=>!z.c&&ORD_ANY.test(z.text)),admin:adminOf(c),quiet:lastC});}}
+  if(eps.length)items.push(eps.find(x=>x.reply)||eps[0]);});return items;}
+function fixItems(C,a,e){const dataEnd=Math.max(...C.map(c=>c.last)),items=[];
+ C.forEach(c=>{const m=c.msgs.filter(x=>!FIX_SYS.test(x.text)&&(x.text.trim()||!x.c));if(!m.some(x=>x.c&&x.t>=a&&x.t<e)||c.msgs.some(x=>!x.c&&ORD_ANY.test(x.text)))return;
+  let turns=0;for(let i=1;i<m.length;i++)if(m[i-1].c&&!m[i].c)turns++;if(turns<1||turns>4)return;
+  const why=[],fc=m.find(x=>x.c),human=m.filter(x=>!x.c&&!isAutoMsg(x.text,c.name)),last=m[m.length-1];
+  if(last.c&&dataEnd-last.t>2*36e5){let k=m.length-1;while(k>0&&m[k-1].c)k--;const tail=m.slice(k).map(y=>y.text.trim()).join(' '),letters=tail.replace(/[^ก-๙A-Za-z]/g,'');
+   const asks=/\?|ไหม|มั้ย|ยังไง|อย่างไร|เท่า(ไร|ไหร่|หร่)|กี่|ไหน|เมื่อไหร่|ราคา|สอบถาม|ขอ(ทราบ|ดู|รายละเอียด|ข้อมูล)|สนใจ|อยาก|ได้ไหม|ได้มั้ย|ว่าง|โปร|นัด|คิว/i.test(tail);
+   const ack=/^(ขอบคุณ|ขอบใจ|โอเค|ok|okay|ครับ|ค่ะ|คะ|คับ|จ้า|ได้ครับ|ได้ค่ะ|รับทราบ|👍|🙏|ค่ะๆ|ครับๆ|\s)+$/i.test(tail);
+   if(asks&&!ack&&letters.length>=4)why.push({k:'unans',d:'ข้อความสุดท้ายของลูกค้า '+fmtWhen(m[k].t)+': “'+tail.slice(0,60)+'”'});}
+  let asks=0,lastAsk=null,adminSince=false;m.forEach(y=>{if(!y.c){if(lastAsk)adminSince=true;return;}if(!FIX_PRICE.test(y.text))return;if(!lastAsk||adminSince||y.t-lastAsk.t>15*6e4)asks++;lastAsk=y;adminSince=false;});
+  if(asks>=2&&!human.some(x=>FIX_HASPRICE.test(x.text)))why.push({k:'price',d:'ลูกค้าถามราคา '+asks+' รอบ แต่ยังไม่มีตัวเลขราคาในคำตอบ'});
+  const dps=dupPairs(m,c.name);if(dps.length)why.push({k:'dup',d:'แอดมินส่งข้อความเดิมซ้ำติดกัน: “'+m[dps[0][1]].text.trim().slice(0,50)+'”'});
+  const fh=fc&&human.find(x=>x.t>fc.t);if(fh){const mins=(fh.t-fc.t)/6e4,hh=new Date(fc.t).getHours();if(mins>60&&hh>=9&&hh<21)why.push({k:'slow',d:'ทักตอน '+hm(fc.t)+' ได้คำตอบแรกหลัง '+Math.round(mins)+' นาที'});}
+  if(fc&&FIX_PRICE.test(fc.text)&&fh&&FIX_ASK.test(fh.text)&&!FIX_HASPRICE.test(fh.text))why.push({k:'early',d:'ตอบแรก: “'+fh.text.slice(0,50)+'”'});
+  if(why.length)items.push({c,m,why,turns,admin:adminOf(c)});});return items;}
+function longItems(C,a,e){const dataEnd=Math.max(...C.map(c=>c.last)),out=[];
+ C.forEach(c=>{if(!c.msgs.some(x=>x.c&&x.t>=a&&x.t<e))return;const m=c.msgs.filter(x=>!FIX_SYS.test(x.text)&&(x.text.trim()||!x.c));
+  let turns=0;for(let i=1;i<m.length;i++)if(m[i-1].c&&!m[i].c&&!isAutoMsg(m[i].text,c.name))turns++;if(turns<=10)return;
+  const order=c.msgs.some(x=>!x.c&&ORDER.test(x.text))||RP.track.has(c.id),cust=m.filter(x=>x.c),adm=m.filter(x=>!x.c&&!isAutoMsg(x.text,c.name)&&x.text.trim()),why=[];
+  if(!order){const last=m[m.length-1];if(last.c&&dataEnd-last.t>2*36e5&&fuRealC(last))why.push({k:'noreply',d:'“'+last.text.slice(0,60)+'” · '+fmtWhen(last.t)});
+   LONG_WHY.filter(w=>w.re).forEach(w=>{const hit=cust.find(x=>w.re.test(x.text));if(hit)why.push({k:w.k,d:'ลูกค้า: “'+hit.text.replace(/\s+/g,' ').slice(0,70)+'”'});});
+   const la=adm[adm.length-1];if(!adm.slice(-3).some(x=>LONG_CTA.test(x.text)))why.push({k:'nocta',d:la?'ข้อความล่าสุดของแอดมิน: “'+la.text.replace(/\s+/g,' ').slice(0,60)+'”':'ไม่มีข้อความชวนนัด'});}
+  out.push({c,m,turns,admin:adminOf(c),order,why:why.sort((p,q)=>LONG_PRI.indexOf(p.k)-LONG_PRI.indexOf(q.k))});});return out;}
+/* drill-down popups */
+function openFix(cat,adm){const f=FIX_CATS.find(x=>x.k===cat),H=FIX_HOW[cat];const L=RP.fix.filter(x=>x.why.some(w=>w.k===cat)&&(!adm||x.admin===adm)).sort((p,q)=>q.c.last-p.c.last);
+ const guide='<div class="fxguide" style="--fc:'+f.color+'"><div><b>ทำไมควรปรับ</b><p>'+esc(f.tip)+'</p></div><div><b>ควรทำแบบนี้</b><ol>'+H.todo.map(t=>'<li>'+esc(t)+'</li>').join('')+'</ol></div><div><b>ตัวอย่างข้อความ</b><p class="smp">'+esc(H.sample)+'</p></div></div>';
+ modal('🛠 '+f.name+' · '+L.length+' ห้อง'+(adm?' · แอดมิน'+adm:''),'',guide+L.slice(0,100).map(x=>{const m=x.m,w=x.why.find(y=>y.k===cat),mark=new Map(),notes=new Map();
+  if(cat==='unans')mark.set(m.length-1,'ยังไม่มีคนตอบข้อความนี้');
+  if(cat==='price'){let n=0,la=null,ad=false;m.forEach((y,k)=>{if(!y.c){if(la)ad=true;return;}if(!FIX_PRICE.test(y.text))return;if(!la||ad||y.t-la.t>15*6e4){n++;mark.set(k,'ถามราคารอบที่ '+n);}la=y;ad=false;});}
+  if(cat==='dup')dupPairs(m,x.c.name).forEach(([a0,b0])=>mark.set(b0,'ส่งซ้ำ ('+Math.max(1,Math.round((m[b0].t-m[a0].t)/6e4))+' นาทีหลังครั้งแรก)'));
+  if(cat==='slow'||cat==='early'){const fc=m.findIndex(y=>y.c),fh=m.findIndex((y,k)=>k>fc&&!y.c&&!isAutoMsg(y.text,x.c.name));if(fh>0){if(cat==='slow')notes.set(fh,'ลูกค้ารอ '+Math.round((m[fh].t-m[fc].t)/6e4)+' นาที');else mark.set(fh,'ขอเบอร์/รูปก่อนให้ข้อมูล');}}
+  const ks=[...mark.keys(),...notes.keys()],lo=Math.max(0,Math.min(...(ks.length?ks:[0]))-4),hi=Math.min(m.length,lo+10);
+  return'<div class="fxr">'+custRow(x.c,'<span class="admpill" style="--ac:'+admColor(x.admin)+'">'+esc(x.admin)+'</span> <small class="mut">คุย '+x.turns+' รอบ</small>')+'<div class="fxfound" style="--fc:'+f.color+'">พบ: '+esc(w.d)+'</div><div class="fxex">'+(lo>0?'<div class="mut xs">… ข้าม '+lo+' ข้อความ</div>':'')+lines(x.c,m,lo,hi,mark,notes)+'</div></div>';}).join(''));}
+function openLong(k,adm,st){const W=LONG_WHY.find(w=>w.k===k);const base=RP.long.filter(x=>(!adm||x.admin===adm)&&(!k||(!x.order&&x.why.some(w=>w.k===k))));
+ const L=base.filter(x=>st==='all'||!st?true:st==='won'?x.order:!x.order).sort((p,q)=>q.c.last-p.c.last);
+ modal('💬 แชทคุยยาว'+(adm?' · '+adm:'')+(W?' · '+W.name:'')+' · '+L.length+' ห้อง','',L.slice(0,100).map(x=>{const M=x.why[0]&&LONG_WHY.find(z=>z.k===x.why[0].k);
+  return'<div class="fxr">'+custRow(x.c,'<span class="admpill" style="--ac:'+admColor(x.admin)+'">'+esc(x.admin)+'</span> <small class="mut">คุย '+x.turns+' รอบ</small> '+(x.order?'<span class="cx-tag ok">💳 ปิดจองได้</span>':'<span class="cx-tag bad">ปิดจองไม่ได้</span>'))+
+   (!x.order&&M?'<div class="fxfound" style="--fc:'+M.color+'"><b>สาเหตุหลัก: '+esc(M.name)+'</b> · '+esc(x.why[0].d)+(x.why.length>1?'<br><small>ปัจจัยร่วม: '+x.why.slice(1).map(w=>LONG_WHY.find(z=>z.k===w.k).name).join(', ')+'</small>':'')+'<br><b>ขั้นต่อไปที่ควรทำ:</b> '+esc(LONG_NEXT[M.k])+'</div>':'')+
+   '<div class="fxex"><div class="mut xs">6 ข้อความล่าสุด</div>'+lines(x.c,x.m,Math.max(0,x.m.length-6),x.m.length)+'</div></div>';}).join(''));}
 function errNote(D){return D.errs&&D.errs.length?'<br><b style="color:var(--bad)">โหลดไม่ได้ '+D.errs.length+' เพจ: '+D.errs.map(([p,e])=>esc(p.name)+' ('+esc(e.message)+')').join(', ')+'</b>':'';}
 async function report(force){if(RP.busy)return;RP.busy=true;const el=$('crBody');if(force)delete RP.data[RP.d+''];
  if(!RP.data[RP.d+''])el.innerHTML='<div class="card cr-load">กำลังดึงแชทจากทุกเพจเพื่อคำนวณรายงาน...<div class="cr-bar"><i id="crProg" style="width:4%"></i></div></div>';
  try{const D=await fetchRep(RP.d);if(D.errs.length&&D.errs.length===(CH.pages||[]).length)throw D.errs[0][1];renderRep(D);}
  catch(e){el.innerHTML='<div class="card">'+errBox(e,'report')+'</div>';}finally{RP.busy=false;}}
+function phonesCsv(){const L=(RP.custs||[]).filter(x=>x.ph);return'name,phone,page\n'+L.map(x=>[x.c.name,x.ph,x.c.page].map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\n');}
 
 /* ---------- wiring ---------- */
 window.__chatRoute=v=>{if(CH.pages&&CH.accKey!==curAccs().join(',')){CH.pages=null;CH.convs={};CH.cursor={};CH.sel=null;CH.msgs={};RP.data={};const th=$('chThread');if(th)th.innerHTML='<div class="cx-empty"><p>เลือกแชทด้านซ้ายเพื่อดูรายละเอียดและตอบกลับ</p></div>';}if(v==='chat'){inbox(true);startPoll();}else{stopPoll();$('cx')&&$('cx').classList.remove('open');}if(v==='chatrep')report();};
@@ -8413,13 +8633,32 @@ document.addEventListener('click',async e=>{const t=e.target;let b;
  if((b=t.closest('#cxQr [data-qr]'))){const i=$('cxIn');const q=qrGet()[+b.dataset.qr];if(i&&q){i.value=i.value?i.value+' '+q:q;i.focus();}return;}
  if(t.closest('#cxQrAdd')){const v=($('cxIn').value||'').trim();if(!v)return alert('พิมพ์ข้อความในช่องก่อน แล้วกดบันทึก');const L=qrGet();if(!L.includes(v)){L.push(v);qrSet(L);}return renderQR();}
  if((b=t.closest('#crRg [data-d]'))){RP.d=+b.dataset.d;$('crRg').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));return report();}
- if((b=t.closest('#crBody [data-open]'))){CH.open=b.dataset.open;location.hash='#chat';return;}
+ if((b=t.closest('[data-open]'))&&t.closest('#crBody,#crModal')){const m=$('crModal');if(m)m.hidden=true;CH.open=b.dataset.open;location.hash='#chat';return;}
+ if(t.closest('#crmX')||t.id==='crModal'){$('crModal').hidden=true;return;}
+ if((b=t.closest('#crPages [data-pg]'))){RP.pg=b.dataset.pg;return RP.D&&renderRep(RP.D);}
+ const rr=()=>RP.D&&renderRep(RP.D);
+ if((b=t.closest('#crPayF [data-pf]'))){RP.payF=b.dataset.pf;return rr();}
+ if((b=t.closest('#crHm [data-hm]'))){RP.hm=b.dataset.hm;return rr();}
+ if((b=t.closest('#crHu [data-hu]'))){RP.hu=b.dataset.hu;return rr();}
+ if((b=t.closest('#crBody [data-sa]'))){RP.spAdm=b.dataset.sa;return rr();}
+ if((b=t.closest('#crCustF [data-cf]'))){RP.custF=b.dataset.cf;return rr();}
+ if((b=t.closest('#crGapM [data-gm]'))){RP.gapM=b.dataset.gm;return rr();}
+ if(t.closest('#crPhCsv')){const u=URL.createObjectURL(new Blob(['﻿'+phonesCsv()],{type:'text/csv'}));const l=document.createElement('a');l.href=u;l.download='chat-phones.csv';l.click();setTimeout(()=>URL.revokeObjectURL(u),2e3);return;}
+ if((b=t.closest('#crPhCopy'))){const v=(RP.custs||[]).filter(x=>x.ph).map(x=>x.ph).join('\n');try{await navigator.clipboard.writeText(v);b.textContent='✓ คัดลอกแล้ว';}catch(_){b.textContent='คัดลอกไม่ได้';}return;}
+ if((b=t.closest('#crCnt [data-cb]'))){const g=RP.cntB[+b.dataset.cb];return modal('✉️ ลูกค้าพิมพ์ '+g.l+' ข้อความ · '+g.list.length+' คน','',g.list.map(x=>custRow(x.c,(x.paid?'<span class="cx-tag ok">💳 Tracking</span> ':'')+'<small class="mut">'+x.n+' ข้อความ</small>')).join('')||'<p class="mut">ไม่มี</p>');}
+ if((b=t.closest('#crGap [data-gb]'))){const g=RP.gapB[+b.dataset.gb];return modal('🔁 หายไป '+g.l+' แล้วกลับมาคุย · '+g.list.length+' คน','',g.list.map(x=>custRow(x.c,'<span class="cx-tag">'+(x.by==='admin'?'แอดมินทักก่อน':'ลูกค้าทักมาเอง')+'</span> '+(x.paid?'<span class="cx-tag ok">💳 Tracking</span> ':'')+'<small class="mut">หายไป '+fmtDur(x.d*864e5)+' · กลับมา '+fmtWhen(x.back)+'</small>')).join('')||'<p class="mut">ไม่มี</p>');}
+ if((b=t.closest('#crBody [data-fua]'))){const n=b.dataset.fua,L=RP.fu.filter(x=>x.admin===n);return modal('📣 แอดมิน'+n+' ทักกลับ · '+L.length+' ห้อง','',L.map(x=>custRow(x.c,(x.reply?'<span class="cx-tag ok">ลูกค้าคุยต่อ</span> ':'<span class="cx-tag">ยังเงียบ</span> ')+'<small class="mut">ทักกลับ '+fmtWhen(x.fu.t)+'</small>')+'<div class="fxex">'+lines(x.c,[x.quiet,x.fu].concat(x.reply?[x.reply]:[]),0,x.reply?3:2)+'</div>').join(''));}
+ if((b=t.closest('#crBody [data-q]'))){const i=+b.dataset.q,L=RP.qRooms[i];return modal('💬 '+CHAT_Q[i][0]+' · '+L.length+' ห้อง','ตัวอย่างข้อความของลูกค้า',L.slice(0,150).map(x=>custRow(x.c,'')+'<div class="fxex">'+lines(x.c,[x.m],0,1)+'</div>').join(''));}
+ if((b=t.closest('#crBody [data-fx]')))return openFix(b.dataset.fx,b.dataset.adm||'');
+ if((b=t.closest('#crBody [data-lw]')))return openLong(b.dataset.lw,b.dataset.adm||'','open');
+ if((b=t.closest('#crBody [data-lst]')))return openLong('',b.dataset.adm||'',b.dataset.lst);
+
  if(t.closest('[data-chperm]')){const ok=window.__askChatPerm&&await window.__askChatPerm();if(ok){CH.pages=null;RP.data={};if(location.hash==='#chat')inbox(true);else report(true);}return;}
  if((b=t.closest('[data-chretry]'))){CH.pages=null;return b.dataset.chretry==='report'?report(true):b.dataset.chretry==='thread'?loadThread(CH.sel):inbox(true);}});
 document.addEventListener('contextmenu',e=>{const b=e.target.closest('#cxQr [data-qr]');if(!b)return;e.preventDefault();const L=qrGet(),i=+b.dataset.qr;if(confirm('ลบข้อความด่วนนี้?\n\n'+L[i])){L.splice(i,1);qrSet(L);renderQR();}});
 document.addEventListener('input',e=>{if(e.target.id==='chQ'){CH.q=e.target.value;renderList();}if(e.target.id==='cxIn'){const x=e.target;x.style.height='auto';x.style.height=Math.min(140,x.scrollHeight)+'px';}});
-document.addEventListener('change',e=>{if(e.target.id==='chPg'){CH.pg=e.target.value;renderList();}if(e.target.id==='crPg'){RP.pg=e.target.value;const D=RP.data[RP.d+''];if(D)renderRep(D);}if(e.target.id==='cxTag')CH.tag=e.target.checked;});
-document.addEventListener('keydown',e=>{if(e.target.id==='cxIn'&&e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();send();}});
+document.addEventListener('change',e=>{if(e.target.id==='chPg'){CH.pg=e.target.value;renderList();}if(e.target.id==='crDeep'){RP.deep=+e.target.value;if(RP.D)renderRep(RP.D);}if(e.target.id==='cxTag')CH.tag=e.target.checked;});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('crModal'))$('crModal').hidden=true;if(e.target.id==='cxIn'&&e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();send();}});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&location.hash==='#chat')inbox();});
 setInterval(()=>{if(location.hash==='#chat'&&CH.sel)renderWin();},6e4);
 })();
