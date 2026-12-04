@@ -9185,14 +9185,16 @@ const adsOf=c=>(ADR[c.pid]&&ADR[c.pid][c.cust.id])||[];
 async function adrLoad(force){const fn=adrFn();if(!fn||!CH.pages)return;let ch=false;
  await Promise.all(CH.pages.map(async p=>{if(!force&&ADRT[p.id]&&Date.now()-ADRT[p.id]<12e4)return;ADRT[p.id]=Date.now();
   try{const r=await fetch(fn+'?'+qs({page_id:p.id}),{headers:{'x-page-token':p.tok}});const j=await r.json();if(!r.ok)throw new Error(j.error||r.status);
-   const M={};(j.data||[]).forEach(x=>{const t0=T(x.ts);if(t0>0&&t0<1e11)x.ts=new Date(t0*1000).toISOString();(M[x.psid]=M[x.psid]||[]).push(x);});Object.values(M).forEach(l=>l.sort((a,b)=>T(b.ts)-T(a.ts)));ADR[p.id]=M;ch=true;TRK=null;CH.adrErr=null;
+   const M={};(j.data||[]).forEach(x=>{const t0=T(x.ts);if(t0>0&&t0<1e11)x.ts=new Date(t0*1000).toISOString();(M[x.psid]=M[x.psid]||[]).push(x);});Object.keys(M).forEach(k=>{M[k]=adDedupe(M[k]);});ADR[p.id]=M;ch=true;TRK=null;CH.adrErr=null;
    if(!(p.id in SUB)){SUB[p.id]=0;gj(GV+p.id+'/subscribed_apps?'+qs({access_token:p.tok})).then(j=>{const me=(j.data||[]).find(x=>String(x.id)==='1185369740732140');if(me&&(me.subscribed_fields||[]).includes('messaging_referrals')){adsMark(p.id);renderList();renderInfo();}}).catch(()=>{});}}
   catch(e){CH.adrErr=e.message||String(e);console.warn('adref',p.id,e);}}));
  if(ch){renderList();renderInfo();}}
 const ADMP={};
+/* Meta can send one ad click twice (message.referral + messaging_referrals, ms vs s timestamps): same ad within 30 min = one visit */
+function adDedupe(l){const A=l.slice().sort((a,b)=>T(a.ts)-T(b.ts)),o=[];A.forEach(x=>{const p=o[o.length-1];if(p&&(p.ad_id||'')===(x.ad_id||'')&&T(x.ts)-T(p.ts)<18e5){['ad_title','photo_url','video_url','post_id'].forEach(k=>{if(!p[k]&&x[k])p[k]=x[k];});return;}o.push(Object.assign({},x));});return o.reverse();}
 function adMeta(id){if(ADM[id])return Promise.resolve(ADM[id]);const t=tok();if(!t)return Promise.resolve(null);
- return ADMP[id]=ADMP[id]||gj(GV+id+'?'+qs({fields:'name,effective_status,campaign{name},adset{name},creative{thumbnail_url,image_url,title,body}',access_token:t})).then(j=>ADM[id]=j,()=>ADM[id]={err:1});}
-const adImg=(a,m)=>a.photo_url||(m&&m.creative&&(m.creative.image_url||m.creative.thumbnail_url))||'';
+ return ADMP[id]=ADMP[id]||gj(GV+id+'?'+qs({fields:'name,effective_status,campaign{name},adset{name},creative{thumbnail_url,image_url,title,body}',thumbnail_width:720,thumbnail_height:720,access_token:t})).then(j=>ADM[id]=j,()=>ADM[id]={err:1});}
+const adImg=(a,m)=>(m&&m.creative&&(m.creative.image_url||m.creative.thumbnail_url))||a.photo_url||'';
 const adNm=(a,m)=>(m&&m.name)||a.ad_title||'โฆษณา';
 /* R322 ad preview inside the conversation, at the moment the customer came in */
 function adInline(a,n,tot){const m=a.ad_id&&ADM[a.ad_id];if(a.ad_id&&!m)adMeta(a.ad_id).then(()=>renderMsgs());
