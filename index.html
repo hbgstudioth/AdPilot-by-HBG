@@ -4811,7 +4811,7 @@ html:not(#_) .pf-bar>.pf-qf,html:not(#_) .pf-bar>.pdf-btn,html:not(#_) .pf-bar>.
 
 <!-- ============ CHAT INBOX ============ -->
 <main id="v-chat" class="view pad" hidden>
-  <div class="hd"><div><h1>กล่องแชท</h1><p class="mut">แชท Messenger ของเพจที่บัญชีโฆษณาที่เลือกใช้ยิงแอด อัปเดตเองทุก 20 วินาทีขณะเปิดหน้านี้</p></div><div class="d-r"><span class="pill ch-live" id="chLive">ยังไม่โหลด</span><button class="btn sec" id="chCsv" type="button" title="ส่งออกรายชื่อ เบอร์ แท็ก และบันทึกของแชทที่กรองอยู่"><svg class="vi"><use href="#i-dl"/></svg><span class="cx-csvl">ส่งออก CSV</span></button><button class="btn sec" id="chRef" type="button"><svg class="vi"><use href="#i-repeat"/></svg>รีเฟรช</button></div></div>
+  <div class="hd"><div><h1>กล่องแชท</h1><p class="mut">แชท Messenger ของเพจที่บัญชีโฆษณาที่เลือกใช้ยิงแอด อัปเดตเองทุก 20 วินาทีขณะเปิดหน้านี้</p></div><div class="d-r"><span class="pill ch-live" id="chLive">ยังไม่โหลด</span><button class="btn sec" id="chAdr" type="button" title="ตั้งค่าดูว่าลูกค้าทักมาจากแอดไหน"><svg class="vi"><use href="#i-mega"/></svg><span class="cx-csvl">ที่มาแอด</span></button><button class="btn sec" id="chCsv" type="button" title="ส่งออกรายชื่อ เบอร์ แท็ก และบันทึกของแชทที่กรองอยู่"><svg class="vi"><use href="#i-dl"/></svg><span class="cx-csvl">ส่งออก CSV</span></button><button class="btn sec" id="chRef" type="button"><svg class="vi"><use href="#i-repeat"/></svg>รีเฟรช</button></div></div>
   <div class="cx" id="cx">
     <aside class="cx-l">
       <div class="cx-f">
@@ -8267,6 +8267,13 @@ window.__apWelcome=function(name){try{if(sessionStorage.getItem('ap-wel'))return
 .cx-err{padding:14px;color:var(--bad);font-size:14px}
 .cx-err .btn{margin-top:8px}
 @media (max-width:860px){.cx{grid-template-columns:1fr;height:calc(100svh - 175px)}.cx .cx-r{display:none}.cx.open .cx-l{display:none}.cx.open .cx-r{display:flex}.cx-back{display:inline-flex}.cx-bub{max-width:86%}}
+/* R321 ad source card */
+.ci-ad{display:flex;flex-direction:column;gap:8px}
+.ci-ad>img{width:100%;max-height:180px;object-fit:cover;border-radius:8px;cursor:zoom-in;background:var(--sf)}
+.ci-adb{display:flex;flex-direction:column;gap:2px;font-size:13px}.ci-adb>small{font-size:11.5px;color:var(--mut)}.ci-adb>b{color:var(--blue-d);font-size:14px;line-height:1.35}
+.ci-adid{display:flex;align-items:center;gap:4px;font-size:12px;color:var(--mut);margin-top:4px}.ci-adid code{font-size:11.5px;color:var(--ink);background:var(--sf);padding:1px 6px;border-radius:5px}
+.ci-adb .ci-meta{align-self:flex-start}
+.ci-adh{margin-top:6px;font-size:12px}.ci-adh summary{cursor:pointer;color:var(--mut)}.ci-adh div{display:flex;gap:6px;align-items:baseline;padding:3px 0;flex-wrap:wrap}.ci-adh code{font-size:11px}.ci-adh small{color:var(--mut)}
 /* R319 inbox tools (customer panel, filters, quick replies, pictures) */
 .cx{position:relative}
 .cx.inf.open{grid-template-columns:320px minmax(0,1fr) 300px}
@@ -8673,7 +8680,7 @@ function renderList(){const L=convList(),el=$('chList');if(!el)return;
  el.innerHTML=L.map(c=>{const p=pageOf(c.pid),r=crmGet(c),P=phs(c),tg=r.tags||[],a=nextAppt(c);let at='';
   if(a){const d=Math.round((new Date(a.at).setHours(0,0,0,0)-d0)/864e5);at='<span class="cx-tag ap">'+ic('clock',1)+(d===0?'นัดวันนี้ ':d===1?'นัดพรุ่งนี้ ':'นัด '+dayTxt(a.at)+' ')+hm(a.at)+'</span>';}
   return'<button type="button" class="cx-it'+(c.id===CH.sel?' on':'')+(c.unread||r.ur?' ur':'')+(c._new?' new':'')+'" data-cid="'+esc(c.id)+'">'+av(c.cust.name,c.cust.id)+
-  '<span class="cx-m"><span class="cx-t"><b>'+esc(c.cust.name)+'</b>'+(r.ad?'<i class="cx-pl ad" title="ทักมาจากโฆษณา">AD</i>':'')+(P.length?'<i class="cx-pl tel" title="มีเบอร์โทร">TEL</i>':'')+'<small>'+ago(c.last.t)+'</small></span><span class="cx-s">'+(c.last.fromPage?'คุณ: ':'')+esc(c.last.text||'…')+'</span>'+
+  '<span class="cx-m"><span class="cx-t"><b>'+esc(c.cust.name)+'</b>'+(r.ad||adOf(c)?'<i class="cx-pl ad" title="'+esc(adOf(c)?'ทักมาจากโฆษณา: '+(adOf(c).ad_title||adOf(c).ad_id||''):'ทักมาจากโฆษณา')+'">AD</i>':'')+(P.length?'<i class="cx-pl tel" title="มีเบอร์โทร">TEL</i>':'')+'<small>'+ago(c.last.t)+'</small></span><span class="cx-s">'+(c.last.fromPage?'คุณ: ':'')+esc(c.last.text||'…')+'</span>'+
   '<span class="cx-b">'+(multi&&p?'<span class="cx-tag">'+esc(p.name)+'</span>':'')+waitTag(c)+(c.unread?'<span class="cx-tag ok">ใหม่ '+c.unread+'</span>':r.ur?'<span class="cx-tag ok">ยังไม่อ่าน</span>':'')+at+'</span>'+
   (tg.length?'<span class="cx-tgs">'+tg.slice(0,3).map(t=>tagChip(t)).join('')+(tg.length>3?'<span class="cx-ctag more">+'+(tg.length-3)+'</span>':'')+'</span>':'')+'</span></button>';}).join('')+
   (Object.values(CH.cursor).some(Boolean)?'<div style="padding:10px;text-align:center"><button type="button" class="btn sec" id="chMore">โหลดแชทเก่าเพิ่ม</button></div>':'');}
@@ -8681,7 +8688,7 @@ function setLive(t,cls){const e=$('chLive');if(e){e.textContent=t;e.className='p
 function errBox(e,where){const pe=permErr(e);return'<div class="cx-err"><b>'+(pe?'ยังไม่มีสิทธิ์อ่านหรือตอบแชทของเพจ':'โหลดไม่สำเร็จ')+'</b><div>'+esc(e.message)+'</div>'+
  (pe?'<button type="button" class="btn pri" data-chperm>อนุญาตสิทธิ์แชทเพจ</button>':'<button type="button" class="btn sec" data-chretry="'+where+'">ลองใหม่</button>')+'</div>';}
 async function inbox(first){if(CH.busy)return;CH.busy=true;if(first&&!Object.keys(CH.convs).length)$('chList').innerHTML='<div class="cr-load">กำลังโหลดแชท...</div>';
- try{await refreshInbox();renderList();if(CH.err)throw CH.err;
+ try{await refreshInbox();renderList();adrLoad();if(CH.err)throw CH.err;
   const bad=(CH.pageErr||[]).length;setLive('อัปเดต '+hm(Date.now())+(bad?' · '+bad+' เพจโหลดไม่ได้':'')+(CH.accFail?' · หาเพจของ '+CH.accFail+' บัญชีไม่ได้':''),bad||CH.accFail?'err':'on');
   if(CH.open){const o=CH.open;CH.open=null;if(CH.convs[o])openConv(o);}
   else if(CH.sel&&CH.convs[CH.sel]&&CH.convs[CH.sel].upd!==CH.selUpd)loadThread(CH.sel,true);}
@@ -9096,7 +9103,7 @@ function nextAppt(c){const d0=new Date().setHours(0,0,0,0);return(crmGet(c).appt
 const allTags=()=>{const m={};Object.values(CU).forEach(r=>(r.tags||[]).forEach(t=>{m[t]=(m[t]||0)+1;}));return Object.keys(m).sort((a,b)=>m[b]-m[a]);};
 const tagChip=(t,rm)=>'<span class="cx-ctag" style="--tc:'+colOf(t)+'"'+(rm==null?' data-tagq="'+esc(t)+'"':'')+'>'+esc(t)+(rm!=null?'<button type="button" data-cirm="'+rm+'" aria-label="ลบแท็ก">×</button>':'')+'</span>';
 const CF=[['all','ทั้งหมด'],['wait','รอตอบ'],['unread','ยังไม่อ่าน'],['ad','จากโฆษณา'],['phone','มีเบอร์'],['tag','มีแท็ก'],['appt','มีนัด']];
-function fOk(c,f){if(f==='all')return true;const r=crmGet(c);return f==='wait'?!c.last.fromPage:f==='unread'?(c.unread>0||!!r.ur):f==='ad'?!!r.ad:f==='phone'?phs(c).length>0:f==='tag'?!!(r.tags&&r.tags.length):f==='appt'?!!nextAppt(c):true;}
+function fOk(c,f){if(f==='all')return true;const r=crmGet(c);return f==='wait'?!c.last.fromPage:f==='unread'?(c.unread>0||!!r.ur):f==='ad'?!!(r.ad||adOf(c)):f==='phone'?phs(c).length>0:f==='tag'?!!(r.tags&&r.tags.length):f==='appt'?!!nextAppt(c):true;}
 function srch(c){const r=crmGet(c);return(c.cust.name+' '+c.last.text+' '+(r.tags||[]).join(' ')+' '+phs(c).join(' ')+' '+(r.note||'')).toLowerCase();}
 function renderFl(){const el=$('chFl');if(!el)return;const P=Object.values(CH.convs).filter(c=>CH.pg==='all'||c.pid===CH.pg);
  el.innerHTML=CF.map(([k,l])=>{const n=k==='all'?0:P.filter(c=>fOk(c,k)).length;return'<button type="button" data-f="'+k+'" class="'+(CH.f===k?'on':'')+'">'+l+(n?' <b>'+(n>99?'99+':n)+'</b>':'')+'</button>';}).join('');}
@@ -9114,9 +9121,9 @@ function renderInfo(force){const el=$('cxI'),c=CH.convs[CH.sel];if(!el)return;if
   '<div class="ci-h">'+av(c.cust.name,c.cust.id)+'<b class="ci-n"><span>'+esc(c.cust.name)+'</span><button type="button" class="ci-cp" data-cxcp="'+esc(c.cust.name)+'" title="คัดลอกชื่อ">'+ic('copy',1)+'</button></b><small>Messenger · '+esc(p?p.name:'')+'</small>'+
   (c.link?'<a class="ci-meta" href="https://business.facebook.com'+esc(c.link)+'" target="_blank" rel="noopener">'+ic('ext',1)+'เปิดแชทนี้ใน Meta Business Suite</a>':'')+'</div>'+
   '<div class="ci-st"><span><b>'+fN(ins)+'</b>ข้อความลูกค้า</span><span><b>'+fN(outs)+'</b>เพจตอบ</span><span><b class="'+(w==null?'':w>36e5?'bad':'w')+'">'+(w==null?'ตอบแล้ว':dur(w))+'</b>'+(w==null?'สถานะ':'รอตอบ')+'</span></div>'+
+  card('mega','ที่มาของแชท',adOf(c)?adCard(c):r.ad?'<div class="ci-src ad"><b>ลูกค้าทักมาจากโฆษณา</b><small>'+esc(r.ad.x||'')+'</small><small>'+fmtWhen(T(r.ad.t))+'</small></div>':'<div class="ci-src"><b>ไม่พบข้อความตอบกลับโฆษณา</b><small>น่าจะทักเข้ามาเอง หรือข้อความจากโฆษณาเก่ากว่าที่โหลดไว้</small></div>')+
   card('mail','เบอร์โทรลูกค้า',(P.length?P.map(x=>'<div class="ci-ph"><a href="tel:'+x+'">'+phFmt(x)+'</a><button type="button" class="ci-cp" data-cxcp="'+x+'" title="คัดลอกเบอร์">'+ic('copy',1)+'</button>'+((r.phm||[]).includes(x)?'<button type="button" class="ci-cp" data-cxphrm="'+x+'" title="ลบเบอร์">'+ic('x',1)+'</button>':'')+'</div>').join('')+'<small class="ci-sm">หาเบอร์ให้เองจากข้อความลูกค้า</small>':'<small class="ci-sm">ยังไม่พบเบอร์ในแชท ระบบจะจับให้เองเมื่อลูกค้าพิมพ์เบอร์</small>')+
    '<form class="ci-add" data-ciform="ph"><input class="inp" name="v" inputmode="tel" placeholder="เพิ่มเบอร์เอง"><button class="btn sec" type="submit">เพิ่ม</button></form>')+
-  card('mega','ที่มาของแชท',r.ad?'<div class="ci-src ad"><b>ลูกค้าทักมาจากโฆษณา</b><small>'+esc(r.ad.x||'')+'</small><small>'+fmtWhen(T(r.ad.t))+'</small></div>':'<div class="ci-src"><b>ไม่พบข้อความตอบกลับโฆษณา</b><small>น่าจะทักเข้ามาเอง หรือข้อความจากโฆษณาเก่ากว่าที่โหลดไว้</small></div>')+
   card('tag','แท็ก','<div class="ci-tags">'+tags.map((t,i)=>tagChip(t,i)).join('')+'<input class="ci-ti" id="cxTagIn" placeholder="+ แท็ก" aria-label="เพิ่มแท็ก"></div>'+(sug.length?'<div class="ci-sug">'+sug.map(t=>'<button type="button" data-ciadd="'+esc(t)+'" style="--tc:'+colOf(t)+'">+ '+esc(t)+'</button>').join('')+'</div>':''))+
   card('clock','นัดหมาย',(ap.length?ap.map(a=>'<div class="ci-ap '+a.st+'"><span class="ci-d"><b>'+dayTxt(a.at)+'</b><small>'+hm(a.at)+' น.</small></span><span class="ci-w">'+esc(a.w||'นัดหมาย')+(a.st!=='up'?'<small>'+(a.st==='done'?'มาแล้ว':'ยกเลิก')+'</small>':'')+'</span>'+
     (a.st==='up'?'<button type="button" class="ci-cp" data-ciap="done|'+a.id+'" title="ลูกค้ามาแล้ว">'+ic('check',1)+'</button><button type="button" class="ci-cp" data-ciap="cancel|'+a.id+'" title="ยกเลิกนัด">'+ic('x',1)+'</button>':'<button type="button" class="ci-cp" data-ciap="del|'+a.id+'" title="ลบ">'+ic('trash',1)+'</button>')+'</div>').join(''):'<small class="ci-sm">ยังไม่มีนัด</small>')+
@@ -9143,8 +9150,49 @@ function lightbox(src){let m=$('cxLb');if(!m){m=document.createElement('div');m.
 function copyTxt(v,b){const ok=()=>{if(!b)return;b.classList.add('ok');clearTimeout(b._t);b._t=setTimeout(()=>b.classList.remove('ok'),1200);};
  (navigator.clipboard?navigator.clipboard.writeText(v):Promise.reject()).then(ok,()=>{const ta=document.createElement('textarea');ta.value=v;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();try{document.execCommand('copy');ok();}catch(_){}ta.remove();});}
 function convCsv(){const q=v=>'"'+String(v==null?'':v).replace(/"/g,'""')+'"';
- return'name,page,phones,tags,from_ad,next_appointment,paid_total,note,last_message,link\n'+convList().map(c=>{const r=crmGet(c),p=pageOf(c.pid),a=nextAppt(c);
-  return[c.cust.name,p?p.name:'',phs(c).join(' '),(r.tags||[]).join(' | '),r.ad?'yes':'',a?ymdIn(a.at)+' '+hm(a.at)+' '+(a.w||''):'',(r.pays||[]).reduce((n,x)=>n+(+x.amt||0),0)||'',r.note||'',c.last.t,c.link?'https://business.facebook.com'+c.link:''].map(q).join(',');}).join('\n');}
+ return'name,page,phones,tags,from_ad (ad id),next_appointment,paid_total,note,last_message,link\n'+convList().map(c=>{const r=crmGet(c),p=pageOf(c.pid),a=nextAppt(c);
+  return[c.cust.name,p?p.name:'',phs(c).join(' '),(r.tags||[]).join(' | '),adOf(c)?(adOf(c).ad_id||'yes'):r.ad?'yes':'',a?ymdIn(a.at)+' '+hm(a.at)+' '+(a.w||''):'',(r.pays||[]).reduce((n,x)=>n+(+x.amt||0),0)||'',r.note||'',c.last.t,c.link?'https://business.facebook.com'+c.link:''].map(q).join(',');}).join('\n');}
+
+/* ---------- R321 which ad each customer came from: Meta webhook -> Supabase Edge Function (adref) -> here.
+   Reads with the Page token, so only people who manage the Page can see it. ---------- */
+const ADR_K='ap-adref-url',ADR={},ADRT={},ADM={};
+const ADR_DEF='https://qbujdwwmeuyrpjklhkzj.supabase.co';
+const adrBase=()=>{let v=null;try{v=localStorage.getItem(ADR_K);}catch(e){}return(v==null?ADR_DEF:v).trim().replace(/\/+$/,'');};
+const adrFn=()=>{const b=adrBase();return b?(/\/functions\/v1\//.test(b)?b:b+'/functions/v1/adref'):'';};
+const adOf=c=>{const L=ADR[c.pid]&&ADR[c.pid][c.cust.id];return L&&L[0]||null;};
+const adsOf=c=>(ADR[c.pid]&&ADR[c.pid][c.cust.id])||[];
+async function adrLoad(force){const fn=adrFn();if(!fn||!CH.pages)return;let ch=false;
+ await Promise.all(CH.pages.map(async p=>{if(!force&&ADRT[p.id]&&Date.now()-ADRT[p.id]<12e4)return;ADRT[p.id]=Date.now();
+  try{const r=await fetch(fn+'?'+qs({page_id:p.id}),{headers:{'x-page-token':p.tok}});const j=await r.json();if(!r.ok)throw new Error(j.error||r.status);
+   const M={};(j.data||[]).forEach(x=>{(M[x.psid]=M[x.psid]||[]).push(x);});ADR[p.id]=M;ch=true;CH.adrErr=null;}
+  catch(e){CH.adrErr=e.message||String(e);console.warn('adref',p.id,e);}}));
+ if(ch){renderList();renderInfo();}}
+async function adMeta(id){if(ADM[id])return ADM[id];const t=tok();if(!t)return null;
+ try{ADM[id]=await gj(GV+id+'?'+qs({fields:'name,effective_status,campaign{name},adset{name},creative{thumbnail_url}',access_token:t}));}catch(e){ADM[id]={err:1};}return ADM[id];}
+function adCard(c){const L=adsOf(c),a=L[0];if(!a)return'';const m=a.ad_id&&ADM[a.ad_id];if(a.ad_id&&!m)adMeta(a.ad_id).then(()=>renderInfo());
+ const img=a.photo_url||a.video_url||(m&&m.creative&&m.creative.thumbnail_url)||'';
+ return'<div class="ci-ad">'+(img?'<img src="'+esc(img)+'" alt="ภาพโฆษณา" loading="lazy" data-lb="'+esc(img)+'" referrerpolicy="no-referrer" onerror="this.remove()">':'')+
+  '<div class="ci-adb"><small>ลูกค้าทักมาจากโฆษณา · '+fmtWhen(T(a.ts))+'</small><b>'+esc((m&&m.name)||a.ad_title||'โฆษณา')+'</b>'+
+  (m&&m.campaign?'<small>แคมเปญ: '+esc(m.campaign.name)+'</small>':'')+(m&&m.adset?'<small>ชุดโฆษณา: '+esc(m.adset.name)+'</small>':'')+
+  (a.ad_title&&m&&m.name&&a.ad_title!==m.name?'<small>หัวข้อแอด: '+esc(a.ad_title)+'</small>':'')+
+  (a.ad_id?'<span class="ci-adid">Ad ID <code>'+esc(a.ad_id)+'</code><button type="button" class="ci-cp" data-cxcp="'+esc(a.ad_id)+'" title="คัดลอก Ad ID">'+ic('copy',1)+'</button></span><a class="ci-meta" href="https://adsmanager.facebook.com/adsmanager/manage/ads?selected_ad_ids='+encodeURIComponent(a.ad_id)+'" target="_blank" rel="noopener">'+ic('ext',1)+'เปิดใน Ads Manager</a>':'')+
+  (L.length>1?'<details class="ci-adh"><summary>เคยทักจากโฆษณาอื่น '+(L.length-1)+' ครั้ง</summary>'+L.slice(1).map(x=>'<div><code>'+esc(x.ad_id||'-')+'</code><span>'+esc(x.ad_title||'')+'</span><small>'+fmtWhen(T(x.ts))+'</small></div>').join('')+'</details>':'')+'</div></div>';}
+function adrSetup(){const b=adrBase(),P=CH.pages||[];
+ modal('@mega|ตั้งค่าดูว่าลูกค้ามาจากแอดไหน','ต้องตั้ง Supabase และ Webhook ของแอป Meta ก่อน (ดูขั้นตอนในแชทกับ Claude)',
+  '<form class="qe" id="adrF"><label class="xs mut">Supabase Project URL</label><input class="inp" name="u" placeholder="https://xxxx.supabase.co" value="'+esc(b)+'" autocomplete="off"><div class="qe-b"><button type="submit" class="btn pri">'+ic('check',1)+'บันทึก</button></div></form>'+
+  '<hr style="border:0;border-top:1px solid var(--line);margin:14px 0"><b>ให้เพจส่งข้อมูลแอดมาที่ AdPilot</b><p class="xs mut" style="margin:4px 0 8px">กดครั้งเดียวต่อเพจ (สั่ง subscribed_apps ของเพจกับแอป Meta นี้ ช่อง messages, messaging_referrals, messaging_postbacks)</p>'+
+  (P.length?P.map(p=>'<div class="ci-row"><span>'+esc(p.name)+'</span><span id="adrS'+esc(p.id)+'"><button type="button" class="btn sec" data-adrsub="'+esc(p.id)+'">เปิดรับข้อมูล</button></span></div>').join(''):'<p class="mut">เปิดกล่องแชทให้โหลดเพจก่อน</p>')+
+  (CH.adrErr?'<p class="xs" style="color:var(--bad);margin-top:10px">ดึงข้อมูลล่าสุดไม่สำเร็จ: '+esc(CH.adrErr)+'</p>':''));
+ P.forEach(async p=>{try{const j=await gj(GV+p.id+'/subscribed_apps?'+qs({access_token:p.tok}));const me=(j.data||[]).find(x=>String(x.id)==='1185369740732140');const s=$('adrS'+p.id);
+  if(s&&me&&(me.subscribed_fields||[]).includes('messaging_referrals'))s.innerHTML='<span class="cx-tag ok">เปิดรับแล้ว</span>';}catch(e){}});}
+document.addEventListener('submit',e=>{if(e.target.id!=='adrF')return;e.preventDefault();const u=e.target.u.value.trim();
+ if(u&&!/^https:\/\/[a-z0-9-]+\.supabase\.co(\/functions\/v1\/[\w-]+)?\/?$/i.test(u))return alert('ใส่ URL แบบ https://xxxx.supabase.co');
+ try{u?localStorage.setItem(ADR_K,u):localStorage.removeItem(ADR_K);}catch(_){}Object.keys(ADRT).forEach(k=>delete ADRT[k]);$('crModal').hidden=true;adrLoad(true);});
+document.addEventListener('click',async e=>{const t=e.target;if(!t.closest)return;let b;
+ if(t.closest('#chAdr'))return adrSetup();
+ if((b=t.closest('[data-adrsub]'))){const p=pageOf(b.dataset.adrsub);if(!p)return;b.disabled=true;b.textContent='กำลังเปิด...';
+  try{await gj(GV+p.id+'/subscribed_apps',{method:'POST',body:new URLSearchParams({subscribed_fields:'messages,messaging_referrals,messaging_postbacks',access_token:p.tok})});b.parentElement.innerHTML='<span class="cx-tag ok">เปิดรับแล้ว</span>';}
+  catch(err){b.disabled=false;b.textContent='ลองใหม่';alert('เปิดไม่สำเร็จ: '+err.message);}}});
 
 /* ---------- wiring ---------- */
 /* R319 wiring */
