@@ -4489,6 +4489,7 @@ html:not(#_) .pf-bar>.pf-qf,html:not(#_) .pf-bar>.pdf-btn,html:not(#_) .pf-bar>.
     <a href="#dashboard" data-v="dashboard" title="แดชบอร์ด"><svg class="vi"><use href="#i-home"/></svg><span class="lbl">แดชบอร์ด</span></a>
     <a href="#compare" data-v="compare" title="เทียบบัญชี"><svg class="vi"><use href="#i-layers"/></svg><span class="lbl">เทียบบัญชี</span></a>
     <a href="#control" data-v="control" title="ควบคุมแอดและกฎ"><svg class="vi"><use href="#i-power"/></svg><span class="lbl">ควบคุมแอดและกฎ</span></a>
+    <a href="#spy" data-v="spy" title="Spy Ads"><svg class="vi"><use href="#i-eye"/></svg><span class="lbl">Spy Ads</span></a>
     <div class="grp lbl">แชท</div>
     <a href="#chat" data-v="chat" title="กล่องแชท"><svg class="vi"><use href="#i-msg"/></svg><span class="lbl">กล่องแชท</span><b class="ch-nb" id="chNb" hidden></b></a>
     <a href="#chatrep" data-v="chatrep" title="รายงานแชท"><svg class="vi"><use href="#i-chart"/></svg><span class="lbl">รายงานแชท</span></a>
@@ -4824,6 +4825,13 @@ html:not(#_) .pf-bar>.pf-qf,html:not(#_) .pf-bar>.pdf-btn,html:not(#_) .pf-bar>.
     <section class="cx-r" id="chThread"><div class="cx-empty"><svg class="vi"><use href="#i-msg"/></svg><p>เลือกแชทด้านซ้ายเพื่อดูรายละเอียดและตอบกลับ</p></div></section>
     <aside class="cx-i" id="cxI" data-noi18n aria-label="ข้อมูลลูกค้า"></aside>
   </div>
+</main>
+
+<!-- ============ SPY ADS ============ -->
+<main id="v-spy" class="view pad" hidden>
+  <div class="hd"><div><h1>Spy Ads</h1><p class="mut">ส่องแอดคู่แข่งจากคลังโฆษณา Meta ว่ารันอยู่กี่ตัว ตัวไหนรันนาน ใช้โปรอะไร Claude ดึงข้อมูลและสรุปให้ทุกเช้า</p></div><div class="d-r"><span class="spy-up mut xs" id="spUp"></span><button class="btn sec sm" id="spRf" title="โหลดข้อมูลล่าสุด"><svg class="vi s"><use href="#i-repeat"/></svg>รีเฟรช</button></div></div>
+  <div class="spy-sb"><label class="spy-q"><svg class="vi s"><use href="#i-search"/></svg><input id="spQ" type="search" placeholder="ค้นหาชื่อคลินิกหรือเพจ เช่น The Art" autocomplete="off" aria-label="ค้นหาคู่แข่ง"></label><div class="spy-cs" id="spCs" data-noi18n></div></div>
+  <div id="spBody" data-noi18n></div>
 </main>
 
 <!-- ============ CHAT REPORT ============ -->
@@ -6965,7 +6973,7 @@ $('pfSort').onchange=e=>{const v=e.target.value;SORT=v==='__on'?['__st',-1]:v===
 $('perf').onclick=e=>{if(e.target.closest('a'))return;const ab=e.target.closest('[data-ai]');if(ab){const r=pfRows()[+ab.dataset.ai];if(r)openPf(LV,r.n,r.par||'');return;}const ck=e.target.closest('[data-ck]');if(ck||e.target.closest('td.ck,th.ck')){if(!ck)return;const rows=pfRows();const SS=SELX[LV];if(ck.dataset.ck==='all'){const all=rows.every(r=>SS.has(rowKey(r)));rows.forEach(r=>all?SS.delete(rowKey(r)):SS.add(rowKey(r)));}else{const r=rows[+ck.dataset.ck];const k=rowKey(r);SS.has(k)?SS.delete(k):SS.add(k);}if(LV==='c')SELX.a.clear();if(LV!=='d')SELX.d.clear();renderPerf();return;}const hlb=e.target.closest('[data-hl]');if(hlb){const k=hlb.dataset.hl;HLC.has(k)?HLC.delete(k):HLC.add(k);try{localStorage.setItem('ap-hlc',JSON.stringify([...HLC]));}catch(_){}renderPerf();return;}const hlx=e.target.closest('[data-hlx]');if(hlx){HLC.clear();try{localStorage.removeItem('ap-hlc');}catch(_){}renderPerf();return;}const sts=e.target.closest('[data-stsort]');if(sts){SORT=!SORT||SORT[0]!=='__st'?['__st',-1]:SORT[1]<0?['__st',1]:null;SEL=0;renderPerf();return;}const th=e.target.closest('th.sortable');if(th){const k=th.dataset.k;SORT=SORT&&SORT[0]===k?[k,-SORT[1]]:[k,-1];SEL=0;renderPerf();return;}const tr=e.target.closest('tr[data-i]');if(!tr)return;const r=pfRows()[+tr.dataset.i];if(r)openPf(LV,r.n,r.par||'');};
 
 /* ---- shell: theme + sidebar ---- */
-const VIEWS={setup:'สร้างแคมเปญ',templates:'เทมเพลตข้อความ',naming:'โครงสร้างชื่อแคมเปญ',dashboard:'แดชบอร์ด',performance:'Performance',weekly:'เทียบ KPI รายสัปดาห์',compare:'เทียบบัญชี',control:'ควบคุมแอดและกฎ',chat:'กล่องแชท',chatrep:'รายงานแชท',access:'สิทธิ์และบัญชีแอด'};
+const VIEWS={setup:'สร้างแคมเปญ',templates:'เทมเพลตข้อความ',naming:'โครงสร้างชื่อแคมเปญ',dashboard:'แดชบอร์ด',performance:'Performance',weekly:'เทียบ KPI รายสัปดาห์',compare:'เทียบบัญชี',control:'ควบคุมแอดและกฎ',chat:'กล่องแชท',chatrep:'รายงานแชท',spy:'Spy Ads',access:'สิทธิ์และบัญชีแอด'};
 function setTheme(t){document.documentElement.setAttribute('data-theme',t);try{localStorage.setItem('ap-theme',t);}catch(e){}
  [...$('thm').children].forEach(b=>b.classList.toggle('on',b.dataset.t===t));$('thBtn').innerHTML=I(t==='dark'?'sun':'moon');if(!$('v-dashboard').hidden)draw();}
 $('thm').onclick=e=>{const b=e.target.closest('button');if(b)setTheme(b.dataset.t);};
@@ -7536,7 +7544,7 @@ document.addEventListener('mousemove',e=>{const h=e.target.closest&&e.target.clo
  tip.innerHTML='<b>สัปดาห์ '+(i+1)+'</b><small>'+wkS(a)+' – '+wkS(b)+(r.run?' · กำลังวิ่ง '+r.n+' วัน':'')+'</small><dl><dt>ยอดใช้จ่าย</dt><dd>'+fB(r.sp)+'</dd><dt>แชท</dt><dd>'+fN(r.chat)+'</dd><dt>ต้นทุน/แชท</dt><dd>'+(r.cpchat!=null?fB(r.cpchat):'-')+'</dd><dt>ซื้อ</dt><dd>'+fN(r.pur)+'</dd><dt>ต้นทุน/การซื้อ</dt><dd>'+(r.cpa!=null?fB(r.cpa):'-')+'</dd><dt>CPM</dt><dd>'+(r.cpm!=null?fB(r.cpm):'-')+'</dd><dt>ครีเอทีฟ</dt><dd>+'+cr.nw+' / −'+cr.off+'</dd></dl>';
  tip.hidden=false;const R=w.getBoundingClientRect(),x=e.clientX-R.left,tw=tip.offsetWidth;tip.style.left=Math.max(6,Math.min(R.width-tw-6,x+14))+'px';tip.style.top=Math.max(6,e.clientY-R.top-20)+'px';});
 function route(){{const h=document.documentElement;h.classList.remove('settled');clearTimeout(window.__stT);window.__stT=setTimeout(()=>h.classList.add('settled'),900);}const v=(location.hash||'#setup').slice(1);const ok=VIEWS[v]?v:'setup';
- Object.keys(VIEWS).forEach(n=>{$('v-'+n).hidden=n!==ok;});$('ttl').textContent=VIEWS[ok];if(ok==='naming')renderNList();if(ok==='access')renderAccess();document.querySelectorAll('[data-v]').forEach(a=>a.classList.toggle('on',a.dataset.v===ok));$('mbar').hidden=ok!=='setup';scrollTo(0,0);if(ok==='dashboard')draw();if(ok==='compare')renderCmp();if(ok==='weekly')try{renderWk();}catch(e){console.warn(e);}try{window.__chatRoute&&window.__chatRoute(ok);}catch(e){console.warn(e);}}
+ Object.keys(VIEWS).forEach(n=>{$('v-'+n).hidden=n!==ok;});$('ttl').textContent=VIEWS[ok];if(ok==='naming')renderNList();if(ok==='access')renderAccess();document.querySelectorAll('[data-v]').forEach(a=>a.classList.toggle('on',a.dataset.v===ok));$('mbar').hidden=ok!=='setup';scrollTo(0,0);if(ok==='dashboard')draw();if(ok==='compare')renderCmp();if(ok==='weekly')try{renderWk();}catch(e){console.warn(e);}try{window.__chatRoute&&window.__chatRoute(ok);}catch(e){console.warn(e);}try{ok==='spy'&&window.__spyRoute&&window.__spyRoute();}catch(e){console.warn(e);}}
 /* R69 compare ad accounts (needs 2+ linked accounts pulled together) */
 const CPAL=['#6c4df6','#e0699a','#1f9e8a','#d9822b','#3b82f6','#a855f7','#c23b4e','#64748b'];
 let CMK='cpchat';
@@ -9509,5 +9517,119 @@ document.addEventListener('change',e=>{if(e.target.id==='crDeep'){RP.deep=+e.tar
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('cxLb')&&!$('cxLb').hidden){$('cxLb').hidden=true;return;}if(e.key==='Escape'&&$('crModal'))$('crModal').hidden=true;if(e.target.id==='cxIn'&&e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();send();}});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&location.hash==='#chat')inbox();});
 setInterval(()=>{if(location.hash==='#chat'&&CH.sel)renderWin();},6e4);
+})();
+</script>
+<style>
+/* R330 Spy Ads */
+#v-spy .spy-sb{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:4px 0 16px}
+#v-spy .spy-q{flex:1 1 320px;display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:12px;padding:0 12px;background:var(--bg);height:42px}
+#v-spy .spy-q input{flex:1;border:0;outline:0;background:none;font:inherit;color:var(--ink);min-width:0}
+#v-spy .spy-q:focus-within{border-color:var(--blue);box-shadow:0 0 0 3px color-mix(in srgb,var(--blue) 18%,transparent)}
+#v-spy .spy-cs{display:flex;gap:6px;flex-wrap:wrap}
+#v-spy .spy-c{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:6px 12px;font:inherit;font-size:13px;cursor:pointer;display:inline-flex;gap:6px;align-items:center}
+#v-spy .spy-c b{font-weight:600;color:var(--mut);font-size:12px}
+#v-spy .spy-c.on{border-color:var(--blue);background:var(--blue-s);color:var(--blue-d)}
+#v-spy .spy-h{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:flex-start;justify-content:space-between;margin-bottom:6px}
+#v-spy .spy-h h2{margin:0;font-size:20px}
+#v-spy .spy-pg{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+#v-spy .spy-pg a{font-size:12px;border:1px solid var(--line);border-radius:8px;padding:4px 8px;color:var(--ink);text-decoration:none;max-width:340px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#v-spy .spy-pg a b{color:var(--blue);margin-left:4px}
+#v-spy .spy-pg a:hover{border-color:var(--blue)}
+#v-spy .kpi .kl{font-size:12px;color:var(--mut);margin-left:6px}
+#v-spy .kpi small{display:block;font-size:12px;color:var(--mut);font-weight:400;white-space:normal;margin-top:2px}
+#v-spy .kpi .v{font-size:22px}
+#v-spy .spy-g2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+@media(max-width:860px){#v-spy .spy-g2{grid-template-columns:1fr}}
+#v-spy .card{padding:16px}
+#v-spy .card h3{margin:0 0 10px;font-size:15px;display:flex;align-items:center;gap:6px}
+#v-spy .spy-bar{display:grid;grid-template-columns:110px 1fr 46px;gap:8px;align-items:center;font-size:13px;margin:7px 0}
+#v-spy .spy-bar i{display:block;height:8px;border-radius:6px;background:var(--sf2);overflow:hidden}
+#v-spy .spy-bar i span{display:block;height:100%;background:var(--blue);border-radius:6px}
+#v-spy .spy-bar b{text-align:right;font-weight:600}
+#v-spy .spy-of{list-style:none;margin:0;padding:0}
+#v-spy .spy-of li{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px solid var(--line);font-size:13px}
+#v-spy .spy-of li:last-child{border:0}
+#v-spy .spy-of li b{color:var(--mut);font-weight:500;white-space:nowrap}
+#v-spy .spy-in{margin:0;padding-left:18px;font-size:14px;line-height:1.6}
+#v-spy .spy-in li{margin:4px 0}
+#v-spy .spy-ai{border-color:color-mix(in srgb,var(--blue) 30%,var(--line));background:color-mix(in srgb,var(--blue) 4%,var(--bg))}
+#v-spy .spy-th{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+#v-spy .spy-tw{overflow-x:auto}
+#v-spy table{width:100%;border-collapse:collapse;font-size:13px}
+#v-spy th{text-align:left;font-weight:500;color:var(--mut);font-size:12px;padding:8px;border-bottom:1px solid var(--line);white-space:nowrap}
+#v-spy td{padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+#v-spy td.n{white-space:nowrap;text-align:right}
+#v-spy td.id a{font-family:ui-monospace,monospace;font-size:12px;color:var(--blue);text-decoration:none}
+#v-spy .spy-k{display:inline-block;font-size:11px;padding:1px 7px;border-radius:6px;background:var(--sf2);color:var(--mut);margin-left:4px}
+#v-spy .spy-d{display:inline-block;min-width:52px;text-align:center;font-weight:600;border-radius:6px;padding:2px 6px;background:var(--sf2)}
+#v-spy .spy-d.l{background:var(--ok-s);color:var(--ok)}
+#v-spy .spy-note{font-size:12px;color:var(--mut);margin-top:10px;line-height:1.55}
+#v-spy .spy-emp{text-align:center;padding:36px 16px}
+#v-spy .spy-emp p{margin:6px 0 16px}
+#v-spy .spy-emp .bts{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+@media(max-width:640px){#v-spy .spy-tw table,#v-spy .spy-tw tbody{display:block}#v-spy .spy-tw thead{display:none}#v-spy .spy-tw tr{display:grid;grid-template-columns:1fr auto;gap:4px 10px;padding:10px 0;border-bottom:1px solid var(--line)}#v-spy .spy-tw td{border:0;padding:0}#v-spy .spy-tw td:nth-child(3){grid-column:1/-1;order:-1;font-size:14px}#v-spy .spy-tw td.n{text-align:right}#v-spy .spy-tw td:nth-child(1){order:1}#v-spy .spy-tw td:nth-child(5){order:2}#v-spy .spy-tw td:nth-child(2){order:3}#v-spy .spy-tw td:nth-child(4){order:4}#v-spy .spy-tw td:nth-child(6){order:5;font-size:12px}#v-spy .kpis{grid-template-columns:1fr 1fr}}
+#v-spy .spy-gl{font-size:12px;color:var(--mut);max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+</style>
+<script>
+/* R330 Spy Ads: competitor ads from Meta Ad Library, collected + summarised by Claude into spy/data.json on the spy-data branch */
+(function(){
+const $=id=>document.getElementById(id),esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const I=(n,c)=>'<svg class="vi'+(c?' '+c:'')+'"><use href="#i-'+n+'"/></svg>';
+const URL0='https://raw.githubusercontent.com/hbgstudioth/AdPilot-by-HBG/spy-data/spy/data.json';
+const src=()=>{try{return localStorage.getItem('ap-spy-url')||URL0;}catch(e){return URL0;}};
+const S={d:null,sel:null,q:'',sort:'old',busy:false,err:''};
+try{S.d=JSON.parse(localStorage.getItem('ap-spy-cache')||'null');S.sel=localStorage.getItem('ap-spy-sel');}catch(e){}
+const LIB='https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=TH&media_type=all';
+const pgUrl=id=>LIB+'&search_type=page&view_all_page_id='+encodeURIComponent(id);
+const kwUrl=q=>LIB+'&search_type=keyword_unordered&q='+encodeURIComponent(q);
+const adUrl=id=>'https://www.facebook.com/ads/library/?id='+encodeURIComponent(id);
+const fN=n=>Number(n||0).toLocaleString('th-TH');
+const TM=['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'];
+const fD=t=>{const d=new Date(t);return d.getDate()+' '+TM[d.getMonth()];};
+const fDT=t=>{const d=new Date(t);return fD(t)+' '+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')+' น.';};
+const age=s=>{const h=(Date.now()-s*1e3)/36e5;return h<24?{n:Math.max(1,Math.floor(h))+' ชม.',d:0}:{n:Math.floor(h/24)+' วัน',d:Math.floor(h/24)};};
+async function load(force){if(S.busy)return;S.busy=true;S.err='';if(!S.d)render();
+ try{const r=await fetch(src()+(src().includes('?')?'&':'?')+'t='+(force?Date.now():Math.floor(Date.now()/3e5)),{cache:force?'no-store':'default'});if(!r.ok)throw new Error('HTTP '+r.status);const j=await r.json();if(!j||!Array.isArray(j.comps))throw new Error('รูปแบบข้อมูลไม่ถูกต้อง');S.d=j;try{localStorage.setItem('ap-spy-cache',JSON.stringify(j));}catch(e){}}
+ catch(e){S.err=String(e.message||e);}
+ S.busy=false;render();}
+const match=(c,q)=>{q=q.trim().toLowerCase();if(!q)return true;return[c.name,c.short,...(c.kw||[]),...(c.pages||[]).map(p=>p.name)].some(x=>String(x||'').toLowerCase().includes(q));};
+function chips(){const L=(S.d&&S.d.comps)||[];$('spCs').innerHTML=L.filter(c=>match(c,S.q)).map(c=>'<button class="spy-c'+(c.id===curC()?.id?' on':'')+'" data-spc="'+esc(c.id)+'">'+esc(c.short||c.name)+' <b>'+fN(c.active)+'</b></button>').join('');}
+function curC(){const L=(S.d&&S.d.comps)||[];const M=L.filter(c=>match(c,S.q));return M.find(c=>c.id===S.sel)||M[0]||null;}
+function empty(){const q=S.q.trim();return'<section class="card spy-emp">'+I('search')+'<h3 style="justify-content:center">ยังไม่ได้ติดตาม "'+esc(q)+'"</h3><p class="mut">เปิดดูในคลังโฆษณา Meta ได้ทันที หรือบอก Claude ให้ติดตาม แล้วจะมีสรุปในหน้านี้ตั้งแต่รอบถัดไป</p><div class="bts"><a class="btn pri sm" target="_blank" rel="noopener" href="'+esc(kwUrl(q))+'">'+I('eye','s')+'เปิดในคลังโฆษณา Meta</a><button class="btn sec sm" data-spreq="'+esc(q)+'">'+I('plus','s')+'ขอให้ Claude ติดตาม</button></div></section>';}
+function render(){const B=$('spBody');if(!B)return;const d=S.d;
+ $('spUp').textContent=d&&d.updated?'อัปเดตล่าสุด '+fDT(d.updated):'';
+ if(!d){B.innerHTML='<section class="card spy-emp"><p class="mut">'+(S.err?'โหลดข้อมูลไม่สำเร็จ ('+esc(S.err)+')':'กำลังโหลดข้อมูล…')+'</p></section>';$('spCs').innerHTML='';return;}
+ chips();const c=curC();if(!c){B.innerHTML=S.q.trim()?empty():'<section class="card spy-emp"><p class="mut">ยังไม่มีคู่แข่งที่ติดตาม พิมพ์ชื่อคลินิกในช่องค้นหาด้านบน</p></section>';return;}
+ const ads=(c.ads||[]).slice(),pages=c.pages||[];
+ const oldest=ads.reduce((m,a)=>a.s&&(!m||a.s<m.s)?a:m,null),today=ads.filter(a=>Date.now()-a.s*1e3<864e5).length;
+ const npg=pages.reduce((n,p)=>n+(p.ids||[]).length,0);
+ const tmax=Math.max(1,...(c.topics||[]).map(t=>t[1]));
+ const h=c.hist||[],prev=h.length>1?h[h.length-2][1]:null,dl=prev!=null?c.active-prev:null;
+ ads.sort((a,b)=>S.sort==='old'?a.s-b.s:b.s-a.s);
+ const pn=a=>a.pn||(pages[a.p]&&(pages[a.p].short||pages[a.p].name))||'';
+ B.innerHTML=(S.err?'<p class="spy-note">'+I('alert','s')+' โหลดข้อมูลใหม่ไม่สำเร็จ แสดงข้อมูลที่จำไว้ ('+esc(S.err)+')</p>':'')+
+ '<div class="spy-h"><div><h2>'+esc(c.name)+'</h2><div class="spy-pg">'+pages.map(p=>(p.ids||[]).length===1?'<a target="_blank" rel="noopener" href="'+esc(pgUrl(p.ids[0]))+'" title="เปิดแอดของเพจนี้ในคลังโฆษณา">'+esc(p.name)+'<b>'+fN(p.active)+'</b></a>':'<a target="_blank" rel="noopener" href="'+esc(pgUrl(p.ids[0]))+'" title="'+esc(p.name)+'">'+esc(p.name)+'<b>'+fN(p.active)+'</b></a>').join('')+'</div></div></div>'+
+ '<div class="kpis">'+
+  '<div class="kpi"><span class="kl">แอดที่รันอยู่</span><div class="v num">'+fN(c.active)+'</div><small>'+(dl!=null?(dl>=0?'+':'')+fN(dl)+' จากรอบก่อน':'นับรวมทุกเพจ')+'</small></div>'+
+  '<div class="kpi"><span class="kl">เพจที่ยิงแอด</span><div class="v num">'+npg+'</div><small>'+pages.length+' กลุ่มเพจ</small></div>'+
+  '<div class="kpi"><span class="kl">แอดใหม่ 24 ชม.</span><div class="v num">'+fN(c.sampleToday!=null?c.sampleToday:today)+(c.sample&&c.sampleToday>=c.sample?'+':'')+'</div><small>จาก '+fN(c.sample||ads.length)+' ตัวล่าสุดที่ดู</small></div>'+
+  '<div class="kpi"><span class="kl">รันนานสุดที่เห็น</span><div class="v num">'+(oldest?age(oldest.s).n:'-')+'</div><small>'+(oldest?'เริ่ม '+fD(oldest.s*1e3)+' · <a target="_blank" rel="noopener" href="'+esc(adUrl(oldest.id))+'">ดูแอด</a>':'')+'</small></div>'+
+  '<div class="kpi"><span class="kl">วัตถุประสงค์</span><div class="v" style="font-size:17px;white-space:normal">'+esc(c.goal&&c.goal.t||'-')+'</div><small title="'+esc(c.goal&&c.goal.why||'')+'">'+(c.goal&&c.goal.guess?'คาดการณ์จากปลายทางแอด':'')+'</small></div>'+
+ '</div>'+
+ (c.insight&&c.insight.length?'<section class="card spy-ai" style="margin-bottom:12px"><h3>'+I('spark','s')+'Claude สรุป</h3><ul class="spy-in">'+c.insight.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></section>':'')+
+ '<div class="spy-g2"><section class="card"><h3>'+I('layers','s')+'หมวดที่ยิงแอด</h3>'+(c.topics||[]).map(t=>'<div class="spy-bar"><span>'+esc(t[0])+'</span><i><span style="width:'+Math.round(t[1]/tmax*100)+'%"></span></i><b class="num">'+fN(t[1])+'</b></div>').join('')+'<p class="spy-note">จำนวนแอดที่มีคำนี้ในข้อความ (แอดหนึ่งตัวอาจนับได้หลายหมวด)</p></section>'+
+ '<section class="card"><h3>'+I('tag','s')+'ข้อความโปรที่ใช้</h3><ul class="spy-of">'+(c.offers||[]).map(o=>'<li><span>'+esc(o[0])+'</span><b>'+fN(o[1])+' แอด</b></li>').join('')+'</ul><p class="spy-note">นับจากหัวข้อลิงก์ของแอดที่ดึงมาในรอบนี้</p></section></div>'+
+ '<section class="card"><div class="spy-th"><h3 style="margin:0">'+I('eye','s')+'แอดที่เห็น ('+fN(ads.length)+' ตัว)</h3><div class="seg sm" id="spSort"><button data-sps="old" class="'+(S.sort==='old'?'on':'')+'">รันนานสุด</button><button data-sps="new" class="'+(S.sort==='new'?'on':'')+'">ใหม่สุด</button></div></div>'+
+ '<div class="spy-tw"><table><thead><tr><th>Library ID</th><th>เพจ</th><th>หัวข้อ / โปร</th><th>เริ่มรัน</th><th style="text-align:right">รันมาแล้ว</th><th>ครีเอทีฟ</th></tr></thead><tbody>'+
+ ads.map(a=>{const g=age(a.s);return'<tr><td class="id"><a target="_blank" rel="noopener" href="'+esc(adUrl(a.id))+'">'+esc(a.id)+'</a></td><td class="spy-gl">'+esc(pn(a))+'</td><td>'+(a.t&&a.t!=='fb.com'?esc(a.t):'<span class="mut">'+(a.t?'ทักแชท (fb.com)':'ไม่มีหัวข้อ')+'</span>')+(a.k?'<span class="spy-k">'+esc(a.k)+'</span>':'')+'</td><td class="n">'+fD(a.s*1e3)+'</td><td class="n"><span class="spy-d'+(g.d>=7?' l':'')+'">'+g.n+'</span></td><td><a target="_blank" rel="noopener" href="'+esc(adUrl(a.id))+'">ดูรูป/วิดีโอ</a></td></tr>';}).join('')+
+ '</tbody></table></div><p class="spy-note">ที่มา: '+esc(d.src||'คลังโฆษณา Meta')+' · เห็นได้เฉพาะแอดล่าสุดชุดหนึ่งต่อรอบ ระบบเก็บสะสมทุกวัน ยิ่งนานยิ่งเห็นตัวที่รันยาวได้แม่นขึ้น · ประเภทครีเอทีฟ (รูป/วิดีโอ) และแคปชันดูได้จากลิงก์ ดูรูป/วิดีโอ</p></section>';}
+document.addEventListener('click',e=>{const t=e.target;if(!t.closest||!t.closest('#v-spy,#hdt'))return;
+ const c=t.closest('[data-spc]');if(c){S.sel=c.dataset.spc;try{localStorage.setItem('ap-spy-sel',S.sel);}catch(x){}render();return;}
+ const so=t.closest('[data-sps]');if(so){S.sort=so.dataset.sps;render();return;}
+ const rq=t.closest('[data-spreq]');if(rq){const q=rq.dataset.spreq,msg='ช่วยติดตามแอดของ "'+q+'" ใน Spy Ads ด้วย';try{navigator.clipboard.writeText(msg);}catch(x){}typeof toast==='function'&&toast('คัดลอกข้อความแล้ว วางในแชทกับ Claude เพื่อเพิ่ม "'+q+'"',1);return;}
+ if(t.closest('#spRf')){load(true);}});
+document.addEventListener('input',e=>{if(e.target.id!=='spQ')return;S.q=e.target.value;render();});
+window.__spyRoute=()=>{render();load(false);};
+if(location.hash==='#spy')setTimeout(()=>window.__spyRoute(),0);
 })();
 </script>
