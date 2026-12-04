@@ -4811,13 +4811,13 @@ html:not(#_) .pf-bar>.pf-qf,html:not(#_) .pf-bar>.pdf-btn,html:not(#_) .pf-bar>.
 
 <!-- ============ CHAT INBOX ============ -->
 <main id="v-chat" class="view pad" hidden>
-  <div class="hd"><div><h1>กล่องแชท</h1><p class="mut">แชท Messenger ของเพจที่บัญชีโฆษณาที่เลือกใช้ยิงแอด อัปเดตเองทุก 20 วินาทีขณะเปิดหน้านี้</p></div><div class="d-r"><span class="pill ch-live" id="chLive">ยังไม่โหลด</span><button class="btn sec" id="chAdr" type="button" title="ตั้งค่าดูว่าลูกค้าทักมาจากแอดไหน"><svg class="vi"><use href="#i-mega"/></svg><span class="cx-csvl">ที่มาแอด</span></button><button class="btn sec" id="chCsv" type="button" title="ส่งออกรายชื่อ เบอร์ แท็ก และบันทึกของแชทที่กรองอยู่"><svg class="vi"><use href="#i-dl"/></svg><span class="cx-csvl">ส่งออก CSV</span></button><button class="btn sec" id="chRef" type="button"><svg class="vi"><use href="#i-repeat"/></svg>รีเฟรช</button></div></div>
+  <div class="hd"><div><h1>กล่องแชท</h1><p class="mut">แชท Messenger ของเพจที่บัญชีโฆษณาที่เลือกใช้ยิงแอด ข้อความใหม่เด้งเข้าเองขณะเปิดหน้านี้</p></div><div class="d-r"><span class="pill ch-live" id="chLive">ยังไม่โหลด</span><button class="btn sec" id="chAdr" type="button" title="ตั้งค่าดูว่าลูกค้าทักมาจากแอดไหน"><svg class="vi"><use href="#i-mega"/></svg><span class="cx-csvl">ที่มาแอด</span></button><button class="btn sec" id="chCsv" type="button" title="ส่งออกรายชื่อ เบอร์ แท็ก และบันทึกของแชทที่กรองอยู่"><svg class="vi"><use href="#i-dl"/></svg><span class="cx-csvl">ส่งออก CSV</span></button><button class="btn sec" id="chRef" type="button"><svg class="vi"><use href="#i-repeat"/></svg>รีเฟรช</button></div></div>
   <div class="cx" id="cx">
     <aside class="cx-l">
       <div class="cx-f">
-        <select class="inp" id="chPg" aria-label="เลือกเพจ"><option value="all">ทุกเพจ</option></select>
+        <div class="cx-pgs" id="chPgs" role="tablist" aria-label="เลือกเพจ"></div>
         <label class="pf-q cx-q"><svg class="vi s"><use href="#i-search"/></svg><input id="chQ" type="search" autocomplete="off" placeholder="ค้นหาชื่อลูกค้า หรือข้อความ" aria-label="ค้นหาแชท"></label>
-        <div class="seg" id="chFl" role="tablist" aria-label="กรองแชท"><button type="button" data-f="all" class="on">ทั้งหมด</button></div>
+        <div class="cx-flw"><div class="seg" id="chFl" role="tablist" aria-label="กรองแชท"><button type="button" data-f="all" class="on">ทั้งหมด</button></div><button type="button" class="cx-fbtn" id="chFb" aria-expanded="false">ตัวกรอง</button><div class="cx-fp" id="chFp" hidden></div></div>
       </div>
       <div class="cx-list" id="chList" data-noi18n></div>
     </aside>
@@ -8297,6 +8297,30 @@ window.__apWelcome=function(name){try{if(sessionStorage.getItem('ap-wel'))return
 .ci-adt li:last-child .n{background:var(--blue-d);color:#fff}
 .ci-adt li>div{display:flex;flex-direction:column;align-items:flex-start;gap:1px;min-width:0;font-size:12.5px}.ci-adt li b{font-size:13px;line-height:1.3;overflow-wrap:anywhere}.ci-adt small{color:var(--mut);font-size:11.5px}.ci-adt .ci-adid{margin:0}
 .ci-adt em{font-style:normal;font-size:10.5px;font-weight:600;color:var(--mut);background:var(--sf);border-radius:6px;padding:0 6px;align-self:flex-start}.ci-adt em.l{color:var(--blue-d);background:var(--blue-s)}
+/* R327 page chips, filter popover, chat owner, tag settings */
+.cx-pgs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:-2px 0 0}.cx-pgs::-webkit-scrollbar{display:none}.cx-pgs[hidden]{display:none}
+.cx-pgs button{flex:none;display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 11px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-size:12.5px;font-weight:500;cursor:pointer;max-width:200px}
+.cx-pgs button span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.cx-pgs button i{flex:none;width:8px;height:8px;border-radius:50%;background:var(--pc)}
+.cx-pgs button b{flex:none;font-size:11px;font-weight:700;color:var(--bad);background:var(--bad-s);border-radius:999px;padding:0 6px;line-height:16px}
+.cx-pgs button:hover{background:var(--sf)}.cx-pgs button.on{background:var(--blue-d);border-color:var(--blue-d);color:#fff}.cx-pgs button.on b{background:#fff;color:var(--bad)}.cx-pgs button.on i{box-shadow:0 0 0 2px #fff}
+.cx-flw{position:relative;display:flex;gap:6px;align-items:center}.cx-flw #chFl{flex:1;min-width:0}
+.cx-fbtn{flex:none;display:inline-flex;align-items:center;gap:4px;height:36px;padding:0 10px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-size:12.5px;cursor:pointer}.cx-fbtn:hover,.cx-fbtn.open{background:var(--sf)}.cx-fbtn b{font-size:11px;background:var(--blue-d);color:#fff;border-radius:999px;padding:0 6px;line-height:16px}.cx-fbtn.act{border-color:var(--blue-d);color:var(--blue-d)}@media(max-width:420px){.cx-fbtn span{display:none}}
+.cx-fp{position:absolute;left:0;right:0;top:calc(100% + 6px);z-index:30;background:var(--bg);border:1px solid var(--line);border-radius:14px;box-shadow:0 12px 32px rgba(20,30,60,.16);padding:12px;display:flex;flex-direction:column;gap:12px;max-height:60vh;overflow:auto}
+.cx-fp[hidden]{display:none}
+.cx-fpg small{display:block;font-size:11.5px;color:var(--mut);margin-bottom:6px;font-weight:600}
+.cx-fpg>div{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:6px}
+.cx-fpg button{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:7px 10px;border-radius:9px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-size:12.5px;cursor:pointer;text-align:left}
+.cx-fpg button b{font-size:11.5px;color:var(--mut);font-weight:600}.cx-fpg button:hover{background:var(--sf)}.cx-fpg button.on{background:var(--blue-s);border-color:transparent;color:var(--blue-d)}.cx-fpg button.on b{color:var(--blue-d)}
+.cx-pgt{display:inline-flex;align-items:center;gap:4px;font-size:10.5px;color:var(--mut);max-width:130px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.cx-pgt i{flex:none;width:6px;height:6px;border-radius:50%;background:var(--pc)}
+.ow-av{flex:none;display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;background:var(--oc);color:#fff;font-style:normal;font-size:10px;font-weight:700}
+.cx-own{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:600;color:var(--ink);background:var(--sf);border-radius:999px;padding:1px 8px 1px 2px;max-width:130px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.cx-own .ow-av{width:16px;height:16px;font-size:9px}
+.cx-ownb{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px 0 8px;border-radius:999px;border:1px dashed var(--line);background:var(--bg);color:var(--mut);font:inherit;font-size:12.5px;cursor:pointer;flex:none;max-width:170px}.cx-ownb span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cx-ownb:hover{background:var(--sf);color:var(--ink)}.cx-ownb.on{border-style:solid;color:var(--ink);font-weight:600;padding-left:4px}.cx-ownb.on .ow-av{width:24px;height:24px;font-size:11px}
+@media(max-width:640px){.cx-ownb span{display:none}.cx-ownb{padding:0 8px}}
+.ow-l{display:flex;flex-direction:column;gap:4px}
+.ow-o{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-size:14px;cursor:pointer;text-align:left}.ow-o span{flex:1}.ow-o small{color:var(--mut)}.ow-o:hover{background:var(--sf)}.ow-o.on{background:var(--blue-s);border-color:transparent;color:var(--blue-d);font-weight:600}.ow-o .ow-av{width:26px;height:26px;font-size:12px}
+.tg-l{display:flex;flex-direction:column;gap:6px}.tg-r{display:flex;align-items:center;gap:8px}.tg-r .inp{flex:1;min-height:36px}.tg-r small{flex:none;font-size:11.5px;color:var(--mut);min-width:44px;text-align:right}.tg-r .ow-av{width:26px;height:26px;font-size:12px}
+.tg-c{flex:none;width:22px;height:22px;border-radius:50%;border:2px solid var(--bg);box-shadow:0 0 0 1px var(--line);background:var(--tc);cursor:pointer}
 /* R319 inbox tools (customer panel, filters, quick replies, pictures) */
 .cx{position:relative}
 .cx.inf.open{grid-template-columns:320px minmax(0,1fr) 300px}
@@ -8661,7 +8685,7 @@ async function gj(url,opt){const r=await fetch(url,opt);let j;try{j=await r.json
 const permErr=e=>e&&([10,200,190,230,298].includes(e.code)||/permission|pages_messaging|scope/i.test(e.message||''));
 
 /* ---------- data ---------- */
-const CH={pages:null,convs:{},cursor:{},sel:null,msgs:{},mnext:{},f:'all',pg:'all',q:'',timer:0,last:0,seen:{},open:null,busy:false,err:null};
+const CH={pages:null,convs:{},cursor:{},sel:null,msgs:{},mnext:{},f:'all',own:'',pg:'all',q:'',timer:0,last:0,seen:{},open:null,busy:false,err:null};
 /* R301 only Pages that the ad accounts in view advertise with: page ids from their ads (story id / object_story_spec), promote_pages only when an account has no ads. Cached 6 h per account */
 function curAccs(){const S=window.__ACCSEL||[];if(S.length)return S.map(String);if(window.__ACCF)return[String(window.__ACCF)];const a=window.__REAL&&window.__REAL.account;if(a&&a.id&&a.id!=='__all')return[String(a.id).replace(/^act_/,'')];
  return(window.__ACCTS||[]).map(x=>String(x.id).replace(/^act_/,'')).filter(x=>x&&x!=='__all');}
@@ -8680,7 +8704,12 @@ async function loadPages(force){if(CH.pages&&!force)return CH.pages;const t=tok(
  CH.pages=out.filter(p=>p.access_token&&(!W||W.has(p.id))).map(p=>({id:p.id,name:p.name||p.id,tok:p.access_token}));CH.accKey=A.join(',');fillPageSel();
  if(!CH.pages.length)throw new Error(W?'ยังไม่พบเพจที่บัญชีโฆษณานี้ใช้ยิงแอด และคุณดูแลอยู่':'ไม่พบเพจที่คุณดูแล');return CH.pages;}
 const pageOf=id=>(CH.pages||[]).find(p=>p.id===id);
-function fillPageSel(){['chPg'].forEach(id=>{const s=$(id);if(!s)return;const v=s.value;s.innerHTML='<option value="all">ทุกเพจ ('+CH.pages.length+')</option>'+CH.pages.map(p=>'<option value="'+esc(p.id)+'">'+esc(p.name)+'</option>').join('');s.value=[...s.options].some(o=>o.value===v)?v:'all';});}
+function fillPageSel(){if(CH.pg!=='all'&&!(CH.pages||[]).some(p=>p.id===CH.pg))CH.pg='all';renderPgs();}
+/* R327 page chips: always visible, one tap to switch; number = chats waiting for a reply */
+const pgShort=n=>{let t=String(n||'').replace(/\s+by\s+.*$/i,'').trim()||String(n||'');return t.length>22?t.slice(0,21)+'…':t;};
+function renderPgs(){const el=$('chPgs');if(!el)return;const P=CH.pages||[];el.hidden=P.length<2;if(P.length<2){CH.pg=P[0]?P[0].id:'all';return;}
+ const w=pid=>Object.values(CH.convs).filter(c=>(pid==='all'||c.pid===pid)&&!c.last.fromPage).length;
+ el.innerHTML=[{id:'all',name:'ทุกเพจ'}].concat(P).map(p=>{const n=w(p.id);return'<button type="button" data-pg="'+esc(p.id)+'" class="'+(CH.pg===p.id?'on':'')+'" title="'+esc(p.name)+'">'+(p.id==='all'?'':'<i style="--pc:'+colOf(p.id)+'"></i>')+'<span>'+esc(p.id==='all'?p.name:pgShort(p.name))+'</span>'+(n?'<b>'+(n>99?'99+':n)+'</b>':'')+'</button>';}).join('');}
 function normConv(c,p){const cu=((c.participants&&c.participants.data)||[]).find(x=>x.id!==p.id)||{};avTok(cu.id,p.tok);const m=((c.messages&&c.messages.data)||[])[0]||{};
  const fromPage=m.from?m.from.id===p.id:false;
  return{id:c.id,pid:p.id,cust:{id:cu.id||'',name:cu.name||'ลูกค้า'},upd:c.updated_time,unread:c.unread_count||0,n:c.message_count||0,canReply:c.can_reply!==false,link:c.link||'',
@@ -8694,10 +8723,10 @@ async function refreshInbox(more){const P=await loadPages();const errs=[];
  CH.last=Date.now();CH.err=errs.length===P.length&&P.length?errs[0][1]:null;CH.pageErr=errs;return errs;}
 
 /* ---------- inbox ---------- */
-function convList(){const q=CH.q.trim().toLowerCase();return Object.values(CH.convs).filter(c=>(CH.pg==='all'||c.pid===CH.pg)&&fOk(c,CH.f)&&(!q||srch(c).includes(q))).sort((a,b)=>T(b.upd)-T(a.upd));}
+function convList(){const q=CH.q.trim().toLowerCase();return Object.values(CH.convs).filter(c=>(CH.pg==='all'||c.pid===CH.pg)&&fOk(c,CH.f)&&ownOk(c,CH.own)&&(!q||srch(c).includes(q))).sort((a,b)=>T(b.upd)-T(a.upd));}
 function waitTag(c){if(c.last.fromPage)return'';const w=Date.now()-T(c.last.t);return'<span class="cx-tag '+(w>36e5?'bad':w>SLA_M*6e4?'w':'w')+'">รอตอบ '+dur(w)+'</span>';}
 function renderList(){const L=convList(),el=$('chList');if(!el)return;
- Object.values(CH.convs).forEach(scanLast);renderFl();
+ Object.values(CH.convs).forEach(scanLast);renderFl();renderPgs();
  const nb=$('chNb');const all=Object.values(CH.convs).filter(c=>!c.last.fromPage&&Date.now()-T(c.last.t)<864e5).length;if(nb){nb.textContent=all>99?'99+':all;nb.hidden=!all;}
  if(!L.length){el.innerHTML='<div class="cx-empty"><p>'+(Object.keys(CH.convs).length?'ไม่มีแชทที่ตรงกับตัวกรอง':'ยังไม่มีแชท')+'</p></div>';return;}
  const multi=(CH.pages||[]).length>1,d0=new Date().setHours(0,0,0,0);
@@ -8705,7 +8734,7 @@ function renderList(){const L=convList(),el=$('chList');if(!el)return;
   if(a){const d=Math.round((new Date(a.at).setHours(0,0,0,0)-d0)/864e5);at='<span class="cx-tag ap">'+ic('clock',1)+(d===0?'นัดวันนี้ ':d===1?'นัดพรุ่งนี้ ':'นัด '+dayTxt(a.at)+' ')+hm(a.at)+'</span>';}
   return'<button type="button" class="cx-it'+(c.id===CH.sel?' on':'')+(c.unread||r.ur?' ur':'')+(c._new?' new':'')+'" data-cid="'+esc(c.id)+'">'+av(c.cust.name,c.cust.id)+
   '<span class="cx-m"><span class="cx-t"><b>'+esc(c.cust.name)+'</b>'+(r.ad||adOf(c)?'<i class="cx-pl ad" title="'+esc(adOf(c)?'ทักมาจากโฆษณา: '+(adOf(c).ad_title||adOf(c).ad_id||''):'ทักมาจากโฆษณา')+'">AD</i>':srcOf(c)==='org'?'<i class="cx-pl org" title="ทักเข้ามาเอง ไม่ได้มาจากโฆษณา">ORG</i>':'')+(P.length?'<i class="cx-pl tel" title="มีเบอร์โทร">TEL</i>':'')+'<small>'+ago(c.last.t)+'</small></span><span class="cx-s">'+(c.last.fromPage?'คุณ: ':'')+esc(c.last.text||'…')+'</span>'+
-  '<span class="cx-b">'+(multi&&p?'<span class="cx-tag">'+esc(p.name)+'</span>':'')+waitTag(c)+(c.unread?'<span class="cx-tag ok">ใหม่ '+c.unread+'</span>':r.ur?'<span class="cx-tag ok">ยังไม่อ่าน</span>':'')+at+'</span>'+
+  '<span class="cx-b">'+(ownerOf(c)?'<span class="cx-own" title="ผู้รับผิดชอบ">'+ownAv(ownerOf(c))+esc(ownerOf(c))+'</span>':'')+(multi&&p&&CH.pg==='all'?'<span class="cx-pgt" title="'+esc(p.name)+'"><i style="--pc:'+colOf(p.id)+'"></i>'+esc(pgShort(p.name))+'</span>':'')+waitTag(c)+(!c.unread&&r.ur?'<span class="cx-tag ok">ยังไม่อ่าน</span>':'')+at+'</span>'+
   (tg.length?'<span class="cx-tgs">'+tg.slice(0,3).map(t=>tagChip(t)).join('')+(tg.length>3?'<span class="cx-ctag more">+'+(tg.length-3)+'</span>':'')+'</span>':'')+'</span></button>';}).join('')+
   (Object.values(CH.cursor).some(Boolean)?'<div style="padding:10px;text-align:center"><button type="button" class="btn sec" id="chMore">โหลดแชทเก่าเพิ่ม</button></div>':'');}
 function setLive(t,cls){const e=$('chLive');if(e){e.textContent=t;e.className='pill ch-live'+(cls?' '+cls:'');}}
@@ -8733,6 +8762,7 @@ function rtStart(){const k=rtKey(),b=adrBase(),P=CH.pages||[];if(!k||!b||!P.leng
  ws.onopen=()=>{P.forEach(p=>send('realtime:chat-'+p.id,'phx_join',{config:{broadcast:{self:false,ack:false},presence:{key:''},postgres_changes:[],private:false}}));RT.hb=setInterval(()=>send('phoenix','heartbeat',{}),25e3);};
  ws.onmessage=e=>{let m;try{m=JSON.parse(e.data);}catch(_){return;}
   if(m.event==='phx_reply'&&String(m.topic).startsWith('realtime:chat-')){if(m.payload&&m.payload.status==='ok'){if(!RT.ok){RT.ok=true;RT.retry=0;}}else console.warn('realtime join',m.payload);}
+  else if(m.event==='broadcast'&&m.payload&&m.payload.event==='meta')metaLoad();
   else if(m.event==='broadcast'||m.event==='msg')rtPing();
   else if(m.event==='phx_error'||m.event==='system'&&m.payload&&m.payload.status==='error')console.warn('realtime',m);};
  ws.onclose=()=>{clearInterval(RT.hb);if(RT.ws!==ws)return;RT.ws=null;RT.ok=false;RT.topics='';RT.tm=setTimeout(rtStart,Math.min(3e4,1e3*2**RT.retry++));};}
@@ -8787,6 +8817,7 @@ function openConv(cid){const c=CH.convs[cid];if(!c)return;if(CH.sel!==cid){ATT.s
  $('cx').classList.add('open');$('cx').classList.toggle('inf',infOn());
  $('chThread').innerHTML='<div class="cx-h"><button type="button" class="ibtn cx-back" id="cxBack" aria-label="กลับไปรายการแชท"><svg class="vi"><use href="#i-chev"/></svg></button>'+av(c.cust.name,c.cust.id)+
   '<span class="cx-m" data-noi18n><b>'+esc(c.cust.name)+'</b><small>'+esc(p?p.name:'')+' · '+fN(c.n)+' ข้อความ</small></span>'+
+  '<button type="button" class="cx-ownb'+(ownerOf(c)?' on':'')+'" id="cxOwn" title="ผู้รับผิดชอบแชทนี้">'+(ownerOf(c)?ownAv(ownerOf(c))+'<span>'+esc(ownerOf(c))+'</span>':ic('users',1)+'<span>รับเคส</span>')+'</button>'+
   '<button type="button" class="cx-urb'+(crmGet(c).ur?' on':'')+'" id="cxUr" title="ทำให้แชทนี้กลับเป็นยังไม่อ่าน ไว้กลับมาตอบทีหลัง"><i></i><span>ยังไม่อ่าน</span></button>'+
   '<button type="button" class="ibtn'+(infOn()?' on':'')+'" id="cxInf" title="ข้อมูลลูกค้า แท็ก นัด ยอดเงิน" aria-label="ข้อมูลลูกค้า">'+ic('users')+'</button>'+
   '</div>'+
@@ -9165,13 +9196,29 @@ const baht=v=>'฿'+(+v||0).toLocaleString('th-TH',{maximumFractionDigits:2});
 const ymdIn=t=>{const d=new Date(t);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');};
 const dayTxt=t=>{const d=new Date(t);return DOW[d.getDay()]+' '+d.getDate()+' '+TH[d.getMonth()];};
 function nextAppt(c){const d0=new Date().setHours(0,0,0,0);return(crmGet(c).appts||[]).filter(a=>a.st==='up'&&a.at>=d0).sort((a,b)=>a.at-b.at)[0];}
-const allTags=()=>{const m={};Object.values(CU).forEach(r=>(r.tags||[]).forEach(t=>{m[t]=(m[t]||0)+1;}));return Object.keys(m).sort((a,b)=>m[b]-m[a]);};
-const tagChip=(t,rm)=>'<span class="cx-ctag" style="--tc:'+colOf(t)+'"'+(rm==null?' data-tagq="'+esc(t)+'"':'')+'>'+esc(t)+(rm!=null?'<button type="button" data-cirm="'+rm+'" aria-label="ลบแท็ก">×</button>':'')+'</span>';
+const TGK='ap-chat-tags';let TGR={};try{TGR=JSON.parse(localStorage.getItem(TGK)||'{}')||{};}catch(e){TGR={};}
+const tgSave=()=>{try{localStorage.setItem(TGK,JSON.stringify(TGR));}catch(e){}};
+const tagCol=t=>(TGR[t]&&TGR[t].c)||colOf(t);
+const tagUse=()=>{const m={};Object.values(CU).forEach(r=>(r.tags||[]).forEach(t=>{m[t]=(m[t]||0)+1;}));return m;};
+const allTags=()=>{const m=tagUse();Object.keys(TGR).forEach(t=>{if(!(t in m))m[t]=0;});return Object.keys(m).sort((a,b)=>m[b]-m[a]||a.localeCompare(b,'th'));};
+const tagChip=(t,rm)=>'<span class="cx-ctag" style="--tc:'+tagCol(t)+'"'+(rm==null?' data-tagq="'+esc(t)+'"':'')+'>'+esc(t)+(rm!=null?'<button type="button" data-cirm="'+rm+'" aria-label="ลบแท็ก">×</button>':'')+'</span>';
 const CF=[['all','ทั้งหมด'],['wait','รอตอบ'],['unread','ยังไม่อ่าน'],['ad','จากโฆษณา'],['org','ออร์แกนิก'],['phone','มีเบอร์'],['tag','มีแท็ก'],['appt','มีนัด']];
 function fOk(c,f){if(f==='all')return true;const r=crmGet(c);return f==='wait'?!c.last.fromPage:f==='unread'?(c.unread>0||!!r.ur):f==='ad'?!!(r.ad||adOf(c)):f==='org'?srcOf(c)==='org':f==='phone'?phs(c).length>0:f==='tag'?!!(r.tags&&r.tags.length):f==='appt'?!!nextAppt(c):true;}
 function srch(c){const r=crmGet(c);return(c.cust.name+' '+c.last.text+' '+(r.tags||[]).join(' ')+' '+phs(c).join(' ')+' '+(r.note||'')).toLowerCase();}
+/* R327 filters: the 3 used most in one row, everything else (and owner) behind the Filter button */
+const CFP=['all','wait','unread'];
+function ownOk(c,o){if(!o)return true;const n=ownerOf(c);return o==='@none'?!n:o==='@me'?!!n&&n===meName():n===o;}
+const ownLbl=o=>o==='@me'?'ของฉัน':o==='@none'?'ยังไม่มีผู้ดูแล':o;
 function renderFl(){const el=$('chFl');if(!el)return;const P=Object.values(CH.convs).filter(c=>CH.pg==='all'||c.pid===CH.pg);
- el.innerHTML=CF.map(([k,l])=>{const n=k==='all'?0:P.filter(c=>fOk(c,k)).length;return'<button type="button" data-f="'+k+'" class="'+(CH.f===k?'on':'')+'">'+l+(n?' <b>'+(n>99?'99+':n)+'</b>':'')+'</button>';}).join('');}
+ const cnt=k=>k==='all'?0:P.filter(c=>fOk(c,k)).length,btn=(k,l)=>{const n=cnt(k);return'<button type="button" data-f="'+k+'" class="'+(CH.f===k?'on':'')+'">'+l+(n?' <b>'+(n>99?'99+':n)+'</b>':'')+'</button>';};
+ const ex=CF.find(([k])=>k===CH.f&&!CFP.includes(k)),na=(ex?1:0)+(CH.own?1:0);
+ el.innerHTML=CF.filter(([k])=>CFP.includes(k)).map(([k,l])=>btn(k,l)).join('')+(ex?btn(ex[0],ex[1]):'')+(CH.own?'<button type="button" class="on" data-fown="">'+esc(ownLbl(CH.own))+' ×</button>':'');
+ const fb=$('chFb');if(fb){fb.className='cx-fbtn'+(na?' act':'')+($('chFp').hidden?'':' open');fb.setAttribute('aria-expanded',String(!$('chFp').hidden));fb.innerHTML=ic('filter',1)+'<span>ตัวกรอง</span>'+(na?'<b>'+na+'</b>':'');}
+ const fp=$('chFp');if(fp&&!fp.hidden)renderFp();}
+function renderFp(){const fp=$('chFp');if(!fp)return;const P=Object.values(CH.convs).filter(c=>CH.pg==='all'||c.pid===CH.pg);
+ const A=['@me','@none'].concat(teamList());
+ fp.innerHTML='<div class="cx-fpg"><small>แสดงแชท</small><div>'+CF.map(([k,l])=>{const n=k==='all'?P.length:P.filter(c=>fOk(c,k)).length;return'<button type="button" data-f="'+k+'" class="'+(CH.f===k?'on':'')+'">'+l+'<b>'+n+'</b></button>';}).join('')+'</div></div>'+
+  '<div class="cx-fpg"><small>ผู้รับผิดชอบ</small><div><button type="button" data-fown="" class="'+(!CH.own?'on':'')+'">ทุกคน<b>'+P.length+'</b></button>'+A.map(o=>'<button type="button" data-fown="'+esc(o)+'" class="'+(CH.own===o?'on':'')+'">'+esc(ownLbl(o))+'<b>'+P.filter(c=>ownOk(c,o)).length+'</b></button>').join('')+'</div></div>';}
 /* customer side panel */
 function infOn(){if(CH.inf==null){const v=localStorage.getItem('ap-chat-inf');CH.inf=v==null?innerWidth>=1280:v==='1';}return CH.inf;}
 function setInf(v){CH.inf=v;try{localStorage.setItem('ap-chat-inf',v?'1':'0');}catch(e){}const x=$('cx');if(x)x.classList.toggle('inf',v);const b=$('cxInf');if(b)b.classList.toggle('on',v);if(v)renderInfo(true);}
@@ -9189,7 +9236,7 @@ function renderInfo(force){const el=$('cxI'),c=CH.convs[CH.sel];if(!el)return;if
   card('mega','ที่มาของแชท',srcCard(c))+
   card('mail','เบอร์โทรลูกค้า',(P.length?P.map(x=>'<div class="ci-ph"><a href="tel:'+x+'">'+phFmt(x)+'</a><button type="button" class="ci-cp" data-cxcp="'+x+'" title="คัดลอกเบอร์">'+ic('copy',1)+'</button>'+((r.phm||[]).includes(x)?'<button type="button" class="ci-cp" data-cxphrm="'+x+'" title="ลบเบอร์">'+ic('x',1)+'</button>':'')+'</div>').join('')+'<small class="ci-sm">หาเบอร์ให้เองจากข้อความลูกค้า</small>':'<small class="ci-sm">ยังไม่พบเบอร์ในแชท ระบบจะจับให้เองเมื่อลูกค้าพิมพ์เบอร์</small>')+
    '<form class="ci-add" data-ciform="ph"><input class="inp" name="v" inputmode="tel" placeholder="เพิ่มเบอร์เอง"><button class="btn sec" type="submit">เพิ่ม</button></form>')+
-  card('tag','แท็ก','<div class="ci-tags">'+tags.map((t,i)=>tagChip(t,i)).join('')+'<input class="ci-ti" id="cxTagIn" placeholder="+ แท็ก" aria-label="เพิ่มแท็ก"></div>'+(sug.length?'<div class="ci-sug">'+sug.map(t=>'<button type="button" data-ciadd="'+esc(t)+'" style="--tc:'+colOf(t)+'">+ '+esc(t)+'</button>').join('')+'</div>':''))+
+  card('tag','แท็ก','<div class="ci-tags">'+tags.map((t,i)=>tagChip(t,i)).join('')+'<input class="ci-ti" id="cxTagIn" placeholder="+ แท็ก" aria-label="เพิ่มแท็ก"></div>'+(sug.length?'<div class="ci-sug">'+sug.map(t=>'<button type="button" data-ciadd="'+esc(t)+'" style="--tc:'+tagCol(t)+'">+ '+esc(t)+'</button>').join('')+'</div>':''),'<button type="button" class="ci-cp" id="cxTagM" title="ตั้งค่าแท็ก เพิ่ม ลบ แก้ไข">'+ic('sliders',1)+'</button>')+
   card('clock','นัดหมาย',(ap.length?ap.map(a=>'<div class="ci-ap '+a.st+'"><span class="ci-d"><b>'+dayTxt(a.at)+'</b><small>'+hm(a.at)+' น.</small></span><span class="ci-w">'+esc(a.w||'นัดหมาย')+(a.st!=='up'?'<small>'+(a.st==='done'?'มาแล้ว':'ยกเลิก')+'</small>':'')+'</span>'+
     (a.st==='up'?'<button type="button" class="ci-cp" data-ciap="done|'+a.id+'" title="ลูกค้ามาแล้ว">'+ic('check',1)+'</button><button type="button" class="ci-cp" data-ciap="cancel|'+a.id+'" title="ยกเลิกนัด">'+ic('x',1)+'</button>':'<button type="button" class="ci-cp" data-ciap="del|'+a.id+'" title="ลบ">'+ic('trash',1)+'</button>')+'</div>').join(''):'<small class="ci-sm">ยังไม่มีนัด</small>')+
    '<form class="ci-add ci-g" data-ciform="ap"><input class="inp" type="date" name="d" value="'+ymdIn(Date.now()+864e5)+'" required><input class="inp" type="time" name="t" value="10:00"><input class="inp ci-full" name="w" placeholder="นัดเรื่องอะไร เช่น ปรึกษา, ทำหัตถการ"><button class="btn sec ci-full" type="submit">'+ic('plus',1)+'เพิ่มนัด</button></form>')+
@@ -9226,7 +9273,7 @@ const adrBase=()=>{let v=null;try{v=localStorage.getItem(ADR_K);}catch(e){}retur
 const adrFn=()=>{const b=adrBase();return b?(/\/functions\/v1\//.test(b)?b:b+'/functions/v1/adref'):'';};
 const adOf=c=>{const L=ADR[c.pid]&&ADR[c.pid][c.cust.id];return L&&L[0]||null;};
 const adsOf=c=>(ADR[c.pid]&&ADR[c.pid][c.cust.id])||[];
-async function adrLoad(force){const fn=adrFn();if(!fn||!CH.pages)return;let ch=false;
+async function adrLoad(force){const fn=adrFn();if(!fn||!CH.pages)return;let ch=false;if(force||!CH.metaT||Date.now()-CH.metaT>12e4){CH.metaT=Date.now();metaLoad();}
  await Promise.all(CH.pages.map(async p=>{if(!force&&ADRT[p.id]&&Date.now()-ADRT[p.id]<12e4)return;ADRT[p.id]=Date.now();
   try{const r=await fetch(fn+'?'+qs({page_id:p.id}),{headers:{'x-page-token':p.tok}});const j=await r.json();if(!r.ok)throw new Error(j.error||r.status);
    const M={};(j.data||[]).forEach(x=>{const t0=T(x.ts);if(t0>0&&t0<1e11)x.ts=new Date(t0*1000).toISOString();(M[x.psid]=M[x.psid]||[]).push(x);});Object.keys(M).forEach(k=>{M[k]=adDedupe(M[k]);});ADR[p.id]=M;ch=true;TRK=null;CH.adrErr=null;
@@ -9290,6 +9337,51 @@ async function scanOld(){if(OSC.on)return;const C=Object.values(CH.convs).filter
  const Q=C.slice();await Promise.all([0,1,2].map(async()=>{while(Q.length&&OSC.on)await one(Q.shift());}));OSC.on=false;oscUi();renderList();renderInfo();}
 function oscUi(){const el=$('adrScan');if(!el)return;el.innerHTML=OSC.on?'<span class="xs mut">กำลังตรวจ '+OSC.done+'/'+OSC.tot+' แชท · พบจากแอด '+OSC.hit+'</span> <button type="button" class="btn sec" id="adrScanX">หยุด</button>':
  (OSC.tot?'<span class="xs mut">ตรวจแล้ว '+OSC.done+' แชท · พบว่ามาจากแอด '+OSC.hit+' แชท</span> ':'')+'<button type="button" class="btn sec" id="adrScanGo">'+ic('search',1)+'ตรวจแชทเก่า</button>';}
+/* R327 who looks after each chat. Shared with the whole team through the adref function (table chat_meta),
+   falls back to this browser only when the function is not updated yet. */
+const OW={},TEAMK='ap-chat-admins';let TEAMS=[];
+const meName=()=>{try{return localStorage.getItem('ap-fbme')||'';}catch(e){return'';}};
+const teamLocal=()=>{try{return JSON.parse(localStorage.getItem(TEAMK)||'[]')||[];}catch(e){return[];}};
+function teamList(){const m=new Set(teamLocal().concat(TEAMS));Object.values(OW).forEach(o=>o&&o.n&&m.add(o.n));const me=meName();if(me)m.add(me);return[...m].filter(Boolean).sort((a,b)=>(b===me)-(a===me)||a.localeCompare(b,'th'));}
+const ownAv=n=>'<i class="ow-av" style="--oc:'+colOf('own'+n)+'">'+esc(String(n).trim().replace(/^[เแโใไ]/,'').slice(0,1).toUpperCase())+'</i>';
+const okey=(pid,psid)=>pid+'|'+psid;
+function ownerOf(c){const o=OW[okey(c.pid,c.cust.id||c.id)];return o?o.n:(crmGet(c).own||'');}
+async function metaLoad(){const fn=adrFn();if(!fn||!CH.pages)return;let ch=false;
+ await Promise.all(CH.pages.map(async p=>{try{const r=await fetch(fn+'?'+qs({page_id:p.id,kind:'meta'}),{headers:{'x-page-token':p.tok}});const j=await r.json();if(!r.ok||!Array.isArray(j.data))throw new Error(j.error||r.status);
+   Object.keys(OW).forEach(k=>{if(k.startsWith(p.id+'|'))delete OW[k];});
+   j.data.forEach(x=>{if(x.k==='owner'&&x.v&&x.v.n)OW[okey(p.id,x.psid)]={n:String(x.v.n),by:x.by_name,t:x.updated_at};if(x.k==='admins'&&Array.isArray(x.v))x.v.forEach(n=>{if(n&&!TEAMS.includes(n))TEAMS.push(String(n));});});
+   CH.metaOk=true;ch=true;}catch(e){CH.metaOk=false;console.warn('meta',p.id,e);}}));
+ if(ch){renderList();if(CH.sel&&CH.convs[CH.sel])ownHead();}}
+async function metaPut(pid,psid,k,v){const p=pageOf(pid),fn=adrFn();if(!p||!fn)throw new Error('ยังไม่ได้ตั้ง Supabase');
+ const r=await fetch(fn,{method:'POST',headers:{'x-page-token':p.tok,'Content-Type':'application/json'},body:JSON.stringify({page_id:pid,psid,k,v,by:meName()})});const j=await r.json().catch(()=>({}));if(!r.ok||!j.ok)throw new Error(j.error||('HTTP '+r.status));}
+async function setOwner(c,n){const k=okey(c.pid,c.cust.id||c.id),prev=OW[k];if(n)OW[k]={n,by:meName(),t:new Date().toISOString()};else delete OW[k];renderList();ownHead();
+ try{await metaPut(c.pid,c.cust.id||c.id,'owner',n?{n}:null);const r=crmOf(c);if(r.own){delete r.own;crmSave();}}
+ catch(e){if(prev)OW[k]=prev;else delete OW[k];const r=crmOf(c);if(n)r.own=n;else delete r.own;crmSave();renderList();ownHead();
+  if(!CH.ownWarn){CH.ownWarn=1;alert('บันทึกผู้รับผิดชอบให้ทั้งทีมไม่ได้ ('+e.message+')\nเก็บไว้ในเครื่องนี้ก่อน ต้องอัปเดตฟังก์ชัน adref และสร้างตาราง chat_meta ใน Supabase');}}}
+function ownHead(){const b=$('cxOwn'),c=CH.convs[CH.sel];if(!b||!c)return;const n=ownerOf(c);b.className='cx-ownb'+(n?' on':'');b.innerHTML=n?ownAv(n)+'<span>'+esc(n)+'</span>':ic('users',1)+'<span>รับเคส</span>';}
+function ownPick(){const c=CH.convs[CH.sel];if(!c)return;const cur=ownerOf(c),me=meName(),L=teamList();
+ modal('@users|ผู้รับผิดชอบแชทนี้',esc(c.cust.name)+(CH.metaOk?' · ทั้งทีมเห็นเหมือนกัน':' · ตอนนี้เก็บในเครื่องนี้เท่านั้น'),
+  '<div class="ow-l">'+L.map(n=>'<button type="button" class="ow-o'+(n===cur?' on':'')+'" data-owset="'+esc(n)+'">'+ownAv(n)+'<span>'+esc(n)+(n===me?' <small>(ฉัน)</small>':'')+'</span>'+(n===cur?ic('check',1):'')+'</button>').join('')+
+  (cur?'<button type="button" class="ow-o" data-owset="">'+ic('x',1)+'<span>ไม่มีผู้ดูแล</span></button>':'')+'</div>'+
+  '<form class="ci-add" id="owAddF" style="margin-top:10px"><input class="inp" name="n" maxlength="40" placeholder="ชื่อแอดมินคนอื่น" autocomplete="off"><button class="btn sec" type="submit">'+ic('plus',1)+'ใส่ชื่อนี้</button></form>'+
+  '<button type="button" class="btn sec" id="owMg" style="margin-top:10px">'+ic('sliders',1)+'จัดการรายชื่อแอดมิน</button>');}
+async function teamSave(L){try{localStorage.setItem(TEAMK,JSON.stringify(L));}catch(e){}TEAMS=L.slice();
+ await Promise.all((CH.pages||[]).map(p=>metaPut(p.id,'_team','admins',L).catch(e=>console.warn('team',e))));}
+function teamMgr(){const L=teamList();
+ modal('@users|รายชื่อแอดมิน','ใช้ติดชื่อผู้รับผิดชอบแชท แก้ชื่อแล้วแชทที่ติดชื่อเดิมจะเปลี่ยนตาม',
+  '<div class="tg-l" id="owML">'+L.map(n=>'<div class="tg-r">'+ownAv(n)+'<input class="inp" data-owold="'+esc(n)+'" value="'+esc(n)+'" maxlength="40"><small>'+Object.values(OW).filter(o=>o.n===n).length+' แชท</small><button type="button" class="ci-cp" data-owdel="'+esc(n)+'" title="ลบชื่อ">'+ic('trash',1)+'</button></div>').join('')+'</div>'+
+  '<form class="ci-add" id="owNewF" style="margin-top:10px"><input class="inp" name="n" maxlength="40" placeholder="เพิ่มชื่อแอดมิน" autocomplete="off"><button class="btn sec" type="submit">'+ic('plus',1)+'เพิ่ม</button></form>');}
+async function teamRename(a,b){const L=teamList().map(x=>x===a?b:x).filter((x,i,A)=>x&&A.indexOf(x)===i);await teamSave(L);
+ const J=[];Object.entries(OW).forEach(([k,o])=>{if(o.n===a){const [pid,psid]=k.split('|');o.n=b;J.push(metaPut(pid,psid,'owner',b?{n:b}:null).catch(()=>{}));if(!b)delete OW[k];}});
+ Object.entries(CU).forEach(([k,r])=>{if(r.own===a){if(b)r.own=b;else delete r.own;}});crmSave();await Promise.all(J);renderList();ownHead();}
+/* tag settings: add, rename, delete, colour (this browser) */
+function tagMgr(){const U=tagUse(),L=allTags();
+ modal('@tag|ตั้งค่าแท็ก','แก้ชื่อแล้วแชทที่ใช้แท็กเดิมเปลี่ยนตาม · กดจุดสีเพื่อเปลี่ยนสี',
+  '<div class="tg-l">'+(L.length?L.map(t=>'<div class="tg-r"><button type="button" class="tg-c" data-tgcol="'+esc(t)+'" style="--tc:'+tagCol(t)+'" title="เปลี่ยนสี"></button><input class="inp" data-tgold="'+esc(t)+'" value="'+esc(t)+'" maxlength="30"><small>'+(U[t]||0)+' แชท</small><button type="button" class="ci-cp" data-tgdel="'+esc(t)+'" title="ลบแท็ก">'+ic('trash',1)+'</button></div>').join(''):'<p class="mut">ยังไม่มีแท็ก</p>')+'</div>'+
+  '<form class="ci-add" id="tgNewF" style="margin-top:10px"><input class="inp" name="n" maxlength="30" placeholder="ชื่อแท็กใหม่ เช่น สนใจ, ปิดการขาย" autocomplete="off"><button class="btn sec" type="submit">'+ic('plus',1)+'เพิ่มแท็ก</button></form>');}
+function tagRename(a,b){b=String(b||'').trim().slice(0,30);if(!b||a===b)return;Object.values(CU).forEach(r=>{if(r.tags&&r.tags.includes(a))r.tags=[...new Set(r.tags.map(x=>x===a?b:x))];});
+ if(TGR[a]){TGR[b]=TGR[b]||TGR[a];delete TGR[a];}else if(!TGR[b])TGR[b]={};tgSave();crmSave();renderList();renderInfo(true);}
+function tagDel(t){Object.values(CU).forEach(r=>{if(r.tags)r.tags=r.tags.filter(x=>x!==t);});delete TGR[t];tgSave();crmSave();renderList();renderInfo(true);}
 function adrSetup(){const b=adrBase(),P=CH.pages||[];
  modal('@mega|ตั้งค่าดูว่าลูกค้ามาจากแอดไหน','ต้องตั้ง Supabase และ Webhook ของแอป Meta ก่อน (ดูขั้นตอนในแชทกับ Claude)',
   '<form class="qe" id="adrF"><label class="xs mut">Supabase Project URL</label><input class="inp" name="u" placeholder="https://xxxx.supabase.co" value="'+esc(b)+'" autocomplete="off"><label class="xs mut" style="margin-top:8px;display:block">Publishable key (ทำให้แชทใหม่เด้งเข้าทันที) '+(RT.ok?'<span class="cx-tag ok">เชื่อมต่อแล้ว</span>':'')+'</label><input class="inp" name="k" placeholder="sb_publishable_..." value="'+esc(rtKey())+'" autocomplete="off"><div class="qe-b"><button type="submit" class="btn pri">'+ic('check',1)+'บันทึก</button></div></form>'+
@@ -9299,12 +9391,30 @@ function adrSetup(){const b=adrBase(),P=CH.pages||[];
   (CH.adrErr?'<p class="xs" style="color:var(--bad);margin-top:10px">ดึงข้อมูลล่าสุดไม่สำเร็จ: '+esc(CH.adrErr)+'</p>':''));oscUi();
  P.forEach(async p=>{try{const j=await gj(GV+p.id+'/subscribed_apps?'+qs({access_token:p.tok}));const me=(j.data||[]).find(x=>String(x.id)==='1185369740732140');const s=$('adrS'+p.id);
   if(s&&me&&(me.subscribed_fields||[]).includes('messaging_referrals')){s.innerHTML='<span class="cx-tag ok">เปิดรับแล้ว</span>';adsMark(p.id);}}catch(e){}});}
+document.addEventListener('submit',async e=>{const f=e.target,v=f.n?String(f.n.value||'').trim().slice(0,40):'';
+ if(f.id==='owAddF'){e.preventDefault();if(!v)return;const c=CH.convs[CH.sel];$('crModal').hidden=true;if(!teamList().includes(v))await teamSave(teamList().concat([v]));if(c)setOwner(c,v);return;}
+ if(f.id==='owNewF'){e.preventDefault();if(!v)return;if(!teamList().includes(v))await teamSave(teamList().concat([v]));return teamMgr();}
+ if(f.id==='tgNewF'){e.preventDefault();const n=v.slice(0,30);if(!n)return;if(!TGR[n])TGR[n]={};tgSave();renderInfo(true);return tagMgr();}});
+document.addEventListener('change',async e=>{const t=e.target;if(t.dataset&&t.dataset.tgold!=null){const a=t.dataset.tgold,b=t.value.trim();if(b&&b!==a){tagRename(a,b);tagMgr();}else t.value=a;}
+ if(t.dataset&&t.dataset.owold!=null){const a=t.dataset.owold,b=t.value.trim().slice(0,40);if(b&&b!==a){await teamRename(a,b);teamMgr();}else t.value=a;}});
 document.addEventListener('submit',e=>{if(e.target.id!=='adrF')return;e.preventDefault();const u=e.target.u.value.trim();
  if(u&&!/^https:\/\/[a-z0-9-]+\.supabase\.co(\/functions\/v1\/[\w-]+)?\/?$/i.test(u))return alert('ใส่ URL แบบ https://xxxx.supabase.co');
  const k=(e.target.k&&e.target.k.value||'').trim();if(k&&!/^(sb_publishable_[\w-]+|eyJ[\w.-]+)$/.test(k))return alert('Publishable key ต้องขึ้นต้นด้วย sb_publishable_');
  try{u?localStorage.setItem(ADR_K,u):localStorage.removeItem(ADR_K);localStorage.setItem(RTK,k);}catch(_){}rtStop();rtStart();Object.keys(ADRT).forEach(k=>delete ADRT[k]);$('crModal').hidden=true;adrLoad(true);});
 document.addEventListener('click',async e=>{const t=e.target;if(!t.closest)return;let b;
  if(t.closest('#chAdr'))return adrSetup();
+ if((b=t.closest('#chPgs [data-pg]'))){CH.pg=b.dataset.pg;return renderList();}
+ if((b=t.closest('#chFp [data-f]'))){CH.f=b.dataset.f;$('chFp').hidden=true;return renderList();}
+ if(t.closest('#chFb')){const fp=$('chFp');fp.hidden=!fp.hidden;if(!fp.hidden)renderFp();return renderFl();}
+ if((b=t.closest('[data-fown]'))){CH.own=b.dataset.fown;const fp=$('chFp');if(fp)fp.hidden=true;return renderList();}
+ if(t.closest('#cxOwn'))return ownPick();
+ if((b=t.closest('[data-owset]'))){const c=CH.convs[CH.sel];$('crModal').hidden=true;if(c)setOwner(c,b.dataset.owset);return;}
+ if(t.closest('#owMg'))return teamMgr();
+ if((b=t.closest('[data-owdel]'))){const n=b.dataset.owdel;if(confirm('ลบชื่อ "'+n+'"? แชทที่ติดชื่อนี้จะไม่มีผู้ดูแล')){await teamRename(n,'');teamMgr();}return;}
+ if(t.closest('#cxTagM'))return tagMgr();
+ if((b=t.closest('[data-tgcol]'))){const k=b.dataset.tgcol,i=(COLS.indexOf(tagCol(k))+1)%COLS.length;TGR[k]=Object.assign({},TGR[k],{c:COLS[i]});tgSave();b.style.setProperty('--tc',COLS[i]);renderList();renderInfo(true);return;}
+ if((b=t.closest('[data-tgdel]'))){const k=b.dataset.tgdel;if(confirm('ลบแท็ก "'+k+'" ออกจากทุกแชท?')){tagDel(k);tagMgr();}return;}
+ if(!t.closest('#chFp')&&!t.closest('#chFb')){const fp=$('chFp');if(fp&&!fp.hidden){fp.hidden=true;renderFl();}}
  if(t.closest('#adrScanGo'))return scanOld();
  if(t.closest('#adrScanX')){OSC.on=false;return oscUi();}
  if((b=t.closest('[data-adpv]')))return adPreview(b.dataset.adpv);
@@ -9395,7 +9505,7 @@ document.addEventListener('click',async e=>{const t=e.target;let b;
  if((b=t.closest('[data-chretry]'))){CH.pages=null;return b.dataset.chretry==='report'?report(true):b.dataset.chretry==='thread'?loadThread(CH.sel):inbox(true);}});
 document.addEventListener('contextmenu',e=>{const b=e.target.closest('#cxQr [data-qr]');if(!b)return;e.preventDefault();qrEdit(+b.dataset.qr);});
 document.addEventListener('input',e=>{if(e.target.id==='chQ'){CH.q=e.target.value;renderList();}if(e.target.id==='cxIn'){const x=e.target;x.style.height='auto';x.style.height=Math.min(140,x.scrollHeight)+'px';}});
-document.addEventListener('change',e=>{if(e.target.id==='chPg'){CH.pg=e.target.value;renderList();}if(e.target.id==='crDeep'){RP.deep=+e.target.value;if(RP.D)renderRep(RP.D);}if(e.target.id==='cxTag')CH.tag=e.target.checked;});
+document.addEventListener('change',e=>{if(e.target.id==='crDeep'){RP.deep=+e.target.value;if(RP.D)renderRep(RP.D);}if(e.target.id==='cxTag')CH.tag=e.target.checked;});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('cxLb')&&!$('cxLb').hidden){$('cxLb').hidden=true;return;}if(e.key==='Escape'&&$('crModal'))$('crModal').hidden=true;if(e.target.id==='cxIn'&&e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();send();}});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&location.hash==='#chat')inbox();});
 setInterval(()=>{if(location.hash==='#chat'&&CH.sel)renderWin();},6e4);
