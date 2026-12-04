@@ -8277,16 +8277,16 @@ window.__apWelcome=function(name){try{if(sessionStorage.getItem('ap-wel'))return
 @media (max-width:860px){.cx{grid-template-columns:1fr;height:calc(100svh - 175px)}.cx .cx-r{display:none}.cx.open .cx-l{display:none}.cx.open .cx-r{display:flex}.cx-back{display:inline-flex}.cx-bub{max-width:86%}}
 /* R321 ad source card */
 .ci-ad{display:flex;flex-direction:column;gap:8px}
-.ci-ad>img{width:100%;max-height:180px;object-fit:cover;border-radius:8px;cursor:zoom-in;background:var(--sf)}
+.ci-ad{display:grid!important;grid-template-columns:60px minmax(0,1fr);column-gap:10px;align-items:start}.ci-ad:not(:has(>img)){grid-template-columns:minmax(0,1fr)}.ci-ad>img{width:60px;height:60px;object-fit:cover;border-radius:9px;cursor:zoom-in;background:var(--sf);border:1px solid var(--line)}.ci-ad>.ci-adt{grid-column:1/-1}.ci-adb>b{overflow-wrap:anywhere}
 .ci-adb{display:flex;flex-direction:column;gap:2px;font-size:13px}.ci-adb>small{font-size:11.5px;color:var(--mut)}.ci-adb>b{color:var(--blue-d);font-size:14px;line-height:1.35}
 .ci-adid{display:flex;align-items:center;gap:4px;font-size:12px;color:var(--mut);margin-top:4px}.ci-adid code{font-size:11.5px;color:var(--ink);background:var(--sf);padding:1px 6px;border-radius:5px}
 .ci-adb .ci-meta{align-self:flex-start}
 .ci-adh{margin-top:6px;font-size:12px}.ci-adh summary{cursor:pointer;color:var(--mut)}.ci-adh div{display:flex;gap:6px;align-items:baseline;padding:3px 0;flex-wrap:wrap}.ci-adh code{font-size:11px}.ci-adh small{color:var(--mut)}
 /* R322 ad preview in the conversation + ad order in the side panel */
-.cx-adp{flex:none;align-self:center;width:min(340px,92%);border:1px solid var(--line);border-radius:14px;background:var(--bg);overflow:hidden;margin:8px 0;box-shadow:0 2px 10px rgba(20,30,60,.06)}
+.cx-adp{flex:none;align-self:center;width:min(440px,94%);border:1px solid var(--line);border-radius:14px;background:var(--bg);overflow:hidden;margin:8px 0;box-shadow:0 2px 10px rgba(20,30,60,.06)}
 .cx-adp-h{display:flex;align-items:center;gap:6px;padding:8px 12px;background:var(--blue-s);color:var(--blue-d);font-size:12.5px}.cx-adp-h small{margin-left:auto;color:var(--mut);font-size:11.5px}.cx-adp-h .cx-tag{font-size:11px}
-.cx-adp>img,.cx-adp>video{display:block;width:100%;max-height:260px;object-fit:cover;background:var(--sf);cursor:zoom-in}
-.cx-adp-b{display:flex;flex-direction:column;gap:3px;padding:10px 12px;font-size:13px}.cx-adp-b>b{font-size:14px;line-height:1.35}.cx-adp-b>span{color:var(--ink)}.cx-adp-b p{margin:0;color:var(--mut);font-size:12.5px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.cx-adp-b small{color:var(--mut);font-size:11.5px}
+.cx-adp-r{display:flex;gap:10px;padding:10px 12px;align-items:flex-start}.cx-adp-r>img,.cx-adp-r>video{flex:none;width:76px;height:76px;object-fit:cover;border-radius:10px;background:var(--sf);cursor:zoom-in;border:1px solid var(--line)}.cx-adp-r>.cx-adp-b{padding:0;min-width:0;flex:1}
+.cx-adp-b{display:flex;flex-direction:column;gap:3px;padding:10px 12px;font-size:13px}.cx-adp-b>b{font-size:13.5px;line-height:1.35;overflow-wrap:anywhere}.cx-adp-b>span{color:var(--ink)}.cx-adp-b p{margin:0;color:var(--mut);font-size:12.5px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.cx-adp-b small{color:var(--mut);font-size:11.5px}
 .cx-adp-f{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;margin-top:4px}.cx-adp-f .ci-adid{margin:0}.cx-adp-f .btn{padding:4px 10px;font-size:12px;min-height:0}
 .cx-adpf{width:100%;height:min(70vh,640px);border:0;border-radius:10px;background:#fff}
 .ci-adl{display:flex;gap:10px;flex-wrap:wrap}.ci-adl button.ci-meta{border:0;cursor:pointer;font:inherit}
@@ -8868,22 +8868,37 @@ function dupPairs(m,cname){const out=[],seen=new Map();m.forEach((y,k)=>{if(y.c)
 /* data: conversations active since the start of the previous period (for the % change pills) */
 async function fetchRep(r){const K=r.since+'|'+r.until;const hit=RP.data[K];if(hit&&Date.now()-hit.t<5*6e4)return hit;
  const P=await loadPages();const a=+new Date(r.since+'T00:00:00'),e=Math.min(Date.now(),+new Date(crAdd(r.until,1)+'T00:00:00'));const since=a-(e-a);
- const convs=[],errs=[];let done=0;const pf={};const prog=()=>{const f=P.reduce((t,p)=>t+(pf[p.id]||0),0)/Math.max(1,P.length);setProg(f*0.35);};
- await Promise.all(P.map(async p=>{try{let lim=25,url=GV+p.id+'/conversations?'+qs({platform:'messenger',fields:RFIELDS,limit:lim,access_token:p.tok}),n=0;
-  while(url&&n<500){let j;try{j=await gj(url);}catch(er){if(lim>5&&/reduce the amount|too much data|code 1\b/i.test(er.message+' code '+er.code)){lim=5;url=url.replace(/([?&]limit=)\d+/,'$1'+lim);continue;}throw er;}
-   const L=j.data||[];let stop=false;for(const c of L){if(T(c.updated_time)<since){stop=true;break;}convs.push(conv2(c,p));n++;}url=!stop&&j.paging&&j.paging.next;pf[p.id]=url?Math.min(.9,1-1/(1+n/40)):1;prog();}}
-  catch(er){errs.push([p,er]);}finally{done++;pf[p.id]=1;prog();}}));
- setProg(.35);
- const todo=convs.filter(c=>c.more&&c.msgs.some(m=>m.t>=since)),tot=todo.length;let dn=0;
- if(tot){const st=$('crStep');if(st)st.textContent='กำลังดึงข้อความย้อนหลังถึงข้อความแรก '+tot+' แชท...';
-  let i=0;const worker=async()=>{while(i<todo.length){const c=todo[i++];try{await completeConv(c);}catch(er){}dn++;setProg(.35+.65*dn/tot);}};
-  await Promise.all(Array.from({length:Math.min(6,tot)},worker));}
+ const raws=[],errs=[];const pf={};const prog=()=>{const f=P.reduce((t,p)=>t+(pf[p.id]||0),0)/Math.max(1,P.length);setProg(f*0.25);};
+ /* R326 step 1: light list of conversations (no messages) - fast, 100 per call */
+ await Promise.all(P.map(async p=>{try{let url=GV+p.id+'/conversations?'+qs({platform:'messenger',fields:'id,updated_time,message_count,link,participants',limit:100,access_token:p.tok}),n=0;
+  while(url&&n<5000){const j=await gj(url);const L=j.data||[];let stop=false;for(const c of L){if(T(c.updated_time)<since){stop=true;break;}raws.push([c,p]);n++;}url=!stop&&j.paging&&j.paging.next;pf[p.id]=url?Math.min(.9,1-1/(1+n/150)):1;prog();}}
+  catch(er){errs.push([p,er]);}finally{pf[p.id]=1;prog();}}));
+ setProg(.25);
+ /* step 2: messages only for chats that changed since the last report (kept on this device in IndexedDB) */
+ const C=await rcGet(raws.map(x=>x[0].id)),convs=[],todo=[];
+ raws.forEach(([raw,p])=>{const c=conv2(Object.assign({},raw,{messages:{data:[]}}),p);c.u=raw.updated_time;c.full=false;c.first=null;const k=C[raw.id];
+  if(k&&k.u===raw.updated_time){c.msgs=k.msgs;c.full=k.full;}else todo.push([c,k]);convs.push(c);});
+ const tot=todo.length;let dn=0;const st=$('crStep');if(st&&tot)st.textContent='กำลังดึงข้อความ '+tot+' แชทที่มีอัปเดต'+(convs.length>tot?' (อีก '+(convs.length-tot)+' แชทใช้ข้อมูลที่จำไว้)':'')+'...';
+ let qi=0;const worker=async()=>{while(qi<todo.length){const [c,k]=todo[qi++];try{await rcFetch(c,k,since);}catch(er){}dn++;setProg(.25+.75*dn/Math.max(1,tot));}};
+ await Promise.all(Array.from({length:Math.min(8,tot)},worker));
+ convs.forEach(c=>{const f=c.msgs.find(m=>m.c);c.first=c.full&&f?f.t:null;c.last=c.msgs.length?c.msgs[c.msgs.length-1].t:T(c.u);c.more=null;c._adm=null;});
+ rcPut(todo.map(x=>x[0]));
  setProg(1);
  const out={t:Date.now(),a,e,pa:since,convs,errs,partial:convs.filter(c=>!c.full).length};RP.data[K]=out;return out;}
 function conv2(c,p){const cu=((c.participants&&c.participants.data)||[]).find(x=>x.id!==p.id)||{};avTok(cu.id,p.tok);
  const M=((c.messages&&c.messages.data)||[]).map(m=>({t:T(m.created_time),c:!(m.from&&m.from.id===p.id),text:m.message||''})).sort((x,y)=>x.t-y.t);
  const full=(c.message_count||0)<=M.length;const fc=M.find(m=>m.c);
  return{id:c.id,pid:p.id,tok:p.tok,page:p.name,name:cu.name||'ลูกค้า',cid:cu.id||'',link:c.link?'https://business.facebook.com'+c.link:'',n:c.message_count||M.length,msgs:M,full,more:!full&&c.messages&&c.messages.paging&&c.messages.paging.next||null,first:full&&fc?fc.t:null,last:M.length?M[M.length-1].t:T(c.updated_time)};}
+/* R326 report cache: messages per chat on this device (IndexedDB), refreshed only when the chat's updated_time changes */
+const RPDB=(()=>{let p;return()=>p=p||new Promise((res,rej)=>{const q=indexedDB.open('adpilot-rep',1);q.onupgradeneeded=()=>q.result.createObjectStore('c');q.onsuccess=()=>res(q.result);q.onerror=()=>rej(q.error);});})();
+async function rcGet(ids){try{const db=await RPDB();return await new Promise(res=>{const st=db.transaction('c').objectStore('c'),o={};let n=ids.length;if(!n)return res(o);ids.forEach(id=>{const r=st.get(id);r.onsuccess=()=>{if(r.result)o[id]=r.result;if(!--n)res(o);};r.onerror=()=>{if(!--n)res(o);};});});}catch(e){return{};}}
+async function rcPut(L){try{const db=await RPDB();const st=db.transaction('c','readwrite').objectStore('c');L.forEach(c=>{if(c.u)st.put({u:c.u,full:c.full,msgs:c.msgs.map(m=>({t:m.t,c:m.c,text:String(m.text||'').slice(0,500)}))},c.id);});}catch(e){}}
+/* newest first; stop at messages we already have, or (for long chats) once a page is older than the report window, max 20 pages */
+async function rcFetch(c,k,since){const pid=c.pid,have=k&&k.full&&k.msgs.length?k.msgs[k.msgs.length-1].t:null,got=[];
+ let url=GV+c.id+'/messages?'+qs({fields:'from,created_time,message',limit:100,access_token:c.tok}),n=0,merged=false;
+ while(url&&n<20){const j=await gj(url);n++;let old=false,inR=false;for(const m of(j.data||[])){const t=T(m.created_time);if(have!=null&&t<=have){old=true;break;}if(t>=since)inR=true;got.push({t,c:!(m.from&&m.from.id===pid),text:m.message||''});}
+  url=j.paging&&j.paging.next;if(old){merged=true;break;}if(!inR&&have==null&&n>=1&&url){break;}}
+ c.msgs=(merged?k.msgs:[]).concat(got).sort((x,y)=>x.t-y.t);c.full=merged||!url;}
 /* R304 conversations longer than the first 100 messages: read the rest back to the first message (max 2,000 per chat) */
 async function completeConv(c){let url=c.more,k=0;const pid=c.pid;while(url&&k<20){const j=await gj(url);(j.data||[]).forEach(m=>c.msgs.push({t:T(m.created_time),c:!(m.from&&m.from.id===pid),text:m.message||''}));url=j.paging&&j.paging.next;k++;}
  c.msgs.sort((x,y)=>x.t-y.t);c.full=!url;c.more=url||null;const fc=c.msgs.find(m=>m.c);c.first=c.full&&fc?fc.t:null;c._adm=null;}
@@ -9229,10 +9244,10 @@ const adNm=(a,m)=>(m&&m.name)||a.ad_title||'โฆษณา';
 function adInline(a,n,tot){const m=a.ad_id&&ADM[a.ad_id];if(a.ad_id&&!m)adMeta(a.ad_id).then(()=>renderMsgs());
  const img=adImg(a,m),cr=m&&m.creative||{},vid=!img&&a.video_url;
  return'<div class="cx-adp"><div class="cx-adp-h">'+ic('mega',1)+'<b>ลูกค้าทักมาจากโฆษณา</b>'+(tot>1?'<span class="cx-tag">ครั้งที่ '+n+'/'+tot+'</span>':'')+'<small>'+hm(a.ts)+'</small></div>'+
-  (img?'<img src="'+esc(img)+'" alt="ภาพโฆษณา" loading="lazy" data-lb="'+esc(img)+'" referrerpolicy="no-referrer" onerror="this.remove()">':vid?'<video src="'+esc(vid)+'" controls muted playsinline preload="metadata"></video>':'')+
+  '<div class="cx-adp-r">'+(img?'<img src="'+esc(img)+'" alt="ภาพโฆษณา" loading="lazy" data-lb="'+esc(img)+'" referrerpolicy="no-referrer" onerror="this.remove()">':vid?'<video src="'+esc(vid)+'" muted playsinline preload="metadata"></video>':'')+
   '<div class="cx-adp-b"><b>'+esc(adNm(a,m))+'</b>'+(cr.title&&cr.title!==adNm(a,m)?'<span>'+esc(cr.title)+'</span>':'')+(cr.body?'<p>'+esc(cr.body)+'</p>':'')+
   (m&&m.campaign?'<small>แคมเปญ: '+esc(m.campaign.name)+'</small>':'')+
-  (a.ad_id?'<div class="cx-adp-f"><span class="ci-adid">Ad ID <code>'+esc(a.ad_id)+'</code><button type="button" class="ci-cp" data-cxcp="'+esc(a.ad_id)+'" title="คัดลอก Ad ID">'+ic('copy',1)+'</button></span><button type="button" class="btn sec" data-adpv="'+esc(a.ad_id)+'">'+ic('eye',1)+'ดูพรีวิวแอด</button></div>':'')+'</div></div>';}
+  (a.ad_id?'<div class="cx-adp-f"><span class="ci-adid">Ad ID <code>'+esc(a.ad_id)+'</code><button type="button" class="ci-cp" data-cxcp="'+esc(a.ad_id)+'" title="คัดลอก Ad ID">'+ic('copy',1)+'</button></span><button type="button" class="btn sec" data-adpv="'+esc(a.ad_id)+'">'+ic('eye',1)+'ดูพรีวิวแอด</button></div>':'')+'</div></div></div>';}
 async function adPreview(id){modal('@mega|พรีวิวโฆษณา','Ad ID '+id,'<p class="mut">กำลังโหลดพรีวิว...</p>');const t=tok();
  try{const j=await gj(GV+id+'/previews?'+qs({ad_format:'MOBILE_FEED_STANDARD',access_token:t}));const h=(j.data&&j.data[0]&&j.data[0].body)||'';
   const src=(h.match(/src="([^"]+)"/)||[])[1];if(!src)throw new Error('Meta ไม่ส่งพรีวิวมา');const u=src.replace(/&amp;/g,'&');
