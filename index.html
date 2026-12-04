@@ -4991,6 +4991,11 @@ const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 async function F(url){const ac=new AbortController(),t=setTimeout(()=>ac.abort(),90e3);try{const r=await fetch(url,{signal:ac.signal});return await r.json();}catch(e){if(e.name==='AbortError')throw new Error('Meta ตอบช้าเกิน 90 วินาที ลองเลือกช่วงวันที่สั้นลง หรือกดลองใหม่');throw e;}finally{clearTimeout(t);}}
 async function G(path,params){let url=GR+path+'?'+new URLSearchParams({...params,access_token:TOK});const out=[];
  while(url){const j=await F(url);if(j.error)throw new Error(j.error.message);if(!Array.isArray(j.data))return j;out.push(...j.data);url=j.paging&&j.paging.next;}return out;}
+/* R324 heavy insights as an async report job (Meta runs it in the background, no request timeout) */
+async function GJ(path,params,maxMs){const r=await fetch(GR+path,{method:'POST',body:new URLSearchParams({...params,access_token:TOK})});const j=await r.json();if(j.error)throw new Error(j.error.message);const rid=j.report_run_id;if(!rid)throw new Error('Meta ไม่สร้างรายงาน');
+ const t0=Date.now();while(Date.now()-t0<(maxMs||6e5)){await new Promise(z=>setTimeout(z,3e3));const st=await F(GR+rid+'?'+new URLSearchParams({fields:'async_status,async_percent_completion',access_token:TOK}));if(st.error)throw new Error(st.error.message);
+  if(st.async_status==='Job Completed')return G(rid+'/insights',{limit:500});if(/Failed|Skipped/.test(st.async_status||''))throw new Error('รายงาน Meta ล้มเหลว');}
+ throw new Error('รายงาน Meta ใช้เวลานานเกินไป');}
 const num=v=>v==null?0:+v||0;
 const act=(a,t)=>{const x=(a||[]).find(y=>y.action_type===t);return x?num(x.value):0;};
 const sumA=a=>(a||[]).reduce((t,y)=>t+num(y.value),0);
@@ -5286,6 +5291,9 @@ async function pull(acc,quiet){
  const soft=(p,ms,nm)=>{PEND.add(nm);let to;return Promise.race([p.catch(e=>{console.warn('optional part failed',nm,e);MISS.push(nm+' (ดึงไม่สำเร็จ)');return[];}),new Promise(r=>{to=setTimeout(()=>{console.warn('skip slow part',nm);MISS.push(nm+' (Meta ตอบช้า ข้ามไปก่อน)');r([]);},ms);})]).finally(()=>{clearTimeout(to);PEND.delete(nm);done++;prog();});};
  const lbl=(p,nm)=>{PEND.add(nm);return p.finally(()=>PEND.delete(nm));};
  const WIN=k=>G(id+'/insights',{level:'ad',date_preset:k==='lt'?'maximum':'last_'+k+'d',fields:'ad_id,adset_id,campaign_id,spend,actions',limit:500});
+ const LTK='ap-lt-'+id,ltGet=()=>{try{const o=JSON.parse(localStorage.getItem(LTK)||'null');return o&&Date.now()-o.t<6*36e5?o.d:null;}catch(e){return null;}};
+ const LT=()=>{const c=ltGet();if(c)return Promise.resolve(c);
+  return GJ(id+'/insights',{level:'ad',date_preset:'maximum',fields:'ad_id,adset_id,campaign_id,spend,actions',limit:500}).then(d=>{try{localStorage.setItem(LTK,JSON.stringify({t:Date.now(),d}));}catch(e){}return d;},e=>{console.warn('lifetime async failed, trying direct',e);return WIN('lt');});};
  const ACT='["ACTIVE"]';
  const ES0=['ACTIVE','PAUSED','DELETED','ARCHIVED','IN_PROCESS','WITH_ISSUES'],ES={campaigns:ES0,adsets:ES0.concat(['CAMPAIGN_PAUSED']),ads:ES0.concat(['CAMPAIGN_PAUSED','ADSET_PAUSED','DISAPPROVED','PENDING_REVIEW','PREAPPROVED','PENDING_BILLING_INFO'])};
  const byIds=async(edge,ids,fields,more)=>{const L=[...new Set(ids)];if(!L.length)return[];const want=new Set(L),ch=[];for(let k=0;k<L.length;k+=50)ch.push(L.slice(k,k+50));
@@ -5296,7 +5304,7 @@ async function pull(acc,quiet){
   G(id+'/campaigns',{fields:'id,name,effective_status,daily_budget,lifetime_budget,objective,created_time,updated_time,stop_time',effective_status:ACT,limit:500}),
   G(id+'/adsets',{fields:'id,name,campaign_id,effective_status,daily_budget,lifetime_budget,optimization_goal,created_time,updated_time,end_time',effective_status:ACT,limit:500}),
   lbl(ins('campaign','campaign_id'),'ผลแคมเปญ'),lbl(ins('adset','adset_id'),'ผลชุดโฆษณา'),lbl(ins('ad','ad_id'),'ผลรายแอด'),
-  lbl(G(id+'/insights',{level:'account',time_range:trD,fields:'date_start,'+IF0,time_increment:1,limit:500}),'ข้อมูลรายวัน'),soft(G(id+'/insights',{level:'account',time_range:tr,fields:'date_start,'+IF0,breakdowns:'age,gender',limit:500}),40e3,'เพศและอายุ'),soft(WIN(7),30e3,'ต้นทุน 7 วัน'),soft(WIN(14),30e3,'ต้นทุน 14 วัน'),soft(WIN(30),30e3,'ต้นทุน 30 วัน'),soft(G(id+'/insights',{level:'campaign',time_range:trD,time_increment:1,fields:'campaign_id,date_start,spend,impressions,reach,clicks,actions',limit:500}),35e3,'รายวันตามแคมเปญ'),soft(G(id+'/insights',{level:'account',time_range:tr,fields:IF0,breakdowns:'region',limit:500}),35e3,'จังหวัด'),soft(WIN('lt'),45e3,'ต้นทุนตลอดอายุ')].map((p,i)=>i<6?tr_(p):p));
+  lbl(G(id+'/insights',{level:'account',time_range:trD,fields:'date_start,'+IF0,time_increment:1,limit:500}),'ข้อมูลรายวัน'),soft(G(id+'/insights',{level:'account',time_range:tr,fields:'date_start,'+IF0,breakdowns:'age,gender',limit:500}),40e3,'เพศและอายุ'),soft(WIN(7),30e3,'ต้นทุน 7 วัน'),soft(WIN(14),30e3,'ต้นทุน 14 วัน'),soft(WIN(30),30e3,'ต้นทุน 30 วัน'),soft(G(id+'/insights',{level:'campaign',time_range:trD,time_increment:1,fields:'campaign_id,date_start,spend,impressions,reach,clicks,actions',limit:500}),35e3,'รายวันตามแคมเปญ'),soft(G(id+'/insights',{level:'account',time_range:tr,fields:IF0,breakdowns:'region',limit:500}),35e3,'จังหวัด'),soft(LT(),150e3,'ต้นทุนตลอดอายุ')].map((p,i)=>i<6?tr_(p):p));
   const has=(L,x)=>new Set(L.map(y=>y.id)),hc=has(C),ha=has(A);
   const [C2,A2,D2]=await Promise.all([byIds('campaigns',IC.map(r=>r.campaign_id).filter(x=>x&&!hc.has(x)),'id,name,effective_status,daily_budget,lifetime_budget,objective,created_time,updated_time,stop_time'),byIds('adsets',IA.map(r=>r.adset_id).filter(x=>x&&!ha.has(x)),'id,name,campaign_id,effective_status,daily_budget,lifetime_budget,optimization_goal,created_time,updated_time,end_time'),byIds('ads',ID.filter(r=>num(r.spend)>0).map(r=>r.ad_id),'id,name,adset_id,effective_status,created_time,updated_time,preview_shareable_link,creative{object_type,thumbnail_url,image_url,video_id,effective_object_story_id,effective_instagram_media_id,instagram_permalink_url,body,title,call_to_action_type}',{thumbnail_width:600,thumbnail_height:600})].map(tr_));
   C=C.concat(C2);A=A.concat(A2);D=D2;
