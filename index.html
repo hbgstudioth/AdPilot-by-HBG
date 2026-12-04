@@ -8127,6 +8127,7 @@ window.__apWelcome=function(name){try{if(sessionStorage.getItem('ap-wel'))return
 /* report */
 .cr-pg{width:auto!important;min-width:150px}
 .cr-load{padding:40px;text-align:center;color:var(--mut)}
+.cr-pct{margin-top:8px;font-size:13px;color:var(--mut)}.cr-pct b{color:var(--blue-d);font-size:15px}
 .cr-bar{height:6px;border-radius:3px;background:var(--sf2);overflow:hidden;max-width:320px;margin:10px auto 0}.cr-bar i{display:block;height:100%;background:var(--blue);transition:width .3s}
 .cr-top{display:grid;grid-template-columns:260px 1fr;gap:12px;margin-top:12px}
 .cr-grade{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:4px;margin-top:0!important}
@@ -8448,15 +8449,17 @@ function dupPairs(m,cname){const out=[],seen=new Map();m.forEach((y,k)=>{if(y.c)
 /* data: conversations active since the start of the previous period (for the % change pills) */
 async function fetchRep(days){const K=days+'';const hit=RP.data[K];if(hit&&Date.now()-hit.t<5*6e4)return hit;
  const P=await loadPages();const now=new Date(),e=+now;let a;if(days===1){const x=new Date();x.setHours(0,0,0,0);a=+x;}else a=e-days*864e5;const since=a-(e-a);
- const convs=[],errs=[];let done=0;const prog=()=>{const b=$('crProg');if(b)b.style.width=Math.round(done/P.length*100)+'%';};
+ const convs=[],errs=[];let done=0;const pf={};const prog=()=>{const f=P.reduce((t,p)=>t+(pf[p.id]||0),0)/Math.max(1,P.length);setProg(f*0.35);};
  await Promise.all(P.map(async p=>{try{let lim=25,url=GV+p.id+'/conversations?'+qs({platform:'messenger',fields:RFIELDS,limit:lim,access_token:p.tok}),n=0;
   while(url&&n<500){let j;try{j=await gj(url);}catch(er){if(lim>5&&/reduce the amount|too much data|code 1\b/i.test(er.message+' code '+er.code)){lim=5;url=url.replace(/([?&]limit=)\d+/,'$1'+lim);continue;}throw er;}
-   const L=j.data||[];let stop=false;for(const c of L){if(T(c.updated_time)<since){stop=true;break;}convs.push(conv2(c,p));n++;}url=!stop&&j.paging&&j.paging.next;}}
-  catch(er){errs.push([p,er]);}finally{done++;prog();}}));
+   const L=j.data||[];let stop=false;for(const c of L){if(T(c.updated_time)<since){stop=true;break;}convs.push(conv2(c,p));n++;}url=!stop&&j.paging&&j.paging.next;pf[p.id]=url?Math.min(.9,1-1/(1+n/40)):1;prog();}}
+  catch(er){errs.push([p,er]);}finally{done++;pf[p.id]=1;prog();}}));
+ setProg(.35);
  const todo=convs.filter(c=>c.more&&c.msgs.some(m=>m.t>=since)),tot=todo.length;let dn=0;
- if(tot){const st=$('crStep');if(st)st.textContent='กำลังดึงข้อความย้อนหลังถึงข้อความแรก '+tot+' แชท...';const b=$('crProg');if(b)b.style.width='4%';
-  let i=0;const worker=async()=>{while(i<todo.length){const c=todo[i++];try{await completeConv(c);}catch(er){}dn++;const b2=$('crProg');if(b2)b2.style.width=Math.round(dn/tot*100)+'%';}};
+ if(tot){const st=$('crStep');if(st)st.textContent='กำลังดึงข้อความย้อนหลังถึงข้อความแรก '+tot+' แชท...';
+  let i=0;const worker=async()=>{while(i<todo.length){const c=todo[i++];try{await completeConv(c);}catch(er){}dn++;setProg(.35+.65*dn/tot);}};
   await Promise.all(Array.from({length:Math.min(6,tot)},worker));}
+ setProg(1);
  const out={t:Date.now(),a,e,pa:since,convs,errs,partial:convs.filter(c=>!c.full).length};RP.data[K]=out;return out;}
 function conv2(c,p){const cu=((c.participants&&c.participants.data)||[]).find(x=>x.id!==p.id)||{};
  const M=((c.messages&&c.messages.data)||[]).map(m=>({t:T(m.created_time),c:!(m.from&&m.from.id===p.id),text:m.message||''})).sort((x,y)=>x.t-y.t);
@@ -8639,10 +8642,16 @@ function openLong(k,adm,st){const W=LONG_WHY.find(w=>w.k===k);const base=RP.long
    (!x.order&&M?'<div class="fxfound" style="--fc:'+M.color+'"><b>สาเหตุหลัก: '+esc(M.name)+'</b> · '+esc(x.why[0].d)+(x.why.length>1?'<br><small>ปัจจัยร่วม: '+x.why.slice(1).map(w=>LONG_WHY.find(z=>z.k===w.k).name).join(', ')+'</small>':'')+'<br><b>ขั้นต่อไปที่ควรทำ:</b> '+esc(LONG_NEXT[M.k])+'</div>':'')+
    '<div class="fxex"><div class="mut xs">6 ข้อความล่าสุด</div>'+lines(x.c,x.m,Math.max(0,x.m.length-6),x.m.length)+'</div></div>';}).join(''));}
 function errNote(D){return D.errs&&D.errs.length?'<br><b style="color:var(--bad)">โหลดไม่ได้ '+D.errs.length+' เพจ: '+D.errs.map(([p,e])=>esc(p.name)+' ('+esc(e.message)+')').join(', ')+'</b>':'';}
+/* R305 loading bar: % done and a countdown of the time left, estimated from the speed so far */
+const RPG={t0:0,f:0,end:0,tm:0};
+function setProg(f){f=Math.max(RPG.f,Math.min(1,f));RPG.f=f;const el=Date.now()-RPG.t0;if(f>=.03&&f<1){const left=el/f*(1-f);const ne=Date.now()+left;RPG.end=RPG.end?RPG.end*.6+ne*.4:ne;}const b=$('crProg');if(b)b.style.width=Math.max(2,Math.round(f*100))+'%';tickProg();}
+function fmtLeft(ms){const s=Math.max(1,Math.round(ms/1e3));if(s<60)return s+' วินาที';const m=Math.floor(s/60),r=s%60;return m+' นาที'+(r?' '+r+' วินาที':'');}
+function tickProg(){const e=$('crPct');if(!e)return;const pc=Math.floor(RPG.f*100);e.innerHTML='<b>'+pc+'%</b> · '+(RPG.f>=1?'กำลังคำนวณ...':RPG.f<.03||!RPG.end?'กำลังประมาณเวลา...':'เหลืออีกประมาณ '+fmtLeft(RPG.end-Date.now()));}
 async function report(force){if(RP.busy)return;RP.busy=true;const el=$('crBody');if(force)delete RP.data[RP.d+''];
- if(!RP.data[RP.d+''])el.innerHTML='<div class="card cr-load"><span id="crStep">กำลังดึงแชทจากทุกเพจเพื่อคำนวณรายงาน...</span><div class="cr-bar"><i id="crProg" style="width:4%"></i></div></div>';
+ if(!RP.data[RP.d+''])el.innerHTML='<div class="card cr-load"><span id="crStep">กำลังดึงแชทจากทุกเพจเพื่อคำนวณรายงาน...</span><div class="cr-bar"><i id="crProg" style="width:2%"></i></div><div class="cr-pct" id="crPct"></div></div>';
+ RPG.t0=Date.now();RPG.f=0;RPG.end=0;clearInterval(RPG.tm);RPG.tm=setInterval(tickProg,1e3);tickProg();
  try{const D=await fetchRep(RP.d);if(D.errs.length&&D.errs.length===(CH.pages||[]).length)throw D.errs[0][1];renderRep(D);}
- catch(e){el.innerHTML='<div class="card">'+errBox(e,'report')+'</div>';}finally{RP.busy=false;}}
+ catch(e){el.innerHTML='<div class="card">'+errBox(e,'report')+'</div>';}finally{RP.busy=false;clearInterval(RPG.tm);}}
 function phonesCsv(){const L=(RP.custs||[]).filter(x=>x.ph);return'name,phone,page\n'+L.map(x=>[x.c.name,x.ph,x.c.page].map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\n');}
 
 /* ---------- wiring ---------- */
