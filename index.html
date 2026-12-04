@@ -8196,15 +8196,18 @@ const CH={pages:null,convs:{},cursor:{},sel:null,msgs:{},mnext:{},f:'all',pg:'al
 /* R301 only Pages that the ad accounts in view advertise with: page ids from their ads (story id / object_story_spec), promote_pages only when an account has no ads. Cached 6 h per account */
 function curAccs(){const S=window.__ACCSEL||[];if(S.length)return S.map(String);if(window.__ACCF)return[String(window.__ACCF)];const a=window.__REAL&&window.__REAL.account;if(a&&a.id&&a.id!=='__all')return[String(a.id).replace(/^act_/,'')];
  return(window.__ACCTS||[]).map(x=>String(x.id).replace(/^act_/,'')).filter(x=>x&&x!=='__all');}
-async function accPageIds(acc,t){const K='ap-chat-accpg-'+acc;try{const c=JSON.parse(localStorage.getItem(K)||'null');if(c&&Date.now()-c.t<6*36e5)return c.d;}catch(e){}
- const ids=new Set();let url=GV+'act_'+acc+'/ads?'+qs({fields:'creative{effective_object_story_id,object_story_id,object_story_spec{page_id}}',limit:500,access_token:t}),n=0;
- while(url&&n<6){const j=await gj(url);(j.data||[]).forEach(x=>{const c=x.creative||{},so=String(c.effective_object_story_id||c.object_story_id||'');if(so.includes('_'))ids.add(so.split('_')[0]);const sp=c.object_story_spec&&c.object_story_spec.page_id;if(sp)ids.add(String(sp));});url=j.paging&&j.paging.next;n++;}
- if(!ids.size){const j=await gj(GV+'act_'+acc+'/promote_pages?'+qs({fields:'id',limit:50,access_token:t})).catch(()=>({}));(j.data||[]).forEach(x=>ids.add(x.id));}
- const d=[...ids];try{localStorage.setItem(K,JSON.stringify({t:Date.now(),d}));}catch(e){}return d;}
+async function accPageIds(acc,t){const K='ap-chat-accpg2-'+acc;try{const c=JSON.parse(localStorage.getItem(K)||'null');if(c&&Date.now()-c.t<6*36e5)return c.d;}catch(e){}
+ /* small pages + light fields: big accounts fail with "reduce the amount of data" on limit=500 with nested creative specs */
+ const scan=async(lim,flt)=>{const ids={};let url=GV+'act_'+acc+'/ads?'+qs({fields:'creative{effective_object_story_id,object_story_id}',limit:lim,...(flt?{filtering:JSON.stringify([{field:'effective_status',operator:'IN',value:['ACTIVE']}])}:{}),access_token:t}),n=0;
+  while(url&&n<10){const j=await gj(url);(j.data||[]).forEach(x=>{const c=x.creative||{},so=String(c.effective_object_story_id||c.object_story_id||'');if(so.includes('_')){const p=so.split('_')[0];ids[p]=(ids[p]||0)+1;}});url=j.paging&&j.paging.next;n++;}return ids;};
+ let ids;try{ids=await scan(100,true);}catch(e){ids=await scan(25,true);}
+ if(!Object.keys(ids).length){try{ids=await scan(100,false);}catch(e){ids=await scan(25,false);}}
+ if(!Object.keys(ids).length){const j=await gj(GV+'act_'+acc+'/promote_pages?'+qs({fields:'id',limit:50,access_token:t})).catch(()=>({}));(j.data||[]).forEach(x=>{ids[x.id]=1;});}
+ const d=Object.keys(ids);try{localStorage.setItem(K,JSON.stringify({t:Date.now(),d}));}catch(e){}return d;}
 async function loadPages(force){if(CH.pages&&!force)return CH.pages;const t=tok();if(!t)throw Object.assign(new Error('ยังไม่ได้เข้าสู่ระบบ Facebook'),{code:190});
  let url=GV+'me/accounts?'+qs({fields:'id,name,access_token',limit:100,access_token:t});const out=[];
  while(url){const j=await gj(url);out.push(...(j.data||[]));url=j.paging&&j.paging.next;}
- const A=curAccs();let W=null;if(A.length){const L=await Promise.all(A.map(a=>accPageIds(a,t).catch(()=>null)));if(L.some(Boolean))W=new Set(L.filter(Boolean).flat());}
+ const A=curAccs();let W=null;if(A.length){const L=await Promise.all(A.map(a=>accPageIds(a,t).catch(e=>{console.warn('chat pages',a,e);return null;})));CH.accFail=L.filter(x=>!x).length;if(L.some(Boolean))W=new Set(L.filter(Boolean).flat());}
  CH.pages=out.filter(p=>p.access_token&&(!W||W.has(p.id))).map(p=>({id:p.id,name:p.name||p.id,tok:p.access_token}));CH.accKey=A.join(',');fillPageSel();
  if(!CH.pages.length)throw new Error(W?'ยังไม่พบเพจที่บัญชีโฆษณานี้ใช้ยิงแอด และคุณดูแลอยู่':'ไม่พบเพจที่คุณดูแล');return CH.pages;}
 const pageOf=id=>(CH.pages||[]).find(p=>p.id===id);
@@ -8238,7 +8241,7 @@ function errBox(e,where){const pe=permErr(e);return'<div class="cx-err"><b>'+(pe
  (pe?'<button type="button" class="btn pri" data-chperm>อนุญาตสิทธิ์แชทเพจ</button>':'<button type="button" class="btn sec" data-chretry="'+where+'">ลองใหม่</button>')+'</div>';}
 async function inbox(first){if(CH.busy)return;CH.busy=true;if(first&&!Object.keys(CH.convs).length)$('chList').innerHTML='<div class="cr-load">กำลังโหลดแชท...</div>';
  try{await refreshInbox();renderList();if(CH.err)throw CH.err;
-  const bad=(CH.pageErr||[]).length;setLive('อัปเดต '+hm(Date.now())+(bad?' · '+bad+' เพจโหลดไม่ได้':''),bad?'err':'on');
+  const bad=(CH.pageErr||[]).length;setLive('อัปเดต '+hm(Date.now())+(bad?' · '+bad+' เพจโหลดไม่ได้':'')+(CH.accFail?' · หาเพจของ '+CH.accFail+' บัญชีไม่ได้':''),bad||CH.accFail?'err':'on');
   if(CH.open){const o=CH.open;CH.open=null;if(CH.convs[o])openConv(o);}
   else if(CH.sel&&CH.convs[CH.sel]&&CH.convs[CH.sel].upd!==CH.selUpd)loadThread(CH.sel,true);}
  catch(e){setLive('เชื่อมต่อไม่ได้','err');if(!Object.keys(CH.convs).length)$('chList').innerHTML=errBox(e,'inbox');}
