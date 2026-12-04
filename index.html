@@ -9600,6 +9600,21 @@ setInterval(()=>{if(location.hash==='#chat'&&CH.sel)renderWin();},6e4);
 #v-spy .spy-pb button.on{background:var(--blue);border-color:var(--blue);color:#fff;font-weight:600}
 #v-spy .spy-pb button:disabled{opacity:.4;cursor:default}
 #v-spy .spy-rk{width:22px;height:22px;border-radius:50%;background:var(--sf2);display:inline-flex;align-items:center;justify-content:center;font-size:12px;font-weight:600;flex:none}
+#v-spy .spy-why{border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:0 0 12px;background:var(--bg);font-size:13px}
+#v-spy .spy-why summary{cursor:pointer;display:flex;align-items:center;gap:6px;color:var(--mut)}
+#v-spy .spy-why ul{margin:8px 0 2px;padding-left:18px;line-height:1.6}
+#v-spy .spy-hr{display:grid;grid-template-columns:repeat(24,1fr);gap:3px;height:110px;align-items:end;margin-top:6px}
+#v-spy .spy-hr i{display:flex;align-items:flex-end;height:100%;background:var(--sf2);border-radius:4px;overflow:hidden}
+#v-spy .spy-hr i span{display:block;width:100%;background:var(--blue);border-radius:4px}
+#v-spy .spy-hrx{display:flex;justify-content:space-between;font-size:11px;color:var(--mut);margin-top:4px}
+#v-spy .spy-tr{display:flex;gap:10px;align-items:flex-end;height:150px;overflow-x:auto;padding-top:6px}
+#v-spy .spy-tr>div{display:flex;flex-direction:column;align-items:center;gap:4px;min-width:44px;height:100%}
+#v-spy .spy-tr i{flex:1;width:26px;display:flex;align-items:flex-end;background:var(--sf2);border-radius:6px;overflow:hidden}
+#v-spy .spy-tr i span{display:block;width:100%;background:var(--blue)}
+#v-spy .spy-tr b{font-size:12px}#v-spy .spy-tr small{font-size:11px;color:var(--mut)}
+#v-spy .spy-fl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 10px}
+#v-spy .spy-fl select{font:inherit;font-size:13px;border:1px solid var(--line);border-radius:8px;padding:6px 8px;background:var(--bg);color:var(--ink);max-width:280px}
+#v-spy .spy-ck{display:flex;align-items:center;gap:6px;font-size:13px;cursor:pointer}
 #v-spy .spy-gl{font-size:12px;color:var(--mut);min-width:150px;max-width:240px;line-height:1.35}
 </style>
 <script>
@@ -9609,7 +9624,7 @@ const $=id=>document.getElementById(id),esc=s=>String(s==null?'':s).replace(/[&<
 const I=(n,c)=>'<svg class="vi'+(c?' '+c:'')+'"><use href="#i-'+n+'"/></svg>';
 const URL0='https://raw.githubusercontent.com/hbgstudioth/AdPilot-by-HBG/spy-data/spy/data.json';
 const src=()=>{try{return localStorage.getItem('ap-spy-url')||URL0;}catch(e){return URL0;}};
-const S={d:null,sel:null,q:'',sort:'old',busy:false,err:'',tab:'ov',ps:20,pg:1};try{const v=+localStorage.getItem('ap-spy-ps');if([10,20,25,50].includes(v))S.ps=v;}catch(e){}
+const S={d:null,sel:null,q:'',sort:'old',busy:false,err:'',tab:'ov',ps:20,pg:1,fp:'',fh:'',fo:false};try{const v=+localStorage.getItem('ap-spy-ps');if([10,20,25,50].includes(v))S.ps=v;}catch(e){}
 try{S.d=JSON.parse(localStorage.getItem('ap-spy-cache')||'null');S.sel=localStorage.getItem('ap-spy-sel');}catch(e){}
 const LIB='https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=TH&media_type=all';
 const pgUrl=id=>LIB+'&search_type=page&view_all_page_id='+encodeURIComponent(id);
@@ -9638,10 +9653,10 @@ function render(){const B=$('spBody');if(!B)return;const d=S.d;
  const pn=a=>a.pn||(pages[a.p]&&pages[a.p].name)||'';
  const hl=a=>a.t&&a.t!=='fb.com'?a.t.replace(/\s*\|.*$/,'').replace(/[‼️!\s]+$/u,'').trim():a.t?'ทักแชท (fb.com)':'ไม่มีหัวข้อ';
  const top=ads.slice().sort((a,b)=>a.s-b.s).slice(0,5),old=top[0];
- const nset=c.newIds?new Set(c.newIds):null,nads=ads.filter(a=>nset?nset.has(a.id):Date.now()-a.s*1e3<864e5);
+ const upd=Date.parse(d.updated)||Date.now(),nads=ads.filter(a=>upd-a.s*1e3<864e5&&upd>=a.s*1e3-36e5);
  const tmax=Math.max(1,...(c.topics||[]).map(t=>t[1])),pmax=Math.max(1,...pages.map(p=>p.active||0));
  const h=c.hist||[],prev=h.length>1?h[h.length-2][1]:null,dl=prev!=null?c.active-prev:null;
- const G=c.goals||[],gt=G.reduce((n,g)=>n+g[1],0),GC=['#6c4df6','#3a9aa3','#c8933a','#d0708a'];
+ const G=c.goals||[],gt=G.reduce((n,g)=>n+g[1],0),GC=['#6c4df6','#c8933a','#3a9aa3','#d0708a'];
  const PS=pages.slice().sort((a,b)=>b.active-a.active);
  ads.sort((a,b)=>S.sort==='old'?a.s-b.s:b.s-a.s);
  const grp={};nads.forEach(a=>{const k=pn(a),t=hl(a);grp[k]=grp[k]||{};(grp[k][t]=grp[k][t]||[]).push(a);});
@@ -9651,36 +9666,49 @@ function render(){const B=$('spBody');if(!B)return;const d=S.d;
  const sec={};
  sec.ov=(c.insight&&c.insight.length?'<section class="card spy-ai" style="margin-bottom:12px"><h3>'+I('spark','s')+'Claude สรุป</h3><ul class="spy-in">'+c.insight.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></section>':'')+
  '<div class="spy-g2"><section class="card"><h3>'+I('users','s')+'เพจที่ยิงแอด ('+pages.length+' เพจ)</h3>'+PS.map(p=>'<div class="spy-pr"><a target="_blank" rel="noopener" href="'+esc(pgUrl(p.ids[0]))+'" title="เปิดแอดของเพจนี้ในคลังโฆษณา">'+esc(p.name)+'</a><i><span style="width:'+Math.max(2,Math.round(p.active/pmax*100))+'%"></span></i><b class="num">'+fN(p.active)+'</b></div>').join('')+'<p class="spy-note">ตัวเลข = แอดที่กำลังรัน กดชื่อเพจเพื่อเปิดแอดทั้งหมดของเพจนั้นในคลังโฆษณา Meta</p></section>'+
- '<section class="card"><h3>'+I('target','s')+'วัตถุประสงค์ / ปลายทาง</h3>'+(gt?'<div class="spy-st">'+G.map((g,i)=>'<span style="width:'+pct(g[1],gt)+'%;background:'+GC[i%4]+'"></span>').join('')+'</div><ul class="spy-of">'+G.map((g,i)=>'<li><span><i class="spy-dot" style="background:'+GC[i%4]+'"></i>'+esc(g[0])+'</span><b>'+pct(g[1],gt)+'% · '+fN(g[1])+' แอด</b></li>').join('')+'</ul>':'')+'<p class="spy-note">Meta ไม่เปิดเผยวัตถุประสงค์ตรงๆ ประเมินจากหัวข้อลิงก์ของตัวอย่าง '+fN(gt)+' แอด (จาก '+fN(c.active)+' ตัวที่รันอยู่)</p></section></div>'+
+ '<section class="card"><h3>'+I('target','s')+'วัตถุประสงค์ / ปลายทาง</h3>'+(gt?'<div class="spy-st">'+G.map((g,i)=>'<span style="width:'+pct(g[1],gt)+'%;background:'+GC[i%4]+'"></span>').join('')+'</div><ul class="spy-of">'+G.map((g,i)=>'<li><span><i class="spy-dot" style="background:'+GC[i%4]+'"></i>'+esc(g[0])+'</span><b>'+pct(g[1],gt)+'% · '+fN(g[1])+' แอด</b></li>').join('')+'</ul>':'')+'<p class="spy-note">Meta ไม่เปิดเผยวัตถุประสงค์ตรงๆ ประเมินจากหัวข้อลิงก์ของ '+fN(gt)+' แอดล่าสุด (ดึงได้ครั้งละ 50 ตัว จาก '+fN(c.active)+' ตัวที่รันอยู่) ทักแชท = หัวข้อเป็น fb.com หรือเป็นข้อความโปรที่มีปุ่มส่งข้อความ</p></section></div>'+
  '<div class="spy-g2"><section class="card"><h3>'+I('layers','s')+'หมวดที่ยิงแอด</h3>'+(c.topics||[]).map(t=>'<div class="spy-bar"><span>'+esc(t[0])+'</span><i><span style="width:'+Math.round(t[1]/tmax*100)+'%"></span></i><b class="num">'+fN(t[1])+'</b></div>').join('')+'<p class="spy-note">จำนวนแอดที่มีคำนี้ในข้อความ (แอดหนึ่งตัวอาจนับได้หลายหมวด)</p></section>'+
  '<section class="card"><h3>'+I('tag','s')+'ข้อความโปรที่ใช้</h3><ul class="spy-of">'+(c.offers||[]).map(o=>'<li><span>'+esc(o[0])+'</span><b>'+fN(o[1])+' แอด</b></li>').join('')+'</ul><p class="spy-note">นับจากหัวข้อลิงก์ของแอดล่าสุด</p></section></div>';
  sec.nw='<section class="card">'+(gk.length?gk.map(k=>{const hs=Object.keys(grp[k]).sort((a,b)=>grp[k][b].length-grp[k][a].length);return'<details class="spy-ng"'+(k===gk[0]?' open':'')+'><summary><b>'+esc(k)+'</b><span class="spy-k">'+gn(k)+' ตัว</span></summary>'+hs.map(x=>'<div class="spy-nh"><div><span>'+esc(x)+'</span><b>× '+grp[k][x].length+'</b></div><p>'+grp[k][x].sort((a,b)=>b.s-a.s).map(a=>lk(a)+' <small class="mut">'+tm(a.s)+'</small>').join(' · ')+'</p></div>').join('')+'</details>';}).join(''):'<p class="mut">ยังไม่มีแอดใหม่ใน 24 ชม.</p>')+'<p class="spy-note">แอดที่เริ่มเผยแพร่ภายใน 24 ชม. ก่อนอัปเดตข้อมูล แยกตามเพจ แล้วแยกตามหัวข้อ/โปร กดเลข ID เพื่อดูแอด</p></section>';
- sec.lg='<section class="card"><ol class="spy-top">'+top.map((a,i)=>{const g=age(a.s);return'<li><span class="spy-rk">'+(i+1)+'</span><span class="spy-d'+(g.d>=7?' l':'')+'">'+g.n+'</span><div><b>'+esc(hl(a))+'</b>'+(a.k?'<span class="spy-k">'+esc(a.k)+'</span>':'')+'<small>'+esc(pn(a))+' · เริ่ม '+fD(a.s*1e3)+' · '+lk(a)+'</small></div></li>';}).join('')+'</ol><p class="spy-note">รันมาแล้ว = นับจากวันที่แอดเริ่มเผยแพร่ถึงวันนี้'+(c.oldNote?' · '+esc(c.oldNote):'')+'</p></section>';
- const PZ=S.ps,np=Math.max(1,Math.ceil(ads.length/PZ));if(S.pg>np)S.pg=np;const pg=S.pg,sl=ads.slice((pg-1)*PZ,pg*PZ);
+ const PR={};ads.forEach(a=>{const m=(a.t||'').match(/\d{1,3}(?:,\d{3})+|\d{4,6}/g);(m||[]).forEach(v=>{const n=+v.replace(/,/g,'');if(n<500||n>2e6)return;const k=fN(n);const o=PR[k]=PR[k]||{n,c:0,f:a.s,l:a.s,t:new Set(),p:new Set()};o.c++;o.f=Math.min(o.f,a.s);o.l=Math.max(o.l,a.s);o.t.add(hl(a));o.p.add(pn(a));});});
+ const PRL=Object.values(PR).sort((a,b)=>b.c-a.c);
+ const HR=Array(24).fill(0),wk=ads.filter(a=>upd-a.s*1e3<7*864e5);wk.forEach(a=>HR[new Date(a.s*1e3).getHours()]++);const hmax=Math.max(1,...HR),pk=HR.indexOf(Math.max(...HR));
+ const HS=h.length>1?h:null,hm=HS?Math.max(...HS.map(x=>x[1])):1;
+ sec.tm='<div class="spy-g2"><section class="card"><h3>'+I('coin','s')+'ราคาที่โปรโมทในหัวข้อแอด</h3>'+(PRL.length?'<ul class="spy-of">'+PRL.map(p=>'<li><span><b style="color:var(--ink);font-size:15px">'+fN(p.n)+' บาท</b><small class="mut" style="display:block">'+esc([...p.t].slice(0,2).join(' · '))+'</small></span><b>'+p.c+' แอด<small style="display:block;font-weight:400">เห็นล่าสุด '+fD(p.l*1e3)+'</small></b></li>').join('')+'</ul>':'<p class="mut">ยังไม่เจอราคาในหัวข้อแอด</p>')+'<p class="spy-note">ดึงตัวเลขราคาจากหัวข้อลิงก์ของแอดที่เจอ ใช้ดูว่าคู่แข่งชูราคาไหน และเปลี่ยนราคาเมื่อไร</p></section>'+
+ '<section class="card"><h3>'+I('clock','s')+'ช่วงเวลาที่ปล่อยแอดใหม่</h3><div class="spy-hr">'+HR.map((v,i)=>'<i title="'+String(i).padStart(2,'0')+':00 น. · '+v+' แอด"><span style="height:'+Math.round(v/hmax*100)+'%"></span></i>').join('')+'</div><div class="spy-hrx"><span>00</span><span>06</span><span>12</span><span>18</span><span>23</span></div><p class="spy-note">'+(wk.length?'ปล่อยแอดใหม่มากสุดช่วง <b>'+String(pk).padStart(2,'0')+':00-'+String((pk+1)%24).padStart(2,'0')+':00 น.</b> (จากแอดที่เริ่มเผยแพร่ใน 7 วันล่าสุด '+fN(wk.length)+' ตัว) ใช้ดูจังหวะที่คู่แข่งเปิดแอดใหม่':'ยังไม่มีข้อมูล')+'</p></section></div>'+
+ '<section class="card"><h3>'+I('chart','s')+'แนวโน้มจำนวนแอดที่รันอยู่ (รายวัน)</h3>'+(HS?'<div class="spy-tr">'+HS.map(x=>'<div><b class="num">'+fN(x[1])+'</b><i><span style="height:'+Math.round(x[1]/hm*100)+'%"></span></i><small>'+fD(Date.parse(x[0]))+'</small></div>').join('')+'</div>':'<p class="mut">เริ่มเก็บตั้งแต่ '+(h[0]?fD(Date.parse(h[0][0])):'วันนี้')+' กราฟจะขึ้นเมื่อมีข้อมูล 2 วันขึ้นไป ใช้ดูว่าคู่แข่งเร่งหรือลดการยิงแอดช่วงไหน</p>')+'</section>';
+ const hasT=a=>a.t&&a.t!=='fb.com',PN=[...new Set(ads.map(pn))],HLs=[...new Set(ads.filter(hasT).map(hl))].sort();
+ if(S.fp&&!PN.includes(S.fp))S.fp='';if(S.fh&&!HLs.includes(S.fh))S.fh='';
+ const fa=ads.filter(a=>(!S.fp||pn(a)===S.fp)&&(!S.fh||hl(a)===S.fh)&&(!S.fo||hasT(a)));
+ const PZ=S.ps,np=Math.max(1,Math.ceil(fa.length/PZ));if(S.pg>np)S.pg=np;const pg=S.pg,sl=fa.slice((pg-1)*PZ,pg*PZ);
  const pnums=()=>{const L=[];for(let i=1;i<=np;i++){if(np<=9||i===1||i===np||Math.abs(i-pg)<=2||(pg<=4&&i<=6)||(pg>=np-3&&i>=np-5))L.push(i);else if(L[L.length-1]!=='…')L.push('…');}return L.map(x=>x==='…'?'<span class="mut">…</span>':'<button data-spp="'+x+'" class="'+(x===pg?'on':'')+'">'+x+'</button>').join('');};
  sec.al='<section class="card"><div class="spy-th"><div class="seg sm"><button data-sps="old" class="'+(S.sort==='old'?'on':'')+'">รันนานสุดก่อน</button><button data-sps="new" class="'+(S.sort==='new'?'on':'')+'">ใหม่สุดก่อน</button></div><label class="spy-pz">แสดง <select id="spPz">'+[10,20,25,50].map(n=>'<option'+(n===PZ?' selected':'')+'>'+n+'</option>').join('')+'</select> ต่อหน้า</label></div>'+
+ '<div class="spy-fl"><select id="spFp" aria-label="กรองตามเพจ"><option value="">ทุกเพจ ('+PN.length+')</option>'+PN.map(x=>'<option'+(x===S.fp?' selected':'')+' value="'+esc(x)+'">'+esc(x)+'</option>').join('')+'</select><select id="spFh" aria-label="กรองตามหัวข้อโปร"><option value="">ทุกหัวข้อ/โปร</option>'+HLs.map(x=>'<option'+(x===S.fh?' selected':'')+' value="'+esc(x)+'">'+esc(x)+'</option>').join('')+'</select><label class="spy-ck"><input type="checkbox" id="spFo"'+(S.fo?' checked':'')+'> เฉพาะที่มีหัวข้อโปร</label>'+(S.fp||S.fh||S.fo?'<button class="btn sec sm" data-spclr>ล้างตัวกรอง</button>':'')+'</div>'+
  '<div class="spy-tw"><table><thead><tr><th>Library ID</th><th>เพจ</th><th>หัวข้อ / โปร</th><th>เริ่มรัน</th><th style="text-align:right">รันมาแล้ว</th><th>ครีเอทีฟ</th></tr></thead><tbody>'+
  sl.map(a=>{const g=age(a.s);return'<tr><td class="id">'+lk(a)+'</td><td class="spy-gl">'+esc(pn(a))+'</td><td>'+(a.t&&a.t!=='fb.com'?esc(a.t):'<span class="mut">'+hl(a)+'</span>')+(a.k?'<span class="spy-k">'+esc(a.k)+'</span>':'')+'</td><td class="n">'+fD(a.s*1e3)+'</td><td class="n"><span class="spy-d'+(g.d>=7?' l':'')+'" title="'+esc(g.x)+'">'+g.n+'</span></td><td><a target="_blank" rel="noopener" href="'+esc(adUrl(a.id))+'">ดูรูป/วิดีโอ</a></td></tr>';}).join('')+
- '</tbody></table></div><div class="spy-pgn"><span class="mut xs">'+fN((pg-1)*PZ+1)+'-'+fN(Math.min(pg*PZ,ads.length))+' จาก '+fN(ads.length)+' ตัว</span><div class="spy-pb"><button data-spp="'+(pg-1)+'"'+(pg<=1?' disabled':'')+' aria-label="หน้าก่อน">‹</button>'+pnums()+'<button data-spp="'+(pg+1)+'"'+(pg>=np?' disabled':'')+' aria-label="หน้าถัดไป">›</button></div></div>'+
+ '</tbody></table></div><div class="spy-pgn"><span class="mut xs">'+(fa.length?fN((pg-1)*PZ+1)+'-'+fN(Math.min(pg*PZ,fa.length))+' จาก '+fN(fa.length)+' ตัว'+(fa.length<ads.length?' (กรองจาก '+fN(ads.length)+')':''):'ไม่มีแอดตรงตัวกรอง')+'</span><div class="spy-pb"><button data-spp="'+(pg-1)+'"'+(pg<=1?' disabled':'')+' aria-label="หน้าก่อน">‹</button>'+pnums()+'<button data-spp="'+(pg+1)+'"'+(pg>=np?' disabled':'')+' aria-label="หน้าถัดไป">›</button></div></div>'+
  '<p class="spy-note">ที่มา: '+esc(d.src||'คลังโฆษณา Meta')+' · เป็นแอดที่ Claude ดึงมาได้ ('+fN(ads.length)+' จาก '+fN(c.active)+' ตัวที่รันอยู่) เพิ่มขึ้นทุกวัน · รูป/วิดีโอและแคปชันดูได้จากลิงก์ ดูรูป/วิดีโอ</p></section>';
- const TB=[['ov','ภาพรวม'],['nw','แอดใหม่ 24 ชม. ('+fN(nads.length)+')'],['lg','รันนานสุด'],['al','แอดทั้งหมดที่เจอ ('+fN(ads.length)+')']];if(!sec[S.tab])S.tab='ov';
+ const TB=[['ov','ภาพรวม'],['nw','แอดใหม่ 24 ชม. ('+fN(nads.length)+')'],['tm','ราคา · เวลา · แนวโน้ม'],['al','แอดทั้งหมดที่เจอ ('+fN(ads.length)+')']];if(!sec[S.tab])S.tab='ov';
  B.innerHTML=(S.err?'<p class="spy-note">'+I('alert','s')+' โหลดข้อมูลใหม่ไม่สำเร็จ แสดงข้อมูลที่จำไว้ ('+esc(S.err)+')</p>':'')+
  '<div class="spy-h"><div><h2>'+esc(c.name)+'</h2></div></div>'+
+ '<details class="spy-why"><summary>'+I('help','s')+'ข้อมูลในหน้านี้มาจากไหน ทำไมเห็นแค่บางส่วน</summary><ul><li><b>จำนวนแอดที่รันอยู่ ('+fN(c.active)+' ตัว) และแยกตามเพจ/หมวด</b> เป็นตัวเลขจริงจากคลังโฆษณา Meta</li><li><b>รายละเอียดรายแอด</b> (หัวข้อ เวลาเริ่ม ราคา วัตถุประสงค์) Meta ให้ดึงได้ครั้งละไม่เกิน 50 ตัว เรียงจากใหม่ไปเก่า และไปหน้าถัดไปไม่ได้ ตอนนี้เลยมีรายละเอียด '+fN(ads.length)+' จาก '+fN(c.active)+' ตัว (ส่วนใหญ่เป็นแอดใหม่) จะสะสมเพิ่มทุกเช้า</li><li><b>ไม่มีให้ดู:</b> รูป/วิดีโอ แคปชัน ปุ่ม CTA งบ อิมเพรสชัน และวัตถุประสงค์จริง (เราคาดจากหัวข้อลิงก์) ดูรูปได้จากลิงก์ ดูรูป/วิดีโอ</li><li><b>ป้ายหมวด</b> (เช่น หน้าอก) มาจากคำที่ค้นแล้วแอดนั้นติดผล เป็นการคาดการณ์</li></ul></details>'+
  '<div class="kpis">'+
   '<div class="kpi"><span class="kl">แอดที่รันอยู่</span><div class="v num">'+fN(c.active)+'</div><small>'+(dl!=null?(dl>=0?'+':'')+fN(dl)+' จากรอบก่อน · ':'')+pages.length+' เพจ</small></div>'+
   '<div class="kpi spy-kc" data-spt="nw"><span class="kl">แอดใหม่ 24 ชม.</span><div class="v num">'+fN(nads.length)+'</div><small>จาก '+gk.length+' เพจ · กดดู</small></div>'+
-  '<div class="kpi spy-kc" data-spt="lg"><span class="kl">รันนานสุดที่เจอ</span><div class="v num">'+(old?age(old.s).n:'-')+'</div><small>'+(old?'เริ่ม '+fD(old.s*1e3)+' · '+esc(old.k||hl(old))+' · กดดู':'')+'</small></div>'+
-  '<div class="kpi spy-kc" data-spt="ov"><span class="kl">วัตถุประสงค์ (คาดการณ์)</span><div class="v" style="font-size:20px;white-space:normal">'+esc(c.goal&&c.goal.t||'-')+(G.length>1&&gt?' ~'+pct(G[0][1]+G[1][1],gt)+'%':'')+'</div><small>จากตัวอย่าง '+fN(gt)+' แอด</small></div>'+
+  '<div class="kpi spy-kc" data-spt="tm"><span class="kl">ราคาที่ชูมากสุด</span><div class="v num">'+(PRL[0]?fN(PRL[0].n)+' ฿':'-')+'</div><small>'+(PRL[0]?PRL[0].c+' แอด · กดดูราคาอื่น':'')+'</small></div>'+
+  '<div class="kpi spy-kc" data-spt="ov"><span class="kl">วัตถุประสงค์ (คาดการณ์)</span><div class="v" style="font-size:20px;white-space:normal">'+esc(c.goal&&c.goal.t||'-')+(G.length&&gt?' '+pct(G[0][1],gt)+'%':'')+'</div><small>จากตัวอย่าง '+fN(gt)+' แอด</small></div>'+
  '</div>'+
  '<div class="spy-tabs" role="tablist">'+TB.map(t=>'<button role="tab" data-spt="'+t[0]+'" class="'+(S.tab===t[0]?'on':'')+'" aria-selected="'+(S.tab===t[0])+'">'+t[1]+'</button>').join('')+'</div>'+
  '<div class="spy-pane">'+sec[S.tab]+'</div>';}
 document.addEventListener('click',e=>{const t=e.target;if(!t.closest||!t.closest('#v-spy,#hdt'))return;
  const c=t.closest('[data-spc]');if(c){S.pg=1;S.sel=c.dataset.spc;try{localStorage.setItem('ap-spy-sel',S.sel);}catch(x){}render();return;}
  const so=t.closest('[data-sps]');if(so){S.sort=so.dataset.sps;S.pg=1;render();return;}
+ if(t.closest('[data-spclr]')){S.fp=S.fh='';S.fo=false;S.pg=1;render();return;}
  const tb=t.closest('[data-spt]');if(tb){S.tab=tb.dataset.spt;render();return;}
  const pp=t.closest('[data-spp]');if(pp&&!pp.disabled){S.pg=+pp.dataset.spp;render();const tw=document.querySelector('#v-spy .spy-pane');tw&&tw.scrollIntoView({block:'start',behavior:'smooth'});return;}
  const rq=t.closest('[data-spreq]');if(rq){const q=rq.dataset.spreq,msg='ช่วยติดตามแอดของ "'+q+'" ใน Spy Ads ด้วย';try{navigator.clipboard.writeText(msg);}catch(x){}typeof toast==='function'&&toast('คัดลอกข้อความแล้ว วางในแชทกับ Claude เพื่อเพิ่ม "'+q+'"',1);return;}
  if(t.closest('#spRf')){load(true);}});
+document.addEventListener('change',e=>{const id=e.target.id;if(id==='spFp'||id==='spFh'){S[id==='spFp'?'fp':'fh']=e.target.value;S.pg=1;render();return;}if(id==='spFo'){S.fo=e.target.checked;S.pg=1;render();return;}});
 document.addEventListener('change',e=>{if(e.target.id!=='spPz')return;S.ps=+e.target.value;S.pg=1;try{localStorage.setItem('ap-spy-ps',S.ps);}catch(x){}render();});
 document.addEventListener('input',e=>{if(e.target.id!=='spQ')return;S.q=e.target.value;render();});
 window.__spyRoute=()=>{render();load(false);};
