@@ -8274,6 +8274,21 @@ window.__apWelcome=function(name){try{if(sessionStorage.getItem('ap-wel'))return
 .ci-adid{display:flex;align-items:center;gap:4px;font-size:12px;color:var(--mut);margin-top:4px}.ci-adid code{font-size:11.5px;color:var(--ink);background:var(--sf);padding:1px 6px;border-radius:5px}
 .ci-adb .ci-meta{align-self:flex-start}
 .ci-adh{margin-top:6px;font-size:12px}.ci-adh summary{cursor:pointer;color:var(--mut)}.ci-adh div{display:flex;gap:6px;align-items:baseline;padding:3px 0;flex-wrap:wrap}.ci-adh code{font-size:11px}.ci-adh small{color:var(--mut)}
+/* R322 ad preview in the conversation + ad order in the side panel */
+.cx-adp{flex:none;align-self:center;width:min(340px,92%);border:1px solid var(--line);border-radius:14px;background:var(--bg);overflow:hidden;margin:8px 0;box-shadow:0 2px 10px rgba(20,30,60,.06)}
+.cx-adp-h{display:flex;align-items:center;gap:6px;padding:8px 12px;background:var(--blue-s);color:var(--blue-d);font-size:12.5px}.cx-adp-h small{margin-left:auto;color:var(--mut);font-size:11.5px}.cx-adp-h .cx-tag{font-size:11px}
+.cx-adp>img,.cx-adp>video{display:block;width:100%;max-height:260px;object-fit:cover;background:var(--sf);cursor:zoom-in}
+.cx-adp-b{display:flex;flex-direction:column;gap:3px;padding:10px 12px;font-size:13px}.cx-adp-b>b{font-size:14px;line-height:1.35}.cx-adp-b>span{color:var(--ink)}.cx-adp-b p{margin:0;color:var(--mut);font-size:12.5px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.cx-adp-b small{color:var(--mut);font-size:11.5px}
+.cx-adp-f{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;margin-top:4px}.cx-adp-f .ci-adid{margin:0}.cx-adp-f .btn{padding:4px 10px;font-size:12px;min-height:0}
+.cx-adpf{width:100%;height:min(70vh,640px);border:0;border-radius:10px;background:#fff}
+.ci-adl{display:flex;gap:10px;flex-wrap:wrap}.ci-adl button.ci-meta{border:0;cursor:pointer;font:inherit}
+.ci-adt{border-top:1px solid var(--line);padding-top:8px;margin-top:2px}.ci-adt>small{font-size:11.5px;color:var(--mut)}
+.ci-adt ol{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-direction:column;gap:0}
+.ci-adt li{display:flex;gap:8px;position:relative;padding-bottom:10px}.ci-adt li:not(:last-child):before{content:'';position:absolute;left:10px;top:22px;bottom:0;width:2px;background:var(--line)}
+.ci-adt .n{flex:none;width:22px;height:22px;border-radius:50%;background:var(--blue-s);color:var(--blue-d);font-size:11.5px;font-weight:700;display:grid;place-items:center}
+.ci-adt li:last-child .n{background:var(--blue-d);color:#fff}
+.ci-adt li>div{display:flex;flex-direction:column;align-items:flex-start;gap:1px;min-width:0;font-size:12.5px}.ci-adt li b{font-size:13px;line-height:1.3;overflow-wrap:anywhere}.ci-adt small{color:var(--mut);font-size:11.5px}.ci-adt .ci-adid{margin:0}
+.ci-adt em{font-style:normal;font-size:10.5px;font-weight:600;color:var(--mut);background:var(--sf);border-radius:6px;padding:0 6px;align-self:flex-start}.ci-adt em.l{color:var(--blue-d);background:var(--blue-s)}
 /* R319 inbox tools (customer panel, filters, quick replies, pictures) */
 .cx{position:relative}
 .cx.inf.open{grid-template-columns:320px minmax(0,1fr) 300px}
@@ -8710,12 +8725,17 @@ async function loadAllOlder(cid){if(CH.allBusy===cid)return;CH.allBusy=cid;let n
 function att(a){const L=(a&&a.data)||[];return L.map(x=>{const im=x.image_data&&(x.image_data.preview_url||x.image_data.url);if(im)return'<img src="'+esc(im)+'" alt="รูปภาพในแชท" loading="lazy" data-lb="'+esc(x.image_data.url||im)+'">';
  const u=x.file_url||(x.video_data&&x.video_data.url);return u?'<a href="'+esc(u)+'" target="_blank" rel="noopener">'+esc(x.name||'ไฟล์แนบ')+'</a>':'[ไฟล์แนบ]';}).join('');}
 function lastCustT(cid){const c=CH.convs[cid],L=CH.msgs[cid]||[];for(let i=L.length-1;i>=0;i--){const m=L[i];if(m.from&&m.from.id!==c.pid)return T(m.created_time);}return c&&!c.last.fromPage?T(c.last.t):null;}
-function renderMsgs(keepTop){const cid=CH.sel,c=CH.convs[cid],box=$('cxMsgs');if(!box||!c)return;const L=CH.msgs[cid]||[];
+function renderMsgs(keepTop){const cid=CH.sel,c=CH.convs[cid],box=$('cxMsgs');if(!box||!c)return;const L=CH.msgs[cid]||[],AQ=adsOf(c).slice().reverse(),AT=AQ.length;let aq=0;
+ const adUpTo=t=>{let o='';while(aq<AT&&T(AQ[aq].ts)<=t){o+=adInline(AQ[aq],aq+1,AT);aq++;}return o;};
+ if(CH.mnext[cid]&&L.length)while(aq<AT&&T(AQ[aq].ts)<T(L[0].created_time)-3e5)aq++;
  const atBottom=box.scrollHeight-box.scrollTop-box.clientHeight<80,h0=box.scrollHeight;let lastDay='',out=CH.mnext[cid]?(CH.allBusy===cid?'<div class="cx-day">กำลังโหลดข้อความย้อนหลังถึงข้อความแรก...</div>':'<button type="button" class="btn sec cx-more" id="cxOlder">ข้อความก่อนหน้า</button>'):(L.length?'<div class="cx-day cx-first">เริ่มแชทครั้งแรก '+fmtWhen(T(L[0].created_time))+'</div>':'');
- L.forEach(m=>{const me=m.from&&m.from.id===c.pid,d=dkey(m.created_time);if(d!==lastDay){lastDay=d;const x=new Date(m.created_time);out+='<div class="cx-day">'+DOW[x.getDay()]+' '+x.getDate()+'/'+(x.getMonth()+1)+'/'+x.getFullYear()+'</div>';}
-  if(!me&&m.message&&IS_SYS.test(m.message)&&!m.attachments){out+='<div class="cx-adref">'+ic('mega',1)+'<span><b>'+(ADX.test(m.message)?'ลูกค้าทักมาจากโฆษณา':'ลูกค้าทักจากความคิดเห็น')+'</b><small>'+esc(m.message)+' · '+hm(m.created_time)+'</small></span></div>';return;}
+ L.forEach(m=>{const me=m.from&&m.from.id===c.pid,d=dkey(m.created_time),mt=T(m.created_time);
+  if(d!==lastDay){lastDay=d;const x=new Date(m.created_time);out+='<div class="cx-day">'+DOW[x.getDay()]+' '+x.getDate()+'/'+(x.getMonth()+1)+'/'+x.getFullYear()+'</div>';}
+  const adh=adUpTo(mt+(me?0:5e3));out+=adh;
+  if(!me&&m.message&&IS_SYS.test(m.message)&&!m.attachments){if(adh&&ADX.test(m.message))return;out+='<div class="cx-adref">'+ic('mega',1)+'<span><b>'+(ADX.test(m.message)?'ลูกค้าทักมาจากโฆษณา':'ลูกค้าทักจากความคิดเห็น')+'</b><small>'+esc(m.message)+' · '+hm(m.created_time)+'</small></span></div>';return;}
   const body=(m.message?phLink(esc(m.message)):'')+(m._img?'<img src="'+esc(m._img)+'" alt="รูปที่ส่ง" data-lb="'+esc(m._img)+'">':'')+(m.sticker?'<img src="'+esc(m.sticker)+'" alt="สติกเกอร์">':'')+att(m.attachments);
   out+='<div class="cx-bub'+(me?' me':'')+(m._pend?' pend':'')+(m._fail?' fail':'')+'">'+(body||'<i>[ข้อความที่แสดงไม่ได้]</i>')+'</div><div class="cx-tm'+(me?' me':'')+'">'+(m._fail?'ส่งไม่สำเร็จ: '+esc(m._fail):m._pend?'กำลังส่ง...':hm(m.created_time)+(m._ok?' · ส่งแล้ว ✓':''))+'</div>';});
+ out+=adUpTo(Infinity);
  box.innerHTML=out||'<div class="cx-empty"><p>ยังไม่มีข้อความ</p></div>';
  if(keepTop)box.scrollTop=box.scrollHeight-h0;else if(atBottom||!box.dataset.init){box.scrollTop=box.scrollHeight;box.dataset.init=1;}
  box.querySelectorAll('img').forEach(im=>{if(!im.complete)im.addEventListener('load',()=>{if(box.scrollHeight-box.scrollTop-box.clientHeight<200+im.clientHeight)box.scrollTop=box.scrollHeight;},{once:true});});
@@ -9164,19 +9184,39 @@ const adsOf=c=>(ADR[c.pid]&&ADR[c.pid][c.cust.id])||[];
 async function adrLoad(force){const fn=adrFn();if(!fn||!CH.pages)return;let ch=false;
  await Promise.all(CH.pages.map(async p=>{if(!force&&ADRT[p.id]&&Date.now()-ADRT[p.id]<12e4)return;ADRT[p.id]=Date.now();
   try{const r=await fetch(fn+'?'+qs({page_id:p.id}),{headers:{'x-page-token':p.tok}});const j=await r.json();if(!r.ok)throw new Error(j.error||r.status);
-   const M={};(j.data||[]).forEach(x=>{(M[x.psid]=M[x.psid]||[]).push(x);});ADR[p.id]=M;ch=true;CH.adrErr=null;}
+   const M={};(j.data||[]).forEach(x=>{(M[x.psid]=M[x.psid]||[]).push(x);});Object.values(M).forEach(l=>l.sort((a,b)=>T(b.ts)-T(a.ts)));ADR[p.id]=M;ch=true;CH.adrErr=null;}
   catch(e){CH.adrErr=e.message||String(e);console.warn('adref',p.id,e);}}));
  if(ch){renderList();renderInfo();}}
-async function adMeta(id){if(ADM[id])return ADM[id];const t=tok();if(!t)return null;
- try{ADM[id]=await gj(GV+id+'?'+qs({fields:'name,effective_status,campaign{name},adset{name},creative{thumbnail_url}',access_token:t}));}catch(e){ADM[id]={err:1};}return ADM[id];}
+const ADMP={};
+function adMeta(id){if(ADM[id])return Promise.resolve(ADM[id]);const t=tok();if(!t)return Promise.resolve(null);
+ return ADMP[id]=ADMP[id]||gj(GV+id+'?'+qs({fields:'name,effective_status,campaign{name},adset{name},creative{thumbnail_url,image_url,title,body}',access_token:t})).then(j=>ADM[id]=j,()=>ADM[id]={err:1});}
+const adImg=(a,m)=>a.photo_url||(m&&m.creative&&(m.creative.image_url||m.creative.thumbnail_url))||'';
+const adNm=(a,m)=>(m&&m.name)||a.ad_title||'โฆษณา';
+/* R322 ad preview inside the conversation, at the moment the customer came in */
+function adInline(a,n,tot){const m=a.ad_id&&ADM[a.ad_id];if(a.ad_id&&!m)adMeta(a.ad_id).then(()=>renderMsgs());
+ const img=adImg(a,m),cr=m&&m.creative||{},vid=!img&&a.video_url;
+ return'<div class="cx-adp"><div class="cx-adp-h">'+ic('mega',1)+'<b>ลูกค้าทักมาจากโฆษณา</b>'+(tot>1?'<span class="cx-tag">ครั้งที่ '+n+'/'+tot+'</span>':'')+'<small>'+hm(a.ts)+'</small></div>'+
+  (img?'<img src="'+esc(img)+'" alt="ภาพโฆษณา" loading="lazy" data-lb="'+esc(img)+'" referrerpolicy="no-referrer" onerror="this.remove()">':vid?'<video src="'+esc(vid)+'" controls muted playsinline preload="metadata"></video>':'')+
+  '<div class="cx-adp-b"><b>'+esc(adNm(a,m))+'</b>'+(cr.title&&cr.title!==adNm(a,m)?'<span>'+esc(cr.title)+'</span>':'')+(cr.body?'<p>'+esc(cr.body)+'</p>':'')+
+  (m&&m.campaign?'<small>แคมเปญ: '+esc(m.campaign.name)+'</small>':'')+
+  (a.ad_id?'<div class="cx-adp-f"><span class="ci-adid">Ad ID <code>'+esc(a.ad_id)+'</code><button type="button" class="ci-cp" data-cxcp="'+esc(a.ad_id)+'" title="คัดลอก Ad ID">'+ic('copy',1)+'</button></span><button type="button" class="btn sec" data-adpv="'+esc(a.ad_id)+'">'+ic('eye',1)+'ดูพรีวิวแอด</button></div>':'')+'</div></div>';}
+async function adPreview(id){modal('@mega|พรีวิวโฆษณา','Ad ID '+id,'<p class="mut">กำลังโหลดพรีวิว...</p>');const t=tok();
+ try{const j=await gj(GV+id+'/previews?'+qs({ad_format:'MOBILE_FEED_STANDARD',access_token:t}));const h=(j.data&&j.data[0]&&j.data[0].body)||'';
+  const src=(h.match(/src="([^"]+)"/)||[])[1];if(!src)throw new Error('Meta ไม่ส่งพรีวิวมา');const u=src.replace(/&amp;/g,'&');
+  if(!/^https:\/\/[\w.-]*facebook\.com\//.test(u))throw new Error('ลิงก์พรีวิวไม่ถูกต้อง');
+  $('crmC').innerHTML='<iframe class="cx-adpf" src="'+esc(u)+'" title="พรีวิวโฆษณา" loading="lazy"></iframe><p class="xs mut" style="margin-top:6px"><a href="https://adsmanager.facebook.com/adsmanager/manage/ads?selected_ad_ids='+encodeURIComponent(id)+'" target="_blank" rel="noopener">เปิดใน Ads Manager</a></p>';}
+ catch(e){$('crmC').innerHTML='<p style="color:var(--bad)">โหลดพรีวิวไม่สำเร็จ: '+esc(e.message||String(e))+'</p>';}}
 function adCard(c){const L=adsOf(c),a=L[0];if(!a)return'';const m=a.ad_id&&ADM[a.ad_id];if(a.ad_id&&!m)adMeta(a.ad_id).then(()=>renderInfo());
- const img=a.photo_url||a.video_url||(m&&m.creative&&m.creative.thumbnail_url)||'';
+ const img=adImg(a,m),O=L.slice().reverse();
+ O.forEach(x=>{if(x.ad_id&&!ADM[x.ad_id])adMeta(x.ad_id).then(()=>renderInfo());});
  return'<div class="ci-ad">'+(img?'<img src="'+esc(img)+'" alt="ภาพโฆษณา" loading="lazy" data-lb="'+esc(img)+'" referrerpolicy="no-referrer" onerror="this.remove()">':'')+
-  '<div class="ci-adb"><small>ลูกค้าทักมาจากโฆษณา · '+fmtWhen(T(a.ts))+'</small><b>'+esc((m&&m.name)||a.ad_title||'โฆษณา')+'</b>'+
+  '<div class="ci-adb"><small>'+(L.length>1?'โฆษณาล่าสุดที่ทักมา':'ลูกค้าทักมาจากโฆษณา')+' · '+fmtWhen(T(a.ts))+'</small><b>'+esc(adNm(a,m))+'</b>'+
   (m&&m.campaign?'<small>แคมเปญ: '+esc(m.campaign.name)+'</small>':'')+(m&&m.adset?'<small>ชุดโฆษณา: '+esc(m.adset.name)+'</small>':'')+
   (a.ad_title&&m&&m.name&&a.ad_title!==m.name?'<small>หัวข้อแอด: '+esc(a.ad_title)+'</small>':'')+
-  (a.ad_id?'<span class="ci-adid">Ad ID <code>'+esc(a.ad_id)+'</code><button type="button" class="ci-cp" data-cxcp="'+esc(a.ad_id)+'" title="คัดลอก Ad ID">'+ic('copy',1)+'</button></span><a class="ci-meta" href="https://adsmanager.facebook.com/adsmanager/manage/ads?selected_ad_ids='+encodeURIComponent(a.ad_id)+'" target="_blank" rel="noopener">'+ic('ext',1)+'เปิดใน Ads Manager</a>':'')+
-  (L.length>1?'<details class="ci-adh"><summary>เคยทักจากโฆษณาอื่น '+(L.length-1)+' ครั้ง</summary>'+L.slice(1).map(x=>'<div><code>'+esc(x.ad_id||'-')+'</code><span>'+esc(x.ad_title||'')+'</span><small>'+fmtWhen(T(x.ts))+'</small></div>').join('')+'</details>':'')+'</div></div>';}
+  (a.ad_id?'<span class="ci-adid">Ad ID <code>'+esc(a.ad_id)+'</code><button type="button" class="ci-cp" data-cxcp="'+esc(a.ad_id)+'" title="คัดลอก Ad ID">'+ic('copy',1)+'</button></span><div class="ci-adl"><button type="button" class="ci-meta" data-adpv="'+esc(a.ad_id)+'">'+ic('eye',1)+'ดูพรีวิว</button><a class="ci-meta" href="https://adsmanager.facebook.com/adsmanager/manage/ads?selected_ad_ids='+encodeURIComponent(a.ad_id)+'" target="_blank" rel="noopener">'+ic('ext',1)+'Ads Manager</a></div>':'')+'</div>'+
+  '<div class="ci-adt"><small>ลำดับการทักจากโฆษณา ('+L.length+' ครั้ง)</small><ol>'+O.map((x,k)=>{const mm=x.ad_id&&ADM[x.ad_id];
+   return'<li><span class="n">'+(k+1)+'</span><div><b>'+esc(adNm(x,mm))+'</b>'+(k===0?'<em>แรกสุด</em>':'')+(k===O.length-1&&O.length>1?'<em class="l">ล่าสุด</em>':'')+
+    '<span class="ci-adid">'+(x.ad_id?'<code>'+esc(x.ad_id)+'</code><button type="button" class="ci-cp" data-cxcp="'+esc(x.ad_id)+'" title="คัดลอก Ad ID">'+ic('copy',1)+'</button>':'<code>ไม่มี Ad ID</code>')+'</span><small>'+fmtWhen(T(x.ts))+'</small></div></li>';}).join('')+'</ol></div></div>';}
 function adrSetup(){const b=adrBase(),P=CH.pages||[];
  modal('@mega|ตั้งค่าดูว่าลูกค้ามาจากแอดไหน','ต้องตั้ง Supabase และ Webhook ของแอป Meta ก่อน (ดูขั้นตอนในแชทกับ Claude)',
   '<form class="qe" id="adrF"><label class="xs mut">Supabase Project URL</label><input class="inp" name="u" placeholder="https://xxxx.supabase.co" value="'+esc(b)+'" autocomplete="off"><div class="qe-b"><button type="submit" class="btn pri">'+ic('check',1)+'บันทึก</button></div></form>'+
@@ -9190,6 +9230,7 @@ document.addEventListener('submit',e=>{if(e.target.id!=='adrF')return;e.preventD
  try{u?localStorage.setItem(ADR_K,u):localStorage.removeItem(ADR_K);}catch(_){}Object.keys(ADRT).forEach(k=>delete ADRT[k]);$('crModal').hidden=true;adrLoad(true);});
 document.addEventListener('click',async e=>{const t=e.target;if(!t.closest)return;let b;
  if(t.closest('#chAdr'))return adrSetup();
+ if((b=t.closest('[data-adpv]')))return adPreview(b.dataset.adpv);
  if((b=t.closest('[data-adrsub]'))){const p=pageOf(b.dataset.adrsub);if(!p)return;b.disabled=true;b.textContent='กำลังเปิด...';
   try{await gj(GV+p.id+'/subscribed_apps',{method:'POST',body:new URLSearchParams({subscribed_fields:'messages,messaging_referrals,messaging_postbacks',access_token:p.tok})});b.parentElement.innerHTML='<span class="cx-tag ok">เปิดรับแล้ว</span>';}
   catch(err){b.disabled=false;b.textContent='ลองใหม่';alert('เปิดไม่สำเร็จ: '+err.message);}}});
