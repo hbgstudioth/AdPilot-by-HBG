@@ -8104,6 +8104,7 @@ window.__apWelcome=function(name){try{if(sessionStorage.getItem('ap-wel'))return
 .cx-h .cx-m b{display:block;font-size:15px}.cx-h .cx-m small{color:var(--mut);font-size:12px}
 .cx-back{display:none}.cx-back .vi{transform:rotate(90deg)}
 .cx-msgs{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:6px;background:var(--sf)}
+.cx-first{background:var(--blue-s)!important;color:var(--blue-d)!important;font-weight:600}
 .cx-day{align-self:center;font-size:11px;color:var(--mut);background:var(--bg);border-radius:999px;padding:2px 10px;margin:8px 0}
 .cx-bub{max-width:72%;padding:8px 12px;border-radius:16px;font-size:14px;line-height:1.45;white-space:pre-wrap;word-break:break-word;background:var(--bg);border:1px solid var(--line);align-self:flex-start;border-bottom-left-radius:4px}
 .cx-bub.me{align-self:flex-end;background:var(--blue);color:#fff;border-color:transparent;border-bottom-left-radius:16px;border-bottom-right-radius:4px}
@@ -8339,16 +8340,18 @@ function stopPoll(){clearInterval(CH.timer);CH.timer=0;}
 const MFIELDS='id,message,from,created_time,sticker,attachments{mime_type,name,image_data{url,preview_url},file_url,video_data{url}}';
 async function loadThread(cid,quiet,older){const c=CH.convs[cid];if(!c)return;const p=pageOf(c.pid);const box=$('cxMsgs');
  if(!quiet&&!older&&box)box.innerHTML='<div class="cr-load">กำลังโหลดข้อความ...</div>';
- try{const url=older?CH.mnext[cid]:GV+cid+'/messages?'+qs({fields:MFIELDS,limit:40,access_token:p.tok});if(!url)return;const j=await gj(url);
+ try{const url=older?CH.mnext[cid]:GV+cid+'/messages?'+qs({fields:MFIELDS,limit:100,access_token:p.tok});if(!url)return;const j=await gj(url);
   const L=(j.data||[]).slice().reverse();CH.mnext[cid]=(j.paging&&j.paging.next)||null;
   if(older){CH.msgs[cid]=L.concat(CH.msgs[cid]||[]);}else{const pend=(CH.msgs[cid]||[]).filter(m=>m._pend&&!L.some(x=>x.message===m.message&&x.from&&x.from.id===c.pid));CH.msgs[cid]=L.concat(pend);}
-  CH.selUpd=c.upd;if(CH.sel===cid)renderMsgs(older);}
+  CH.selUpd=c.upd;if(CH.sel===cid)renderMsgs(older);if(!older&&CH.mnext[cid])loadAllOlder(cid);}
  catch(e){if(box&&!quiet)box.innerHTML=errBox(e,'thread');}}
+/* R304 read the whole conversation back to the customer's first message (up to 3,000 messages) */
+async function loadAllOlder(cid){if(CH.allBusy===cid)return;CH.allBusy=cid;let n=0;try{while(CH.mnext[cid]&&CH.sel===cid&&n<30){await loadThread(cid,true,true);n++;}}finally{if(CH.allBusy===cid)CH.allBusy=null;if(CH.sel===cid)renderMsgs(true);}}
 function att(a){const L=(a&&a.data)||[];return L.map(x=>{const im=x.image_data&&(x.image_data.preview_url||x.image_data.url);if(im)return'<a href="'+esc(x.image_data.url||im)+'" target="_blank" rel="noopener"><img src="'+esc(im)+'" alt="รูปที่ลูกค้าส่ง" loading="lazy"></a>';
  const u=x.file_url||(x.video_data&&x.video_data.url);return u?'<a href="'+esc(u)+'" target="_blank" rel="noopener">'+esc(x.name||'ไฟล์แนบ')+'</a>':'[ไฟล์แนบ]';}).join('');}
 function lastCustT(cid){const c=CH.convs[cid],L=CH.msgs[cid]||[];for(let i=L.length-1;i>=0;i--){const m=L[i];if(m.from&&m.from.id!==c.pid)return T(m.created_time);}return c&&!c.last.fromPage?T(c.last.t):null;}
 function renderMsgs(keepTop){const cid=CH.sel,c=CH.convs[cid],box=$('cxMsgs');if(!box||!c)return;const L=CH.msgs[cid]||[];
- const atBottom=box.scrollHeight-box.scrollTop-box.clientHeight<80,h0=box.scrollHeight;let lastDay='',out=CH.mnext[cid]?'<button type="button" class="btn sec cx-more" id="cxOlder">ข้อความก่อนหน้า</button>':'';
+ const atBottom=box.scrollHeight-box.scrollTop-box.clientHeight<80,h0=box.scrollHeight;let lastDay='',out=CH.mnext[cid]?(CH.allBusy===cid?'<div class="cx-day">กำลังโหลดข้อความย้อนหลังถึงข้อความแรก...</div>':'<button type="button" class="btn sec cx-more" id="cxOlder">ข้อความก่อนหน้า</button>'):(L.length?'<div class="cx-day cx-first">เริ่มแชทครั้งแรก '+fmtWhen(T(L[0].created_time))+'</div>':'');
  L.forEach(m=>{const me=m.from&&m.from.id===c.pid,d=dkey(m.created_time);if(d!==lastDay){lastDay=d;const x=new Date(m.created_time);out+='<div class="cx-day">'+DOW[x.getDay()]+' '+x.getDate()+'/'+(x.getMonth()+1)+'/'+x.getFullYear()+'</div>';}
   const body=(m.message?esc(m.message):'')+(m.sticker?'<img src="'+esc(m.sticker)+'" alt="สติกเกอร์">':'')+att(m.attachments);
   out+='<div class="cx-bub'+(me?' me':'')+(m._pend?' pend':'')+(m._fail?' fail':'')+'">'+(body||'<i>[ข้อความที่แสดงไม่ได้]</i>')+'</div><div class="cx-tm'+(me?' me':'')+'">'+(m._fail?'ส่งไม่สำเร็จ: '+esc(m._fail):m._pend?'กำลังส่ง...':hm(m.created_time))+'</div>';});
@@ -8450,11 +8453,18 @@ async function fetchRep(days){const K=days+'';const hit=RP.data[K];if(hit&&Date.
   while(url&&n<500){let j;try{j=await gj(url);}catch(er){if(lim>5&&/reduce the amount|too much data|code 1\b/i.test(er.message+' code '+er.code)){lim=5;url=url.replace(/([?&]limit=)\d+/,'$1'+lim);continue;}throw er;}
    const L=j.data||[];let stop=false;for(const c of L){if(T(c.updated_time)<since){stop=true;break;}convs.push(conv2(c,p));n++;}url=!stop&&j.paging&&j.paging.next;}}
   catch(er){errs.push([p,er]);}finally{done++;prog();}}));
- const out={t:Date.now(),a,e,pa:since,convs,errs};RP.data[K]=out;return out;}
+ const todo=convs.filter(c=>c.more&&c.msgs.some(m=>m.t>=since)),tot=todo.length;let dn=0;
+ if(tot){const st=$('crStep');if(st)st.textContent='กำลังดึงข้อความย้อนหลังถึงข้อความแรก '+tot+' แชท...';const b=$('crProg');if(b)b.style.width='4%';
+  let i=0;const worker=async()=>{while(i<todo.length){const c=todo[i++];try{await completeConv(c);}catch(er){}dn++;const b2=$('crProg');if(b2)b2.style.width=Math.round(dn/tot*100)+'%';}};
+  await Promise.all(Array.from({length:Math.min(6,tot)},worker));}
+ const out={t:Date.now(),a,e,pa:since,convs,errs,partial:convs.filter(c=>!c.full).length};RP.data[K]=out;return out;}
 function conv2(c,p){const cu=((c.participants&&c.participants.data)||[]).find(x=>x.id!==p.id)||{};
  const M=((c.messages&&c.messages.data)||[]).map(m=>({t:T(m.created_time),c:!(m.from&&m.from.id===p.id),text:m.message||''})).sort((x,y)=>x.t-y.t);
  const full=(c.message_count||0)<=M.length;const fc=M.find(m=>m.c);
- return{id:c.id,pid:p.id,page:p.name,name:cu.name||'ลูกค้า',cid:cu.id||'',link:c.link?'https://business.facebook.com'+c.link:'',n:c.message_count||M.length,msgs:M,first:full&&fc?fc.t:null,last:M.length?M[M.length-1].t:T(c.updated_time)};}
+ return{id:c.id,pid:p.id,tok:p.tok,page:p.name,name:cu.name||'ลูกค้า',cid:cu.id||'',link:c.link?'https://business.facebook.com'+c.link:'',n:c.message_count||M.length,msgs:M,full,more:!full&&c.messages&&c.messages.paging&&c.messages.paging.next||null,first:full&&fc?fc.t:null,last:M.length?M[M.length-1].t:T(c.updated_time)};}
+/* R304 conversations longer than the first 100 messages: read the rest back to the first message (max 2,000 per chat) */
+async function completeConv(c){let url=c.more,k=0;const pid=c.pid;while(url&&k<20){const j=await gj(url);(j.data||[]).forEach(m=>c.msgs.push({t:T(m.created_time),c:!(m.from&&m.from.id===pid),text:m.message||''}));url=j.paging&&j.paging.next;k++;}
+ c.msgs.sort((x,y)=>x.t-y.t);c.full=!url;c.more=url||null;const fc=c.msgs.find(m=>m.c);c.first=c.full&&fc?fc.t:null;c._adm=null;}
 
 /* everything the page shows for one period [a, e) — same rules as ONE's chatStats */
 function chatStats(C,a,e){const inR=t=>t>=a&&t<e,deepN=RP.deep;
@@ -8541,7 +8551,7 @@ function renderRep(D){const el=$('crBody');RP.D=D;
  const newRooms=C.filter(c=>c.first&&c.first>=a&&c.first<e).length,adsPct=am!=null&&newRooms?Math.min(1,am/newRooms):null;const pgs=Object.entries(S.pages).sort((x,y)=>y[1]-x[1]);
  h+='<div class="cr-g2"><section class="card"><div class="ch-h"><h2>👥 รายชื่อลูกค้า <small class="pill">'+fN(custs.length)+'</small></h2><span class="xs mut">คุยในช่วงที่เลือก · ล่าสุดก่อน</span><span class="cr-ex"><button type="button" class="btn sec xs-b" id="crPhCsv">⬇ เบอร์ CSV ('+nPh+')</button><button type="button" class="btn sec xs-b" id="crPhCopy">⧉ คัดลอกเบอร์</button></span></div>'+
   '<div class="seg sm" id="crCustF">'+[['all','ทั้งหมด',custs.length],['wait','รอตอบ',custs.filter(x=>x.wait).length],['phone','มีเบอร์',nPh]].map(([k,l,n])=>'<button type="button" data-cf="'+k+'" class="'+(cf===k?'on':'')+'">'+l+' <small>'+n+'</small></button>').join('')+'</div>'+
-  '<div class="cr-list" data-noi18n>'+(CL.length?CL.slice(0,200).map(x=>custRow(x.c,(x.wait?'<span class="cx-tag bad">รอตอบ '+dur(Date.now()-x.c.last)+'</span> ':'')+(x.ph?'<span class="cx-tag ok">'+esc(x.ph)+'</span> ':'')+'<span class="cx-tag">'+fmtWhen(x.c.last)+'</span>')).join(''):'<p class="mut">ไม่มีรายชื่อในกลุ่มนี้</p>')+'</div></section>'+
+  '<div class="cr-list" data-noi18n>'+(CL.length?CL.slice(0,200).map(x=>custRow(x.c,(x.wait?'<span class="cx-tag bad">รอตอบ '+dur(Date.now()-x.c.last)+'</span> ':'')+(x.ph?'<span class="cx-tag ok">'+esc(x.ph)+'</span> ':'')+'<span class="cx-tag">ทักครั้งแรก '+(x.c.full&&x.c.msgs.length?fmtWhen(x.c.msgs[0].t):'-')+'</span> <span class="cx-tag">ล่าสุด '+fmtWhen(x.c.last)+'</span>')).join(''):'<p class="mut">ไม่มีรายชื่อในกลุ่มนี้</p>')+'</div></section>'+
   '<section class="card"><div class="ch-h"><h2>📣 ที่มาและช่องทาง</h2></div><div class="adsrc"><div class="top"><span>แชทใหม่ที่มาจากโฆษณา (ประมาณ)</span><b>'+(adsPct==null?'-':(adsPct*100).toFixed(0)+'%')+'</b></div><span class="ob big">'+(adsPct==null?'':'<i style="width:'+(adsPct*100).toFixed(1)+'%;background:var(--blue)"></i>')+'</span><small class="mut">Meta Ads นับ Message '+(am==null?'-':fN(am))+(pam!=null&&am!=null?' '+dpill(am,pam):'')+' · แชทใหม่ทั้งหมด '+fN(newRooms)+'</small></div>'+
   '<div class="chlist">'+pgs.map(([k,v])=>'<div title="'+esc(k)+'">📄<span data-noi18n>'+esc(k)+'</span><b>'+fN(v)+'</b><small>'+(v/(S.active||1)*100).toFixed(0)+'%</small></div>').join('')+'</div></section></div>';
  /* messages per chat */
@@ -8583,7 +8593,7 @@ function renderRep(D){const el=$('crBody');RP.D=D;
   (lg.length?'<div class="ds3"><button type="button" class="lgb" data-lst="all"><small>คุยกันเกิน 10 รอบ</small><b>'+fN(lg.length)+'</b><em>ห้อง · กดดูรายชื่อ</em></button><button type="button" class="lgb" data-lst="won"><small>คุยเยอะ-ปิดจองได้ (Tracking)</small><b class="okc">'+fN(won)+'</b><em>'+(won/lg.length*100).toFixed(0)+'% ›</em></button><button type="button" class="lgb" data-lst="open"><small>คุยเยอะ-ปิดจองไม่ได้</small><b class="badc">'+fN(open.length)+'</b><em>'+(open.length/lg.length*100).toFixed(0)+'% ›</em></button></div>'+
    (open.length?'<div class="xs mut" style="margin-top:10px">ทำไมคุยเยอะแต่ปิดจองไม่ได้ ('+fN(open.length)+' ห้อง · 1 ห้องอาจมีหลายเหตุผล · กดเพื่อดูแชท)</div><div class="cr-dist">'+LONG_WHY.map((w,i)=>{const n=lc(w.k);return n?'<button type="button" class="cr-dr lw" data-lw="'+w.k+'"><span><em class="fxn" style="--fc:'+w.color+'">'+(i+1)+'</em> '+w.name+'</span><span class="t"><i style="width:'+(n/lmx*100)+'%;--c:'+w.color+'"></i></span><em>'+fN(n)+' ('+(n/open.length*100).toFixed(0)+'%)</em></button>':'';}).join('')+'</div>':'')+
    '<table class="cr-tb"><thead><tr><th>แอดมิน</th><th>คุยยาว</th><th>ปิดจองได้</th><th>ปิดไม่ได้</th>'+LONG_WHY.map((w,i)=>'<th title="'+w.name+'"><em class="fxn" style="--fc:'+w.color+'">'+(i+1)+'</em></th>').join('')+'</tr></thead><tbody>'+lAdm.map(A=>'<tr><td><span class="admpill" style="--ac:'+admColor(A.n)+'">'+esc(A.n)+'</span></td><td><button type="button" class="lnk" data-lst="all" data-adm="'+esc(A.n)+'">'+A.all+'</button></td><td>'+A.won+'</td><td>'+(A.open?'<button type="button" class="lnk" data-lst="open" data-adm="'+esc(A.n)+'">'+A.open+'</button>':'-')+'</td>'+LONG_WHY.map(w=>'<td>'+(A.why[w.k]?'<button type="button" class="lnk" data-lw="'+w.k+'" data-adm="'+esc(A.n)+'">'+A.why[w.k]+'</button>':'<span class="mut">-</span>')+'</td>').join('')+'</tr>').join('')+'</tbody></table>':'<p class="mut">ยังไม่มีแชทที่คุยกันเกิน 10 รอบในช่วงนี้</p>')+'</section>';
- h+='<p class="cr-note">แชทใหม่ = ห้องที่ข้อความแรกของลูกค้าอยู่ในช่วงที่เลือก (ห้องที่มีข้อความเกิน 100 ข้อความ ดูข้อความแรกไม่ได้ จึงไม่นับเป็นแชทใหม่) · เวลาตอบกลับ = จากข้อความแรกของลูกค้าที่ยังไม่ได้ตอบ ถึงข้อความถัดไปของเพจ · แชทจากโฆษณา = Message จาก Meta Ads ของบัญชีที่เลือก ÷ แชทใหม่ (ประมาณ) · แอดมิน = ชื่อที่แนะนำตัวในแชท ("แอดมิน… ผู้ให้คำปรึกษา") ห้องที่ไม่มีการแนะนำตัวแสดงเป็น "ไม่ระบุ" · ดึงสดจาก Meta สูงสุด 500 แชทต่อเพจ และ 100 ข้อความล่าสุดต่อแชท ไม่ได้เก็บไว้ที่ไหน</p>';
+ h+='<p class="cr-note">แชทใหม่ = ห้องที่ข้อความแรกของลูกค้าอยู่ในช่วงที่เลือก (ดึงข้อความย้อนหลังถึงข้อความแรกของทุกแชทที่คุยในช่วงนี้ สูงสุด 2,100 ข้อความต่อแชท) · เวลาตอบกลับ = จากข้อความแรกของลูกค้าที่ยังไม่ได้ตอบ ถึงข้อความถัดไปของเพจ · แชทจากโฆษณา = Message จาก Meta Ads ของบัญชีที่เลือก ÷ แชทใหม่ (ประมาณ) · แอดมิน = ชื่อที่แนะนำตัวในแชท ("แอดมิน… ผู้ให้คำปรึกษา") ห้องที่ไม่มีการแนะนำตัวแสดงเป็น "ไม่ระบุ" · ดึงสดจาก Meta สูงสุด 500 แชทต่อเพจ ไม่ได้เก็บไว้ที่ไหน</p>';
  el.innerHTML=h;}
 function fuItems(C,a,e){const items=[];C.forEach(c=>{const m=c.msgs.filter(x=>!FIX_SYS.test(x.text));let lastC=null;const eps=[];
   for(let i=0;i<m.length;i++){const y=m[i];if(y.c){if(fuRealC(y))lastC=y;continue;}if(!lastC)continue;const gap=(y.t-lastC.t)/864e5;
@@ -8630,7 +8640,7 @@ function openLong(k,adm,st){const W=LONG_WHY.find(w=>w.k===k);const base=RP.long
    '<div class="fxex"><div class="mut xs">6 ข้อความล่าสุด</div>'+lines(x.c,x.m,Math.max(0,x.m.length-6),x.m.length)+'</div></div>';}).join(''));}
 function errNote(D){return D.errs&&D.errs.length?'<br><b style="color:var(--bad)">โหลดไม่ได้ '+D.errs.length+' เพจ: '+D.errs.map(([p,e])=>esc(p.name)+' ('+esc(e.message)+')').join(', ')+'</b>':'';}
 async function report(force){if(RP.busy)return;RP.busy=true;const el=$('crBody');if(force)delete RP.data[RP.d+''];
- if(!RP.data[RP.d+''])el.innerHTML='<div class="card cr-load">กำลังดึงแชทจากทุกเพจเพื่อคำนวณรายงาน...<div class="cr-bar"><i id="crProg" style="width:4%"></i></div></div>';
+ if(!RP.data[RP.d+''])el.innerHTML='<div class="card cr-load"><span id="crStep">กำลังดึงแชทจากทุกเพจเพื่อคำนวณรายงาน...</span><div class="cr-bar"><i id="crProg" style="width:4%"></i></div></div>';
  try{const D=await fetchRep(RP.d);if(D.errs.length&&D.errs.length===(CH.pages||[]).length)throw D.errs[0][1];renderRep(D);}
  catch(e){el.innerHTML='<div class="card">'+errBox(e,'report')+'</div>';}finally{RP.busy=false;}}
 function phonesCsv(){const L=(RP.custs||[]).filter(x=>x.ph);return'name,phone,page\n'+L.map(x=>[x.c.name,x.ph,x.c.page].map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\n');}
