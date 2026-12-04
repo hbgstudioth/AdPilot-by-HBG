@@ -1,6 +1,7 @@
 // AdPilot adref: receives Meta Page webhooks (messages, messaging_referrals, messaging_postbacks),
 // stores the ad referral of each customer, and returns them to AdPilot for Pages the caller manages.
 // Secrets (Supabase > Edge Functions > Secrets): META_APP_SECRET, META_VERIFY_TOKEN
+// Also broadcasts a tiny Realtime ping (topic chat-<pageId>) on every new message so AdPilot updates instantly.
 // Deploy with JWT verification OFF (Meta cannot send a Supabase JWT).
 import { createClient } from "npm:@supabase/supabase-js@2";
 
@@ -57,8 +58,10 @@ Deno.serve(async (req) => {
     let body: any;
     try { body = JSON.parse(raw); } catch { return new Response("bad json", { status: 400 }); }
     const rows: Record<string, unknown>[] = [];
+    const live = new Set<string>();
     for (const e of body.entry ?? []) {
       for (const m of [...(e.messaging ?? []), ...(e.standby ?? [])]) {
+        if (m.message || m.postback || m.referral) live.add(String(e.id));
         const r = m.referral ?? m.message?.referral ?? m.postback?.referral;
         if (!r || !m.sender?.id) continue;
         const page = String(m.recipient?.id ?? e.id), psid = String(m.sender.id);
@@ -68,6 +71,13 @@ Deno.serve(async (req) => {
           ad_title: c.ad_title ?? null, photo_url: c.photo_url ?? null, video_url: c.video_url ?? null, post_id: c.post_id ?? null,
           ts: new Date(msTs(m.timestamp)).toISOString() });
       }
+    }
+    // Realtime ping so open AdPilot tabs refresh the inbox at once. Payload has no customer data.
+    if (live.size) {
+      await fetch(Deno.env.get("SUPABASE_URL") + "/realtime/v1/api/broadcast", {
+        method: "POST", headers: { apikey: KEY as string, ...(String(KEY).startsWith("eyJ") ? { Authorization: "Bearer " + KEY } : {}), "Content-Type": "application/json" },
+        body: JSON.stringify({ messages: [...live].map((p) => ({ topic: "chat-" + p, event: "msg", payload: { t: Date.now() } })) }),
+      }).then((r) => { if (!r.ok) r.text().then((t) => console.error("broadcast", r.status, t)); }).catch((e) => console.error("broadcast", e));
     }
     if (rows.length) {
       const { error } = await sb.from("chat_ad_ref").upsert(rows, { onConflict: "page_id,psid,ts" });

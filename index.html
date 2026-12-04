@@ -8628,7 +8628,7 @@ html #v-dashboard>.dtabs.stuck{--sb:light-dark(#f4f2fb,#0c0b11);background:light
    No webhooks on a static site, so the inbox polls every 20 s while it is open.
    Nothing is stored except quick replies (localStorage ap-chat-qr). */
 (()=>{
-const GV='https://graph.facebook.com/v27.0/',POLL=20e3,AUTO_S=10,SLA_M=15;
+const GV='https://graph.facebook.com/v27.0/',POLL=10e3,AUTO_S=10,SLA_M=15;
 const $=id=>document.getElementById(id);
 const esc=t=>String(t==null?'':t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const qs=o=>new URLSearchParams(o).toString();
@@ -8711,14 +8711,35 @@ function renderList(){const L=convList(),el=$('chList');if(!el)return;
 function setLive(t,cls){const e=$('chLive');if(e){e.textContent=t;e.className='pill ch-live'+(cls?' '+cls:'');}}
 function errBox(e,where){const pe=permErr(e);return'<div class="cx-err"><b>'+(pe?'ยังไม่มีสิทธิ์อ่านหรือตอบแชทของเพจ':'โหลดไม่สำเร็จ')+'</b><div>'+esc(e.message)+'</div>'+
  (pe?'<button type="button" class="btn pri" data-chperm>อนุญาตสิทธิ์แชทเพจ</button>':'<button type="button" class="btn sec" data-chretry="'+where+'">ลองใหม่</button>')+'</div>';}
-async function inbox(first){if(CH.busy)return;CH.busy=true;if(first&&!Object.keys(CH.convs).length)$('chList').innerHTML='<div class="cr-load">กำลังโหลดแชท...</div>';
- try{await refreshInbox();renderList();adrLoad();if(CH.err)throw CH.err;
-  const bad=(CH.pageErr||[]).length;setLive('อัปเดต '+hm(Date.now())+(bad?' · '+bad+' เพจโหลดไม่ได้':'')+(CH.accFail?' · หาเพจของ '+CH.accFail+' บัญชีไม่ได้':''),bad||CH.accFail?'err':'on');
+async function inbox(first){if(CH.busy){CH.again=1;return;}CH.busy=true;if(first&&!Object.keys(CH.convs).length&&!chCacheLoad())$('chList').innerHTML='<div class="cr-load">กำลังโหลดแชท...</div>';
+ try{await refreshInbox();renderList();adrLoad();if(CH.err)throw CH.err;chCacheSave();rtStart();
+  const bad=(CH.pageErr||[]).length;setLive('อัปเดต '+hm(Date.now())+(RT.ok?' · ทันที':'')+(bad?' · '+bad+' เพจโหลดไม่ได้':'')+(CH.accFail?' · หาเพจของ '+CH.accFail+' บัญชีไม่ได้':''),bad||CH.accFail?'err':'on');
   if(CH.open){const o=CH.open;CH.open=null;if(CH.convs[o])openConv(o);}
   else if(CH.sel&&CH.convs[CH.sel]&&CH.convs[CH.sel].upd!==CH.selUpd)loadThread(CH.sel,true);}
  catch(e){setLive('เชื่อมต่อไม่ได้','err');if(!Object.keys(CH.convs).length)$('chList').innerHTML=errBox(e,'inbox');}
- finally{CH.busy=false;}}
-function startPoll(){stopPoll();CH.timer=setInterval(()=>{if(!document.hidden&&location.hash==='#chat')inbox();},POLL);}
+ finally{CH.busy=false;if(CH.again){CH.again=0;setTimeout(inbox,50);}}}
+/* R325 instant open: last inbox kept on this device (no tokens), shown while Meta loads */
+const CHC='ap-chat-cache';
+function chCacheSave(){try{const L=Object.values(CH.convs).sort((a,b)=>T(b.upd)-T(a.upd)).slice(0,300).map(c=>Object.assign({},c,{_new:0}));localStorage.setItem(CHC,JSON.stringify({k:curAccs().join(','),c:L}));}catch(e){}}
+function chCacheLoad(){try{const o=JSON.parse(localStorage.getItem(CHC)||'null');if(!o||o.k!==curAccs().join(',')||!(o.c||[]).length)return false;o.c.forEach(c=>{CH.convs[c.id]=c;});renderList();setLive('กำลังอัปเดต...','');return true;}catch(e){return false;}}
+/* R325 realtime: the adref webhook broadcasts a tiny ping (Supabase Realtime, topic chat-<pageId>) on each new message */
+const RTK='ap-rt-key',RT_DEF='';
+const rtKey=()=>{let v=null;try{v=localStorage.getItem(RTK);}catch(e){}return(v==null?RT_DEF:v).trim();};
+const RT={ws:null,ok:false,hb:0,ref:0,topics:'',retry:0,tm:0};
+function rtStart(){const k=rtKey(),b=adrBase(),P=CH.pages||[];if(!k||!b||!P.length)return rtStop();
+ const topics=P.map(p=>p.id).sort().join(',');if(RT.ws&&RT.topics===topics&&RT.ws.readyState<2)return;rtStop();RT.topics=topics;
+ let ws;try{ws=new WebSocket(b.replace(/^http/,'ws')+'/realtime/v1/websocket?'+qs({apikey:k,vsn:'1.0.0'}));}catch(e){return;}RT.ws=ws;
+ const send=(topic,event,payload)=>{if(ws.readyState===1)ws.send(JSON.stringify({topic,event,payload,ref:String(++RT.ref)}));};
+ ws.onopen=()=>{P.forEach(p=>send('realtime:chat-'+p.id,'phx_join',{config:{broadcast:{self:false,ack:false},presence:{key:''},postgres_changes:[],private:false}}));RT.hb=setInterval(()=>send('phoenix','heartbeat',{}),25e3);};
+ ws.onmessage=e=>{let m;try{m=JSON.parse(e.data);}catch(_){return;}
+  if(m.event==='phx_reply'&&String(m.topic).startsWith('realtime:chat-')){if(m.payload&&m.payload.status==='ok'){if(!RT.ok){RT.ok=true;RT.retry=0;}}else console.warn('realtime join',m.payload);}
+  else if(m.event==='broadcast'||m.event==='msg')rtPing();
+  else if(m.event==='phx_error'||m.event==='system'&&m.payload&&m.payload.status==='error')console.warn('realtime',m);};
+ ws.onclose=()=>{clearInterval(RT.hb);if(RT.ws!==ws)return;RT.ws=null;RT.ok=false;RT.topics='';RT.tm=setTimeout(rtStart,Math.min(3e4,1e3*2**RT.retry++));};}
+function rtStop(){clearTimeout(RT.tm);clearInterval(RT.hb);const w=RT.ws;RT.ws=null;RT.ok=false;RT.topics='';if(w)try{w.close();}catch(e){}}
+let rtT=0;function rtPing(){clearTimeout(rtT);rtT=setTimeout(()=>{if(location.hash==='#chat'&&!document.hidden)inbox();else CH.stale=1;},200);}
+addEventListener('visibilitychange',()=>{if(!document.hidden&&location.hash==='#chat'&&(CH.stale||Date.now()-(CH.last||0)>8e3)){CH.stale=0;inbox();}});
+function startPoll(){stopPoll();CH.timer=setInterval(()=>{if(!document.hidden&&location.hash==='#chat'&&(!RT.ok||Date.now()-(CH.last||0)>6e4))inbox();},POLL);}
 function stopPoll(){clearInterval(CH.timer);CH.timer=0;}
 
 const MFIELDS='id,message,from,created_time,sticker,attachments{mime_type,name,image_data{url,preview_url},file_url,video_data{url}}';
@@ -9256,7 +9277,7 @@ function oscUi(){const el=$('adrScan');if(!el)return;el.innerHTML=OSC.on?'<span 
  (OSC.tot?'<span class="xs mut">ตรวจแล้ว '+OSC.done+' แชท · พบว่ามาจากแอด '+OSC.hit+' แชท</span> ':'')+'<button type="button" class="btn sec" id="adrScanGo">'+ic('search',1)+'ตรวจแชทเก่า</button>';}
 function adrSetup(){const b=adrBase(),P=CH.pages||[];
  modal('@mega|ตั้งค่าดูว่าลูกค้ามาจากแอดไหน','ต้องตั้ง Supabase และ Webhook ของแอป Meta ก่อน (ดูขั้นตอนในแชทกับ Claude)',
-  '<form class="qe" id="adrF"><label class="xs mut">Supabase Project URL</label><input class="inp" name="u" placeholder="https://xxxx.supabase.co" value="'+esc(b)+'" autocomplete="off"><div class="qe-b"><button type="submit" class="btn pri">'+ic('check',1)+'บันทึก</button></div></form>'+
+  '<form class="qe" id="adrF"><label class="xs mut">Supabase Project URL</label><input class="inp" name="u" placeholder="https://xxxx.supabase.co" value="'+esc(b)+'" autocomplete="off"><label class="xs mut" style="margin-top:8px;display:block">Publishable key (ทำให้แชทใหม่เด้งเข้าทันที) '+(RT.ok?'<span class="cx-tag ok">เชื่อมต่อแล้ว</span>':'')+'</label><input class="inp" name="k" placeholder="sb_publishable_..." value="'+esc(rtKey())+'" autocomplete="off"><div class="qe-b"><button type="submit" class="btn pri">'+ic('check',1)+'บันทึก</button></div></form>'+
   '<hr style="border:0;border-top:1px solid var(--line);margin:14px 0"><b>ให้เพจส่งข้อมูลแอดมาที่ AdPilot</b><p class="xs mut" style="margin:4px 0 8px">กดครั้งเดียวต่อเพจ (สั่ง subscribed_apps ของเพจกับแอป Meta นี้ ช่อง messages, messaging_referrals, messaging_postbacks)</p>'+
   (P.length?P.map(p=>'<div class="ci-row"><span>'+esc(p.name)+'</span><span id="adrS'+esc(p.id)+'"><button type="button" class="btn sec" data-adrsub="'+esc(p.id)+'">เปิดรับข้อมูล</button></span></div>').join(''):'<p class="mut">เปิดกล่องแชทให้โหลดเพจก่อน</p>')+
   '<hr style="border:0;border-top:1px solid var(--line);margin:14px 0"><b>แชทเก่าก่อนเริ่มเก็บข้อมูล</b><p class="xs mut" style="margin:4px 0 8px">Meta ไม่มีข้อมูลแอดย้อนหลัง ระบบจะไล่อ่านแชทเก่าทุกแชทจนถึงข้อความแรก หาข้อความ "ตอบกลับโฆษณา" ที่ Meta ใส่ไว้ เจอก็ติดป้าย AD (ไม่มี Ad ID) ไม่เจอจะขึ้นว่าไม่ทราบที่มา ไม่เดาว่าเป็นออร์แกนิก</p><div id="adrScan" class="ci-row"></div>'+
@@ -9265,7 +9286,8 @@ function adrSetup(){const b=adrBase(),P=CH.pages||[];
   if(s&&me&&(me.subscribed_fields||[]).includes('messaging_referrals')){s.innerHTML='<span class="cx-tag ok">เปิดรับแล้ว</span>';adsMark(p.id);}}catch(e){}});}
 document.addEventListener('submit',e=>{if(e.target.id!=='adrF')return;e.preventDefault();const u=e.target.u.value.trim();
  if(u&&!/^https:\/\/[a-z0-9-]+\.supabase\.co(\/functions\/v1\/[\w-]+)?\/?$/i.test(u))return alert('ใส่ URL แบบ https://xxxx.supabase.co');
- try{u?localStorage.setItem(ADR_K,u):localStorage.removeItem(ADR_K);}catch(_){}Object.keys(ADRT).forEach(k=>delete ADRT[k]);$('crModal').hidden=true;adrLoad(true);});
+ const k=(e.target.k&&e.target.k.value||'').trim();if(k&&!/^(sb_publishable_[\w-]+|eyJ[\w.-]+)$/.test(k))return alert('Publishable key ต้องขึ้นต้นด้วย sb_publishable_');
+ try{u?localStorage.setItem(ADR_K,u):localStorage.removeItem(ADR_K);localStorage.setItem(RTK,k);}catch(_){}rtStop();rtStart();Object.keys(ADRT).forEach(k=>delete ADRT[k]);$('crModal').hidden=true;adrLoad(true);});
 document.addEventListener('click',async e=>{const t=e.target;if(!t.closest)return;let b;
  if(t.closest('#chAdr'))return adrSetup();
  if(t.closest('#adrScanGo'))return scanOld();
@@ -9322,7 +9344,7 @@ window.__chatRoute=v=>{if(CH.pages&&CH.accKey!==curAccs().join(',')){CH.pages=nu
 document.addEventListener('click',async e=>{const t=e.target;let b;
  if((b=t.closest&&t.closest('.cp-nm[data-cpn]'))){e.stopPropagation();const v=b.dataset.cpn;let ok=false;try{await navigator.clipboard.writeText(v);ok=true;}catch(_){const ta=document.createElement('textarea');ta.value=v;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();try{ok=document.execCommand('copy');}catch(__){}ta.remove();}
   if(ok){b.classList.add('ok');b.innerHTML='<svg class="vi"><use href="#i-check"/></svg>';b.title='คัดลอกแล้ว';clearTimeout(b._t);b._t=setTimeout(()=>{b.classList.remove('ok');b.innerHTML='<svg class="vi"><use href="#i-copy"/></svg>';b.title='คัดลอกชื่อ';},1400);}return;}
- if((b=t.closest('#chList [data-cid]')))return openConv(b.dataset.cid);
+ if((b=t.closest('#chList [data-cid]'))){if(!CH.pages){CH.open=b.dataset.cid;const th=$('chThread');if(th)th.innerHTML='<div class="cr-load">กำลังโหลดข้อความ...</div>';$('cx').classList.add('open');return;}return openConv(b.dataset.cid);}
  if((b=t.closest('#chFl [data-f]'))){CH.f=b.dataset.f;renderList();const n=document.querySelector('#chFl [data-f="'+CH.f+'"]');if(n)n.scrollIntoView({block:'nearest',inline:'center'});return;}
  if(t.closest('#chRef'))return inbox();
  if(t.closest('#chMore')){t.closest('#chMore').disabled=true;await refreshInbox(true).catch(()=>{});return renderList();}
