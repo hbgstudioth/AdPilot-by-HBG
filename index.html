@@ -9567,7 +9567,7 @@ setInterval(()=>{if(location.hash==='#chat'&&CH.sel)renderWin();},6e4);
 #v-spy .spy-emp{text-align:center;padding:36px 16px}
 #v-spy .spy-emp p{margin:6px 0 16px}
 #v-spy .spy-emp .bts{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
-@media(max-width:640px){#v-spy .spy-tw table,#v-spy .spy-tw tbody{display:block}#v-spy .spy-tw thead{display:none}#v-spy .spy-tw tr{display:grid;grid-template-columns:1fr auto;gap:4px 10px;padding:10px 0;border-bottom:1px solid var(--line)}#v-spy .spy-tw td{border:0;padding:0}#v-spy .spy-tw td:nth-child(3){grid-column:1/-1;order:-1;font-size:14px}#v-spy .spy-tw td.n{text-align:right}#v-spy .spy-tw td:nth-child(1){order:1}#v-spy .spy-tw td:nth-child(5){order:2}#v-spy .spy-tw td:nth-child(2){order:3}#v-spy .spy-tw td:nth-child(4){order:4}#v-spy .spy-tw td:nth-child(6){order:5;font-size:12px}#v-spy .kpis{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){#v-spy .spy-tw table,#v-spy .spy-tw tbody{display:block}#v-spy .spy-tw thead{display:block}#v-spy .spy-tw thead tr{display:flex;flex-wrap:wrap;gap:6px;padding:0 0 10px;border:0}#v-spy .spy-tw thead th{border:1px solid var(--line);border-radius:999px;padding:4px 10px;text-align:left!important}#v-spy .spy-tw thead th:last-child{display:none}#v-spy .spy-tw tr{display:grid;grid-template-columns:1fr auto;gap:4px 10px;padding:10px 0;border-bottom:1px solid var(--line)}#v-spy .spy-tw td{border:0;padding:0}#v-spy .spy-tw td:nth-child(3){grid-column:1/-1;order:-1;font-size:14px}#v-spy .spy-tw td.n{text-align:right}#v-spy .spy-tw td:nth-child(1){order:1}#v-spy .spy-tw td:nth-child(5){order:2}#v-spy .spy-tw td:nth-child(2){order:3}#v-spy .spy-tw td:nth-child(4){order:4}#v-spy .spy-tw td:nth-child(6){order:5;font-size:12px}#v-spy .kpis{grid-template-columns:1fr 1fr}}
 #v-spy .spy-pr{display:grid;grid-template-columns:minmax(0,1fr) 90px 44px;gap:10px;align-items:center;font-size:13px;margin:8px 0}
 #v-spy .spy-pr a{color:var(--ink);text-decoration:none;line-height:1.35}
 #v-spy .spy-pr a:hover{color:var(--blue);text-decoration:underline}
@@ -9615,6 +9615,21 @@ setInterval(()=>{if(location.hash==='#chat'&&CH.sel)renderWin();},6e4);
 #v-spy .spy-fl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 10px}
 #v-spy .spy-fl select{font:inherit;font-size:13px;border:1px solid var(--line);border-radius:8px;padding:6px 8px;background:var(--bg);color:var(--ink);max-width:280px}
 #v-spy .spy-ck{display:flex;align-items:center;gap:6px;font-size:13px;cursor:pointer}
+#v-spy th.spy-sth{cursor:pointer;user-select:none}
+#v-spy th.spy-sth span{margin-left:4px;font-size:10px;opacity:.45}
+#v-spy th.spy-sth.on{color:var(--blue)}#v-spy th.spy-sth.on span{opacity:1}
+#v-spy th.spy-sth:hover{color:var(--ink)}
+#v-spy .spy-cmp th{white-space:normal;vertical-align:top}
+#v-spy .spy-cmp tbody th{color:var(--mut);font-weight:500;width:160px}
+#v-spy .spy-cmp td{min-width:180px}
+#v-spy .spy-cl{border:0;background:none;font:inherit;font-weight:600;font-size:15px;color:var(--ink);cursor:pointer;padding:0;display:inline-flex;align-items:center}
+#v-spy .spy-cl:hover{color:var(--blue)}
+#v-spy .spy-cb{display:block;height:6px;border-radius:4px;background:var(--sf2);margin-top:6px;overflow:hidden}#v-spy .spy-cb span{display:block;height:100%}
+#v-spy .spy-ct{display:grid;grid-template-columns:110px 1fr;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);font-size:13px}
+#v-spy .spy-ct:last-of-type{border:0}
+#v-spy .spy-ctb{display:grid;grid-template-columns:1fr 44px;gap:8px;align-items:center;margin:2px 0}
+#v-spy .spy-ctb i{display:block;height:8px;border-radius:5px;background:var(--sf2);overflow:hidden}#v-spy .spy-ctb i span{display:block;height:100%}
+#v-spy .spy-ctb b{text-align:right;font-size:12px}
 #v-spy .spy-gl{font-size:12px;color:var(--mut);min-width:150px;max-width:240px;line-height:1.35}
 </style>
 <script>
@@ -9624,7 +9639,7 @@ const $=id=>document.getElementById(id),esc=s=>String(s==null?'':s).replace(/[&<
 const I=(n,c)=>'<svg class="vi'+(c?' '+c:'')+'"><use href="#i-'+n+'"/></svg>';
 const URL0='https://raw.githubusercontent.com/hbgstudioth/AdPilot-by-HBG/spy-data/spy/data.json';
 const src=()=>{try{return localStorage.getItem('ap-spy-url')||URL0;}catch(e){return URL0;}};
-const S={d:null,sel:null,q:'',sort:'old',busy:false,err:'',tab:'ov',ps:20,pg:1,fp:'',fh:'',fo:false};try{const v=+localStorage.getItem('ap-spy-ps');if([10,20,25,50].includes(v))S.ps=v;}catch(e){}
+const S={d:null,sel:null,q:'',sort:'old',busy:false,err:'',tab:'ov',ps:20,pg:1,fp:'',fh:'',fo:false,sk:'s',sd:-1};try{const v=+localStorage.getItem('ap-spy-ps');if([10,20,25,50].includes(v))S.ps=v;}catch(e){}
 try{S.d=JSON.parse(localStorage.getItem('ap-spy-cache')||'null');S.sel=localStorage.getItem('ap-spy-sel');}catch(e){}
 const LIB='https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=TH&media_type=all';
 const pgUrl=id=>LIB+'&search_type=page&view_all_page_id='+encodeURIComponent(id);
@@ -9642,15 +9657,30 @@ async function load(force){if(S.busy)return;S.busy=true;S.err='';if(!S.d)render(
  catch(e){S.err=String(e.message||e);}
  S.busy=false;render();}
 const match=(c,q)=>{q=q.trim().toLowerCase();if(!q)return true;return[c.name,c.short,...(c.kw||[]),...(c.pages||[]).map(p=>p.name)].some(x=>String(x||'').toLowerCase().includes(q));};
-function chips(){const L=(S.d&&S.d.comps)||[];$('spCs').innerHTML=L.filter(c=>match(c,S.q)).map(c=>'<button class="spy-c'+(c.id===curC()?.id?' on':'')+'" data-spc="'+esc(c.id)+'">'+esc(c.short||c.name)+' <b>'+fN(c.active)+'</b></button>').join('');}
+function chips(){const L=(S.d&&S.d.comps)||[];$('spCs').innerHTML=(L.length>1&&!S.q.trim()?'<button class="spy-c'+(S.sel==='__cmp'?' on':'')+'" data-spc="__cmp">'+I('layers','s')+'เทียบคู่แข่ง</button>':'')+L.filter(c=>match(c,S.q)).map(c=>'<button class="spy-c'+(S.sel!=='__cmp'&&c.id===curC()?.id?' on':'')+'" data-spc="'+esc(c.id)+'">'+esc(c.short||c.name)+' <b>'+fN(c.active)+'</b></button>').join('');}
 function curC(){const L=(S.d&&S.d.comps)||[];const M=L.filter(c=>match(c,S.q));return M.find(c=>c.id===S.sel)||M[0]||null;}
 function empty(){const q=S.q.trim();return'<section class="card spy-emp">'+I('search')+'<h3 style="justify-content:center">ยังไม่ได้ติดตาม "'+esc(q)+'"</h3><p class="mut">เปิดดูในคลังโฆษณา Meta ได้ทันที หรือบอก Claude ให้ติดตาม แล้วจะมีสรุปในหน้านี้ตั้งแต่รอบถัดไป</p><div class="bts"><a class="btn pri sm" target="_blank" rel="noopener" href="'+esc(kwUrl(q))+'">'+I('eye','s')+'เปิดในคลังโฆษณา Meta</a><button class="btn sec sm" data-spreq="'+esc(q)+'">'+I('plus','s')+'ขอให้ Claude ติดตาม</button></div></section>';}
+function cmpView(d){const L=d.comps||[],upd=Date.parse(d.updated)||Date.now(),C=['#6c4df6','#d0708a','#3a9aa3','#c8933a'];
+ const st=L.map(c=>{const ads=c.ads||[],G=c.goals||[],gt=G.reduce((n,g)=>n+g[1],0),PR={};ads.forEach(a=>{((a.t||'').match(/\d{1,3}(?:,\d{3})+|\d{4,6}/g)||[]).forEach(v=>{const n=+v.replace(/,/g,'');if(n>=500&&n<=2e6)PR[n]=(PR[n]||0)+1;});});const pr=Object.entries(PR).sort((a,b)=>b[1]-a[1]);
+  return{c,n:ads.filter(a=>upd-a.s*1e3<864e5&&upd>=a.s*1e3-36e5).length,chat:gt?pct(G[0][1],gt):null,pr:pr.length?fN(+pr[0][0])+' ฿':'ไม่ชูราคา',of:(c.offers||[])[0],tp:Object.fromEntries(c.topics||[])};});
+ const mx=Math.max(1,...st.map(s=>s.c.active)),tps=[...new Set(L.flatMap(c=>(c.topics||[]).map(t=>t[0])))].sort((a,b)=>st.reduce((n,s)=>n+(s.tp[b]||0),0)-st.reduce((n,s)=>n+(s.tp[a]||0),0)),tm=Math.max(1,...st.flatMap(s=>Object.values(s.tp)));
+ const row=(lb,f)=>'<tr><th>'+lb+'</th>'+st.map((s,i)=>'<td>'+f(s,i)+'</td>').join('')+'</tr>';
+ return'<div class="spy-h"><div><h2>เทียบคู่แข่ง ('+L.length+' ราย)</h2></div></div>'+
+ '<section class="card" style="margin-bottom:12px"><div class="spy-tw"><table class="spy-cmp"><thead><tr><th></th>'+st.map((s,i)=>'<th><button class="spy-cl" data-spc="'+esc(s.c.id)+'"><i class="spy-dot" style="background:'+C[i%4]+'"></i>'+esc(s.c.short||s.c.name)+'</button></th>').join('')+'</tr></thead><tbody>'+
+ row('แอดที่รันอยู่',(s,i)=>'<b class="num" style="font-size:18px">'+fN(s.c.active)+'</b><i class="spy-cb"><span style="width:'+Math.round(s.c.active/mx*100)+'%;background:'+C[i%4]+'"></span></i>')+
+ row('เพจที่ยิงแอด',s=>fN((s.c.pages||[]).length)+' เพจ')+
+ row('แอดใหม่ 24 ชม.',s=>fN(s.n)+(s.c.sample&&s.n>=s.c.sample?'+':''))+
+ row('ทักแชท (คาดการณ์)',s=>s.chat!=null?s.chat+'%':'-')+
+ row('ราคาที่ชูมากสุด',s=>esc(s.pr))+
+ row('ข้อเสนอหลัก',s=>s.of?esc(s.of[0])+' <span class="mut xs">('+s.of[1]+' แอด)</span>':'-')+
+ '</tbody></table></div><p class="spy-note">แอดใหม่ ทักแชท ราคา ข้อเสนอ มาจากแอดล่าสุดที่ดึงได้ (ครั้งละ 50 ตัวต่อคู่แข่ง) ส่วนจำนวนแอดที่รันอยู่และหมวดเป็นตัวเลขรวมจริงจากคลังโฆษณา</p></section>'+
+ '<section class="card"><h3>'+I('layers','s')+'หมวดที่ยิงแอด เทียบกัน</h3>'+tps.map(t=>'<div class="spy-ct"><span>'+esc(t)+'</span><div>'+st.map((s,i)=>'<div class="spy-ctb"><i><span style="width:'+Math.round((s.tp[t]||0)/tm*100)+'%;background:'+C[i%4]+'"></span></i><b class="num">'+(s.tp[t]!=null?fN(s.tp[t]):'-')+'</b></div>').join('')+'</div></div>').join('')+'<p class="spy-note">จำนวนแอดที่กำลังรันและมีคำนี้ในข้อความ ('+st.map((s,i)=>'<i class="spy-dot" style="background:'+C[i%4]+'"></i>'+esc(s.c.short||s.c.name)).join(' ')+') ช่อง - คือยังไม่ได้นับหมวดนั้น</p></section>';}
 function render(){const B=$('spBody');if(!B)return;const d=S.d;
  $('spUp').textContent=d&&d.updated?'อัปเดตล่าสุด '+fDT(d.updated):'';
  if(!d){B.innerHTML='<section class="card spy-emp"><p class="mut">'+(S.err?'โหลดข้อมูลไม่สำเร็จ ('+esc(S.err)+')':'กำลังโหลดข้อมูล…')+'</p></section>';$('spCs').innerHTML='';return;}
- chips();const c=curC();if(!c){B.innerHTML=S.q.trim()?empty():'<section class="card spy-emp"><p class="mut">ยังไม่มีคู่แข่งที่ติดตาม พิมพ์ชื่อคลินิกในช่องค้นหาด้านบน</p></section>';return;}
+ chips();if(S.sel==='__cmp'&&(d.comps||[]).length>1&&!S.q.trim()){B.innerHTML=cmpView(d);return;}const c=curC();if(!c){B.innerHTML=S.q.trim()?empty():'<section class="card spy-emp"><p class="mut">ยังไม่มีคู่แข่งที่ติดตาม พิมพ์ชื่อคลินิกในช่องค้นหาด้านบน</p></section>';return;}
  const ads=(c.ads||[]).slice(),pages=c.pages||[];
- const pn=a=>a.pn||(pages[a.p]&&pages[a.p].name)||'';
+ const pn=a=>a.pn||(pages[a.p]&&pages[a.p].name)||'';const hasT0=a=>a.t&&a.t!=='fb.com';
  const hl=a=>a.t&&a.t!=='fb.com'?a.t.replace(/\s*\|.*$/,'').replace(/[‼️!\s]+$/u,'').trim():a.t?'ทักแชท (fb.com)':'ไม่มีหัวข้อ';
  const top=ads.slice().sort((a,b)=>a.s-b.s).slice(0,5),old=top[0];
  const upd=Date.parse(d.updated)||Date.now(),nads=ads.filter(a=>upd-a.s*1e3<864e5&&upd>=a.s*1e3-36e5);
@@ -9658,7 +9688,7 @@ function render(){const B=$('spBody');if(!B)return;const d=S.d;
  const h=c.hist||[],prev=h.length>1?h[h.length-2][1]:null,dl=prev!=null?c.active-prev:null;
  const G=c.goals||[],gt=G.reduce((n,g)=>n+g[1],0),GC=['#6c4df6','#c8933a','#3a9aa3','#d0708a'];
  const PS=pages.slice().sort((a,b)=>b.active-a.active);
- ads.sort((a,b)=>S.sort==='old'?a.s-b.s:b.s-a.s);
+ const SK={id:a=>a.id,p:a=>pn(a),t:a=>hasT0(a)?hl(a):'~',s:a=>a.s,g:a=>-a.s};const kf=SK[S.sk]||SK.s;ads.sort((a,b)=>{const x=kf(a),y=kf(b);return(x<y?-1:x>y?1:b.s-a.s)*S.sd;});
  const grp={};nads.forEach(a=>{const k=pn(a),t=hl(a);grp[k]=grp[k]||{};(grp[k][t]=grp[k][t]||[]).push(a);});
  const gn=k=>Object.values(grp[k]).reduce((n,x)=>n+x.length,0),gk=Object.keys(grp).sort((a,b)=>gn(b)-gn(a));
  const lk=a=>'<a target="_blank" rel="noopener" href="'+esc(adUrl(a.id))+'">'+esc(a.id)+'</a>';
@@ -9682,16 +9712,16 @@ function render(){const B=$('spBody');if(!B)return;const d=S.d;
  const fa=ads.filter(a=>(!S.fp||pn(a)===S.fp)&&(!S.fh||hl(a)===S.fh)&&(!S.fo||hasT(a)));
  const PZ=S.ps,np=Math.max(1,Math.ceil(fa.length/PZ));if(S.pg>np)S.pg=np;const pg=S.pg,sl=fa.slice((pg-1)*PZ,pg*PZ);
  const pnums=()=>{const L=[];for(let i=1;i<=np;i++){if(np<=9||i===1||i===np||Math.abs(i-pg)<=2||(pg<=4&&i<=6)||(pg>=np-3&&i>=np-5))L.push(i);else if(L[L.length-1]!=='…')L.push('…');}return L.map(x=>x==='…'?'<span class="mut">…</span>':'<button data-spp="'+x+'" class="'+(x===pg?'on':'')+'">'+x+'</button>').join('');};
- sec.al='<section class="card"><div class="spy-th"><div class="seg sm"><button data-sps="old" class="'+(S.sort==='old'?'on':'')+'">รันนานสุดก่อน</button><button data-sps="new" class="'+(S.sort==='new'?'on':'')+'">ใหม่สุดก่อน</button></div><label class="spy-pz">แสดง <select id="spPz">'+[10,20,25,50].map(n=>'<option'+(n===PZ?' selected':'')+'>'+n+'</option>').join('')+'</select> ต่อหน้า</label></div>'+
+ sec.al='<section class="card"><div class="spy-th"><span class="mut xs">กดหัวคอลัมน์เพื่อเรียงลำดับ</span><label class="spy-pz">แสดง <select id="spPz">'+[10,20,25,50].map(n=>'<option'+(n===PZ?' selected':'')+'>'+n+'</option>').join('')+'</select> ต่อหน้า</label></div>'+
  '<div class="spy-fl"><select id="spFp" aria-label="กรองตามเพจ"><option value="">ทุกเพจ ('+PN.length+')</option>'+PN.map(x=>'<option'+(x===S.fp?' selected':'')+' value="'+esc(x)+'">'+esc(x)+'</option>').join('')+'</select><select id="spFh" aria-label="กรองตามหัวข้อโปร"><option value="">ทุกหัวข้อ/โปร</option>'+HLs.map(x=>'<option'+(x===S.fh?' selected':'')+' value="'+esc(x)+'">'+esc(x)+'</option>').join('')+'</select><label class="spy-ck"><input type="checkbox" id="spFo"'+(S.fo?' checked':'')+'> เฉพาะที่มีหัวข้อโปร</label>'+(S.fp||S.fh||S.fo?'<button class="btn sec sm" data-spclr>ล้างตัวกรอง</button>':'')+'</div>'+
- '<div class="spy-tw"><table><thead><tr><th>Library ID</th><th>เพจ</th><th>หัวข้อ / โปร</th><th>เริ่มรัน</th><th style="text-align:right">รันมาแล้ว</th><th>ครีเอทีฟ</th></tr></thead><tbody>'+
+ '<div class="spy-tw"><table><thead><tr>'+[['id','Library ID'],['p','เพจ'],['t','หัวข้อ / โปร'],['s','เริ่มรัน'],['g','รันมาแล้ว']].map(h=>'<th class="spy-sth'+(S.sk===h[0]?' on':'')+'" data-spk="'+h[0]+'"'+(h[0]==='g'?' style="text-align:right"':'')+'>'+h[1]+'<span>'+(S.sk===h[0]?(S.sd>0?'▲':'▼'):'↕')+'</span></th>').join('')+'<th>ครีเอทีฟ</th></tr></thead><tbody>'+
  sl.map(a=>{const g=age(a.s);return'<tr><td class="id">'+lk(a)+'</td><td class="spy-gl">'+esc(pn(a))+'</td><td>'+(a.t&&a.t!=='fb.com'?esc(a.t):'<span class="mut">'+hl(a)+'</span>')+(a.k?'<span class="spy-k">'+esc(a.k)+'</span>':'')+'</td><td class="n">'+fD(a.s*1e3)+'</td><td class="n"><span class="spy-d'+(g.d>=7?' l':'')+'" title="'+esc(g.x)+'">'+g.n+'</span></td><td><a target="_blank" rel="noopener" href="'+esc(adUrl(a.id))+'">ดูรูป/วิดีโอ</a></td></tr>';}).join('')+
  '</tbody></table></div><div class="spy-pgn"><span class="mut xs">'+(fa.length?fN((pg-1)*PZ+1)+'-'+fN(Math.min(pg*PZ,fa.length))+' จาก '+fN(fa.length)+' ตัว'+(fa.length<ads.length?' (กรองจาก '+fN(ads.length)+')':''):'ไม่มีแอดตรงตัวกรอง')+'</span><div class="spy-pb"><button data-spp="'+(pg-1)+'"'+(pg<=1?' disabled':'')+' aria-label="หน้าก่อน">‹</button>'+pnums()+'<button data-spp="'+(pg+1)+'"'+(pg>=np?' disabled':'')+' aria-label="หน้าถัดไป">›</button></div></div>'+
  '<p class="spy-note">ที่มา: '+esc(d.src||'คลังโฆษณา Meta')+' · เป็นแอดที่ Claude ดึงมาได้ ('+fN(ads.length)+' จาก '+fN(c.active)+' ตัวที่รันอยู่) เพิ่มขึ้นทุกวัน · รูป/วิดีโอและแคปชันดูได้จากลิงก์ ดูรูป/วิดีโอ</p></section>';
  const TB=[['ov','ภาพรวม'],['nw','แอดใหม่ 24 ชม. ('+fN(nads.length)+')'],['tm','ราคา · เวลา · แนวโน้ม'],['al','แอดทั้งหมดที่เจอ ('+fN(ads.length)+')']];if(!sec[S.tab])S.tab='ov';
  B.innerHTML=(S.err?'<p class="spy-note">'+I('alert','s')+' โหลดข้อมูลใหม่ไม่สำเร็จ แสดงข้อมูลที่จำไว้ ('+esc(S.err)+')</p>':'')+
  '<div class="spy-h"><div><h2>'+esc(c.name)+'</h2></div></div>'+
- '<details class="spy-why"><summary>'+I('help','s')+'ข้อมูลในหน้านี้มาจากไหน ทำไมเห็นแค่บางส่วน</summary><ul><li><b>จำนวนแอดที่รันอยู่ ('+fN(c.active)+' ตัว) และแยกตามเพจ/หมวด</b> เป็นตัวเลขจริงจากคลังโฆษณา Meta</li><li><b>รายละเอียดรายแอด</b> (หัวข้อ เวลาเริ่ม ราคา วัตถุประสงค์) Meta ให้ดึงได้ครั้งละไม่เกิน 50 ตัว เรียงจากใหม่ไปเก่า และไปหน้าถัดไปไม่ได้ ตอนนี้เลยมีรายละเอียด '+fN(ads.length)+' จาก '+fN(c.active)+' ตัว (ส่วนใหญ่เป็นแอดใหม่) จะสะสมเพิ่มทุกสัปดาห์ (วันจันทร์)</li><li><b>ไม่มีให้ดู:</b> รูป/วิดีโอ แคปชัน ปุ่ม CTA งบ อิมเพรสชัน และวัตถุประสงค์จริง (เราคาดจากหัวข้อลิงก์) ดูรูปได้จากลิงก์ ดูรูป/วิดีโอ</li><li><b>ป้ายหมวด</b> (เช่น หน้าอก) มาจากคำที่ค้นแล้วแอดนั้นติดผล เป็นการคาดการณ์</li></ul></details>'+
+ '<details class="spy-why"><summary>'+I('help','s')+'ข้อมูลในหน้านี้มาจากไหน ทำไมเห็นแค่บางส่วน</summary><ul><li><b>จำนวนแอดที่รันอยู่ ('+fN(c.active)+' ตัว) และแยกตามเพจ/หมวด</b> เป็นตัวเลขจริงจากคลังโฆษณา Meta</li><li><b>รายละเอียดรายแอด</b> (หัวข้อ เวลาเริ่ม ราคา วัตถุประสงค์) Meta ให้ดึงได้ครั้งละไม่เกิน 50 ตัว เรียงจากใหม่ไปเก่า และไปหน้าถัดไปไม่ได้ ตอนนี้เลยมีรายละเอียด '+fN(ads.length)+' จาก '+fN(c.active)+' ตัว (ส่วนใหญ่เป็นแอดใหม่) จะสะสมเพิ่มทุกเช้า</li><li><b>ไม่มีให้ดู:</b> รูป/วิดีโอ แคปชัน ปุ่ม CTA งบ อิมเพรสชัน และวัตถุประสงค์จริง (เราคาดจากหัวข้อลิงก์) ดูรูปได้จากลิงก์ ดูรูป/วิดีโอ</li><li><b>ป้ายหมวด</b> (เช่น หน้าอก) มาจากคำที่ค้นแล้วแอดนั้นติดผล เป็นการคาดการณ์</li></ul></details>'+
  '<div class="kpis">'+
   '<div class="kpi"><span class="kl">แอดที่รันอยู่</span><div class="v num">'+fN(c.active)+'</div><small>'+(dl!=null?(dl>=0?'+':'')+fN(dl)+' จากรอบก่อน · ':'')+pages.length+' เพจ</small></div>'+
   '<div class="kpi spy-kc" data-spt="nw"><span class="kl">แอดใหม่ 24 ชม.</span><div class="v num">'+fN(nads.length)+'</div><small>จาก '+gk.length+' เพจ · กดดู</small></div>'+
@@ -9704,6 +9734,7 @@ document.addEventListener('click',e=>{const t=e.target;if(!t.closest||!t.closest
  const c=t.closest('[data-spc]');if(c){S.pg=1;S.sel=c.dataset.spc;try{localStorage.setItem('ap-spy-sel',S.sel);}catch(x){}render();return;}
  const so=t.closest('[data-sps]');if(so){S.sort=so.dataset.sps;S.pg=1;render();return;}
  if(t.closest('[data-spclr]')){S.fp=S.fh='';S.fo=false;S.pg=1;render();return;}
+ const sk=t.closest('[data-spk]');if(sk){const k=sk.dataset.spk;if(S.sk===k)S.sd=-S.sd;else{S.sk=k;S.sd=k==='s'?-1:1;}S.pg=1;render();return;}
  const tb=t.closest('[data-spt]');if(tb){S.tab=tb.dataset.spt;render();return;}
  const pp=t.closest('[data-spp]');if(pp&&!pp.disabled){S.pg=+pp.dataset.spp;render();const tw=document.querySelector('#v-spy .spy-pane');tw&&tw.scrollIntoView({block:'start',behavior:'smooth'});return;}
  const rq=t.closest('[data-spreq]');if(rq){const q=rq.dataset.spreq,msg='ช่วยติดตามแอดของ "'+q+'" ใน Spy Ads ด้วย';try{navigator.clipboard.writeText(msg);}catch(x){}typeof toast==='function'&&toast('คัดลอกข้อความแล้ว วางในแชทกับ Claude เพื่อเพิ่ม "'+q+'"',1);return;}
