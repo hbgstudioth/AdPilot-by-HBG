@@ -8273,7 +8273,20 @@ button.cr-dr{border:0;background:transparent;color:inherit;font:inherit;text-ali
 #crBody .cr-list{max-height:250px}
 #crBody .cr-row{padding:6px 2px}
 #crBody .cr-dist{gap:4px;margin-top:8px}
-#crBody .cr-dr .t{height:10px}
+#crBody .cr-dist,#crModal .cr-dist{gap:2px}
+#crBody .cr-dr,#crModal .cr-dr{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"l n" "t t";column-gap:12px;row-gap:5px;padding:7px 8px;border-radius:10px;font-size:13.5px}
+#crBody .cr-dr>span:first-child,#crModal .cr-dr>span:first-child{grid-area:l;line-height:1.35;display:flex;align-items:center;gap:6px;min-width:0}
+#crBody .cr-dr>.t,#crModal .cr-dr>.t{grid-area:t;height:4px;border-radius:2px;background:color-mix(in srgb,var(--line) 70%,transparent)}
+#crBody .cr-dr>.t i,#crModal .cr-dr>.t i{border-radius:2px;background:color-mix(in srgb,var(--c) 80%,var(--bg))}
+#crBody .cr-dr>em,#crModal .cr-dr>em{grid-area:n;align-self:center;font-weight:600;color:inherit;white-space:nowrap;font-size:13px}
+#crBody .cr-dr>em small,#crModal .cr-dr>em small{font-weight:400;color:var(--mut);font-size:11.5px;margin-left:6px}
+#crBody .cr-dr .fxn{flex:none}
+#crBody .cr-dr.z{opacity:.45}
+.cr-dr .fxn,.cr-tb .fxn{color:#fff}
+.cp-nm{display:inline-grid;place-items:center;width:22px;height:22px;margin-left:4px;vertical-align:-5px;border:0;border-radius:6px;background:transparent;color:var(--mut);cursor:pointer;padding:0}
+.cp-nm .vi{width:13px;height:13px;color:currentColor}
+.cp-nm:hover{background:var(--blue-s);color:var(--blue-d)}
+.cp-nm.ok{color:var(--ok);background:color-mix(in srgb,var(--ok) 12%,transparent)}
 #crBody .ds3{gap:8px;margin-top:8px}#crBody .ds3>div,#crBody .ds3>button{padding:8px 10px}#crBody .ds3 b{font-size:18px}
 #crBody .fxcats{margin-top:8px}
 #crBody .cr-tb{margin-top:10px}#crBody .cr-tb td,#crBody .cr-tb th{padding:6px 8px}
@@ -8446,11 +8459,11 @@ const PAY=/linksplus\.omise\.co/i,ORDER=/you created an order|คุณร้อ
 const FU_BTN=/^\s*(รับข้อเสนอ|get offer|claim offer)\s*$/i;
 const fuRealC=y=>y.c&&String(y.text||'').trim()&&!FU_BTN.test(y.text)&&!FIX_SYS.test(y.text||'');
 const FIX_CATS=[
- {k:'unans',name:'ลูกค้าถามแล้วไม่มีคนตอบ',color:'#c4321f',tip:'ลูกค้าส่งข้อความสุดท้ายแล้วไม่มีใครตอบ กลุ่มนี้คือลูกค้าที่ยังสนใจอยู่'},
- {k:'price',name:'ถามราคาซ้ำแต่ยังไม่ได้ตัวเลข',color:'#d9822b',tip:'ลูกค้าถามราคาตั้งแต่ 2 ครั้ง แปลว่าเริ่มรอไม่ไหว'},
- {k:'dup',name:'แอดมินส่งข้อความเดิมซ้ำติดกัน',color:'#a855f7',tip:'แอดมินส่งข้อความเดิมซ้ำโดยที่ลูกค้ายังไม่ได้ตอบ (ภายใน 30 นาที) มักเกิดจากกดส่งซ้ำหรือแอดมิน 2 คนตอบห้องเดียวกัน'},
- {k:'slow',name:'ตอบครั้งแรกช้าเกิน 1 ชม. (เวลาทำการ)',color:'#3b82f6',tip:'ลูกค้าทักในเวลาทำการ (09:00–21:00) แต่ได้คำตอบแรกจากแอดมินช้ากว่า 1 ชม.'},
- {k:'early',name:'ขอเบอร์/รูปทันทีหลังถามราคา',color:'#0e7490',tip:'ลูกค้าถามราคาแต่แอดมินขอเบอร์หรือรูปก่อนให้ข้อมูล'}];
+ {k:'unans',name:'ลูกค้าถามแล้วไม่มีคนตอบ',color:'var(--blue)',tip:'ลูกค้าส่งข้อความสุดท้ายแล้วไม่มีใครตอบ กลุ่มนี้คือลูกค้าที่ยังสนใจอยู่'},
+ {k:'price',name:'ถามราคาซ้ำแต่ยังไม่ได้ตัวเลข',color:'var(--blue)',tip:'ลูกค้าถามราคาตั้งแต่ 2 ครั้ง แปลว่าเริ่มรอไม่ไหว'},
+ {k:'dup',name:'แอดมินส่งข้อความเดิมซ้ำติดกัน',color:'var(--blue)',tip:'แอดมินส่งข้อความเดิมซ้ำโดยที่ลูกค้ายังไม่ได้ตอบ (ภายใน 30 นาที) มักเกิดจากกดส่งซ้ำหรือแอดมิน 2 คนตอบห้องเดียวกัน'},
+ {k:'slow',name:'ตอบครั้งแรกช้าเกิน 1 ชม. (เวลาทำการ)',color:'var(--blue)',tip:'ลูกค้าทักในเวลาทำการ (09:00–21:00) แต่ได้คำตอบแรกจากแอดมินช้ากว่า 1 ชม.'},
+ {k:'early',name:'ขอเบอร์/รูปทันทีหลังถามราคา',color:'var(--blue)',tip:'ลูกค้าถามราคาแต่แอดมินขอเบอร์หรือรูปก่อนให้ข้อมูล'}];
 const FIX_HOW={
  unans:{todo:['ตอบกลับทันทีที่เห็น พร้อมขอโทษที่ให้รอ','ตอบเรื่องที่ลูกค้าถามล่าสุดก่อน (ส่วนใหญ่คือราคา)','ปิดท้ายด้วยคำถามง่าย ๆ ให้ลูกค้าตอบต่อ'],sample:'ขออภัยที่ให้รอนะคะ 🙏 เรื่องที่คุณลูกค้าถาม แอดมินแจ้งให้เลยค่ะ … สะดวกให้แอดมินแนะนำโปรที่เหมาะเพิ่มไหมคะ'},
  price:{todo:['บอกช่วงราคาเริ่มต้นก่อนเสมอเมื่อลูกค้าถามซ้ำ','แล้วค่อยถามคัดกรองต่อในข้อความเดียวกัน','ไม่ต้องยกเลิกการคัดกรอง แค่สลับลำดับ'],sample:'เริ่มต้น xx,xxx บาทค่ะ ราคาสุดท้ายขึ้นกับเทคนิคที่เหมาะกับคุณลูกค้า ขอทราบเพิ่มนิดนึงนะคะ …'},
@@ -8458,14 +8471,14 @@ const FIX_HOW={
  slow:{todo:['ตั้งเป้าตอบครั้งแรกภายใน 15 นาทีในเวลาทำการ','ช่วงที่ห้องค้าง เพิ่มคนดูแลหรือส่งข้อความชั่วคราวพร้อมราคาเริ่มต้น/รีวิว','ตอบแล้วขอโทษที่ให้รอ'],sample:'สวัสดีค่ะ ขออภัยที่ให้รอนะคะ 🙏 แอดมินส่งราคาเริ่มต้นและรีวิวเคสจริงให้ดูก่อนค่ะ …'},
  early:{todo:['ให้ข้อมูลที่ลูกค้าถามก่อน (ช่วงราคา/โปร)','ค่อยขอเบอร์หรือรูป พร้อมบอกเหตุผลว่าจะช่วยอะไรลูกค้า'],sample:'เริ่มต้น xx,xxx บาทค่ะ ถ้าสะดวกส่งรูปด้านข้างมา คุณหมอจะประเมินให้ฟรีว่าเหมาะกับเทคนิคไหนนะคะ'}};
 const LONG_WHY=[
- {k:'noreply',name:'ลูกค้าพิมพ์ล่าสุด ยังไม่มีคนตอบ',color:'#c4321f'},
- {k:'price',name:'ติดเรื่องราคา / งบ',color:'#d9822b',re:/แพง|ลดได้|ลดหน่อย|งบ|ส่วนลด|ถูกกว่า|ผ่อน|ราคาสุดท้าย|ต่อรอง|เกินงบ/},
- {k:'fear',name:'กังวลความปลอดภัย / ผลข้างเคียง',color:'#a855f7',re:/กลัว|เจ็บ|บวม|อันตราย|ดมยา|ผลข้างเคียง|ทะลุ|อักเสบ|ติดเชื้อ|เสี่ยง|พักฟื้น|หายกี่วัน/},
- {k:'compare',name:'ยังเปรียบเทียบ / ขอดูความมั่นใจ',color:'#3b82f6',re:/ที่อื่น|เทียบ|รีวิว|เคสจริง|ผลงาน|ขอดูรูป|ขอดูเคส|คลินิกไหน|ไว้ใจ/},
- {k:'notready',name:'ยังไม่พร้อม (เวลา / ระยะทาง / เก็บเงิน)',color:'#0e7490',re:/ไกล|ต่างจังหวัด|ไม่สะดวก|ยังไม่ว่าง|ไม่ว่าง|มีนัด|ลางาน|ปีหน้า|เดือนหน้า|ขอคิด|คิดก่อน|เก็บเงิน|ปรึกษาแฟน|ปรึกษาที่บ้าน|ไว้ก่อน/},
- {k:'assess',name:'รอประเมิน / ส่งรูปแล้วยังไม่สรุป',color:'#f59e0b',re:/ส่งรูป|ประเมิน|เหมาะไหม|เหมาะมั้ย|ทรงไหนดี|ปรึกษาหมอ|ถามหมอ|ให้หมอดู/},
- {k:'wantdate',name:'สนใจนัดแล้ว แต่ยังไม่ได้มัดจำ',color:'#6c4df6',re:/^(?!.*(ไม่ว่าง|มีนัด|ไม่สะดวก)).*(อยากนัด|ขอนัด|นัดได้|นัดวัน|นัดเข้า|ว่างวัน|วันไหนว่าง|คิวว่าง|จองคิว|เข้าไปวัน|ไปได้วัน|สะดวกวัน)/},
- {k:'nocta',name:'แอดมินยังไม่ชวนนัด / มัดจำ',color:'#64748b'}];
+ {k:'noreply',name:'ลูกค้าพิมพ์ล่าสุด ยังไม่มีคนตอบ',color:'var(--blue)'},
+ {k:'price',name:'ติดเรื่องราคา / งบ',color:'var(--blue)',re:/แพง|ลดได้|ลดหน่อย|งบ|ส่วนลด|ถูกกว่า|ผ่อน|ราคาสุดท้าย|ต่อรอง|เกินงบ/},
+ {k:'fear',name:'กังวลความปลอดภัย / ผลข้างเคียง',color:'var(--blue)',re:/กลัว|เจ็บ|บวม|อันตราย|ดมยา|ผลข้างเคียง|ทะลุ|อักเสบ|ติดเชื้อ|เสี่ยง|พักฟื้น|หายกี่วัน/},
+ {k:'compare',name:'ยังเปรียบเทียบ / ขอดูความมั่นใจ',color:'var(--blue)',re:/ที่อื่น|เทียบ|รีวิว|เคสจริง|ผลงาน|ขอดูรูป|ขอดูเคส|คลินิกไหน|ไว้ใจ/},
+ {k:'notready',name:'ยังไม่พร้อม (เวลา / ระยะทาง / เก็บเงิน)',color:'var(--blue)',re:/ไกล|ต่างจังหวัด|ไม่สะดวก|ยังไม่ว่าง|ไม่ว่าง|มีนัด|ลางาน|ปีหน้า|เดือนหน้า|ขอคิด|คิดก่อน|เก็บเงิน|ปรึกษาแฟน|ปรึกษาที่บ้าน|ไว้ก่อน/},
+ {k:'assess',name:'รอประเมิน / ส่งรูปแล้วยังไม่สรุป',color:'var(--blue)',re:/ส่งรูป|ประเมิน|เหมาะไหม|เหมาะมั้ย|ทรงไหนดี|ปรึกษาหมอ|ถามหมอ|ให้หมอดู/},
+ {k:'wantdate',name:'สนใจนัดแล้ว แต่ยังไม่ได้มัดจำ',color:'var(--blue)',re:/^(?!.*(ไม่ว่าง|มีนัด|ไม่สะดวก)).*(อยากนัด|ขอนัด|นัดได้|นัดวัน|นัดเข้า|ว่างวัน|วันไหนว่าง|คิวว่าง|จองคิว|เข้าไปวัน|ไปได้วัน|สะดวกวัน)/},
+ {k:'nocta',name:'แอดมินยังไม่ชวนนัด / มัดจำ',color:'var(--blue)'}];
 const LONG_NEXT={noreply:'ตอบทันที ขอโทษที่ให้รอ แล้วตอบคำถามสุดท้ายให้ครบในข้อความเดียว ปิดท้ายด้วยการชวนนัด',wantdate:'เสนอ 2 วันเวลาให้เลือก แล้วส่งลิงก์มัดจำในข้อความเดียวกัน',price:'ยอมรับว่าลูกค้าคิดเรื่องงบ แล้วยื่นทางเลือกที่ทำได้จริง: ผ่อน 0% กี่เดือน / โปรถึงวันไหน / เทคนิคที่เหมาะกับงบ',fear:'ส่งรีวิวเคสใกล้เคียง 2–3 เคส + ไทม์ไลน์พักฟื้นจริง และชวนเข้ามาคุยกับคุณหมอก่อนตัดสินใจ',assess:'สรุปผลประเมินใน 3 บรรทัด (เทคนิค / ราคา / พักฟื้น) แล้วชวนนัดวันที่แน่นอน',compare:'ส่งเคสก่อน-หลังที่ทรงใกล้กับที่ลูกค้าอยากได้ + 3 เหตุผลที่ต่างจากที่อื่น',notready:'ถามว่าพร้อมช่วงไหน แล้วนัดทักกลับตามวันนั้น พร้อมบอกโปรที่ยังทันในช่วงนั้น',nocta:'ปิดทุกข้อความด้วยคำถามที่ตอบง่าย: “สะดวกเข้ามาปรึกษาคุณหมอวันไหนดีคะ”'};
 const LONG_PRI=['noreply','wantdate','price','fear','assess','compare','notready','nocta'];
 const LONG_CTA=/นัด|จอง|มัดจำ|วันไหน|สะดวก(เข้า|มา|วัน)|คิว|ลิงก์ชำระ|โอน/;
@@ -8529,7 +8542,7 @@ function modal(title,sub,body){let ic='';title=String(title).replace(/^@(\w+)\|/
  $('crmT').innerHTML=(ic?crI(ic)+' ':'')+esc(title);$('crmS').innerHTML=sub||'';$('crmC').innerHTML=body;m.hidden=false;}
 const lines=(c,m,from,to,mark,notes)=>m.slice(from,to).map((y,i)=>{const k=from+i,bad=mark&&mark.get(k),adm=adminOf(c);return(notes&&notes.has(k)?'<div class="fl-gap">'+crI('clock')+' '+esc(notes.get(k))+'</div>':'')+
  '<div class="fl '+(y.c?'c':'a')+(bad?' bad':'')+'"><span'+(y.c?'':' style="--ac:'+admColor(adm)+'"')+'>'+(y.c?'ลูกค้า':isAutoMsg(y.text,c.name)?'ระบบ':'แอดมิน'+(adm==='ไม่ระบุ'?'':esc(adm)))+'</span><p>'+(y.text.trim()?esc(y.text.replace(/\s+/g,' ').slice(0,160)):'<i class="mut">(ไฟล์แนบ / รูป / สติกเกอร์)</i>')+(bad?'<em class="why">'+esc(bad)+'</em>':'')+'</p><i>'+fmtWhen(y.t)+'</i></div>';}).join('');
-const custRow=(c,extra)=>'<div class="cr-row">'+av(c.name,c.cid,1)+'<span class="cx-m"><b>'+esc(c.name)+'</b> '+(extra||'')+'<br><small>'+esc(c.page)+'</small></span>'+openBtn(c)+'</div>';
+const custRow=(c,extra)=>'<div class="cr-row">'+av(c.name,c.cid,1)+'<span class="cx-m"><b>'+esc(c.name)+'</b><button type="button" class="cp-nm" data-cpn="'+esc(c.name)+'" title="คัดลอกชื่อ" aria-label="คัดลอกชื่อ '+esc(c.name)+'"><svg class="vi"><use href="#i-copy"/></svg></button> '+(extra||'')+'<br><small>'+esc(c.page)+'</small></span>'+openBtn(c)+'</div>';
 
 function renderRep(D){const el=$('crBody');RP.D=D;
  const pages=[...new Set(D.convs.map(c=>c.page))].sort();if(RP.pg&&!pages.includes(RP.pg))RP.pg='';
@@ -8574,13 +8587,13 @@ function renderRep(D){const el=$('crBody');RP.D=D;
   if(wait==null||isAutoMsg(m.text,c.name)||IS_SYS.test(m.text))continue;if(wait>=a&&wait<e){const v=m.t-wait;RT[''].push(v);(RT[who]=RT[who]||[]).push(v);}wait=null;}});
  const adms=Object.keys(RT).filter(k=>k&&k!=='ไม่ระบุ').sort((p,q)=>RT[q].length-RT[p].length);if(RT['ไม่ระบุ'])adms.push('ไม่ระบุ');if(RP.spAdm&&!RT[RP.spAdm])RP.spAdm='';
  const cur=RT[RP.spAdm||''],nR=cur.length||1,medOf=v=>{if(!v.length)return null;const x=v.slice().sort((p,q)=>p-q);return x[x.length>>1];};
- const SB=[['≤ 5 นาที',0,3e5,'var(--ok)'],['5–15 นาที',3e5,9e5,'#1f9e8a'],['15–60 นาที',9e5,36e5,'var(--warn)'],['1–4 ชม.',36e5,144e5,'#d9822b'],['4–24 ชม.',144e5,864e5,'var(--bad)'],['> 1 วัน',864e5,Infinity,'#8a1f12']];
+ const SB=[['≤ 5 นาที',0,3e5,'var(--blue)'],['5–15 นาที',3e5,9e5,'color-mix(in srgb,var(--blue) 75%,var(--bg))'],['15–60 นาที',9e5,36e5,'color-mix(in srgb,var(--blue) 50%,var(--bg))'],['1–4 ชม.',36e5,144e5,'color-mix(in srgb,var(--blue) 30%,var(--bg))'],['4–24 ชม.',144e5,864e5,'color-mix(in srgb,var(--bad) 55%,var(--bg))'],['> 1 วัน',864e5,Infinity,'var(--bad)']];
  h+='<div class="cr-g2"><section class="card"><div class="ch-h"><h2><svg class="vi"><use href="#i-clock"/></svg>ช่วงเวลาที่ลูกค้าทัก</h2><span class="seg sm" id="crHm"><button type="button" data-hm="h" class="'+(isH?'on':'')+'">รายชั่วโมง</button><button type="button" data-hm="wd" class="'+(isH?'':'on')+'">รายวัน</button></span><span class="seg sm" id="crHu"><button type="button" data-hu="room" class="'+(unitMsg?'':'on')+'">จำนวนแชท</button><button type="button" data-hu="msg" class="'+(unitMsg?'on':'')+'">จำนวนข้อความ</button></span></div>'+
   '<div class="pk">ช่วงที่ลูกค้าทักมากสุด <small>('+(unitMsg?'นับข้อความ':'นับแชท')+')</small> '+order.map(([v,i],k)=>'<span class="'+(k?'':'top')+'"><b>'+(isH?labs[i]+':00–'+String((i+1)%24).padStart(2,'0')+':00':labs[i])+'</b> '+fN(v)+' · '+(v/tot*100).toFixed(0)+'%</span>').join('')+'</div>'+
   vbars(arr,labs,order.length?order[0][1]:-1,null,v=>(v/tot*100<1?'<1':(v/tot*100).toFixed(0))+'%')+'</section>'+
   '<section class="card"><div class="ch-h"><h2><svg class="vi"><use href="#i-bolt"/></svg>ความเร็วในการตอบ</h2></div><p class="xs mut">'+fN(cur.length)+' ครั้งที่ลูกค้าทักแล้วแอดมิน'+(RP.spAdm&&RP.spAdm!=='ไม่ระบุ'?esc(RP.spAdm):'')+'ตอบ · ค่ากลาง '+fmtDur(medOf(cur))+' · ไม่นับข้อความต้อนรับอัตโนมัติ</p>'+
   (adms.length?'<div class="spadm">'+['',...adms].map(k=>'<button type="button" data-sa="'+esc(k)+'" class="'+((RP.spAdm||'')===k?'on':'')+'" style="--ac:'+(k?admColor(k):'var(--blue)')+'">'+(k?'<i></i>'+esc(k):'ทุกคน')+' <small>'+(k?fmtDur(medOf(RT[k])):fN(RT[''].length))+'</small></button>').join('')+'</div>':'')+
-  '<div class="cr-dist">'+SB.map(([l,lo,hi,col])=>{const n=cur.filter(v=>v>lo&&v<=hi||(lo===0&&v<=hi)).length;return'<div class="cr-dr"><span>'+l+'</span><span class="t"><i style="width:'+(n/nR*100)+'%;--c:'+col+'"></i></span><em>'+fN(n)+' ('+(n/nR*100).toFixed(0)+'%)</em></div>';}).join('')+'</div></section></div>';
+  '<div class="cr-dist">'+SB.map(([l,lo,hi,col])=>{const n=cur.filter(v=>v>lo&&v<=hi||(lo===0&&v<=hi)).length;return'<div class="cr-dr'+(n?'':' z')+'"><span>'+l+'</span><span class="t"><i style="width:'+(n/nR*100)+'%;--c:'+col+'"></i></span><em>'+fN(n)+'<small>'+(n/nR*100).toFixed(0)+'%</small></em></div>';}).join('')+'</div></section></div>';
  /* customer list + source */
  const custs=C.filter(c=>c.msgs.some(m=>m.c&&m.t>=a&&m.t<e)).map(c=>{let ph='';for(const m of c.msgs)if(m.c){const x=m.text.replace(/[\s\-.()]/g,'').match(PHONE_RE);if(x){ph=x[0];break;}}const L=c.msgs[c.msgs.length-1];return{c,ph,wait:L&&L.c};}).sort((x,y)=>y.c.last-x.c.last);
  RP.custs=custs;const cf=RP.custF,CL=custs.filter(x=>cf==='all'||(cf==='wait'?x.wait:!!x.ph));const nPh=custs.filter(x=>x.ph).length;
@@ -8615,7 +8628,7 @@ function renderRep(D){const el=$('crBody');RP.D=D;
  /* FAQ */
  const qRooms=CHAT_Q.map(()=>[]);C.forEach(c=>{const tx=c.msgs.filter(m=>m.c&&m.t>=a&&m.t<e&&m.text.trim());CHAT_Q.forEach((q,i)=>{const hit=tx.find(m=>q[2].test(m.text));if(hit)qRooms[i].push({c,m:hit});});});RP.qRooms=qRooms;
  const qmx=Math.max(1,...qRooms.map(r=>r.length));
- h+='<section class="card cr-h o2"><div class="ch-h"><h2><svg class="vi"><use href="#i-help"/></svg>ลูกค้าถามอะไรบ่อย</h2></div><p class="xs mut">นับจากคำในข้อความลูกค้า นับเป็นห้อง (1 ห้องนับได้หลายเรื่อง) · กดเพื่อดูตัวอย่างข้อความ</p><div class="cr-dist">'+CHAT_Q.map((q,i)=>'<button type="button" class="cr-dr lw" data-q="'+i+'"><span>'+q[0]+'</span><span class="t"><i style="width:'+(qRooms[i].length/qmx*100)+'%;--c:'+(qmx&&qRooms[i].length===qmx?'var(--blue)':'color-mix(in srgb,var(--blue) 50%,var(--bg))')+'"></i></span><em>'+fN(qRooms[i].length)+' ('+(S.active?(qRooms[i].length/S.active*100).toFixed(0):0)+'%)</em></button>').join('')+'</div></section>';
+ h+='<section class="card cr-h o2"><div class="ch-h"><h2><svg class="vi"><use href="#i-help"/></svg>ลูกค้าถามอะไรบ่อย</h2></div><p class="xs mut">นับจากคำในข้อความลูกค้า นับเป็นห้อง (1 ห้องนับได้หลายเรื่อง) · กดเพื่อดูตัวอย่างข้อความ</p><div class="cr-dist">'+CHAT_Q.map((q,i)=>'<button type="button" class="cr-dr lw'+(qRooms[i].length?'':' z')+'" data-q="'+i+'"><span>'+q[0]+'</span><span class="t"><i style="width:'+(qRooms[i].length/qmx*100)+'%;--c:'+(qmx&&qRooms[i].length===qmx?'var(--blue)':'color-mix(in srgb,var(--blue) 50%,var(--bg))')+'"></i></span><em>'+fN(qRooms[i].length)+' ห้อง<small>'+(S.active?(qRooms[i].length/S.active*100).toFixed(0):0)+'%</small></em></button>').join('')+'</div></section>';
  /* chats worth improving */
  const fix=fixItems(C,a,e);RP.fix=fix;const fcnt=k=>fix.filter(x=>x.why.some(w=>w.k===k)).length;
  const fixAdm=[...new Set(fix.map(x=>x.admin))].map(n=>({n,list:fix.filter(x=>x.admin===n)})).sort((p,q)=>(p.n==='ไม่ระบุ')-(q.n==='ไม่ระบุ')||q.list.length-p.list.length);
@@ -8627,7 +8640,7 @@ function renderRep(D){const el=$('crBody');RP.D=D;
  const lAdm=[...new Set(lg.map(x=>x.admin))].map(n=>{const L=lg.filter(x=>x.admin===n),O=L.filter(x=>!x.order);return{n,all:L.length,won:L.length-O.length,open:O.length,why:Object.fromEntries(LONG_WHY.map(w=>[w.k,O.filter(x=>x.why.some(y=>y.k===w.k)).length]))};}).sort((p,q)=>(p.n==='ไม่ระบุ')-(q.n==='ไม่ระบุ')||q.all-p.all);
  h+='<section class="card cr-h o6 cr-w"><div class="ch-h"><h2><svg class="vi"><use href="#i-msg"/></svg>แชทคุยยาว (โต้ตอบมากกว่า 10 รอบ)</h2></div><p class="xs mut">พร้อมวิเคราะห์เหตุผลแชทที่ปิดไม่ได้ · ระบบอ่านเนื้อหาแชทเพื่อหาว่าติดที่อะไร</p>'+
   (lg.length?'<div class="ds3"><button type="button" class="lgb" data-lst="all"><small>คุยกันเกิน 10 รอบ</small><b>'+fN(lg.length)+'</b><em>ห้อง · กดดูรายชื่อ</em></button><button type="button" class="lgb" data-lst="won"><small>คุยเยอะ-ปิดจองได้ (Tracking)</small><b class="okc">'+fN(won)+'</b><em>'+(won/lg.length*100).toFixed(0)+'% ›</em></button><button type="button" class="lgb" data-lst="open"><small>คุยเยอะ-ปิดจองไม่ได้</small><b class="badc">'+fN(open.length)+'</b><em>'+(open.length/lg.length*100).toFixed(0)+'% ›</em></button></div>'+
-   (open.length?'<div class="xs mut" style="margin-top:10px">ทำไมคุยเยอะแต่ปิดจองไม่ได้ ('+fN(open.length)+' ห้อง · 1 ห้องอาจมีหลายเหตุผล · กดเพื่อดูแชท)</div><div class="cr-dist">'+LONG_WHY.map((w,i)=>{const n=lc(w.k);return n?'<button type="button" class="cr-dr lw" data-lw="'+w.k+'"><span><em class="fxn" style="--fc:'+w.color+'">'+(i+1)+'</em> '+w.name+'</span><span class="t"><i style="width:'+(n/lmx*100)+'%;--c:'+w.color+'"></i></span><em>'+fN(n)+' ('+(n/open.length*100).toFixed(0)+'%)</em></button>':'';}).join('')+'</div>':'')+
+   (open.length?'<div class="xs mut" style="margin-top:10px">ทำไมคุยเยอะแต่ปิดจองไม่ได้ ('+fN(open.length)+' ห้อง · 1 ห้องอาจมีหลายเหตุผล · กดเพื่อดูแชท)</div><div class="cr-dist">'+LONG_WHY.map((w,i)=>{const n=lc(w.k);return n?'<button type="button" class="cr-dr lw" data-lw="'+w.k+'"><span><em class="fxn" style="--fc:'+w.color+'">'+(i+1)+'</em> '+w.name+'</span><span class="t"><i style="width:'+(n/lmx*100)+'%;--c:'+w.color+'"></i></span><em>'+fN(n)+' ห้อง<small>'+(n/open.length*100).toFixed(0)+'%</small></em></button>':'';}).join('')+'</div>':'')+
    '<table class="cr-tb"><thead><tr><th>แอดมิน</th><th>คุยยาว</th><th>ปิดจองได้</th><th>ปิดไม่ได้</th>'+LONG_WHY.map((w,i)=>'<th title="'+w.name+'"><em class="fxn" style="--fc:'+w.color+'">'+(i+1)+'</em></th>').join('')+'</tr></thead><tbody>'+lAdm.map(A=>'<tr><td><span class="admpill" style="--ac:'+admColor(A.n)+'">'+esc(A.n)+'</span></td><td><button type="button" class="lnk" data-lst="all" data-adm="'+esc(A.n)+'">'+A.all+'</button></td><td>'+A.won+'</td><td>'+(A.open?'<button type="button" class="lnk" data-lst="open" data-adm="'+esc(A.n)+'">'+A.open+'</button>':'-')+'</td>'+LONG_WHY.map(w=>'<td>'+(A.why[w.k]?'<button type="button" class="lnk" data-lw="'+w.k+'" data-adm="'+esc(A.n)+'">'+A.why[w.k]+'</button>':'<span class="mut">-</span>')+'</td>').join('')+'</tr>').join('')+'</tbody></table>':'<p class="mut">ยังไม่มีแชทที่คุยกันเกิน 10 รอบในช่วงนี้</p>')+'</section>';
  h+='<p class="cr-note o7">แชทใหม่ = ห้องที่ข้อความแรกของลูกค้าอยู่ในช่วงที่เลือก (ดึงข้อความย้อนหลังถึงข้อความแรกของทุกแชทที่คุยในช่วงนี้ สูงสุด 2,100 ข้อความต่อแชท) · เวลาตอบกลับ = จากข้อความแรกของลูกค้าที่ยังไม่ได้ตอบ ถึงข้อความถัดไปของเพจ · แชทจากโฆษณา = Message จาก Meta Ads ของบัญชีที่เลือก ÷ แชทใหม่ (ประมาณ) · แอดมิน = ชื่อที่แนะนำตัวในแชท ("แอดมิน… ผู้ให้คำปรึกษา") ห้องที่ไม่มีการแนะนำตัวแสดงเป็น "ไม่ระบุ" · ดึงสดจาก Meta สูงสุด 500 แชทต่อเพจ ไม่ได้เก็บไว้ที่ไหน</p>';
  el.innerHTML=h;}
@@ -8722,6 +8735,8 @@ function phonesCsv(){const L=(RP.custs||[]).filter(x=>x.ph);return'name,phone,pa
 /* ---------- wiring ---------- */
 window.__chatRoute=v=>{if(CH.pages&&CH.accKey!==curAccs().join(',')){CH.pages=null;CH.convs={};CH.cursor={};CH.sel=null;CH.msgs={};RP.data={};const th=$('chThread');if(th)th.innerHTML='<div class="cx-empty"><p>เลือกแชทด้านซ้ายเพื่อดูรายละเอียดและตอบกลับ</p></div>';}if(v==='chat'){inbox(true);startPoll();}else{stopPoll();$('cx')&&$('cx').classList.remove('open');}if(v==='chatrep')report();};
 document.addEventListener('click',async e=>{const t=e.target;let b;
+ if((b=t.closest&&t.closest('.cp-nm[data-cpn]'))){e.stopPropagation();const v=b.dataset.cpn;let ok=false;try{await navigator.clipboard.writeText(v);ok=true;}catch(_){const ta=document.createElement('textarea');ta.value=v;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();try{ok=document.execCommand('copy');}catch(__){}ta.remove();}
+  if(ok){b.classList.add('ok');b.innerHTML='<svg class="vi"><use href="#i-check"/></svg>';b.title='คัดลอกแล้ว';clearTimeout(b._t);b._t=setTimeout(()=>{b.classList.remove('ok');b.innerHTML='<svg class="vi"><use href="#i-copy"/></svg>';b.title='คัดลอกชื่อ';},1400);}return;}
  if((b=t.closest('#chList [data-cid]')))return openConv(b.dataset.cid);
  if((b=t.closest('#chFl [data-f]'))){CH.f=b.dataset.f;$('chFl').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));return renderList();}
  if(t.closest('#chRef'))return inbox();
