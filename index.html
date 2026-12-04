@@ -6034,7 +6034,10 @@ function renderDType(){const el=$('dType');if(!el)return;if(!REALON||!REAL.cdail
  el.innerHTML='<button type="button" class="ib-t'+(lab?' act':'')+'" data-ibt aria-haspopup="true" aria-expanded="false" title="กรองประเภทแคมเปญ'+(lab?' · ตอนนี้: '+lab:'')+'" aria-label="กรองประเภทแคมเปญ">'+I('filter','s')+(lab?'<em class="ib-b" style="--tc:'+CTYL[CTY][1]+'"><i class="tdot"></i>'+lab+'</em>':'')+'</button><div class="ib-m" hidden role="menu"><div class="ib-h">ประเภทแคมเปญ</div>'+['all','msg','tp','aware','leads'].map(k=>'<button type="button" role="menuitemradio" aria-checked="'+(k===CTY)+'" data-t="'+k+'" class="'+(k===CTY?'on':'')+'"'+(k!=='all'?' style="--tc:'+CTYL[k][1]+'"':'')+(k!=='all'&&!cnt[k]?' disabled':'')+'>'+(k!=='all'?'<i class="tdot"></i>':'<i class="tdot" style="--tc:transparent;box-shadow:inset 0 0 0 1.5px currentColor"></i>')+'<span class="ib-l">'+CTYL[k][0]+'</span><span class="ib-c">'+(cnt[k]||0)+'</span>'+(k===CTY?I('check','s'):'')+'</button>').join('')+'</div>';}
 function setCTY(k){CTY=k;computeDash();if(typeof setDObj==='function')setDObj(DOK);else draw();renderChT();renderDType();try{renderBuy();}catch(e){}try{renderChatTop();}catch(e){}}
 
-{const setH=()=>{const t=document.querySelector('header.top'),h=document.querySelector('#v-dashboard>.hd');const tp=t&&getComputedStyle(t).position==='sticky'?t.offsetHeight:0;document.documentElement.style.setProperty('--topH',tp+'px');if(h&&h.offsetHeight)document.documentElement.style.setProperty('--dhdH',h.offsetHeight+'px');};setH();addEventListener('resize',setH);addEventListener('hashchange',()=>setTimeout(setH,50));try{new ResizeObserver(setH).observe(document.querySelector('#v-dashboard>.hd'));}catch(e){}}
+{const setH=()=>{const t=document.querySelector('header.top'),h=document.querySelector('#v-dashboard>.hd');const ts=t&&getComputedStyle(t).position==='sticky',tp=ts?t.offsetHeight:0;document.documentElement.style.setProperty('--topH',tp+'px');if(h&&h.offsetHeight)document.documentElement.style.setProperty('--dhdH',h.offsetHeight+'px');
+ /* R311 pin the dashboard tabs right under whatever is stuck above them (top bar, and the page header when it is visible) */
+ const tb=ts?(parseFloat(getComputedStyle(t).top)||0)+t.offsetHeight:0,hb=h&&getComputedStyle(h).position==='sticky'?(parseFloat(getComputedStyle(h).top)||0)+h.offsetHeight:0;document.documentElement.style.setProperty('--dtT',(Math.max(tb,hb)+8)+'px');stk();};
+ const stk=()=>{const d=document.getElementById('dTabs');if(!d||!d.offsetParent)return;const T=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--dtT'))||0;d.classList.toggle('stuck',scrollY>0&&d.getBoundingClientRect().top<=T+.5);};addEventListener('scroll',stk,{passive:true});setH();addEventListener('resize',setH);addEventListener('hashchange',()=>setTimeout(setH,50));try{new ResizeObserver(setH).observe(document.querySelector('#v-dashboard>.hd'));}catch(e){}}
 $('dType').onclick=e=>{const tg=e.target.closest('[data-ibt]');if(tg){e.stopPropagation();const m=$('dType').querySelector('.ib-m');const o=m.hidden;window.__ibClose();m.hidden=!o;tg.setAttribute('aria-expanded',o);return;}const b=e.target.closest('button[data-t]');if(!b||b.disabled)return;e.stopPropagation();setCTY(b.dataset.t);};renderDType();
 renderKpis();renderChCtl();
 let roW=0;const roC=new ResizeObserver(()=>{const w=ch.clientWidth;if(Math.abs(w-roW)>1){roW=w;draw();}});roC.observe(ch);
@@ -8325,6 +8328,9 @@ html #dTabs .ib-t[aria-expanded=true]{box-shadow:0 0 0 2px var(--blue)!important
 .lm-zc button:hover:not(:disabled){background:light-dark(#ece8ff,#2e2a44);color:#4c35c9}
 .lm-zc button:disabled{opacity:.35;cursor:default}
 .lm-zc .vi{width:15px;height:15px;color:currentColor}
+/* R311 dashboard tabs pinned to the top bar */
+html #v-dashboard>.dtabs{top:var(--dtT,84px)}
+#v-dashboard>.dtabs.stuck::before{content:"";position:absolute;z-index:-1;left:-16px;right:-16px;top:-30px;bottom:50%;background:light-dark(rgba(244,242,251,.97),rgba(12,11,17,.97));backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);pointer-events:none}
 /* R303 AdPilot look + even spacing on the chat report */
 #crBody{display:flex;flex-direction:column;gap:16px;margin-top:4px}
 #crBody>.card,#crBody .cr-g2>.card{margin-top:0}
