@@ -24,6 +24,9 @@ async function sigOk(raw: string, header: string | null) {
   return diff === 0;
 }
 
+// Meta sends ms for most events but seconds for some (e.g. referrals)
+const msTs = (t: unknown) => { const n = Number(t); return !n ? Date.now() : n < 1e11 ? n * 1000 : n; };
+
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response(null, { headers: CORS });
   const url = new URL(req.url);
@@ -63,7 +66,7 @@ Deno.serve(async (req) => {
         const c = r.ads_context_data ?? {};
         rows.push({ page_id: page, psid, ad_id: r.ad_id ?? null, source: r.source ?? null, type: r.type ?? null, ref: r.ref ?? null,
           ad_title: c.ad_title ?? null, photo_url: c.photo_url ?? null, video_url: c.video_url ?? null, post_id: c.post_id ?? null,
-          ts: new Date(m.timestamp ?? Date.now()).toISOString() });
+          ts: new Date(msTs(m.timestamp)).toISOString() });
       }
     }
     if (rows.length) {
