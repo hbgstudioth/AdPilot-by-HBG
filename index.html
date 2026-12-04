@@ -2411,6 +2411,15 @@ header.top{background:light-dark(rgba(244,242,251,.94),rgba(12,11,17,.94))!impor
 .colw:has(.colp-2) .colp-l{max-height:none!important;flex:1;overflow:visible}
 .colw:has(.colp-2) .colp-f{flex:none}
 @media(max-width:760px){.colw:has(.colp-2) .colp-2{grid-template-columns:1fr!important}.colw:has(.colp-2) .colp-2>div:last-child{border-left:0;padding-left:0}}
+/* R320 column reorder motion */
+.colp-l li.on{touch-action:pan-y;user-select:none;-webkit-user-select:none;transition:transform .22s cubic-bezier(.2,.8,.2,1),box-shadow .2s,background-color .2s}
+.colp-l .grip{touch-action:none;cursor:grab;padding:8px 4px;margin:-8px -4px}
+.colp-l.sorting li.on{cursor:grabbing}
+.colp-l li.drag{position:relative;z-index:5;transition:box-shadow .2s,background-color .2s!important;background:var(--bg)!important;box-shadow:inset 3px 0 0 var(--hc,transparent),0 12px 28px rgba(15,33,66,.22),0 0 0 2px var(--blue)!important;cursor:grabbing}
+.colp-l li.shift{background:color-mix(in srgb,var(--blue) 7%,var(--sf))}
+.colp-l li.cmv{animation:cmvP 1s ease-out}
+@keyframes cmvP{0%{box-shadow:inset 3px 0 0 var(--hc,transparent),0 0 0 2px var(--blue)}100%{box-shadow:inset 3px 0 0 var(--hc,transparent),0 0 0 2px transparent}}
+@media (prefers-reduced-motion:reduce){.colp-l li.on{transition:none}.colp-l li.cmv{animation:none}}
 /* R56 grouped creatives */
 .cg-btn{display:inline-flex;align-items:center;gap:6px;margin:4px 0 6px;border:0;border-radius:999px;background:#1e1b4b;color:#fff;font:inherit;font-size:12px;font-weight:600;padding:5px 12px;cursor:pointer;transition:transform .18s,background-color .18s;animation:apGlow 1.6s ease-out .5s 3}.cg-btn .vi{width:12px;height:12px}.cg-btn .vi:first-child{color:#ffd9c2}.cg-btn:hover{transform:translateY(-1px);background:#6c4df6}.cg-btn:hover .vi:last-child{animation:apNudge .7s ease-in-out infinite}
 .cg-bx{width:min(980px,100%)!important;height:auto!important;max-height:90vh}.cg-b{overflow:auto;padding:16px 20px 20px}
@@ -6895,7 +6904,7 @@ function renderColP(){renderPre();const cur=colsFor(PTY),cs=colSet(),P=$('colP')
   '<div class="cm-s">ชุดแนะนำ</div>'+rad(cs.t==='auto','data-ps="-1"','spark','แนะนำตามประเภทแคมเปญ','เปลี่ยนตาม MSG / TP / AWN / LD ที่เลือก')+CPRE.map((x,i)=>rad(cs.t==='pre'&&cs.i===i,'data-ps="'+i+'"',x[1],x[0],sum(x[2]))).join('')+
   '<div class="cm-f"><button type="button" class="cm-ed" data-ed="1">'+I('sliders','s')+'ปรับแต่งคอลัมน์</button></div>';return;}
  P.innerHTML='<div class="colp-top"><button type="button" class="lnk" data-bk="1">‹ กลับ</button><b>ปรับแต่งคอลัมน์</b></div><div class="colp-2"><div><div class="colp-h"><b>เพิ่มค่าตามหมวด</b><span class="xs mut">ติ๊กเพื่อแสดงในตาราง</span></div><div class="colp-g">'+CGRP.map(g=>'<div class="cg" style="--hc:'+g[1]+'"><div class="cg-h"><i></i>'+g[0]+'</div><div class="cg-l">'+g[2].filter(k=>ALLK.includes(k)).map(k=>'<label class="'+(cur.includes(k)?'on':'')+'"><input type="checkbox" class="cb" data-ck="'+k+'"'+(cur.includes(k)?' checked':'')+'>'+COL[k][0]+'</label>').join('')+'</div></div>').join('')+'</div></div>'+
- '<div><div class="colp-h"><b>ที่แสดงอยู่ '+cur.length+' ค่า</b><span class="xs mut">เรียงซ้ายไปขวา · ลากหรือกดลูกศร</span></div><ol class="colp-l">'+cur.map((k,i)=>'<li draggable="true" data-k="'+k+'" class="on" style="--hc:'+gcol(k)+'"><span class="grip">⋮⋮</span><label><input type="checkbox" class="cb" data-ck="'+k+'" checked>'+COL[k][0]+'</label><span class="mv"><button type="button" data-mv="-1" aria-label="เลื่อนซ้าย"'+(i===0?' disabled':'')+'>▲</button><button type="button" data-mv="1" aria-label="เลื่อนขวา"'+(i===cur.length-1?' disabled':'')+'>▼</button></span></li>').join('')+'</ol></div></div>'+
+ '<div><div class="colp-h"><b>ที่แสดงอยู่ '+cur.length+' ค่า</b><span class="xs mut">เรียงซ้ายไปขวา · ลากหรือกดลูกศร</span></div><ol class="colp-l">'+cur.map((k,i)=>'<li data-k="'+k+'" class="on" style="--hc:'+gcol(k)+'"><span class="grip">⋮⋮</span><label><input type="checkbox" class="cb" data-ck="'+k+'" checked>'+COL[k][0]+'</label><span class="mv"><button type="button" data-mv="-1" aria-label="เลื่อนซ้าย"'+(i===0?' disabled':'')+'>▲</button><button type="button" data-mv="1" aria-label="เลื่อนขวา"'+(i===cur.length-1?' disabled':'')+'>▼</button></span></li>').join('')+'</ol></div></div>'+
  '<div class="colp-f"><input class="inp sm" id="colSN" maxlength="40" placeholder="ตั้งชื่อชุด เช่น ดูวิดีโอ HAM" value="'+(cs.t==='my'?esc(cs.n):'')+'"><button type="button" class="sec sm" data-sv="1">'+I('check','s')+'บันทึกเป็นชุด</button><button type="button" class="lnk" data-rs="1">ค่าเริ่มต้น</button><button type="button" class="pri sm" data-cl="1">เสร็จ</button></div>';}
 function closeColP(){$('colP').hidden=true;$('colBtn').setAttribute('aria-expanded','false');CPM='menu';}
 $('colBtn').onclick=e=>{e.stopPropagation();const p=$('colP');if(!p.hidden){closeColP();return;}CPM='menu';p.hidden=false;$('colBtn').setAttribute('aria-expanded','true');renderColP();};
@@ -6907,12 +6916,39 @@ $('colP').addEventListener('click',e=>{const cur=colsFor(PTY).slice(),t=e.target
  const ps=t.closest('[data-ps]');if(ps){const i=+ps.dataset.ps;UCOLS=i<0?null:CPRE[i][2].slice();saveCols();closeColP();return;}
  if(t.closest('[data-sv]')){const n=($('colSN').value||'').trim();if(!n){$('colSN').focus();return;}const ex=CSAVED.findIndex(x=>x.n===n);const o={n,k:cur};if(ex>=0)CSAVED[ex]=o;else CSAVED.unshift(o);CSAVED=CSAVED.slice(0,8);saveSets();UCOLS=cur;saveCols();if(typeof toast==='function')toast('บันทึกชุดคอลัมน์ "'+n+'" แล้ว',1);return;}
  if(t.closest('[data-rs]')){UCOLS=null;saveCols();return;}if(t.closest('[data-cl]')){closeColP();return;}
- const mv=t.closest('[data-mv]');if(mv){const k=mv.closest('li').dataset.k,i=cur.indexOf(k),j=i+(+mv.dataset.mv);if(j<0||j>=cur.length)return;cur.splice(i,1);cur.splice(j,0,k);UCOLS=cur;saveCols();}});
+ const mv=t.closest('[data-mv]');if(mv){const k=mv.closest('li').dataset.k,i=cur.indexOf(k),j=i+(+mv.dataset.mv);if(j<0||j>=cur.length)return;const play=colFlip();cur.splice(i,1);cur.splice(j,0,k);UCOLS=cur;saveCols();play(k);}});
 $('colP').addEventListener('change',e=>{const ck=e.target.closest('[data-ck]');if(!ck)return;let cur=colsFor(PTY).slice();const k=ck.dataset.ck;if(ck.checked){if(!cur.includes(k))cur.push(k);}else{cur=cur.filter(x=>x!==k);if(!cur.length){ck.checked=true;return;}}UCOLS=cur;saveCols();});
 $('colP').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='colSN'){e.preventDefault();$('colP').querySelector('[data-sv]').click();}});
-let DRK=null;$('colP').addEventListener('dragstart',e=>{const li=e.target.closest('li.on');if(li){DRK=li.dataset.k;e.dataTransfer.effectAllowed='move';}});
-$('colP').addEventListener('dragover',e=>{if(DRK&&e.target.closest('li.on'))e.preventDefault();});
-$('colP').addEventListener('drop',e=>{const li=e.target.closest('li.on');if(!DRK||!li)return;e.preventDefault();const cur=colsFor(PTY).slice();const t=li.dataset.k;if(t!==DRK){cur.splice(cur.indexOf(DRK),1);cur.splice(cur.indexOf(t),0,DRK);UCOLS=cur;saveCols();}DRK=null;});
+/* R320 column reorder with motion: pointer drag (mouse anywhere on the row, touch on the ⋮⋮ grip), the row lifts and follows the finger,
+   other rows slide apart to show the exact landing spot, then everything glides into the saved order. Arrow buttons glide too. */
+function colFlip(){const R={};$('colP').querySelectorAll('.colp-l li.on').forEach(li=>{R[li.dataset.k]=li.getBoundingClientRect().top;});
+ return k=>{$('colP').querySelectorAll('.colp-l li.on').forEach(li=>{const t=R[li.dataset.k],dy=t==null?0:t-li.getBoundingClientRect().top;
+  if(Math.abs(dy)>=1)li.animate([{transform:'translateY('+dy+'px)'},{transform:'none'}],{duration:300,easing:'cubic-bezier(.2,.8,.2,1)'});
+  if(li.dataset.k===k){li.classList.remove('cmv');void li.offsetWidth;li.classList.add('cmv');}});};}
+const colScroller=el=>{for(let p=el.parentElement;p&&p!==document.body;p=p.parentElement){const o=getComputedStyle(p).overflowY;if((o==='auto'||o==='scroll')&&p.scrollHeight>p.clientHeight)return p;}return document.scrollingElement;};
+let DG=null;
+$('colP').addEventListener('pointerdown',e=>{if(e.button)return;const li=e.target.closest('.colp-l li.on');if(!li||e.target.closest('.mv,input'))return;
+ if(e.pointerType!=='mouse'&&!e.target.closest('.grip'))return;
+ const L=[...li.parentElement.querySelectorAll('li.on')],sc=colScroller(li);
+ DG={li,k:li.dataset.k,L,from:L.indexOf(li),to:L.indexOf(li),y0:e.clientY,y:e.clientY,s0:sc.scrollTop,sc,tops:L.map(x=>x.getBoundingClientRect().top),h:li.getBoundingClientRect().height,on:false,id:e.pointerId,raf:0};
+ DG.step=L.length>1?DG.tops[1]-DG.tops[0]:DG.h+3;});
+function dgMove(){const d=DG;if(!d||!d.on)return;const ds=d.sc.scrollTop-d.s0,dy=d.y-d.y0+ds;d.li.style.transform='translateY('+dy+'px) scale(1.02)';
+ const c=d.tops[d.from]+dy+d.h/2;let to=0;d.tops.forEach((t,i)=>{if(i!==d.from&&c>t+d.h/2)to++;});to=Math.max(0,Math.min(d.L.length-1,to>=d.from?to:to));
+ /* "to" counts rows above the dragged centre, which is its new index */
+ d.to=to;d.L.forEach((x,i)=>{if(x===d.li)return;let sh=0;if(d.from<d.to&&i>d.from&&i<=d.to)sh=-d.step;else if(d.from>d.to&&i>=d.to&&i<d.from)sh=d.step;x.style.transform=sh?'translateY('+sh+'px)':'';x.classList.toggle('shift',!!sh);});
+ const r=d.sc===document.scrollingElement?{top:0,bottom:innerHeight}:d.sc.getBoundingClientRect(),edge=44;
+ const v=d.y<r.top+edge?-Math.ceil((r.top+edge-d.y)/4):d.y>r.bottom-edge?Math.ceil((d.y-r.bottom+edge)/4):0;
+ cancelAnimationFrame(d.raf);if(v){d.raf=requestAnimationFrame(()=>{d.sc.scrollTop+=v;dgMove();});}}
+document.addEventListener('pointermove',e=>{const d=DG;if(!d||e.pointerId!==d.id)return;d.y=e.clientY;
+ if(!d.on){if(Math.abs(d.y-d.y0)<5)return;d.on=true;d.li.classList.add('drag');d.li.parentElement.classList.add('sorting');try{d.li.setPointerCapture(d.id);}catch(_){}}
+ e.preventDefault();dgMove();},{passive:false});
+function dgEnd(e){const d=DG;if(!d||(e&&e.pointerId!==d.id))return;DG=null;cancelAnimationFrame(d.raf);if(!d.on)return;
+ const stop=ev=>{ev.stopPropagation();ev.preventDefault();};window.addEventListener('click',stop,{capture:true,once:true});setTimeout(()=>window.removeEventListener('click',stop,{capture:true}),0);
+ const play=colFlip();d.L.forEach(x=>{x.style.transform='';x.classList.remove('shift','drag');});d.li.parentElement.classList.remove('sorting');
+ if(d.to!==d.from){const cur=colsFor(PTY).slice();cur.splice(cur.indexOf(d.k),1);cur.splice(d.to,0,d.k);UCOLS=cur;saveCols();}
+ play(d.k);}
+document.addEventListener('pointerup',dgEnd);document.addEventListener('pointercancel',dgEnd);
+$('colP').addEventListener('dragstart',e=>{if(e.target.closest&&e.target.closest('.colp-l'))e.preventDefault();});
 renderPre();
 $('pcmp').onclick=e=>{const b=e.target.closest('button');if(!b)return;CMP=b.dataset.c;try{localStorage.setItem('ap-cmp',CMP);}catch(x){}renderPerf();toast('สีตัวเลขเทียบกับค่าเฉลี่ย'+{all:'ทุกสถานะ',on:'ตัวที่เปิดอยู่',off:'ตัวที่ปิดแล้ว'}[CMP],1);};
 $('psib').onclick=e=>{const b=e.target.closest('button[data-sg]');if(!b||b.disabled)return;PSIB=b.dataset.sg;if(PSIB!=='all'&&LV!=='d'){LV='d';SORT=null;try{[...$('lvl').querySelectorAll('button[data-l]')].forEach(x=>x.classList.toggle('on',x.dataset.l==='d'));}catch(e){}}SEL=0;renderPerf();};
