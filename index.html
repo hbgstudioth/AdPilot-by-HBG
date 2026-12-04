@@ -4798,7 +4798,7 @@ html:not(#_) .pf-bar>.pf-qf,html:not(#_) .pf-bar>.pdf-btn,html:not(#_) .pf-bar>.
 
 <!-- ============ CHAT REPORT ============ -->
 <main id="v-chatrep" class="view pad" hidden>
-  <div class="hd"><div><h1>รายงานแชท</h1><p class="mut">ภาพรวมแชทลูกค้า การตอบ และจุดที่ควรปรับ จากข้อความจริงใน Messenger ของเพจที่บัญชีโฆษณาใช้</p></div><div class="d-r"><div class="seg" id="crRg"><button type="button" data-d="1">วันนี้</button><button type="button" data-d="7" class="on">7 วัน</button><button type="button" data-d="14">14 วัน</button><button type="button" data-d="30">30 วัน</button></div></div></div>
+  <div class="hd"><div><h1>รายงานแชท</h1><p class="mut">ภาพรวมแชทลูกค้า การตอบ และจุดที่ควรปรับ จากข้อความจริงใน Messenger ของเพจที่บัญชีโฆษณาใช้</p></div><div class="d-r"><div class="rg" id="crRg"></div></div></div>
   <div class="cr-pages" id="crPages" data-noi18n></div>
   <div id="crBody"></div>
 </main>
@@ -8386,7 +8386,7 @@ async function send(){const cid=CH.sel,c=CH.convs[cid],inp=$('cxIn');const text=
  catch(e){m._pend=0;m._fail=e.sub===2018278||/outside of allowed window/i.test(e.message)?'เกินหน้าต่าง 24 ชม.':permErr(e)?'ไม่มีสิทธิ์ pages_messaging':e.message;inp.value=text;renderMsgs();}}
 
 /* ---------- report (R302: same layout and rules as the ONE dashboard's chat page, fed by the Graph API) ---------- */
-const RP={d:7,pg:'',data:{},busy:false,deep:10,hm:'h',hu:'room',payF:'all',custF:'all',spAdm:'',gapM:''};
+const RP={d:null,pg:'',data:{},busy:false,deep:10,hm:'h',hu:'room',payF:'all',custF:'all',spAdm:'',gapM:''};
 const RFIELDS='id,updated_time,message_count,link,participants,messages.limit(100){from,created_time,message}';
 const PHONE_RE=/(?:\+?66|0)[689]\d{8}|0[2-7]\d{7}/;
 const fmtDur=ms=>{if(ms==null)return'-';const m=ms/6e4;return m<1?'<1 นาที':m<60?Math.round(m)+' นาที':m<60*48?(m/60).toFixed(1)+' ชม.':(m/1440).toFixed(1)+' วัน';};
@@ -8447,8 +8447,8 @@ function dupPairs(m,cname){const out=[],seen=new Map();m.forEach((y,k)=>{if(y.c)
  if(seen.has(t)&&y.t-m[seen.get(t)].t<=30*6e4)out.push([seen.get(t),k]);else seen.set(t,k);});return out;}
 
 /* data: conversations active since the start of the previous period (for the % change pills) */
-async function fetchRep(days){const K=days+'';const hit=RP.data[K];if(hit&&Date.now()-hit.t<5*6e4)return hit;
- const P=await loadPages();const now=new Date(),e=+now;let a;if(days===1){const x=new Date();x.setHours(0,0,0,0);a=+x;}else a=e-days*864e5;const since=a-(e-a);
+async function fetchRep(r){const K=r.since+'|'+r.until;const hit=RP.data[K];if(hit&&Date.now()-hit.t<5*6e4)return hit;
+ const P=await loadPages();const a=+new Date(r.since+'T00:00:00'),e=Math.min(Date.now(),+new Date(crAdd(r.until,1)+'T00:00:00'));const since=a-(e-a);
  const convs=[],errs=[];let done=0;const pf={};const prog=()=>{const f=P.reduce((t,p)=>t+(pf[p.id]||0),0)/Math.max(1,P.length);setProg(f*0.35);};
  await Promise.all(P.map(async p=>{try{let lim=25,url=GV+p.id+'/conversations?'+qs({platform:'messenger',fields:RFIELDS,limit:lim,access_token:p.tok}),n=0;
   while(url&&n<500){let j;try{j=await gj(url);}catch(er){if(lim>5&&/reduce the amount|too much data|code 1\b/i.test(er.message+' code '+er.code)){lim=5;url=url.replace(/([?&]limit=)\d+/,'$1'+lim);continue;}throw er;}
@@ -8647,8 +8647,40 @@ const RPG={t0:0,f:0,end:0,tm:0};
 function setProg(f){f=Math.max(RPG.f,Math.min(1,f));RPG.f=f;const el=Date.now()-RPG.t0;if(f>=.03&&f<1){const left=el/f*(1-f);const ne=Date.now()+left;RPG.end=RPG.end?RPG.end*.6+ne*.4:ne;}const b=$('crProg');if(b)b.style.width=Math.max(2,Math.round(f*100))+'%';tickProg();}
 function fmtLeft(ms){const s=Math.max(1,Math.round(ms/1e3));if(s<60)return s+' วินาที';const m=Math.floor(s/60),r=s%60;return m+' นาที'+(r?' '+r+' วินาที':'');}
 function tickProg(){const e=$('crPct');if(!e)return;const pc=Math.floor(RPG.f*100);e.innerHTML='<b>'+pc+'%</b> · '+(RPG.f>=1?'กำลังคำนวณ...':RPG.f<.03||!RPG.end?'กำลังประมาณเวลา...':'เหลืออีกประมาณ '+fmtLeft(RPG.end-Date.now()));}
-async function report(force){if(RP.busy)return;RP.busy=true;const el=$('crBody');if(force)delete RP.data[RP.d+''];
- if(!RP.data[RP.d+''])el.innerHTML='<div class="card cr-load"><span id="crStep">กำลังดึงแชทจากทุกเพจเพื่อคำนวณรายงาน...</span><div class="cr-bar"><i id="crProg" style="width:2%"></i></div><div class="cr-pct" id="crPct"></div></div>';
+/* date range picker — same look and presets as the dashboard picker */
+const CRL={today:'วันนี้',yday:'เมื่อวาน','7d':'7 วันล่าสุด','14d':'14 วันล่าสุด','30d':'30 วันล่าสุด',tm:'เดือนนี้',lm:'เดือนที่แล้ว',custom:'กำหนดเอง'};
+const crYmd=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const crAdd=(x,n)=>{const d=new Date(x+'T00:00:00');d.setDate(d.getDate()+n);return crYmd(d);};
+function crRange(k){const t=crYmd(new Date()),y=crAdd(t,-1);
+ if(k==='today')return{k,since:t,until:t};if(k==='yday')return{k,since:y,until:y};
+ if(k==='7d'||k==='14d'||k==='30d')return{k,since:crAdd(t,-parseInt(k)),until:y};
+ if(k==='tm')return{k,since:t.slice(0,8)+'01',until:t};
+ const d=new Date(t.slice(0,8)+'01T00:00:00');d.setDate(0);const u=crYmd(d);return{k:'lm',since:u.slice(0,8)+'01',until:u};}
+const CRM=['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'],CRW=['อา','จ','อ','พ','พฤ','ศ','ส'];
+const crD=x=>{const d=new Date(x+'T00:00:00');return d.getDate()+' '+CRM[d.getMonth()];};
+const crTxt=r=>r.since===r.until?crD(r.since):crD(r.since)+' - '+crD(r.until);
+const crDays=r=>Math.round((new Date(r.until+'T00:00:00')-new Date(r.since+'T00:00:00'))/864e5)+1;
+const crI=n=>'<svg class="vi s"><use href="#i-'+n+'"/></svg>';
+function crInit(){let r;try{r=JSON.parse(localStorage.getItem('ap-chat-range')||'null');}catch(e){}if(!r||!r.k)r={k:'7d'};return r.k==='custom'&&r.since&&r.until?r:crRange(r.k);}
+const CRC={cs:'',cu:'',cm:'',hv:''};
+function crRG(){const el=$('crRg');if(!el||!RP.d)return;const r=RP.d;
+ el.innerHTML='<button type="button" class="rg-b" aria-haspopup="true">'+crI('clock')+'<span class="rg-t"><b>'+CRL[r.k]+'</b><small>'+crTxt(r)+'</small></span>'+crI('arrow')+'</button><div class="rg-m" hidden role="dialog" aria-label="เลือกช่วงวันที่"><div class="rg-l"><span class="rg-lh">ช่วงที่ใช้บ่อย</span>'+Object.keys(CRL).filter(k=>k!=='custom').map(k=>'<button type="button" data-rk="'+k+'" class="'+(r.k===k?'on':'')+'"><b>'+CRL[k]+'</b><small>'+crTxt(crRange(k))+'</small></button>').join('')+'</div><div class="rg-r"><div class="rg-cal"></div><div class="rg-f"><span class="rg-sel"></span><button type="button" class="rg-go" data-rk="custom">ใช้ช่วงนี้</button></div></div></div>';}
+function crCal(){const el=$('crRg');const c=el&&el.querySelector('.rg-cal');if(!c)return;const{cm,cs,cu,hv}=CRC,today=crYmd(new Date());
+ const y=+cm.slice(0,4),m=+cm.slice(5,7)-1,n=new Date(y,m+1,0).getDate(),pad=new Date(y,m,1).getDay();
+ const lo=cs&&!cu&&hv?(hv<cs?hv:cs):cs,hi=cs&&!cu&&hv?(hv<cs?cs:hv):cu;
+ let h='<div class="rg-ch"><button type="button" class="rg-nv" data-crnav="-1" aria-label="เดือนก่อน">'+crI('arrow')+'</button><b>'+CRM[m]+' '+(y+543)+'</b><button type="button" class="rg-nv nx" data-crnav="1" aria-label="เดือนถัดไป"'+(cm>=today.slice(0,7)?' disabled':'')+'>'+crI('arrow')+'</button></div><div class="rg-g">'+CRW.map(w=>'<span class="rg-w">'+w+'</span>').join('');
+ for(let i=0;i<pad;i++)h+='<span></span>';
+ for(let d=1;d<=n;d++){const k=cm+'-'+String(d).padStart(2,'0');let cl='rg-d';if(k>today)cl+=' off';if(k===today)cl+=' td';if(lo&&hi&&k>=lo&&k<=hi)cl+=' in';if(k===lo)cl+=' st';if(k===hi)cl+=' en';h+='<button type="button" class="'+cl+'" data-crd="'+k+'"'+(k>today?' disabled':'')+'>'+d+'</button>';}
+ c.innerHTML=h+'</div>';const sl=el.querySelector('.rg-sel'),go=el.querySelector('.rg-go');
+ if(sl)sl.innerHTML=cs&&cu?crI('clock')+'<b>'+crTxt({since:cs,until:cu})+'</b><small>'+crDays({since:cs,until:cu})+' วัน</small>':'<small>'+(cs?'เลือกวันสิ้นสุด':'แตะวันเริ่มต้น แล้วแตะวันสิ้นสุด')+'</small>';if(go)go.disabled=!(cs&&cu);}
+function crOpen(){CRC.cs=RP.d.since;CRC.cu=RP.d.until;CRC.cm=RP.d.until.slice(0,7);CRC.hv='';crCal();const box=$('crRg'),m=box.querySelector('.rg-m');m.classList.remove('rt');m.style.left='';const r=box.getBoundingClientRect(),w=Math.min(600,innerWidth-24);if(r.left+w>innerWidth-12){if(r.right-w>=12)m.classList.add('rt');else m.style.setProperty('left',(12-r.left)+'px','important');}}
+document.addEventListener('click',e=>{const box=$('crRg');if(!box)return;const t=e.target;
+ if(!box.contains(t)){const m=box.querySelector('.rg-m');if(m)m.hidden=true;return;}
+ const nv=t.closest('[data-crnav]');if(nv){e.stopPropagation();const d=new Date(CRC.cm+'-01T00:00:00');d.setMonth(d.getMonth()+(+nv.dataset.crnav));CRC.cm=crYmd(d).slice(0,7);return crCal();}
+ const dd=t.closest('[data-crd]');if(dd){e.stopPropagation();const k=dd.dataset.crd;if(!CRC.cs||CRC.cu){CRC.cs=k;CRC.cu='';}else if(k<CRC.cs){CRC.cu=CRC.cs;CRC.cs=k;}else CRC.cu=k;return crCal();}},true);
+document.addEventListener('mouseover',e=>{const dd=e.target.closest&&e.target.closest('#crRg [data-crd]');if(!dd||!CRC.cs||CRC.cu||CRC.hv===dd.dataset.crd)return;CRC.hv=dd.dataset.crd;crCal();});
+async function report(force){if(RP.busy)return;if(!RP.d)RP.d=crInit();crRG();RP.busy=true;const el=$('crBody');const K=RP.d.since+'|'+RP.d.until;if(force)delete RP.data[K];
+ if(!RP.data[K])el.innerHTML='<div class="card cr-load"><span id="crStep">กำลังดึงแชทจากทุกเพจเพื่อคำนวณรายงาน...</span><div class="cr-bar"><i id="crProg" style="width:2%"></i></div><div class="cr-pct" id="crPct"></div></div>';
  RPG.t0=Date.now();RPG.f=0;RPG.end=0;clearInterval(RPG.tm);RPG.tm=setInterval(tickProg,1e3);tickProg();
  try{const D=await fetchRep(RP.d);if(D.errs.length&&D.errs.length===(CH.pages||[]).length)throw D.errs[0][1];renderRep(D);}
  catch(e){el.innerHTML='<div class="card">'+errBox(e,'report')+'</div>';}finally{RP.busy=false;clearInterval(RPG.tm);}}
@@ -8666,7 +8698,8 @@ document.addEventListener('click',async e=>{const t=e.target;let b;
  if(t.closest('#cxSend'))return send();
  if((b=t.closest('#cxQr [data-qr]'))){const i=$('cxIn');const q=qrGet()[+b.dataset.qr];if(i&&q){i.value=i.value?i.value+' '+q:q;i.focus();}return;}
  if(t.closest('#cxQrAdd')){const v=($('cxIn').value||'').trim();if(!v)return alert('พิมพ์ข้อความในช่องก่อน แล้วกดบันทึก');const L=qrGet();if(!L.includes(v)){L.push(v);qrSet(L);}return renderQR();}
- if((b=t.closest('#crRg [data-d]'))){RP.d=+b.dataset.d;$('crRg').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));return report();}
+ if(t.closest('#crRg .rg-b')){const m=$('crRg').querySelector('.rg-m');if(m.hidden)crOpen();m.hidden=!m.hidden;return;}
+ if((b=t.closest('#crRg [data-rk]'))){let r;if(b.dataset.rk==='custom'){const x=CRC.cs,u=CRC.cu;if(!x||!u)return;r={k:'custom',since:x,until:u};if(crDays(r)>400)return alert('เลือกได้ไม่เกิน 400 วัน');}else r=crRange(b.dataset.rk);RP.d=r;try{localStorage.setItem('ap-chat-range',JSON.stringify(r));}catch(e){}crRG();return report();}
  if((b=t.closest('[data-open]'))&&t.closest('#crBody,#crModal')){const m=$('crModal');if(m)m.hidden=true;CH.open=b.dataset.open;location.hash='#chat';return;}
  if(t.closest('#crmX')||t.id==='crModal'){$('crModal').hidden=true;return;}
  if((b=t.closest('#crPages [data-pg]'))){RP.pg=b.dataset.pg;return RP.D&&renderRep(RP.D);}
