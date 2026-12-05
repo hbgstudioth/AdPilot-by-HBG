@@ -5368,7 +5368,7 @@ function liveRange(){const t=ymd(new Date()),ad=(x,n)=>{const d=new Date(x+'T00:
  return{k:'14d',since:ad(t,-14),until:y};}
 async function pull(acc,quiet){
  const id='act_'+acc.account_id,RGx=liveRange(),since=RGx.since,until=RGx.until,tr=JSON.stringify({since,until});
- const nd=Math.round((new Date(until+'T00:00:00')-new Date(since+'T00:00:00'))/864e5)+1,s0=new Date(since+'T00:00:00');s0.setDate(s0.getDate()-nd);
+ const nd=Math.round((new Date(until+'T00:00:00')-new Date(since+'T00:00:00'))/864e5)+1,s0=new Date(since+'T00:00:00');s0.setDate(s0.getDate()-nd);{const u1=new Date(until+'T00:00:00');u1.setDate(u1.getDate()+1);if(since.slice(8)==='01'&&u1.getDate()===1){const k=(u1.getFullYear()-s0.getFullYear())*0+((u1.getFullYear()*12+u1.getMonth())-(+since.slice(0,4)*12+(+since.slice(5,7)-1))),pm=new Date(+since.slice(0,4),+since.slice(5,7)-1-k,1);if(pm<s0)s0.setTime(pm.getTime());}}
  const trD=JSON.stringify({since:ymd(s0),until});
  const ck='ap-live-v4-'+id+'-'+since+'-'+until;try{const c=JSON.parse(sessionStorage.getItem(ck)||'null');if(c&&Date.now()-c.t<10*60e3&&!window.__apForce)return c.d;}catch(e){}
  const div=NODEC.includes(acc.currency)?1:100;const bud=v=>v?num(v)/div:0;
@@ -9988,10 +9988,13 @@ function data(){const ALL=window.__REALALL,R=window.__REAL,base=ALL&&ALL.byAcc?A
  const aid=x=>multi?x.accId:'_',on=accs.filter(a=>!ST.hid.includes(a.id));const A=on.length?on:accs,ids=new Set(A.map(a=>a.id));
  const C=(base.campaigns||[]).filter(c=>ids.has(aid(c))),S=(base.adsets||[]).filter(s=>ids.has(aid(s))),D=(base.ads||[]).filter(d=>ids.has(aid(d)));
  const cB={},sB={};C.forEach(c=>{cB[c.id]=c;});S.forEach(s=>{sB[s.id]=s;});
- const since=base.range.since,until=base.range.until,nd=nDays(since,until),ps=ad(since,-nd),pe=ad(since,-1);
+ const since=base.range.since,until=base.range.until,nd=nDays(since,until),mk=fullMonths(since,until),ps=mk?mStart(since,-mk):ad(since,-nd),pe=ad(since,-1),pnd=nDays(ps,pe);
  const cd=base.cdaily||{};
  const cOfAd=d=>{const s=sB[d.aid];return s&&cB[s.cid]||null;};
- return{base,accs,A,ids,aid,C,S,D,cB,sB,cOfAd,since,until,nd,ps,pe,cd,multi};}
+ return{base,accs,A,ids,aid,C,S,D,cB,sB,cOfAd,since,until,nd,ps,pe,pnd,mk,cd,multi};}
+/* R452 whole calendar months compare with the same number of whole months before; other ranges compare with the same number of days before */
+function fullMonths(a,b){if(a.slice(8)!=='01'||ad(b,1).slice(8)!=='01')return 0;return(+b.slice(0,4)*12+ +b.slice(5,7))-(+a.slice(0,4)*12+ +a.slice(5,7))+1;}
+function mStart(a,k){const d=new Date(+a.slice(0,4),+a.slice(5,7)-1+k,1);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-01';}
 const Z=()=>({sp:0,chat:0,pur:0,imp:0,reach:0,clk:0});
 const addR=(o,x)=>{o.sp+=N(x.sp);o.chat+=N(x.chat);o.pur+=N(x.pur);o.imp+=N(x.imp);o.reach+=N(x.reach);o.clk+=N(x.clk);return o;};
 const sumC=L=>L.reduce((o,x)=>addR(o,x),Z());
@@ -10014,7 +10017,7 @@ const img=(u,cls)=>u?`<span class="im ${cls||''}"><img src="${E(u)}" crossorigin
 const bar=(parts)=>{const t=parts.reduce((s,p)=>s+p[1],0)||1;return`<div class="sb">${parts.filter(p=>p[1]>0).map(p=>`<i style="width:${(p[1]/t*100).toFixed(2)}%;background:${p[2]}"></i>`).join('')}</div><div class="sbl">${parts.filter(p=>p[1]>0).map(p=>`<span><i style="background:${p[2]}"></i>${E(p[0])} <b>${B(p[1])}</b> (${P(p[1],t)})</span>`).join('')}</div>`;};
 let PG=0,SECNO={};
 const scp=L=>L&&L.length?`<div class="scp">${L.map(([k,v,c])=>`<span${c?` style="--c:${c}"`:''}><em>${k}</em>${c?'<i></i>':''}${v}</span>`).join('')}</div>`:'';
-const cmpb=(X,has)=>`<div class="cmpb"><span class="cb1">ช่วงรายงาน <b>${dR(X.since,X.until)} ${yr(X.until)}</b> ${X.nd} วัน</span>${has?`<span class="cbv">เทียบกับ</span><span class="cb0">ช่วงก่อนหน้า <b>${dR(X.ps,X.pe)}</b> ${X.nd} วันเท่ากัน</span>`:'<span class="cb0">ไม่มีข้อมูลช่วงก่อนหน้าให้เทียบ</span>'}<span class="cbl"><em class="d up">▲ ดีขึ้น</em><em class="d dn">▼ แย่ลง</em><em class="d eq">งบ = กลาง</em></span></div>`;
+const cmpb=(X,has)=>`<div class="cmpb"><span class="cb1">ช่วงรายงาน <b>${dR(X.since,X.until)} ${yr(X.until)}</b> ${X.nd} วัน</span>${has?`<span class="cbv">เทียบกับ</span><span class="cb0">${X.mk?(X.mk>1?X.mk+' เดือนก่อนหน้า':'เดือนก่อนหน้า')+' ทั้งเดือน':'ช่วงก่อนหน้า'} <b>${dR(X.ps,X.pe)}</b> ${X.mk?X.pnd+' วัน':X.nd+' วันเท่ากัน'}</span>`:'<span class="cb0">ไม่มีข้อมูลช่วงก่อนหน้าให้เทียบ</span>'}<span class="cbl"><em class="d up">▲ ดีขึ้น</em><em class="d dn">▼ แย่ลง</em><em class="d eq">งบ = กลาง</em></span></div>`;
 const PALC=['#6c4df6','#e0699a','#1f9e8a','#d9822b','#3b82f6','#a855f7','#c2a23b','#94a3b8'];
 function donut(parts,cv,cl,un){parts=parts.filter(p=>p[1]>0);const T=parts.reduce((t,p)=>t+p[1],0);if(!T)return'<p class="em">Meta ไม่ได้แยกข้อมูลนี้</p>';const R1=64,R0=40,C=70;let a=-Math.PI/2,g='';const pt=(r,t)=>(C+r*Math.cos(t)).toFixed(2)+' '+(C+r*Math.sin(t)).toFixed(2);
  parts.forEach(p=>{const f=p[1]/T;if(f>=.9995){g+=`<circle cx="${C}" cy="${C}" r="${(R1+R0)/2}" fill="none" stroke="${p[2]}" stroke-width="${R1-R0}"/>`;return;}const b=a+f*Math.PI*2,l=f>.5?1:0;g+=`<path d="M${pt(R1,a)}A${R1} ${R1} 0 ${l} 1 ${pt(R1,b)}L${pt(R0,b)}A${R0} ${R0} 0 ${l} 0 ${pt(R0,a)}Z" fill="${p[2]}" stroke="#fff" stroke-width="1.5"/>`;a=b;});
@@ -10044,7 +10047,7 @@ function build(){const X=data();if(!X)return null;PG=0;
  let sn=0;const secList=[];
  /* cover */
  PG++;out.push(`<section class="s cv"><div class="cvb"><div class="cvl"><i><svg width="30" height="30" viewBox="0 0 24 24"><path d="M3 17c3-9 6-11 9-4s6 5 9-4" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/><circle cx="20.5" cy="8.5" r="1.7" fill="#ffd9c2"/></svg></i>AdPilot</div><div class="cvk">PAID SOCIAL PERFORMANCE</div><h1>${E(ST.ttl)}</h1><p class="cvr">${E(acn)} · ${dR(X.since,X.until)} ${yr(X.until)}</p><div class="cva">${X.A.map(a=>`<span style="--c:${a.c}"><i></i>${E(a.n)}</span>`).join('')}</div></div><div class="cvf"><div><span>ระยะเวลา</span><b>${nd} วัน</b></div><div><span>Ads Spent</span><b>${B(T.sp)}</b></div><div><span>Purchases</span><b>${F(T.pur)} ครั้ง</b></div><div><span>Message</span><b>${F(T.chat)} ครั้ง</b></div><div><span>จัดทำ</span><b>${gen}</b></div></div></section>`);
- const prevTxt=pv?`เทียบกับ ${nd} วันก่อนหน้า (${dR(X.ps,X.pe)})`:'ไม่มีข้อมูลช่วงก่อนหน้าให้เทียบ';
+ const prevTxt=pv?`เทียบกับ${X.mk?(X.mk>1?' '+X.mk+' เดือนก่อนหน้า':'เดือนก่อนหน้า')+' ทั้งเดือน':' '+nd+' วันก่อนหน้า'} (${dR(X.ps,X.pe)})`:'ไม่มีข้อมูลช่วงก่อนหน้าให้เทียบ';
  /* 1 overview: one page with KPIs + weekly, then weekly by objective on one page */
  const ALLS=[['ขอบเขต',X.A.length>1?'ทุกบัญชี':E(X.A[0].n)],['วัตถุประสงค์','ทั้งหมด']];
  const kp5=(o,p,sub)=>[kpi('Ads Spent',B(o.sp),`${B(o.sp/nd)} / วัน`+(p?`<br>ก่อนหน้า ${B(p.sp)}`:'')+(sub&&sub.sp||''),p?dl(o.sp,p.sp,0):''),kpi('Purchases',F(o.pur)+' ครั้ง',`${F2(o.pur/nd,2)} / วัน`+(p?`<br>ก่อนหน้า ${F(p.pur)} ครั้ง`:'')+(sub&&sub.pur||''),p?dl(o.pur,p.pur,1):'','g key'),kpi('Cost / Purchase',cpS(o.sp,o.pur),(p&&p.cpp?`ก่อนหน้า ${B(p.cpp)}`:'งบ ÷ Purchases')+(sub&&sub.cpp||''),p&&o.cpp&&p.cpp?dl(o.cpp,p.cpp,-1):'','g key'),kpi('Message',F(o.chat)+' ครั้ง',`${F2(o.chat/nd,1)} / วัน`+(p?`<br>ก่อนหน้า ${F(p.chat)} ครั้ง`:'')+(sub&&sub.chat||''),p?dl(o.chat,p.chat,1):''),kpi('Cost / Message',cpS(o.sp,o.chat),(p&&p.cpm?`ก่อนหน้า ${B(p.cpm)}`:'งบ ÷ Message')+(sub&&sub.cpm||''),p&&o.cpm&&p.cpm?dl(o.cpm,p.cpm,-1):'')];
