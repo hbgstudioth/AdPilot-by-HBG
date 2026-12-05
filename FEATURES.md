@@ -10,7 +10,7 @@
 
 - ส่วน Hook / Hold ทุกหน้าใช้เฉพาะแอดวิดีโอในแคมเปญ Message (หัวหน้าแบ่งส่วนและคำอธิบายบอกไว้)
 - ตัวเปิด vs ตัวปิด รวมเป็นหน้าเดียว: แถวรวม MSG + แยกบัญชี (ตัดแถวแยกวัตถุประสงค์ออก)
-- หน้าใหม่ "สรุป Awareness": การ์ด งบ / Reach / CPM / ฿/ThruPlay / Hook-Hold และตาราง เปิดอยู่ vs ปิดแล้ว และแยกบัญชี (งบ, Reach, Impressions, CPM, Freq., Hook, Hold, ThruPlay, ฿/ThruPlay)
+- หน้าใหม่ในส่วนเดิม "Hook / Hold · แคมเปญ Awareness" (สั่งเพิ่ม: "สรุป AWN ... อยู่ Section เดิม HOOK / HOLD แต่เป็นเพอร์ฟอร์แมนซ์ของ AWN"): กราฟแท่ง Hook / Hold ตัวเปิด vs ตัวปิด เทียบค่าเฉลี่ย AWN พร้อมจำนวนครั้ง · กล่องสรุปส่วนต่างและต้นทุน (฿/ThruPlay, CPM) · ตารางแยกบัญชี (Hook, Hold, ThruPlay, ฿/ThruPlay, CPM)
 
 
 ## 2026-12-05 · รายงาน: เพศ/อายุของผู้ซื้อในการ์ด Creative ที่เกิด Purchases
