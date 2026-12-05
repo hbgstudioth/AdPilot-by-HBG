@@ -8646,6 +8646,18 @@ window.__apWelcome=function(name){try{if(sessionStorage.getItem('ap-wel'))return
 .spadm button{border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:3px 10px;font-size:12px;cursor:pointer;color:inherit;display:inline-flex;gap:5px;align-items:center}
 .spadm button i{width:7px;height:7px;border-radius:50%;background:var(--ac)}.spadm button.on{border-color:var(--ac);background:color-mix(in srgb,var(--ac) 12%,var(--bg))}.spadm small{color:var(--mut)}
 .cr-list{max-height:340px;overflow-y:auto;margin-top:8px}
+.ds3.ds4{grid-template-columns:repeat(4,minmax(0,1fr))}.ds3 b.src-a{color:var(--blue)}.ds3 b.src-o{color:var(--ok)}
+.srcbar{display:flex;height:8px;border-radius:99px;overflow:hidden;margin-top:10px;background:var(--sf2)}.srcbar i{display:block;height:100%}
+.src2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-top:14px}
+.src-k{display:grid;gap:8px;margin-top:8px}.src-k>div{background:var(--sf);border-radius:10px;padding:8px 12px}.src-k small{display:block;font-size:12px;color:var(--mut)}.src-k b{font-size:17px}.src-k em{display:block;font-style:normal;font-size:11.5px;color:var(--mut)}
+.src-tw{overflow-x:auto}.src-tb tbody tr{cursor:pointer}.src-tb tbody tr:hover td{background:var(--sf)}.src-tb td:first-child{white-space:normal}
+.src-ad{display:flex;align-items:center;gap:8px;min-width:0}.src-ad img,.src-ad>i{width:34px;height:34px;border-radius:7px;object-fit:cover;flex:none;background:var(--sf2);display:grid;place-items:center;color:var(--mut)}.src-ad b{display:block;font-weight:500;font-size:13px;max-width:360px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.src-ad small{display:block;color:var(--mut);font-size:11px}
+.src-it{border-bottom:1px solid var(--line)}.src-it .cr-row{border-bottom:0}
+.src-ch{display:flex;flex-wrap:wrap;gap:4px;padding:0 2px 8px 46px}.src-ch span{font-size:11.5px;background:var(--blue-s);color:var(--blue-d);border-radius:999px;padding:2px 9px 2px 3px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.src-ch em{font-style:normal;display:inline-grid;place-items:center;width:16px;height:16px;border-radius:50%;background:var(--blue);color:#fff;font-size:10px;margin-right:4px}
+.cx-tag.srk-ad,.cx-tag.srk-adx{background:var(--blue-s);color:var(--blue-d)}.cx-tag.srk-org{background:var(--ok-s);color:var(--ok)}
+.adsrc-r{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 8px;margin-top:10px;padding-top:8px;border-top:1px dashed var(--line)}.adsrc-r span{font-size:12.5px}.adsrc-r b{font-size:16px;color:var(--blue)}.adsrc-r small{flex:1 1 100%}
+@media (max-width:700px){#crBody .ds3.ds4,.ds3.ds4{grid-template-columns:repeat(2,minmax(0,1fr))}.src-ad b{max-width:150px}.src-tb td:first-child{min-width:170px}.src2{grid-template-columns:1fr}.src-ch{padding-left:2px}}
 .cr-row{display:flex;align-items:center;gap:10px;padding:8px 2px;border-bottom:1px solid var(--line)}
 .cr-row .cx-m{flex:1;min-width:0}.cr-row .cx-m b{font-size:13.5px}.cr-row .cx-m small{color:var(--mut);font-size:11.5px}
 .ob-b{display:flex;gap:4px;flex:none}.btn.xs-b{min-height:28px;padding:3px 10px;font-size:12px;border-radius:7px}
@@ -9156,7 +9168,7 @@ const CRT=[['ov','chart','ภาพรวม'],['cust','cart','ลูกค้�
 let CRK='ov';try{const v=localStorage.getItem('ap-crtab');if(CRT.some(x=>x[0]===v))CRK=v;}catch(e){}
 function crTabOf(c){if(c.matches('.cr-hint,.cr-note,.cr-load'))return'';const h=[...c.querySelectorAll('h2')].map(x=>x.textContent).join(' ');
  if(c.matches('.o1,.o2,.o3,.o6'))return'beh';if(c.matches('.o4,.o5'))return'adm';
- if(/ชำระเงิน|รายชื่อลูกค้า|ที่มาและช่องทาง|ตัดสินใจซื้อ/.test(h))return'cust';if(/ช่วงเวลาที่ลูกค้าทัก|ความเร็วในการตอบ/.test(h))return'adm';return'ov';}
+ if(/ชำระเงิน|รายชื่อลูกค้า|ที่มาและช่องทาง|ตัดสินใจซื้อ|ออร์แกนิก/.test(h))return'cust';if(/ช่วงเวลาที่ลูกค้าทัก|ความเร็วในการตอบ/.test(h))return'adm';return'ov';}
 function crTabsApply(){const el=$('crBody'),tb=$('crTabs');if(!el||!tb)return;const K=[...el.children];K.forEach(c=>{const t=crTabOf(c);c.dataset.crt=t;});
  const has=CRT.filter(x=>K.some(c=>c.dataset.crt===x[0]));tb.hidden=has.length<2;if(!has.some(x=>x[0]===CRK))CRK='ov';
  tb.innerHTML=has.map(([k,ic,t])=>'<button type="button" role="tab" data-crt="'+k+'" class="'+(k===CRK?'on':'')+'" aria-selected="'+(k===CRK)+'"><svg class="vi s"><use href="#i-'+ic+'"/></svg>'+t+'</button>').join('');
@@ -9197,7 +9209,7 @@ function renderRep(D){const el=$('crBody');RP.D=D;
  const Dd=paidAll.filter(x=>x.track&&x.days!=null).map(x=>x.days).sort((p,q)=>p-q);
  const BR=[['วันเดียวกับที่ทัก',0,0],['1–3 วันถัดมา',1,3],['4–7 วันถัดมา',4,7],['8–30 วันถัดมา',8,30],['เกิน 30 วัน',31,1e9]],Bc=BR.map(([,lo,hi])=>Dd.filter(n=>n>=lo&&n<=hi).length);
  h+='<div class="cr-g2"><section class="card"><div class="ch-h"><h2><svg class="vi"><use href="#i-card"/></svg>รายชื่อลูกค้าที่ชำระเงินแล้ว <small class="pill">'+paidAll.length+'</small></h2><div class="seg sm" id="crPayF">'+[['all','ทั้งหมด',paidAll.length],['track','Tracking',nT],['wait','รอติดTag/รอโอน',paidAll.length-nT]].map(([k,l,n])=>'<button type="button" data-pf="'+k+'" class="'+(pf===k?'on':'')+'">'+l+' <small>'+n+'</small></button>').join('')+'</div></div><p class="xs mut">ตรวจจากลิงก์ชำระเงิน Omise ที่เพจส่งในแชท · Tracking = มีข้อความสร้างคำสั่งซื้อในห้อง</p>'+
-  '<div class="cr-list" data-noi18n>'+(paid.length?paid.map(x=>custRow(x.c,'<span class="cx-tag '+(x.track?'ok':'w')+'">'+(x.track?'Tracking':'รอติดTag/รอโอน')+'</span>'+(x.amt?' <span class="cx-tag">฿'+esc(x.amt.replace(/\.00$/,''))+'</span>':'')+(x.days!=null?' <span class="cx-tag">'+crI('clock')+' '+(x.days?x.days+' วัน':'วันเดียวกัน')+'</span>':''))).join(''):'<p class="mut">'+(paidAll.length?'ไม่มีรายชื่อในกลุ่มนี้':'ยังไม่มีลิงก์ชำระเงินในช่วงนี้')+'</p>')+'</div></section>'+
+  '<div class="cr-list" data-noi18n>'+(paid.length?paid.map(x=>custRow(x.c,srcTag(crSrc(x.c).k)+' <span class="cx-tag '+(x.track?'ok':'w')+'">'+(x.track?'Tracking':'รอติดTag/รอโอน')+'</span>'+(x.amt?' <span class="cx-tag">฿'+esc(x.amt.replace(/\.00$/,''))+'</span>':'')+(x.days!=null?' <span class="cx-tag">'+crI('clock')+' '+(x.days?x.days+' วัน':'วันเดียวกัน')+'</span>':''))).join(''):'<p class="mut">'+(paidAll.length?'ไม่มีรายชื่อในกลุ่มนี้':'ยังไม่มีลิงก์ชำระเงินในช่วงนี้')+'</p>')+'</div></section>'+
   '<section class="card"><div class="ch-h"><h2><svg class="vi"><use href="#i-cart"/></svg>ลูกค้าใช้เวลากี่วันถึงตัดสินใจซื้อ</h2></div><p class="xs mut">นับจากทักครั้งแรก → สร้างคำสั่งซื้อ (ลูกค้า Tracking) · ทักวันนี้ ซื้อพรุ่งนี้ = 1 วันถัดมา</p>'+
   (Dd.length?'<div class="ds3"><div><small>เฉลี่ย</small><b>'+(Dd.reduce((t,n)=>t+n,0)/Dd.length).toFixed(1)+'</b><em>วัน</em></div><div><small>ส่วนใหญ่ (ค่ากลาง)</small><b>'+Dd[Dd.length>>1]+'</b><em>วัน</em></div><div><small>ซื้อภายใน 3 วัน</small><b>'+(Dd.filter(n=>n<=3).length/Dd.length*100).toFixed(0)+'%</b><em>'+Dd.filter(n=>n<=3).length+' จาก '+Dd.length+' คน</em></div></div>'+vbars(Bc,BR.map(b=>b[0]),-1,'var(--blue)'):'<p class="mut">ยังไม่มีลูกค้า Tracking ในช่วงนี้</p>')+'</section></div>';
  /* busy hours + reply speed */
@@ -9216,13 +9228,43 @@ function renderRep(D){const el=$('crBody');RP.D=D;
   '<div class="cr-dist">'+SB.map(([l,lo,hi,col])=>{const n=cur.filter(v=>v>lo&&v<=hi||(lo===0&&v<=hi)).length;return'<div class="cr-dr'+(n?'':' z')+'"><span>'+l+'</span><span class="t"><i style="width:'+(n/nR*100)+'%;--c:'+col+'"></i></span><em>'+fN(n)+'<small>'+(n/nR*100).toFixed(0)+'%</small></em></div>';}).join('')+'</div></section></div>';
  /* customer list + source */
  const custs=C.filter(c=>c.msgs.some(m=>m.c&&m.t>=a&&m.t<e)).map(c=>{let ph='';for(const m of c.msgs)if(m.c){const x=m.text.replace(/[\s\-.()]/g,'').match(PHONE_RE);if(x){ph=x[0];break;}}const L=c.msgs[c.msgs.length-1];return{c,ph,wait:L&&L.c};}).sort((x,y)=>y.c.last-x.c.last);
- RP.custs=custs;const cf=RP.custF,CL=custs.filter(x=>cf==='all'||(cf==='wait'?x.wait:!!x.ph));const nPh=custs.filter(x=>x.ph).length;
+ RP.custs=custs;crAdrLoad(D);custs.forEach(x=>{const r=crSrc(x.c);x.k=r.k;x.L=r.L;x.paid=RP.track.has(x.c.id);});const isAd=x=>x.k==='ad'||x.k==='adx';
+ const cf=RP.custF,CL=custs.filter(x=>cf==='all'||(cf==='wait'?x.wait:cf==='ad'?isAd(x):cf==='org'?x.k==='org':!!x.ph));const nPh=custs.filter(x=>x.ph).length;
  const newRooms=C.filter(c=>c.first&&c.first>=a&&c.first<e).length,adsPct=am!=null&&newRooms?Math.min(1,am/newRooms):null;const pgs=Object.entries(S.pages).sort((x,y)=>y[1]-x[1]);
  h+='<div class="cr-g2"><section class="card"><div class="ch-h"><h2><svg class="vi"><use href="#i-users"/></svg>รายชื่อลูกค้า <small class="pill">'+fN(custs.length)+'</small></h2><span class="xs mut">คุยในช่วงที่เลือก · ล่าสุดก่อน</span><span class="cr-ex"><button type="button" class="btn sec xs-b" id="crPhCsv">⬇ เบอร์ CSV ('+nPh+')</button><button type="button" class="btn sec xs-b" id="crPhCopy">⧉ คัดลอกเบอร์</button></span></div>'+
-  '<div class="seg sm" id="crCustF">'+[['all','ทั้งหมด',custs.length],['wait','รอตอบ',custs.filter(x=>x.wait).length],['phone','มีเบอร์',nPh]].map(([k,l,n])=>'<button type="button" data-cf="'+k+'" class="'+(cf===k?'on':'')+'">'+l+' <small>'+n+'</small></button>').join('')+'</div>'+
-  '<div class="cr-list" data-noi18n>'+(CL.length?CL.slice(0,200).map(x=>custRow(x.c,(x.wait?'<span class="cx-tag bad">รอตอบ '+dur(Date.now()-x.c.last)+'</span> ':'')+(x.ph?'<span class="cx-tag ok">'+esc(x.ph)+'</span> ':'')+'<span class="cx-tag">ทักครั้งแรก '+(x.c.full&&x.c.msgs.length?fmtWhen(x.c.msgs[0].t):'-')+'</span> <span class="cx-tag">ล่าสุด '+fmtWhen(x.c.last)+'</span>')).join(''):'<p class="mut">ไม่มีรายชื่อในกลุ่มนี้</p>')+'</div></section>'+
-  '<section class="card"><div class="ch-h"><h2><svg class="vi"><use href="#i-mega"/></svg>ที่มาและช่องทาง</h2></div><div class="adsrc"><div class="top"><span>แชทใหม่ที่มาจากโฆษณา (ประมาณ)</span><b>'+(adsPct==null?'-':(adsPct*100).toFixed(0)+'%')+'</b></div><span class="ob big">'+(adsPct==null?'':'<i style="width:'+(adsPct*100).toFixed(1)+'%;background:var(--blue)"></i>')+'</span><small class="mut">Meta Ads นับ Message '+(am==null?'-':fN(am))+(pam!=null&&am!=null?' '+dpill(am,pam):'')+' · แชทใหม่ทั้งหมด '+fN(newRooms)+'</small></div>'+
+  '<div class="seg sm" id="crCustF">'+[['all','ทั้งหมด',custs.length],['wait','รอตอบ',custs.filter(x=>x.wait).length],['phone','มีเบอร์',nPh],['ad','จากแอด',custs.filter(isAd).length],['org','ออร์แกนิก',custs.filter(x=>x.k==='org').length]].map(([k,l,n])=>'<button type="button" data-cf="'+k+'" class="'+(cf===k?'on':'')+'">'+l+' <small>'+n+'</small></button>').join('')+'</div>'+
+  '<div class="cr-list" data-noi18n>'+(CL.length?CL.slice(0,200).map(x=>custRow(x.c,srcTag(x.k)+' '+(x.wait?'<span class="cx-tag bad">รอตอบ '+dur(Date.now()-x.c.last)+'</span> ':'')+(x.ph?'<span class="cx-tag ok">'+esc(x.ph)+'</span> ':'')+'<span class="cx-tag">ทักครั้งแรก '+(x.c.full&&x.c.msgs.length?fmtWhen(x.c.msgs[0].t):'-')+'</span> <span class="cx-tag">ล่าสุด '+fmtWhen(x.c.last)+'</span>')).join(''):'<p class="mut">ไม่มีรายชื่อในกลุ่มนี้</p>')+'</div></section>'+
+  '<section class="card"><div class="ch-h"><h2><svg class="vi"><use href="#i-mega"/></svg>ที่มาและช่องทาง</h2></div><div class="adsrc"><div class="top"><span>แชทใหม่ที่มาจากโฆษณา (ประมาณ)</span><b>'+(adsPct==null?'-':(adsPct*100).toFixed(0)+'%')+'</b></div><span class="ob big">'+(adsPct==null?'':'<i style="width:'+(adsPct*100).toFixed(1)+'%;background:var(--blue)"></i>')+'</span><small class="mut">Meta Ads นับ Message '+(am==null?'-':fN(am))+(pam!=null&&am!=null?' '+dpill(am,pam):'')+' · แชทใหม่ทั้งหมด '+fN(newRooms)+'</small>'+(()=>{const N=custs.filter(x=>x.c.first&&x.c.first>=a&&x.c.first<e);if(!N.length)return'';const na=N.filter(isAd).length,no=N.filter(x=>x.k==='org').length;
+   return'<div class="adsrc-r"><span>นับรายคนจากข้อมูลแอด</span><b>'+(na/N.length*100).toFixed(0)+'%</b><small class="mut">แชทใหม่ '+fN(N.length)+' · จากแอด '+fN(na)+' · ออร์แกนิก '+fN(no)+' · ไม่ทราบ '+fN(N.length-na-no)+'</small></div>';})()+'</div>'+
   '<div class="chlist">'+pgs.map(([k,v])=>'<div title="'+esc(k)+'">'+crI('doc')+'<span data-noi18n>'+esc(k)+'</span><b>'+fN(v)+'</b><small>'+(v/(S.active||1)*100).toFixed(0)+'%</small></div>').join('')+'</div></section></div>';
+ /* R330 ad vs organic: who came from ads, how many ad clicks, which ads */
+ {const SR=custs,gA=SR.filter(isAd),gO=SR.filter(x=>x.k==='org'),gU=SR.filter(x=>x.k==='unk'||x.k==='na'),nNa=SR.filter(x=>x.k==='na').length,AT=SR.filter(x=>x.k==='ad');
+  const tc=AT.map(x=>x.L.length),tavg=tc.length?tc.reduce((t,n)=>t+n,0)/tc.length:null,tmx=tc.length?Math.max(...tc):0,multi=AT.filter(x=>x.L.length>1);
+  const ATB=[['1 ครั้ง',1,1],['2 ครั้ง',2,2],['3 ครั้ง',3,3],['4–5 ครั้ง',4,5],['6+ ครั้ง',6,1e9]];RP.atB=ATB.map(([l,lo,hi])=>({l,list:AT.filter(x=>x.L.length>=lo&&x.L.length<=hi)}));
+  const AD={};AT.forEach(x=>{const sn=new Set();x.L.forEach(q=>{const id=q.ad_id||('t:'+(q.ad_title||'?'));const o=AD[id]=AD[id]||{a:q,n:0,ppl:[],paid:0};o.n++;if(!sn.has(id)){sn.add(id);o.ppl.push(x);if(x.paid)o.paid++;}});});
+  const ADL=Object.values(AD).sort((p,q)=>q.ppl.length-p.ppl.length||q.n-p.n);RP.adL=ADL;RP.srcG={ad:gA,org:gO,unk:gU,multi};
+  if(tok())ADL.slice(0,12).forEach(o=>{if(o.a.ad_id&&!ADM[o.a.ad_id])crAdMeta(o.a.ad_id);});
+  const pc=n=>SR.length?(n/SR.length*100).toFixed(0)+'%':'0%',cv=L=>L.length?(L.filter(x=>x.paid).length/L.length*100).toFixed(1)+'%':'-',pk=L=>{const k=L.filter(x=>x.paid).length;return k?' · '+crI('card')+' ชำระแล้ว '+k:'';};
+  const D2=(window.__REAL&&window.__REAL.daily)||[],ds=dkey(a),de=dkey(e-1),DL=D2.filter(x=>x.d>=ds&&x.d<=de),imp=DL.length?DL.reduce((t,x)=>t+(+x.imp||0),0):null;
+  const LS=AT.slice().sort((p,q)=>q.L.length-p.L.length||q.c.last-p.c.last);
+  h+='<section class="card cr-w cr-adsrc"><div class="ch-h"><h2><svg class="vi"><use href="#i-mega"/></svg>ลูกค้ามาจากโฆษณา หรือ ออร์แกนิก <small class="pill">'+fN(SR.length)+'</small></h2></div>'+
+   '<p class="xs mut">ลูกค้าที่คุยในช่วงที่เลือก · จากโฆษณา = Meta ส่ง Ad ID มาตอนลูกค้ากดแอดแล้วทัก หรือในแชทมีข้อความ "ตอบกลับโฆษณา" · ออร์แกนิก = แชทเริ่มหลังเปิดเก็บข้อมูลแอดและไม่มีข้อมูลแอด · กดตัวเลขเพื่อดูรายชื่อ</p>'+
+   (nNa?'<p class="xs" style="color:var(--blue)">กำลังโหลดข้อมูลแอดรายคน '+fN(nNa)+' แชท...</p>':'')+(RAD.err&&!nNa?'<p class="xs" style="color:var(--bad)">โหลดข้อมูลแอดบางเพจไม่ได้: '+esc(RAD.err)+'</p>':'')+
+   '<div class="ds3 ds4"><button type="button" data-srcg="ad"><small>'+crI('mega')+' จากโฆษณา</small><b class="src-a">'+fN(gA.length)+'</b><em>คน · '+pc(gA.length)+pk(gA)+'</em></button>'+
+   '<button type="button" data-srcg="org"><small>'+crI('users')+' ออร์แกนิก</small><b class="src-o">'+fN(gO.length)+'</b><em>คน · '+pc(gO.length)+pk(gO)+'</em></button>'+
+   '<button type="button" data-srcg="unk"><small>ไม่ทราบที่มา</small><b>'+fN(gU.length)+'</b><em>คน · '+pc(gU.length)+' · แชทเริ่มก่อนเก็บข้อมูลแอด</em></button>'+
+   '<button type="button" data-srcg="multi"><small>ทักผ่านแอดเฉลี่ย</small><b>'+(tavg==null?'-':tavg.toFixed(1))+'</b><em>ครั้ง/คน · มากสุด '+tmx+' · ทักซ้ำ '+fN(multi.length)+' คน</em></button></div>'+
+   (SR.length?'<div class="srcbar" title="จากโฆษณา '+pc(gA.length)+' · ออร์แกนิก '+pc(gO.length)+' · ไม่ทราบ '+pc(gU.length)+'"><i style="width:'+(gA.length/SR.length*100)+'%;background:var(--blue)"></i><i style="width:'+(gO.length/SR.length*100)+'%;background:var(--ok)"></i><i style="width:'+(gU.length/SR.length*100)+'%;background:var(--line)"></i></div>':'')+
+   '<div class="src2"><div><div class="xs mut">ลูกค้าจากแอด ทักผ่านแอดกี่ครั้ง ('+fN(AT.length)+' คนที่มี Ad ID · กดแท่งเพื่อดูรายชื่อ)</div>'+
+    (AT.length?'<div class="vb click" id="crAt">'+(()=>{const mx=Math.max(1,...RP.atB.map(b=>b.list.length));return RP.atB.map((b,i)=>{const n=b.list.length,p=b.list.filter(x=>x.paid).length;return'<span data-at="'+i+'"><b>'+(n||'')+'</b><i style="height:'+(n/mx*100).toFixed(1)+'%"></i><small>'+b.l+'</small><em>'+(n?(n/AT.length*100).toFixed(0)+'%':'')+'</em>'+(p?'<em class="pd" title="ชำระเงินแล้ว (Tracking)">'+crI('card')+p+'</em>':'')+'</span>';}).join('');})()+'</div>':'<p class="mut">ยังไม่มีลูกค้าที่มี Ad ID ในช่วงนี้</p>')+'</div>'+
+    '<div><div class="xs mut">เห็นแอดกี่ครั้งถึงได้ 1 แชท และปิดการขาย</div><div class="src-k">'+
+     '<div><small>การแสดงผลแอด (ทั้งบัญชี)</small><b>'+(imp==null?'-':fN(imp))+'</b><em>ครั้ง · แชทจากแอด (Meta) '+(am==null?'-':fN(am))+'</em></div>'+
+     '<div><small>เห็นแอดเฉลี่ยต่อ 1 แชท</small><b>'+(imp&&am?fN(imp/am):'-')+'</b><em>การแสดงผล ÷ แชทจากแอด</em></div>'+
+     '<div><small>ปิดการขาย (Tracking)</small><b>'+cv(gA)+' <span class="mut">vs</span> '+cv(gO)+'</b><em>จากโฆษณา vs ออร์แกนิก</em></div></div></div></div>'+
+   (ADL.length?'<div class="xs mut" style="margin-top:14px">แอดที่ลูกค้ากดทัก ('+fN(ADL.length)+' ตัว · กดแถวเพื่อดูว่าใครทักจากแอดนี้)</div><div class="src-tw"><table class="cr-tb src-tb"><thead><tr><th>โฆษณา</th><th>ลูกค้า</th><th>ครั้งที่ทัก</th><th>เฉลี่ย/คน</th><th>ชำระแล้ว</th></tr></thead><tbody>'+
+    ADL.slice(0,10).map((o,i)=>{const m=o.a.ad_id&&ADM[o.a.ad_id],im=adImg(o.a,m);return'<tr data-adq="'+i+'"><td><span class="src-ad">'+(im?'<img src="'+esc(im)+'" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">':'<i>'+crI('mega')+'</i>')+'<span><b>'+esc(adNm(o.a,m))+'</b><small>'+(o.a.ad_id?'Ad ID '+esc(o.a.ad_id):'ไม่มี Ad ID')+(m&&m.campaign?' · '+esc(m.campaign.name):'')+'</small></span></span></td><td>'+fN(o.ppl.length)+'</td><td>'+fN(o.n)+'</td><td>'+(o.n/o.ppl.length).toFixed(1)+'</td><td>'+(o.paid?'<span class="ok">'+o.paid+'</span> <small class="mut">'+(o.paid/o.ppl.length*100).toFixed(0)+'%</small>':'<span class="mut">-</span>')+'</td></tr>';}).join('')+'</tbody></table></div>':'')+
+   (LS.length?'<div class="xs mut" style="margin-top:14px">ใครทักผ่านแอดกี่ครั้ง ตัวไหนบ้าง (เรียงจากทักผ่านแอดมากสุด · เลขในวงคือลำดับแอดที่กด)</div><div class="cr-list src-l" data-noi18n>'+LS.slice(0,150).map(srcRow).join('')+'</div>':'')+
+   '<p class="xs mut" style="margin-top:8px">Meta ส่งข้อมูลแอดรายคนเฉพาะตอนที่ลูกค้ากดแอดแล้วทัก จึงนับได้ว่าทักผ่านแอดกี่ครั้ง ส่วนจำนวนครั้งที่ลูกค้าคนนั้นเห็นแอดแต่ไม่กด Meta ไม่ให้ข้อมูลรายคน จึงใช้ค่าเฉลี่ยทั้งบัญชี (การแสดงผล ÷ แชท) แทน</p></section>';}
  /* messages per chat */
  const CNT=[['1',1,1],['2',2,2],['3',3,3],['4',4,4],['5',5,5],['6–10',6,10],['11–20',11,20],['21–30',21,30],['31–50',31,50],['50+',51,1e9]];
  const rows=[];C.forEach(c=>{const n=c.msgs.filter(m=>m.c&&m.t>=a&&m.t<e&&m.text.trim()&&!IS_SYS.test(m.text)).length;if(n)rows.push({c,n,paid:RP.track.has(c.id)});});
@@ -9464,11 +9506,29 @@ const adsOf=c=>(ADR[c.pid]&&ADR[c.pid][c.cust.id])||[];
 async function adrLoad(force){const fn=adrFn();if(!fn||!CH.pages)return;let ch=false;if(force||!CH.metaT||Date.now()-CH.metaT>12e4){CH.metaT=Date.now();metaLoad();}
  await Promise.all(CH.pages.map(async p=>{if(!force&&ADRT[p.id]&&Date.now()-ADRT[p.id]<12e4)return;ADRT[p.id]=Date.now();
   try{const r=await fetch(fn+'?'+qs({page_id:p.id}),{headers:{'x-page-token':p.tok}});const j=await r.json();if(!r.ok)throw new Error(j.error||r.status);
-   const M={};(j.data||[]).forEach(x=>{const t0=T(x.ts);if(t0>0&&t0<1e11)x.ts=new Date(t0*1000).toISOString();(M[x.psid]=M[x.psid]||[]).push(x);});Object.keys(M).forEach(k=>{M[k]=adDedupe(M[k]);});ADR[p.id]=M;ch=true;TRK=null;CH.adrErr=null;
+   ADR[p.id]=adrParse(j);ch=true;TRK=null;CH.adrErr=null;
    if(!(p.id in SUB)){SUB[p.id]=0;gj(GV+p.id+'/subscribed_apps?'+qs({access_token:p.tok})).then(j=>{const me=(j.data||[]).find(x=>String(x.id)==='1185369740732140');if(me&&(me.subscribed_fields||[]).includes('messaging_referrals')){adsMark(p.id);renderList();renderInfo();}}).catch(()=>{});}}
   catch(e){CH.adrErr=e.message||String(e);console.warn('adref',p.id,e);}}));
  if(ch){renderList();renderInfo();}}
 const ADMP={};
+function adrParse(j){const M={};(j.data||[]).forEach(x=>{const t0=T(x.ts);if(t0>0&&t0<1e11)x.ts=new Date(t0*1000).toISOString();(M[x.psid]=M[x.psid]||[]).push(x);});Object.keys(M).forEach(k=>{M[k]=adDedupe(M[k]);});return M;}
+/* R330 chat report: load ad clicks per customer for the report's pages (the inbox may not be open) */
+const RAD={on:{},err:null};
+function crAdrLoad(D){const fn=adrFn();if(!fn)return;const P={};D.convs.forEach(c=>{if(c.pid&&c.tok&&!P[c.pid])P[c.pid]=c.tok;});
+ const todo=Object.entries(P).filter(([pid])=>!ADR[pid]&&!RAD.on[pid]);if(!todo.length)return;
+ Promise.all(todo.map(async([pid,tk])=>{RAD.on[pid]=1;try{const r=await fetch(fn+'?'+qs({page_id:pid}),{headers:{'x-page-token':tk}});const j=await r.json();if(!r.ok)throw new Error(j.error||r.status);
+   ADR[pid]=adrParse(j);ADRT[pid]=Date.now();TRK=null;return 1;}catch(e){RAD.err=e.message||String(e);RAD.on[pid]=2;console.warn('adref',pid,e);return 2;}}))
+ .then(R=>{if(RP.D===D&&location.hash==='#chatrep')renderRep(D);});}
+/* source of one report chat: ad (with Ad ID clicks), adx (Meta's "replied to an ad" line), org, unk, na (ad data not loaded) */
+function crSrc(c){const L=(ADR[c.pid]&&ADR[c.pid][c.cid])||[];if(L.length)return{k:'ad',L};const r=CU[c.pid+'|'+c.cid]||{};
+ if(r.ad||c.msgs.some(m=>m.c&&ADX.test(m.text||'')))return{k:'adx',L:[]};if(!ADR[c.pid])return{k:RAD.on[c.pid]===1||!RAD.on[c.pid]&&adrFn()?'na':'unk',L:[]};
+ const f=c.first||(r.first&&T(r.first));if(!f)return{k:'unk',L:[]};const S=trkStart(c.pid);return{k:S<Infinity&&f>=S?'org':'unk',L:[]};}
+const SRCT={ad:'จากโฆษณา',adx:'จากโฆษณา (ไม่มี Ad ID)',org:'ออร์แกนิก',unk:'ไม่ทราบที่มา',na:'กำลังตรวจที่มา'};
+const srcTag=k=>'<span class="cx-tag srk-'+k+'">'+SRCT[k]+'</span>';
+function adChips(L){const M=new Map();L.slice().reverse().forEach(a=>{const id=a.ad_id||a.ad_title||'?';const o=M.get(id)||{a,n:0};o.n++;M.set(id,o);});
+ return'<div class="src-ch">'+[...M.values()].map((o,i)=>'<span title="'+esc(o.a.ad_id?'Ad ID '+o.a.ad_id:'ไม่มี Ad ID')+'"><em>'+(i+1)+'</em>'+esc(adNm(o.a,o.a.ad_id&&ADM[o.a.ad_id]))+(o.n>1?' <b>×'+o.n+'</b>':'')+'</span>').join('')+'</div>';}
+const srcRow=x=>'<div class="src-it">'+custRow(x.c,srcTag(x.k)+(x.L.length?' <span class="cx-tag">ทักผ่านแอด '+x.L.length+' ครั้ง</span>':'')+(x.paid?' <span class="cx-tag ok">'+crI('card')+' ชำระแล้ว</span>':''))+(x.L.length?adChips(x.L):'')+'</div>';
+let RMT=0;const crAdMeta=id=>adMeta(id).then(()=>{clearTimeout(RMT);RMT=setTimeout(()=>{if(RP.D&&location.hash==='#chatrep')renderRep(RP.D);},500);});
 /* Meta can send one ad click twice (message.referral + messaging_referrals, ms vs s timestamps): same ad within 30 min = one visit */
 function adDedupe(l){const A=l.slice().sort((a,b)=>T(a.ts)-T(b.ts)),o=[];A.forEach(x=>{const p=o[o.length-1];if(p&&(p.ad_id||'')===(x.ad_id||'')&&T(x.ts)-T(p.ts)<18e5){['ad_title','photo_url','video_url','post_id'].forEach(k=>{if(!p[k]&&x[k])p[k]=x[k];});return;}o.push(Object.assign({},x));});return o.reverse();}
 function adMeta(id){if(ADM[id])return Promise.resolve(ADM[id]);const t=tok();if(!t)return Promise.resolve(null);
@@ -9679,6 +9739,10 @@ document.addEventListener('click',async e=>{const t=e.target;let b;
  if((b=t.closest('#crBody [data-sa]'))){RP.spAdm=b.dataset.sa;return rr();}
  if((b=t.closest('#crCustF [data-cf]'))){RP.custF=b.dataset.cf;return rr();}
  if((b=t.closest('#crGapM [data-gm]'))){RP.gapM=b.dataset.gm;return rr();}
+ if((b=t.closest('#crBody [data-srcg]'))){const k=b.dataset.srcg,L=(RP.srcG[k]||[]).slice().sort((p,q)=>q.L.length-p.L.length||q.c.last-p.c.last),T0={ad:'ลูกค้าจากโฆษณา',org:'ลูกค้าออร์แกนิก',unk:'ลูกค้าที่ไม่ทราบที่มา',multi:'ลูกค้าที่ทักผ่านแอดมากกว่า 1 ครั้ง'};
+  return modal('@mega|'+T0[k]+' · '+L.length+' คน',k==='unk'?'แชทเริ่มก่อนเปิดเก็บข้อมูลแอด หรือยังโหลดแชทไม่ถึงข้อความแรก':'',L.slice(0,300).map(srcRow).join('')||'<p class="mut">ไม่มี</p>');}
+ if((b=t.closest('#crAt [data-at]'))){const g=RP.atB[+b.dataset.at];return modal('@mega|ทักผ่านแอด '+g.l+' · '+g.list.length+' คน','',g.list.map(srcRow).join('')||'<p class="mut">ไม่มี</p>');}
+ if((b=t.closest('#crBody [data-adq]'))){const o=RP.adL[+b.dataset.adq],m=o.a.ad_id&&ADM[o.a.ad_id];return modal('@mega|'+adNm(o.a,m)+' · '+o.ppl.length+' คน',(o.a.ad_id?'Ad ID '+esc(o.a.ad_id)+' · ':'')+'ทักจากแอดนี้ '+o.n+' ครั้ง'+(o.a.ad_id?' · <button type="button" class="lnk" data-adpv="'+esc(o.a.ad_id)+'">ดูพรีวิวแอด</button>':''),o.ppl.map(srcRow).join(''));}
  if(t.closest('#crPhCsv')){const u=URL.createObjectURL(new Blob(['﻿'+phonesCsv()],{type:'text/csv'}));const l=document.createElement('a');l.href=u;l.download='chat-phones.csv';l.click();setTimeout(()=>URL.revokeObjectURL(u),2e3);return;}
  if((b=t.closest('#crPhCopy'))){const v=(RP.custs||[]).filter(x=>x.ph).map(x=>x.ph).join('\n');try{await navigator.clipboard.writeText(v);b.textContent='✓ คัดลอกแล้ว';}catch(_){b.textContent='คัดลอกไม่ได้';}return;}
  if((b=t.closest('#crCnt [data-cb]'))){const g=RP.cntB[+b.dataset.cb];return modal('@msg|ลูกค้าพิมพ์ '+g.l+' ข้อความ · '+g.list.length+' คน','',g.list.map(x=>custRow(x.c,(x.paid?'<span class="cx-tag ok">'+crI('card')+' Tracking</span> ':'')+'<small class="mut">'+x.n+' ข้อความ</small>')).join('')||'<p class="mut">ไม่มี</p>');}
