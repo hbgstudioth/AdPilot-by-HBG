@@ -5121,6 +5121,19 @@ html body #dTabs>#dType .ib-m{left:auto!important;right:0!important}
 .bh-c.ok{border:1px solid #bfe7d4;background:#ecf9f2;color:#16855a}.bh-c.ok svg{color:#16855a}
 .bh-c.opt:not(.ok){border-color:var(--line);color:var(--mut)}
 html[data-theme=dark] .bh-c:hover{background:#2a2450}html[data-theme=dark] .bh-c.ok{background:#14382a;border-color:#22684a;color:#6fe0ad}
+
+/* R526 over-target laser rows */
+#perf tbody tr.cp-ov>td{background-color:color-mix(in srgb,#e5484d 6%,var(--bg))!important}
+#perf tbody tr.cp-ov>td:first-child{position:relative;box-shadow:inset 3px 0 0 #e5484d!important}
+#perf tbody tr.cp-ov>td:first-child::after{content:'';position:absolute;left:0;bottom:-1px;height:2px;width:var(--trw,100%);pointer-events:none;z-index:3;
+ background:linear-gradient(90deg,transparent 0,rgba(255,77,88,.15) 35%,#ff4d58 48%,#fff 50%,#ff4d58 52%,rgba(255,77,88,.15) 65%,transparent 100%) no-repeat;background-size:38% 100%;
+ filter:drop-shadow(0 0 3px rgba(255,77,88,.9));animation:cpLaser 2.6s cubic-bezier(.45,0,.55,1) infinite}
+#perf tbody tr.cp-ov:hover>td{background-color:color-mix(in srgb,#e5484d 11%,var(--bg))!important}
+#v-performance .pfc.cp-ov{box-shadow:0 0 0 1.5px #ff6b74,0 0 18px -4px rgba(255,77,88,.55)!important;animation:cpGlow 2.6s ease-in-out infinite}
+@keyframes cpLaser{0%{background-position:-60% 0}100%{background-position:160% 0}}
+@keyframes cpGlow{0%,100%{box-shadow:0 0 0 1.5px #ff6b74,0 0 10px -6px rgba(255,77,88,.4)}50%{box-shadow:0 0 0 1.5px #ff4d58,0 0 22px -4px rgba(255,77,88,.7)}}
+html[data-theme=dark] #perf tbody tr.cp-ov>td{background-color:color-mix(in srgb,#e5484d 12%,var(--bg))!important}
+@media (prefers-reduced-motion:reduce){#perf tbody tr.cp-ov>td:first-child::after,#v-performance .pfc.cp-ov{animation:none}}
 </style>
 
 <div class="bgfx" aria-hidden="true"><i></i><i></i><i></i></div>
@@ -7698,6 +7711,11 @@ function renderCpAl(){let w=$('cpAlW');const bar=document.querySelector('#v-perf
   +'<div class="cpal-seg"><button type="button" data-cpo="on" class="'+(R518CP.only==='on'?'on':'')+'">กำลังเปิดอยู่ <b>'+n+'</b></button><button type="button" data-cpo="all" class="'+(R518CP.only==='all'?'on':'')+'">ทั้งหมด <b>'+nAll+'</b></button></div>'
   +(LS.length?'<ul class="cpal-l">'+LS.slice(0,60).map(x=>{const d=x.d;return'<li><span class="cpal-th">'+(typeof trThumb==='function'?trThumb(d,'#d1435b'):'')+'</span><div class="cpal-i"><b title="'+esc(d.n)+'">'+esc(d.n)+'</b><span class="cpal-p" title="'+esc(x.c+' › '+d.par)+'">'+I('target','s')+esc(x.c||'-')+' <i>›</i> '+I('users','s')+esc(d.par)+'</span><span class="cpal-k"><em class="'+(x.on?'on':'off')+'">'+(x.on?'เปิดอยู่':'ปิดแล้ว')+'</em>'+(x.cpc!=null?'<b class="bad">'+fm(Math.round(x.cpc))+' ฿/แชท</b><small>+'+Math.round(x.over)+'% จากเป้า</small>':'<b class="bad">ยังไม่มีแชท</b><small>ใช้ไป '+fm(Math.round(d.sp))+' ฿</small>')+'<small>'+fm(d.chat||0)+' แชท · ใช้ '+fm(Math.round(d.sp))+' ฿</small></span></div><button type="button" class="cpal-go" data-cpgo="'+esc(d.id||d.n)+'">ไปดู'+I('arrow','s')+'</button></li>';}).join('')+'</ul>':'<div class="cpal-e">'+I('check')+'<b>ไม่มีครีเอทีฟที่เกินเป้า</b><span>'+(R518CP.only==='on'?'ตัวที่เปิดอยู่ทั้งหมดต้นทุนต่อแชทไม่เกินเป้า':'ไม่มีตัวที่เกินเป้าในช่วงนี้')+'</span></div>')
   +'<p class="cpal-f">'+I('bulb','s')+'กด "ไปดู" ระบบจะติ๊กแคมเปญและชุดโฆษณาของตัวนั้นให้ แล้วเปิดระดับโฆษณาพร้อมไฮไลต์แถว · แก้เป้าได้ที่ช่อง "เป้าต้นทุน/แชท"</p></div>':'');}
+/* R526 laser highlight on table rows that match the over-target alert (ads, and the ad sets / campaigns holding them) */
+function cpMark(){try{const {L}=cpOver(),M=L.filter(x=>x.on||R518CP.only==='all'),ids=new Set(M.map(x=>x.d.id||x.d.n)),cn=new Set(M.map(x=>x.c)),an=new Set(M.filter(x=>x.a).map(x=>akey(x.a))),rs=pfRows();
+ document.querySelectorAll('#perf tbody tr[data-i],#v-performance .pfc[data-i]').forEach(tr=>{const r=rs[+tr.dataset.i];let hit=false;if(r){if(LV==='d')hit=ids.has(r.id||r.n);else if(LV==='a')hit=an.has(akey(r));else hit=cn.has(r.n);}
+  tr.classList.toggle('cp-ov',hit);});const t=$('perf');if(t){const w=t.offsetWidth;if(w)t.style.setProperty('--trw',w+'px');else if(!cpMark.rt){cpMark.rt=1;setTimeout(()=>{cpMark.rt=0;cpMark();},400);}}}catch(e){}}
+{const _rp=renderPerf;renderPerf=function(){const r=_rp.apply(this,arguments);requestAnimationFrame(cpMark);return r;};const _ra=renderCpAl;renderCpAl=function(){const r=_ra.apply(this,arguments);requestAnimationFrame(cpMark);return r;};}
 function cpGo(id){const x=cpOver().L.find(y=>(y.d.id||y.d.n)===id);if(!x)return;const d=x.d;
  SELX.c.clear();SELX.a.clear();SELX.d.clear();if(x.c)SELX.c.add(x.c);if(x.a)SELX.a.add(akey(x.a));PTY='all';PST='all';SORT=null;LV='d';try{if(PQ&&$('pfQ')){$('pfQ').value='';qRun();}}catch(e){}
  try{document.querySelectorAll('#lvl button[data-l]').forEach(b=>b.classList.toggle('on',b.dataset.l==='d'));}catch(e){}
