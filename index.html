@@ -4659,6 +4659,35 @@ html[data-theme=dark] .pac-o:hover{background:#2a2540}
 .cxd-dot{flex:none;width:9px;height:9px;border-radius:50%;background:var(--pc,#6c4df6);display:inline-block}.cxd-dot.all{background:conic-gradient(#6c4df6 0 33%,#e0699a 0 66%,#3a9aa3 0)}
 #chPgs.cxd-row{margin-bottom:8px}#chPgs[hidden]{display:none}.cxd-i.on b{color:#fff!important}#chFl.cxd-row{margin-top:8px}
 html[data-theme=dark] .cxd-b.act{background:#221d36}html[data-theme=dark] .cxd-i.on{background:#2a2540;color:#c9bbff}
+
+/* R505 Hook x Hold motion (dashboard only) */
+.hh-c{position:relative}
+.hh-c svg.hh-in circle.hh-d{transform-box:fill-box;transform-origin:center;animation:hhPop .55s cubic-bezier(.3,1.5,.5,1) both}
+.hh-c svg.hh-in circle.hh-d.p{animation:hhPop .6s cubic-bezier(.3,1.5,.5,1) both,hhBreath 3.6s ease-in-out 1.4s infinite}
+@keyframes hhPop{from{transform:scale(0);opacity:0}to{transform:scale(1);opacity:1}}
+@keyframes hhBreath{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
+.hh-c svg.hh-in>rect:not([rx]){animation:hhFade .7s ease both}
+.hh-c svg.hh-in line{stroke-dashoffset:600;animation:hhDraw 1.2s ease .2s forwards}
+@keyframes hhFade{from{opacity:0}to{opacity:1}}
+@keyframes hhDraw{from{stroke-dashoffset:600}to{stroke-dashoffset:0}}
+.hh-ring{fill:none;stroke:#6c4df6;stroke-width:2.5;opacity:0;pointer-events:none;transition:cx .7s cubic-bezier(.4,0,.2,1),cy .7s cubic-bezier(.4,0,.2,1)}
+.hh-ring.go{animation:hhRing 3.4s ease-out}
+@keyframes hhRing{0%{r:var(--r);opacity:0;stroke-width:6}15%{opacity:.9;stroke-width:2.5}70%{opacity:.75}100%{r:calc(var(--r) + 6px);opacity:0}}
+.hh-tip{position:absolute;left:0;top:0;z-index:3;max-width:min(300px,52%);transform:translate(0,-50%);background:rgba(255,255,255,.97);border-radius:12px;padding:8px 11px;box-shadow:0 10px 30px rgba(40,25,110,.18),0 0 0 1px #e6e0ff;font-size:12px;line-height:1.35;pointer-events:none;opacity:0;transition:left .7s cubic-bezier(.4,0,.2,1),top .7s cubic-bezier(.4,0,.2,1),opacity .35s;color:#1d1a33}
+.hh-tip.on{opacity:1}
+.hh-tip.l{transform:translate(-100%,-50%)}
+.hh-tip::before{content:"";position:absolute;top:50%;left:-6px;width:12px;height:12px;background:inherit;transform:translateY(-50%) rotate(45deg);box-shadow:-1px 1px 0 #e6e0ff}
+.hh-tip.l::before{left:auto;right:-6px;box-shadow:1px -1px 0 #e6e0ff}
+.hh-tip b{display:flex;align-items:center;gap:6px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hh-tip .hh-tn{min-width:0;overflow:hidden;text-overflow:ellipsis}.hh-tip b .hh-no{flex:none;width:18px;height:18px;font-size:10px}
+.hh-tip small{display:block;color:#6b6890;margin-top:2px}
+.hh-tip em{display:inline-block;margin-top:4px;font-style:normal;font-size:11px;font-weight:600;color:var(--zc);background:color-mix(in srgb,var(--zc) 12%,#fff);border-radius:999px;padding:1px 8px}
+.hh-l li{transition:box-shadow .35s,background .35s,transform .35s}
+.hh-l li.pt{background:#f0ebff;box-shadow:inset 0 0 0 1.5px #b9a8ff;transform:translateX(3px)}
+.hh-all{margin-top:8px;display:inline-flex;align-items:center;gap:4px;border:1px solid #d9d0ff;background:#fff;color:#6c4df6;font:inherit;font-size:12px;font-weight:600;border-radius:999px;padding:5px 12px;cursor:pointer}
+.hh-all:hover{background:#f5f2ff}.hh-all svg{width:13px;height:13px;transition:transform .2s}.hh-all[aria-expanded=true] svg{transform:rotate(180deg)}
+html[data-theme=dark] .hh-l li.pt{background:#2a2540}html[data-theme=dark] .hh-all{background:#1b1a23}
+@media (prefers-reduced-motion:reduce){.hh-c svg.hh-in *{animation:none!important}.hh-tip,.hh-ring,.hh-l li{transition:none}}
 </style>
 
 <div class="bgfx" aria-hidden="true"><i></i><i></i><i></i></div>
@@ -6694,10 +6723,30 @@ function renderHH(){const box=$('buyHH');if(!box)return;if(!REALON||!REAL.ads||!
  const zone=q=>q.x>=ax?(q.y>=ay?'ดีทั้งคู่':'Hold ต่ำ'):(q.y>=ay?'Hook ต่ำ':'ต่ำทั้งคู่'),zc={'ดีทั้งคู่':'#1f9e8a','Hold ต่ำ':'#d9822b','Hook ต่ำ':'#d9822b','ต่ำทั้งคู่':'#d1435b'};
  const rk=pts.filter(q=>q.p).sort((a,b)=>b.p-a.p),tp=rk.reduce((t,q)=>t+q.p,0),gz=rk.filter(q=>zone(q)==='ดีทั้งคู่');
  const zt='<table class="hh-zt"><thead><tr><th>โซน</th><th>ตัว</th><th>การซื้อ</th><th>%</th></tr></thead><tbody>'+['ดีทั้งคู่','Hook ต่ำ','Hold ต่ำ','ต่ำทั้งคู่'].map(z=>{const L=rk.filter(q=>zone(q)===z),n=L.reduce((t,q)=>t+q.p,0);return'<tr><td><span class="hh-z" style="--zc:'+zc[z]+'">'+z+'</span></td><td>'+L.length+'</td><td>'+fm(n)+'</td><td><b>'+(tp?Math.round(n/tp*100):0)+'%</b></td></tr>';}).join('')+'</tbody></table>';
- const lst=rk.slice(0,8).map((q,i)=>{const z=zone(q),g=z==='ดีทั้งคู่';return'<li><span class="hh-no'+(g?' g':'')+'">'+(i+1)+'</span><span class="hh-nm" title="'+esc(q.n)+'">'+esc(q.n)+'<small>Hook '+pc(q.x)+' · Hold '+pc(q.y)+'</small></span><b>'+fm(q.p)+'<small>ซื้อ</small></b></li>';}).join('');
+ const lst=rk.map((q,i)=>{const z=zone(q),g=z==='ดีทั้งคู่';return'<li data-hhrk="'+i+'"'+(i>=5&&!HHX?' hidden':'')+'><span class="hh-no'+(g?' g':'')+'">'+(i+1)+'</span><span class="hh-nm" title="'+esc(q.n)+'">'+esc(q.n)+'<small>Hook '+pc(q.x)+' · Hold '+pc(q.y)+'</small></span><b>'+fm(q.p)+'<small>ซื้อ</small></b></li>';}).join('');
  box.innerHTML='<div class="hh-w"><div class="hh-c">'+window.__hhSCT(pts,ax,ay,640,400,true)+'<div class="hh-lg"><span><i style="background:#6c4df6"></i>ได้การซื้อ (เลข = อันดับ)</span><span><i class="g"></i>ได้การซื้อ และอยู่โซนดีทั้งคู่</span><span><i style="background:#1f9e8a;opacity:.6"></i>Active</span><span><i style="background:#ef9aa8"></i>Pause</span><span><i class="ln"></i>ค่าเฉลี่ย Hook '+pc(ax)+' / Hold '+pc(ay)+'</span></div></div>'+
-  '<div class="hh-s">'+(rk.length?'<p class="hh-k">วิดีโอที่ได้การซื้อ <b>'+rk.length+' ตัว</b> อยู่โซนดีทั้งคู่ <b class="g">'+gz.length+' ตัว</b> ได้การซื้อ '+(tp?Math.round(gz.reduce((t,q)=>t+q.p,0)/tp*100):0)+'%</p>'+zt+'<span class="hh-lb">ตัวที่ได้การซื้อ (เลขตรงกับจุดในกราฟ)</span><ol class="hh-l">'+lst+'</ol>'+(rk.length>8?'<p class="xs mut">+ อีก '+(rk.length-8)+' ตัว</p>':''):'<p class="bem">ยังไม่มีวิดีโอที่ได้การซื้อในช่วงนี้</p>')+'</div></div>';
- box.querySelectorAll('.hh-c svg text,.hh-c svg tspan').forEach(t=>{const f=t.getAttribute('fill'),z=t.getAttribute('font-size'),w=t.getAttribute('font-weight');if(f)t.style.fill=f;if(z)t.style.fontSize=z+'px';if(w)t.style.fontWeight=w;});}
+  '<div class="hh-s">'+(rk.length?'<p class="hh-k">วิดีโอที่ได้การซื้อ <b>'+rk.length+' ตัว</b> อยู่โซนดีทั้งคู่ <b class="g">'+gz.length+' ตัว</b> ได้การซื้อ '+(tp?Math.round(gz.reduce((t,q)=>t+q.p,0)/tp*100):0)+'%</p>'+zt+'<span class="hh-lb">ตัวที่ได้การซื้อ (เลขตรงกับจุดในกราฟ)</span><ol class="hh-l">'+lst+'</ol>'+(rk.length>5?'<button type="button" class="hh-all" data-hhx aria-expanded="'+!!HHX+'">'+(HHX?'ย่อเหลือ 5 ตัว':'ดูทั้งหมด '+rk.length+' ตัว')+I('chev','s')+'</button>':''):'<p class="bem">ยังไม่มีวิดีโอที่ได้การซื้อในช่วงนี้</p>')+'</div></div>';
+ box.querySelectorAll('.hh-c svg text,.hh-c svg tspan').forEach(t=>{const f=t.getAttribute('fill'),z=t.getAttribute('font-size'),w=t.getAttribute('font-weight');if(f)t.style.fill=f;if(z)t.style.fontSize=z+'px';if(w)t.style.fontWeight=w;});
+ hhMotion(box,rk.map(q=>({n:q.n,x:pc(q.x),y:pc(q.y),p:q.p,z:zone(q),zc:zc[zone(q)]})));}
+/* R505 Hook x Hold motion: dots pop in, then a pointer walks slowly through the purchase dots and says what each one is */
+var HHX=false;
+function hhMotion(box,R){const c=box.querySelector('.hh-c'),sv=c&&c.querySelector('svg');if(!sv)return;clearInterval(hhMotion.t);
+ const D=[...sv.querySelectorAll('circle.hh-d')];D.forEach((d,i)=>{d.style.animationDelay=(Math.min(i,60)*14)+'ms';});if(hhMotion.io)hhMotion.io.disconnect();
+ const go=()=>{sv.classList.add('hh-in');if(R.length){setTimeout(tick,Math.min(D.length,60)*14+600);hhMotion.t=setInterval(tick,3400);}};
+ if('IntersectionObserver' in window){hhMotion.io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){hhMotion.io.disconnect();go();}},{threshold:.35});hhMotion.io.observe(sv);}else setTimeout(go);
+ if(!R.length)return;const NS='http://www.w3.org/2000/svg',ring=document.createElementNS(NS,'circle');ring.setAttribute('class','hh-ring');ring.setAttribute('r','0');sv.appendChild(ring);
+ const tip=document.createElement('div');tip.className='hh-tip';tip.setAttribute('aria-live','polite');c.appendChild(tip);
+ const N=Math.min(5,R.length);let k=0,hold=false;
+ const show=i=>{const d=sv.querySelector('circle[data-rk="'+i+'"]'),q=R[i];if(!d||!q)return;const cx=+d.getAttribute('cx'),cy=+d.getAttribute('cy'),r=+d.getAttribute('r');
+  ring.setAttribute('cx',cx);ring.setAttribute('cy',cy);ring.style.setProperty('--r',(r+7)+'px');ring.classList.remove('go');void ring.getBBox();ring.classList.add('go');
+  const vb=sv.viewBox.baseVal,sc=sv.getBoundingClientRect().width/vb.width,X=cx*sc,Y=cy*sc,cw=c.clientWidth,right=X>cw*0.58;
+  tip.innerHTML='<b><span class="hh-no'+(q.z==='ดีทั้งคู่'?' g':'')+'">'+(i+1)+'</span><span class="hh-tn">'+esc(q.n)+'</span></b><small>Hook '+q.x+' · Hold '+q.y+' · ซื้อ '+fm(q.p)+'</small><em style="--zc:'+q.zc+'">'+(q.z==='ดีทั้งคู่'?'โซนดีทั้งคู่ คนหยุดดูและดูต่อ':q.z==='Hook ต่ำ'?'Hook ต่ำ ช่วงเปิดคลิปยังไม่ดึงคน':q.z==='Hold ต่ำ'?'Hold ต่ำ คนหยุดดูแต่ไม่ค่อยดูต่อ':'ต่ำทั้งคู่ แต่ยังได้การซื้อ')+'</em>';
+  tip.classList.toggle('l',right);tip.style.left=(right?X-(r*sc)-12:X+(r*sc)+12)+'px';tip.style.top=Y+'px';tip.classList.add('on');
+  box.querySelectorAll('[data-hhrk]').forEach(li=>li.classList.toggle('pt',+li.dataset.hhrk===i));};
+ const tick=()=>{if(!box.isConnected){clearInterval(hhMotion.t);return;}if(hold||document.hidden||!box.offsetParent)return;show(k);k=(k+1)%N;};
+ const pick=e=>{const t=e.target.closest('[data-hhrk],circle[data-rk]');if(!t||!box.contains(t))return;hold=true;const i=+(t.dataset.hhrk??t.dataset.rk);show(i);k=(i+1)%N;};
+ box.onmouseover=pick;box.onfocusin=pick;box.onmouseleave=()=>{hold=false;};}
+document.addEventListener('click',e=>{const b=e.target.closest('#buyHH [data-hhx]');if(!b)return;HHX=!HHX;const box=$('buyHH');box.querySelectorAll('[data-hhrk]').forEach(li=>{li.hidden=!HHX&&+li.dataset.hhrk>=5;});b.setAttribute('aria-expanded',String(HHX));const n=box.querySelectorAll('[data-hhrk]').length;b.innerHTML=(HHX?'ย่อเหลือ 5 ตัว':'ดูทั้งหมด '+n+' ตัว')+I('chev','s');if(!HHX){const c=box.closest('.dhh');if(c&&c.getBoundingClientRect().top<0)c.scrollIntoView({block:'start',behavior:'smooth'});}});
 function renderBuyNm(ads){const el=$('buyNm');if(!el)return;const X=nmData(ads),L=X.L,T=X.T,pc=(a,b)=>b?(a/b*100<10&&a>0?(a/b*100).toFixed(1):Math.round(a/b*100))+'%':'-',cp=(a,b)=>b?fm(a/b)+' ฿':'-';
  if(!L.some(g=>g.k)){el.innerHTML='<p class="bem">'+I('tag','s')+'ยังไม่พบชื่อในวงเล็บในชื่อแอด ตั้งชื่อแอดแบบ VDO(ชื่อคน) - แนวคอนเทนต์ ... เพื่อดูว่าคนไหนปิดการขายได้มากสุด</p>';$('buyNmN').textContent='';return;}
  const P=L.filter(g=>g.pur>0),Z=L.filter(g=>!g.pur),mx=Math.max(1,...L.map(g=>g.pur)),SHOW=6;
@@ -10406,7 +10455,7 @@ function hhSCT(Q,ax,ay,W,Hh,big){const pc=v=>v==null?'–':(v<10?v.toFixed(1):Ma
     const tk=[0,1].map(f=>`<text x="${sx(mX*f)}" y="${Y1+fs+4}" text-anchor="middle" font-size="${fs}" fill="#9a97b8">${pc(mX*f)}</text><text x="${pl-6}" y="${sy(mY*f)+4}" text-anchor="end" font-size="${fs}" fill="#9a97b8">${pc(mY*f)}</text>`).join('');
     const avl=`<line x1="${AX}" y1="${Y0}" x2="${AX}" y2="${Y1}" stroke="#ff8a4c" stroke-width="1.5" stroke-dasharray="5 4"/><line x1="${X0}" y1="${AY}" x2="${X1}" y2="${AY}" stroke="#ff8a4c" stroke-width="1.5" stroke-dasharray="5 4"/>`;
     const rk=Q.filter(q=>q.p).sort((a,b)=>b.p-a.p);
-    const dots=Q.slice().sort((a,b)=>a.p-b.p).map(q=>{const r=q.p?(big?10+Math.min(6,q.p):6+Math.min(4,q.p)):(big?4.5:3.5),i=rk.indexOf(q),cx=sx(q.x).toFixed(1),cy=sy(q.y).toFixed(1);const gz=q.p&&ax!=null&&ay!=null&&zone(q,ax,ay)==='ดีทั้งคู่';return`${gz?`<circle cx="${cx}" cy="${cy}" r="${(r+3.2).toFixed(1)}" fill="none" stroke="#6c4df6" stroke-width="2.2"/>`:''}<circle cx="${cx}" cy="${cy}" r="${r}" fill="${gz?'#f5b301':q.p?'#6c4df6':q.o?'#1f9e8a':'#ef9aa8'}" fill-opacity="${q.p?(gz?1:.92):.55}" stroke="#fff" stroke-width="1.3"/>${big&&q.p&&i<10?`<text x="${cx}" y="${(+cy+4).toFixed(1)}" text-anchor="middle" font-size="11" font-weight="700" fill="${gz?'#3a2a00':'#fff'}">${i+1}</text>`:''}`;}).join('');
+    const dots=Q.slice().sort((a,b)=>a.p-b.p).map(q=>{const r=q.p?(big?10+Math.min(6,q.p):6+Math.min(4,q.p)):(big?4.5:3.5),i=rk.indexOf(q),cx=sx(q.x).toFixed(1),cy=sy(q.y).toFixed(1);const gz=q.p&&ax!=null&&ay!=null&&zone(q,ax,ay)==='ดีทั้งคู่';return`${gz?`<circle cx="${cx}" cy="${cy}" r="${(r+3.2).toFixed(1)}" fill="none" stroke="#6c4df6" stroke-width="2.2"/>`:''}<circle class="hh-d${q.p?' p':''}"${q.p?` data-rk="${i}"`:''} cx="${cx}" cy="${cy}" r="${r}" fill="${gz?'#f5b301':q.p?'#6c4df6':q.o?'#1f9e8a':'#ef9aa8'}" fill-opacity="${q.p?(gz?1:.92):.55}" stroke="#fff" stroke-width="1.3"/>${big&&q.p&&i<10?`<text x="${cx}" y="${(+cy+4).toFixed(1)}" text-anchor="middle" font-size="11" font-weight="700" fill="${gz?'#3a2a00':'#fff'}">${i+1}</text>`:''}`;}).join('');
     return`<svg viewBox="0 0 ${W} ${Hh}" width="100%">${QR.join('')}${tk}${avl}${dots}${qd}${(()=>{const aw=big?190:150,ah=fs+8,cx=(X0+X1)/2,cy=(Y0+Y1)/2,yb=Hh-ah-1;return`<rect x="${cx-aw/2}" y="${yb}" width="${aw}" height="${ah}" rx="${ah/2}" fill="#6c4df6"/><text x="${cx}" y="${yb+ah-5}" text-anchor="middle" font-size="${fs}" font-weight="700" fill="#fff">Hook rate (คนหยุดดู) →</text><g transform="rotate(-90 ${ah/2+1} ${cy})"><rect x="${ah/2+1-aw/2}" y="${cy-ah/2}" width="${aw}" height="${ah}" rx="${ah/2}" fill="#6c4df6"/><text x="${ah/2+1}" y="${cy+ah/2-5}" text-anchor="middle" font-size="${fs}" font-weight="700" fill="#fff">Hold rate (ดูต่อ) →</text></g>`;})()}${ax!=null?`<text x="${AX}" y="${Y1+fs+4}" text-anchor="middle" font-size="${fs}" font-weight="700" fill="#e8742f">เฉลี่ย ${pc(ax)}</text>`:''}${ay!=null?`<text x="${pl-6}" y="${AY+4}" text-anchor="end" font-size="${fs}" font-weight="700" fill="#e8742f">${pc(ay)}</text>`:''}</svg>`;}
 window.__hhSCT=hhSCT;
 function slide(sec,title,sub,body,opt){opt=opt||{};PG++;const sc=opt.scope||(opt.tag?[['ส่วน',opt.tag]]:null);return`<section class="s${opt.cls?' '+opt.cls:''}"><header class="sh"><div class="sk">${E(sec)}</div><h2>${title}</h2>${sub?`<p>${sub}</p>`:''}${scp(sc)}</header><div class="sbd">${body}</div><footer><span>${E(CUR.acn)} · ${E(ST.ttl)} · ${E(CUR.rg)}</span><span>${PG}</span></footer></section>`;}
