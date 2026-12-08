@@ -4599,6 +4599,24 @@ html[data-theme=dark] .ac-gh .ac-all{background:#1b1a23}
 .hh-nm small{display:block;font-weight:400;color:var(--mut);font-size:11px}
 .hh-l b{flex:none;text-align:right;font-size:14px}.hh-l b small{display:block;font-size:10px;font-weight:400;color:var(--mut)}
 html[data-theme=dark] .hh-c svg{background:#fff;border-radius:12px}
+
+/* R501 collapsed sidebar: calm, uniform icons; group names become thin dividers */
+html:not(#_) body.sb-min .sb nav .grp{font-size:0!important;line-height:0!important;height:1px!important;min-height:0!important;width:24px!important;margin:10px auto!important;padding:0!important;background:#e6e0ff!important;border:0!important;border-radius:1px;overflow:hidden!important;pointer-events:none;color:transparent!important}
+html:not(#_) body.sb-min .sb nav .grp::before,html:not(#_) body.sb-min .sb nav .grp::after{display:none!important}
+html:not(#_) body.sb-min .sb nav a{position:relative;width:42px;height:42px;margin:2px auto!important;padding:0!important;border-radius:13px;display:flex!important;align-items:center;justify-content:center;box-shadow:none}
+html:not(#_) body.sb-min .sb nav a .vi{width:19px;height:19px;color:#7a7596!important;stroke:currentColor;margin:0!important}
+html:not(#_) body.sb-min .sb nav a:hover{background:#f3f0ff}
+html:not(#_) body.sb-min .sb nav a:hover .vi{color:#6c4df6!important}
+html:not(#_) body.sb-min .sb nav a.on{background:linear-gradient(135deg,#7b5cff,#6c4df6)!important;box-shadow:0 8px 16px -8px rgba(108,77,246,.7)!important}
+html:not(#_) body.sb-min .sb nav a.on .vi{color:#fff!important}
+html:not(#_) body.sb-min .sb nav a .ch-nb,html:not(#_) body.sb-min .sb nav a b[class*=nb]{position:absolute!important;top:3px;right:2px;left:auto!important;margin:0!important;min-width:16px;height:16px;padding:0 4px!important;border-radius:8px;font-size:9.5px!important;line-height:16px!important;font-weight:700;background:#e5484d!important;color:#fff!important;box-shadow:0 0 0 2px #fff;transform:none!important}
+html[data-theme=dark]:not(#_) body.sb-min .sb nav .grp{background:rgba(255,255,255,.1)!important}
+html[data-theme=dark]:not(#_) body.sb-min .sb nav a:hover{background:#1f1d28}
+html[data-theme=dark]:not(#_) body.sb-min .sb nav a .vi{color:#a3a0bd!important}
+html[data-theme=dark]:not(#_) body.sb-min .sb nav a .ch-nb{box-shadow:0 0 0 2px #111017}
+html:not(#_) body.sb-min .sb .acct2{width:46px!important;height:46px!important;min-height:0!important;padding:0!important;margin:0 auto!important;border-radius:50%!important;display:grid!important;place-items:center;background:#f5f2ff!important;box-shadow:none!important;border:1px solid #e6e0ff!important}
+html:not(#_) body.sb-min .sb .acct2 #uAv{width:36px;height:36px;margin:0!important;font-size:12px}
+html[data-theme=dark]:not(#_) body.sb-min .sb .acct2{background:#1b1a23!important;border-color:rgba(255,255,255,.1)!important}
 </style>
 
 <div class="bgfx" aria-hidden="true"><i></i><i></i><i></i></div>
