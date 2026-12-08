@@ -5502,6 +5502,48 @@ html body .ttl2 .tt-s{display:none!important}
 html body #perf tbody tr.cp-ov>td:first-child::after{width:calc(var(--trw,100vw) * .42)!important;background:linear-gradient(90deg,transparent 0,rgba(255,107,116,.18) 30%,rgba(255,90,100,.75) 50%,rgba(255,107,116,.18) 70%,transparent 100%) no-repeat!important;background-size:100% 100%!important;filter:drop-shadow(0 0 4px rgba(255,77,88,.45))!important;will-change:transform;animation:cpLz2 5.2s cubic-bezier(.37,0,.63,1) infinite!important}
 @keyframes cpLz2{0%{transform:translate3d(-100%,0,0);opacity:0}12%{opacity:1}88%{opacity:1}100%{transform:translate3d(240%,0,0);opacity:0}}
 @media (prefers-reduced-motion:reduce){html body #perf tbody tr.cp-ov>td:first-child::after{animation:none!important}}
+
+/* R555 chat quality card */
+.cr-cq .ch-h{flex-wrap:wrap;gap:8px 10px}
+.cq-vd{padding:3px 12px;border-radius:99px;font-size:12.5px;font-weight:600}
+.cq-vd.ok{background:#e3f6ee;color:#15803d}.cq-vd.mid{background:#fff3df;color:#b45309}.cq-vd.bad{background:#fde8ea;color:#c23b4e}
+.cq-bn{font-size:12.5px;color:var(--mut);margin-left:auto}.cq-bn b{color:var(--txt,inherit)}
+.cq-fn{display:flex;align-items:stretch;gap:6px;margin-top:12px}
+.cq-st{flex:1;min-width:0;background:#f5f2ff;border-radius:16px;padding:12px 14px;display:flex;flex-direction:column;gap:3px;border:1.5px solid transparent}
+.cq-st small{font-size:12px;color:var(--mut);display:flex;align-items:center;gap:5px}
+.cq-st>b{font-size:26px;line-height:1.1;font-weight:600}
+.cq-st em{font-style:normal;font-size:13px;font-weight:600}.cq-st em span{font-weight:400;color:var(--mut);font-size:11.5px}
+.cq-st .cq-bm{font-style:normal;font-size:11px;color:var(--mut)}
+.cq-st.s2 em{color:#15803d}.cq-st.s1 em{color:#b45309}.cq-st.s0 em{color:#c23b4e}
+.cq-st.bn{border-color:#f3b4bd;background:#fff5f6}
+.cq-st .dp{align-self:flex-start;margin-top:2px}
+.cq-ar{align-self:center;color:#b9b2d9;font-size:22px}
+.cq-why{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.cq-why>div{background:var(--bg);border-radius:16px;padding:12px 14px;box-shadow:var(--sh)}
+.cq-why h3,.cq-st2{font-size:13.5px;font-weight:600;margin:0 0 8px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.cq-st2 small{font-weight:400;color:var(--mut);font-size:11.5px}
+.cq-why ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:7px}
+.cq-why li{display:flex;gap:8px;align-items:flex-start;font-size:13px}
+.cq-why li>svg{flex:none;margin-top:2px;width:15px;height:15px}
+.cq-why li.g>svg{color:#15803d}.cq-why li.b>svg{color:#c23b4e}
+.cq-why li span{display:flex;flex-direction:column}.cq-why li b{font-weight:500}.cq-why li small{color:var(--mut);font-size:11.5px}
+.cq-au{margin-top:14px}
+.cq-tw{overflow-x:auto}
+.cq-tb{width:100%;border-collapse:collapse;font-size:13px}
+.cq-tb th{font-weight:500;color:var(--mut);font-size:11.5px;text-align:left;padding:6px 8px;border-bottom:1px solid #ece8f8;white-space:nowrap}
+.cq-tb td{padding:7px 8px;border-bottom:1px solid #f3f0fb;white-space:nowrap;vertical-align:middle}
+.cq-tb td small{color:var(--mut);font-size:11px;margin-left:6px}
+.cq-tb b.ok{color:#15803d}.cq-tb b.w{color:#b45309}
+.cq-ab{display:inline-block;padding:2px 10px;border-radius:99px;font-weight:600;font-size:12px;color:var(--c);background:color-mix(in srgb,var(--c) 13%,#fff)}
+.cq-sk{display:flex;align-items:flex-end;gap:2px;height:26px;min-width:120px}
+.cq-sk i{flex:1;min-width:3px;max-width:9px;background:#8b74f7;border-radius:2px 2px 0 0}
+.cq-ans{margin-top:14px;background:#f5f2ff;border-radius:16px;padding:12px 14px}
+.cq-ans .cq-st2 .btn{margin-left:auto}
+.cq-ans p{margin:0;font-size:13.5px;line-height:1.65}
+.cq-n{margin:10px 0 0}
+html[data-theme="dark"] .cq-st,html[data-theme="dark"] .cq-ans{background:#17151f}
+html[data-theme="dark"] .cq-st.bn{background:#2a1418}
+@media(max-width:760px){.cq-fn{display:grid;grid-template-columns:1fr 1fr;gap:8px}.cq-ar{display:none}.cq-why{grid-template-columns:1fr}.cq-bn{margin-left:0;width:100%}.cq-st>b{font-size:22px}}
 </style>
 
 <div class="bgfx" aria-hidden="true"><i></i><i></i><i></i></div>
@@ -11166,6 +11208,83 @@ document.addEventListener('click',e=>{const box=$('crRg');if(!box)return;const t
  const nv=t.closest('[data-crnav]');if(nv){e.stopPropagation();const d=new Date(CRC.cm+'-01T00:00:00');d.setMonth(d.getMonth()+(+nv.dataset.crnav));CRC.cm=crYmd(d).slice(0,7);return crCal();}
  const dd=t.closest('[data-crd]');if(dd){e.stopPropagation();const k=dd.dataset.crd;if(!CRC.cs||CRC.cu){CRC.cs=k;CRC.cu='';}else if(k<CRC.cs){CRC.cu=CRC.cs;CRC.cs=k;}else CRC.cu=k;return crCal();}},true);
 document.addEventListener('mouseover',e=>{const dd=e.target.closest&&e.target.closest('#crRg [data-crd]');if(!dd||!CRC.cs||CRC.cu||CRC.hv===dd.dataset.crd)return;CRC.hv=dd.dataset.crd;crCal();});
+/* R555 chat quality: funnel (ทักมา → คุยต่อ → ถามราคา/คิว → ปิดจอง) + "why many chats but few bookings" numbers + audience continuity */
+const CQ_ASK=new RegExp([CHAT_Q[0][2].source,CHAT_Q[1][2].source,CHAT_Q[2][2].source].join('|'),'i');
+const CQ_LINE=/ไลน์|line\s*(id|:)|ไอดีไลน์|@[a-z0-9_.]{3,}/i;
+const cqReal=y=>y.c&&String(y.text||'').trim()&&!FIX_SYS.test(y.text)&&!FU_BTN.test(y.text);
+const cqAdm=(y,c)=>!y.c&&String(y.text||'').trim()&&!isAutoMsg(y.text,c.name)&&!IS_SYS.test(y.text);
+function cqConv(c,a,e){const inR=t=>t>=a&&t<e;let tap=false,real=0,first=null,adm1=null,eng=false,ask=false,lead=false,book=false,askP=null,gotP=false,last=null;
+ for(const y of c.msgs){if(y.c&&inR(y.t))tap=true;
+  if(cqReal(y)&&inR(y.t)){real++;if(first==null)first=y.t;if(adm1!=null)eng=true;const tx=y.text;if(CQ_ASK.test(tx)){ask=true;if(FIX_PRICE.test(tx)&&askP==null)askP=y.t;}
+   if(PHONE_RE.test(tx.replace(/[\s\-.()]/g,''))||CQ_LINE.test(tx))lead=true;}
+  if(!y.c){if(y.t>=a&&y.t<e&&(PAY.test(y.text)||ORDER.test(y.text)))book=true;
+   if(cqAdm(y,c)){if(first!=null&&adm1==null&&y.t>=first)adm1=y.t;if(askP!=null&&y.t>askP&&FIX_HASPRICE.test(y.text))gotP=true;}}
+  if(y.c?cqReal(y):cqAdm(y,c))last=y;}
+ if(!tap)return null;
+ return{c,real,eng:eng||real>=2,ask,lead,book,rt:first!=null&&adm1!=null?adm1-first:null,noAns:first!=null&&adm1==null,waitLast:!!(last&&last.c&&inR(last.t)),ghost:adm1!=null&&!eng&&real<=1,askP:askP!=null,noPrice:askP!=null&&!gotP};}
+function cqStats(C,a,e){const L=C.map(c=>cqConv(c,a,e)).filter(Boolean),n=L.length,k=f=>L.filter(f).length;
+ const s2=L.filter(x=>x.eng),s3=s2.filter(x=>x.ask),rts=L.map(x=>x.rt).filter(v=>v!=null).sort((p,q)=>p-q);
+ const sp=(()=>{const D=(window.__REAL&&window.__REAL.daily)||[];if(!D.length)return null;const s=dkey(a),u=dkey(e-1);const X=D.filter(x=>x.d>=s&&x.d<=u);return X.length?X.reduce((t,x)=>t+(+x.sp||0),0):null;})();
+ return{L,n,s2:s2.length,s3:s3.length,s4:k(x=>x.book),ask:k(x=>x.ask),lead:k(x=>x.lead),ghost:k(x=>x.ghost),noAns:k(x=>x.noAns),wait:k(x=>x.waitLast),askP:k(x=>x.askP),noPrice:k(x=>x.noPrice),
+  med:rts.length?rts[rts.length>>1]:null,in15:rts.length?rts.filter(v=>v<=9e5).length/rts.length:null,sp,chat:adsMsgs(a,e)};}
+const CQ_BM=[null,[.55,.40],[.60,.40],[.10,.05]];
+const cqPct=(x,y)=>y?x/y:null,cqF=v=>v==null?'-':(v*100).toFixed(v<.1&&v>0?1:0)+'%';
+const CQ_AUN={lal:'LAL',int:'Interest',broad:'Broad',rtg:'RT',demo:'Demo',oth:'อื่นๆ'},CQ_AUC={lal:'#6c4df6',int:'#1f9e8a',broad:'#3b82f6',rtg:'#e0699a',demo:'#d9822b',oth:'#94a3b8'};
+/* audience continuity from Meta data: message campaigns grouped by the audience in their name */
+function cqAud(a,e){const R=window.__REAL;if(!R||!R.cdaily||!R.campaigns)return null;const s=dkey(a),u=dkey(e-1),days=[];for(let t=new Date(a);+t<e;t.setDate(t.getDate()+1))days.push(dkey(t));
+ const G={};R.campaigns.forEach(c=>{let ty='msg';try{ty=ctyOf(c);}catch(_){}if(ty!=='msg')return;const rows=(R.cdaily[c.id]||[]).filter(x=>x[0]>=s&&x[0]<=u);if(!rows.length)return;
+  let k='oth';try{k=acat(c.n);}catch(_){}const g=G[k]=G[k]||{k,sp:0,chat:0,by:{},nc:0};g.nc++;rows.forEach(x=>{g.sp+=+x[1]||0;g.chat+=+x[5]||0;g.by[x[0]]=(g.by[x[0]]||0)+(+x[5]||0);if(+x[1]>0)(g.on=g.on||{})[x[0]]=1;});});
+ const L=Object.values(G).filter(g=>g.sp>0||g.chat>0).map(g=>{g.daily=days.map(d=>g.by[d]||0);g.dOn=g.daily.filter(v=>v>0).length;const on=g.on||{};g.dSp=days.filter(d=>on[d]||g.by[d]>0).length;g.wSp=0;g.wOn=0;for(let i=0;i<days.length;i+=7){const w=days.slice(i,i+7);if(w.some(d=>on[d]||g.by[d]>0)){g.wSp++;if(w.some(d=>g.by[d]>0))g.wOn++;}}g.cont=g.wSp>0&&g.wOn===g.wSp;return g;}).sort((p,q)=>q.chat-p.chat);
+ return L.length?{L,days}:null;}
+/* chats from Messenger mapped to the audience of the ad the customer clicked (needs ad-click data + ad names) */
+function cqAudChat(Q){const out={};let miss=0;Q.L.forEach(x=>{let r;try{r=crSrc(x.c);}catch(_){return;}if(r.k!=='ad'||!r.L.length)return;const q=r.L[0];if(!q.ad_id)return;const m=ADM[q.ad_id];
+  if(!m){miss++;try{crAdMeta(q.ad_id);}catch(_){}return;}if(m.err)return;let k='oth';try{k=acat(((m.campaign&&m.campaign.name)||'')+' '+((m.adset&&m.adset.name)||''));}catch(_){}
+  const o=out[k]=out[k]||{n:0,eng:0,ask:0,book:0};o.n++;if(x.eng)o.eng++;if(x.ask)o.ask++;if(x.book)o.book++;});return{by:out,miss};}
+function cqHTML(C,a,e,pa){const S=cqStats(C,a,e),P=cqStats(C,pa,a);if(!S.n)return'';
+ const st=[['ทักมา',S.n,P.n,null,'msg'],['คุยต่อ',S.s2,P.s2,cqPct(S.s2,S.n),'repeat'],['ถามราคา / คิว',S.s3,P.s3,cqPct(S.s3,S.s2),'tag'],['ปิดจอง',S.s4,P.s4,cqPct(S.s4,S.s3),'card']];
+ const pst=[null,cqPct(P.s2,P.n),cqPct(P.s3,P.s2),cqPct(P.s4,P.s3)];
+ const sc=st.map((x,i)=>i&&x[3]!=null?(x[3]>=CQ_BM[i][0]?2:x[3]>=CQ_BM[i][1]?1:0):null);
+ let bi=1,bv=9;[1,2,3].forEach(i=>{if(st[i][3]==null)return;const v=st[i][3]/CQ_BM[i][0];if(v<bv){bv=v;bi=i;}});
+ const S3=sc.slice(1).filter(v=>v!=null),vd=S3.some(v=>v===0)?['bad','ต้องดู']:S3.every(v=>v===2)?['ok','ดี']:['mid','พอใช้'];
+ const bnTxt=['','ทักแล้วไม่คุยต่อ','คุยแล้วยังไม่ถึงเรื่องราคา/คิว','ถามราคา/คิวแล้วไม่ปิดจอง'][bi];
+ let h='<section class="card cr-cq"><div class="ch-h"><h2><svg class="vi"><use href="#i-chart"/></svg>คุณภาพแชท</h2><span class="cq-vd '+vd[0]+'">'+vd[1]+'</span><span class="cq-bn">จุดที่หลุดมากสุด: <b>'+bnTxt+'</b></span></div>'+
+  '<div class="cq-fn">'+st.map((x,i)=>'<div class="cq-st'+(i===bi?' bn':'')+(i&&sc[i]!=null?' s'+sc[i]:'')+'"><small>'+crI(x[4])+' '+x[0]+'</small><b>'+fN(x[1])+'</b>'+
+   (i?'<em>'+cqF(x[3])+' <span>ของขั้นก่อน</span></em><i class="cq-bm">เกณฑ์ดี ≥ '+Math.round(CQ_BM[i][0]*100)+'%</i>'+dpill(x[3],pst[i]):'<em>ห้องที่ลูกค้าทักในช่วงนี้</em>'+dpill(x[1],x[2]))+'</div>').join('<span class="cq-ar">›</span>')+'</div>';
+ /* the argument: numbers from both sides */
+ const pct=(x,y)=>y?(x/y*100).toFixed(0)+'%':'-',days=Math.max(1,Math.round((e-a)/864e5));
+ const cpc=S.sp!=null&&S.chat?S.sp/S.chat:null,pcpc=P.sp!=null&&P.chat?P.sp/P.chat:null,cpb=S.sp!=null&&S.s4?S.sp/S.s4:null,pcpb=P.sp!=null&&P.s4?P.sp/P.s4:null;
+ const AU=cqAud(a,e),AC=cqAudChat({L:S.L});
+ const adL=[],afL=[],ln=(arr,good,txt,sub)=>arr.push('<li class="'+(good?'g':'b')+'">'+crI(good?'check':'alert')+'<span><b>'+txt+'</b>'+(sub?'<small>'+sub+'</small>':'')+'</span></li>');
+ ln(adL,true,'แชทเข้ามา '+fN(S.n)+' ห้อง · เฉลี่ย '+(S.n/days).toFixed(1)+' ห้อง/วัน',P.n?'ช่วงก่อน '+fN(P.n)+' ห้อง ('+(S.n>=P.n?'+':'')+((S.n-P.n)/P.n*100).toFixed(0)+'%)':'');
+ if(AU){const cont=AU.L.filter(g=>g.cont);ln(adL,cont.length===AU.L.length,(cont.length===AU.L.length?'ทุก Audience ':cont.length+' จาก '+AU.L.length+' Audience ')+'ได้แชทเข้าทุกสัปดาห์ที่เปิดแอด',AU.L.map(g=>CQ_AUN[g.k]+' '+fN(g.chat)+' แชท · มีแชท '+g.dOn+'/'+g.dSp+' วัน').join(' · '));}
+ ln(adL,S.ask/S.n>=.2,fN(S.ask)+' คน ('+pct(S.ask,S.n)+') พิมพ์ถามราคา / โปร / คิวเอง','แปลว่าคนที่โฆษณาพาเข้ามา สนใจบริการจริง');
+ if(cpc!=null)ln(adL,pcpc==null||cpc<=pcpc*1.15,'ต้นทุน/แชท ฿'+fN(Math.round(cpc)),pcpc!=null?'ช่วงก่อน ฿'+fN(Math.round(pcpc)):'');
+ if(S.lead)ln(adL,true,'ได้เบอร์ / LINE '+fN(S.lead)+' คน ('+pct(S.lead,S.n)+')','ลูกค้ากลุ่มนี้อาจไปปิดทางโทรหรือ LINE ซึ่งไม่ถูกนับเป็นปิดจองในแชท');
+ const ua=S.noAns/S.n;ln(afL,ua<=.05,'ไม่มีคนตอบ '+fN(S.noAns)+' ห้อง ('+pct(S.noAns,S.n)+')',S.wait?'ตอนนี้ลูกค้าพิมพ์ล่าสุดแล้วรออยู่ '+fN(S.wait)+' ห้อง':'');
+ if(S.med!=null)ln(afL,S.med<=9e5,'ตอบครั้งแรก ค่ากลาง '+fmtDur(S.med)+' · ตอบใน 15 นาที '+cqF(S.in15),P.med!=null?'ช่วงก่อน '+fmtDur(P.med):'');
+ ln(afL,S.ghost/S.n<=.45,'แอดมินตอบแล้วลูกค้าเงียบ '+fN(S.ghost)+' ห้อง ('+pct(S.ghost,S.n)+')','ดูข้อความแรกที่ตอบ: ให้ข้อมูลที่ถามก่อน แล้วปิดท้ายด้วยคำถามง่าย ๆ');
+ if(S.askP)ln(afL,S.noPrice/S.askP<=.2,'ถามราคาแล้วยังไม่ได้ตัวเลข '+fN(S.noPrice)+' จาก '+fN(S.askP)+' คน ('+pct(S.noPrice,S.askP)+')','ลูกค้าที่ไม่ได้ราคามักเงียบไปเทียบที่อื่น');
+ ln(afL,S.s3?S.s4/S.s3>=.1:false,'ถามราคา/คิว '+fN(S.s3)+' คน → ปิดจอง '+fN(S.s4)+' คน ('+pct(S.s4,S.s3)+')',cpb!=null?'ต้นทุนต่อการจอง ฿'+fN(Math.round(cpb))+(pcpb!=null?' · ช่วงก่อน ฿'+fN(Math.round(pcpb)):''):'');
+ h+='<div class="cq-why"><div><h3>'+crI('mega')+' ฝั่งโฆษณา: ส่งคนเข้ามาได้ไหม</h3><ul>'+adL.join('')+'</ul></div><div><h3>'+crI('users')+' หลังแชทเข้า: หลุดตรงไหน</h3><ul>'+afL.join('')+'</ul></div></div>';
+ /* audience table */
+ if(AU){const mx=Math.max(1,...AU.L.flatMap(g=>g.daily)),hasM=Object.keys(AC.by).length>0;
+  h+='<div class="cq-au"><div class="cq-st2">'+crI('users')+' แยกตาม Audience <small>แชทจาก Meta ของแคมเปญทัก · ช่วงเดียวกัน'+(hasM?' · ถามราคา/ปิดจอง นับจากลูกค้าที่กดแอด (Ad ID)':'')+'</small></div><div class="cq-tw"><table class="cq-tb"><thead><tr><th>Audience</th><th>แชท</th><th>ต้นทุน/แชท</th><th>วันที่มีแชท</th><th>สัปดาห์ที่มีแชท</th><th>แชทรายวัน</th>'+(hasM?'<th>ถามราคา/คิว</th><th>ปิดจอง</th>':'')+'</tr></thead><tbody>'+
+   AU.L.map(g=>{const m=AC.by[g.k];return'<tr><td><span class="cq-ab" style="--c:'+CQ_AUC[g.k]+'">'+CQ_AUN[g.k]+'</span><small>'+g.nc+' แคมเปญ</small></td><td><b>'+fN(g.chat)+'</b></td><td>'+(g.chat?'฿'+fN(Math.round(g.sp/g.chat)):'-')+'</td><td>'+g.dOn+'/'+g.dSp+' วัน</td><td><b class="'+(g.cont?'ok':'w')+'">'+g.wOn+'/'+g.wSp+'</b> สัปดาห์</td><td><span class="cq-sk">'+g.daily.map(v=>'<i style="height:'+Math.max(v?8:2,v/mx*100).toFixed(0)+'%;'+(v?'':'opacity:.35')+'" title="'+v+'"></i>').join('')+'</span></td>'+
+    (hasM?'<td>'+(m?pct(m.ask,m.n)+' <small>'+m.ask+'/'+m.n+'</small>':'-')+'</td><td>'+(m?fN(m.book):'-')+'</td>':'')+'</tr>';}).join('')+'</tbody></table></div></div>';}
+ /* ready-to-send answer */
+ const AUok=AU?AU.L.filter(g=>g.cont):[],audTxt=!AU?'':(AUok.length===AU.L.length?'ทุก Audience ได้แชทเข้าทุกสัปดาห์ ('+AU.L.map(g=>CQ_AUN[g.k]+' '+fN(g.chat)+' แชท').join(', ')+') ':AUok.length?AUok.map(g=>CQ_AUN[g.k]).join(', ')+' ได้แชทเข้าทุกสัปดาห์ ('+AUok.map(g=>fN(g.chat)+' แชท').join(', ')+') ':'');
+ const fix={1:'ตอบให้ไวขึ้นและตอบเรื่องที่ลูกค้าถามในข้อความแรก (ตอนนี้ไม่มีคนตอบ '+pct(S.noAns,S.n)+', ตอบแล้วเงียบ '+pct(S.ghost,S.n)+')',2:'ชวนคุยต่อจนถึงเรื่องราคา/คิว ด้วยการให้ข้อมูลก่อนแล้วถามกลับ',3:'ให้ราคาให้ชัดเมื่อถูกถาม (ยังไม่ได้ตัวเลข '+fN(S.noPrice)+' คน) และเสนอวันนัด + ลิงก์มัดจำในข้อความเดียว'}[bi];
+ const ans='ช่วงนี้แชทเข้ามา '+fN(S.n)+' ห้อง (เฉลี่ย '+(S.n/days).toFixed(1)+' ห้อง/วัน) '+audTxt+'และ '+pct(S.ask,S.n)+' ของคนที่ทักพิมพ์ถามราคา/โปร/คิวเอง แปลว่าโฆษณาพาคนที่สนใจจริงเข้ามาได้ต่อเนื่อง'+(cpc!=null?' ต้นทุน/แชท ฿'+fN(Math.round(cpc)):'')+
+  ' จุดที่หลุดมากสุดอยู่หลังแชทเข้า คือ "'+bnTxt+'" ('+cqF(st[bi][3])+' จากเกณฑ์ดี '+Math.round(CQ_BM[bi][0]*100)+'%) ถ้าเปลี่ยน Audience ตอนนี้ แชทใหม่ก็จะไปหลุดที่จุดเดิม แนะนำแก้ก่อน: '+fix;
+ RP.cqAns=ans;
+ h+='<div class="cq-ans"><div class="cq-st2">'+crI('msg')+' สรุปไว้ตอบ <small>ใช้ตอบเวลามีคนถามว่าแชทเยอะแต่ทำไมปิดไม่ได้</small><button type="button" class="btn sec xs-b" data-cqcp>'+crI('copy')+' คัดลอก</button></div><p>'+esc(ans)+'</p></div>'+
+  '<p class="xs mut cq-n">คุยต่อ = ลูกค้าพิมพ์ตอบหลังแอดมินตอบ หรือพิมพ์เองตั้งแต่ 2 ข้อความ · ถามราคา/คิว = ข้อความลูกค้าเรื่องราคา โปร ผ่อน นัด คิว จอง · ปิดจอง = แอดมินส่งลิงก์ชำระเงิน/สร้างคำสั่งซื้อในช่วงนี้ · เกณฑ์ดีเป็นค่าตั้งต้น ใช้ดูทิศทาง</p></section>';
+ return h;}
+document.addEventListener('click',ev=>{const b=ev.target.closest('[data-cqcp]');if(!b||!RP.cqAns)return;const done=()=>{const o=b.innerHTML;b.textContent='คัดลอกแล้ว';setTimeout(()=>{b.innerHTML=o;},1600);};
+ try{navigator.clipboard.writeText(RP.cqAns).then(done,()=>{});}catch(_){}});
+window.__crRender=D=>renderRep(D);
+{const _r0=renderRep;renderRep=function(D){const r=_r0.apply(this,arguments);try{const el=$('crBody'),C=RP.C;if(el&&C&&C.length&&!el.querySelector('.cr-cq')){const x=cqHTML(C,D.a,D.e,D.pa);if(x){const hn=el.querySelector('.cr-hint');hn?hn.insertAdjacentHTML('afterend',x):el.insertAdjacentHTML('afterbegin',x);}}}catch(err){console.warn('cq',err);}return r;};}
+
 {const _rr=renderRep;renderRep=function(D){const r=_rr.apply(this,arguments);try{crTabsApply();}catch(e){console.warn(e);}return r;};}
 async function report(force){if(RP.busy)return;if(!RP.d)RP.d=crInit();crRG();RP.busy=true;const el=$('crBody');const K=RP.d.since+'|'+RP.d.until;if(force)delete RP.data[K];
  if(!RP.data[K])el.innerHTML='<div class="card cr-load"><span id="crStep">กำลังดึงแชทจากทุกเพจเพื่อคำนวณรายงาน...</span><div class="cr-bar"><i id="crProg" style="width:2%"></i></div><div class="cr-pct" id="crPct"></div></div>';
