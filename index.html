@@ -5182,6 +5182,27 @@ html body #dTabs{padding-right:52px!important}
 @media (max-width:600px){.plc-ks{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:860px){.plc-w{grid-template-columns:minmax(0,1fr)}.plc-lg{margin-left:0}}
 html[data-theme=dark] .plc-v.g{background:#14382a;color:#6fe0ad}html[data-theme=dark] .plc-v.r{background:#3d1a1c;color:#ff9a9a}
+
+/* R529 send to Meta + drafts */
+.mp-bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:12px}.mp-bar .btn b{margin-left:2px;color:#6c4df6}
+.mp-drs{list-style:none;margin:0 0 12px;padding:6px;border:1px solid var(--line);border-radius:12px;display:flex;flex-direction:column;gap:4px;max-height:260px;overflow:auto}
+.mp-drs li{display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:9px}.mp-drs li:hover{background:var(--sf)}.mp-drs li>div{flex:1;min-width:0;display:flex;flex-direction:column}.mp-drs b{font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mp-drs small{font-size:11px;color:var(--mut)}
+.mp-x{border:0;background:none;color:var(--mut);width:28px;height:28px;border-radius:8px;display:grid;place-items:center;cursor:pointer}.mp-x:hover{background:#fde8e8;color:#c0262d}.mp-x svg{width:14px;height:14px}
+.mp-pre{display:flex;flex-direction:column;gap:8px;margin-top:12px}.mp-pre select{max-width:360px}
+.mp-w{display:flex;align-items:center;gap:6px;margin:0;font-size:12.5px;color:#9a5b00;background:#fff6e3;border-radius:10px;padding:7px 10px}.mp-w svg{width:14px;height:14px;flex:none}
+.mp-ws{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px}.mp-ws li{display:flex;gap:6px;align-items:flex-start;font-size:12px;color:var(--mut)}.mp-ws svg{width:13px;height:13px;flex:none;margin-top:2px;color:#e0a100}
+.mp-log{margin-top:12px;display:flex;flex-direction:column;gap:4px;max-height:320px;overflow:auto;font-size:12.5px}.mp-log:empty{display:none}
+.mp-l{display:block;padding:6px 9px 6px 28px;border-radius:9px;background:var(--sf);position:relative;line-height:1.5;overflow-wrap:anywhere}.mp-l>svg:first-child{position:absolute;left:9px;top:9px;width:13px;height:13px}.mp-l a svg{width:12px;height:12px}
+.mp-l.ok svg{color:#16855a}.mp-l.err{background:#fde8e8;color:#9b1c22}.mp-l.warn{background:#fff6e3;color:#7a4a00}.mp-l.done{background:#e4f6ec;color:#11633f}.mp-l a{color:inherit;font-weight:700;display:inline-flex;align-items:center;gap:3px}
+html[data-theme=dark] .mp-w,html[data-theme=dark] .mp-l.warn{background:#3a2c10;color:#ffd48a}html[data-theme=dark] .mp-l.err{background:#3d1a1c;color:#ffb0b0}html[data-theme=dark] .mp-l.done{background:#14382a;color:#8ff0c0}
+
+/* R530 header data-status pill (was an unlabeled round check) */
+html body header.top .live-b{width:auto!important;max-width:none!important;min-width:0!important;height:36px;padding:0 13px 0 10px!important;border-radius:999px!important;font-size:12px!important;font-weight:600;gap:6px;color:#2f7d5b!important}
+html body header.top .live-b .lb-t{display:inline;white-space:nowrap}
+html body header.top .live-b svg{width:15px!important;height:15px!important}
+html body header.top .live-b:is(.wn){color:#a8641c!important}html body header.top .live-b.nw{color:#5b3fd6!important}html body header.top .live-b.sy{color:#5b3fd6!important}
+html[data-theme=dark] body header.top .live-b{color:#7fe0b4!important}
+@media (max-width:760px){html body header.top .live-b{width:36px!important;padding:0!important;justify-content:center!important}html body header.top .live-b .lb-t{display:none}}
 </style>
 
 <div class="bgfx" aria-hidden="true"><i></i><i></i><i></i></div>
@@ -5448,7 +5469,7 @@ html[data-theme=dark] .plc-v.g{background:#14382a;color:#6fe0ad}html[data-theme=
         <div class="sec-h"><span class="n"><svg class="vi"><use href="#i-send"/></svg></span><h2>6. นำไปตั้งค่าใน Meta Ads</h2></div>
         <div class="opts" id="pub">
           <button class="opt" data-p="man"><div class="t"><span><svg class="vi"><use href="#i-edit"/></svg> ตั้งเองใน Ads Manager</span></div><div class="d">ได้เช็กลิสต์ค่าทั้งหมด คัดลอกไปกรอกเองทีละขั้น</div></button>
-          <button class="opt on" data-p="mcp"><div class="t"><span><svg class="vi"><use href="#i-plug"/></svg> ให้ระบบตั้งให้ผ่าน MCP</span><span class="pill ok"><span class="dot"></span>เชื่อมต่อแล้ว</span></div><div class="d">สร้าง แคมเปญ, ชุดโฆษณา, โฆษณา ให้อัตโนมัติ สถานะ Paused ให้ตรวจก่อนเปิด</div></button>
+          <button class="opt on" data-p="mcp"><div class="t"><span><svg class="vi"><use href="#i-send"/></svg> ส่งไป Meta ให้เลย</span><span class="pill ok"><span class="dot"></span>Paused ก่อนเสมอ</span></div><div class="d">สร้างแคมเปญ ชุดโฆษณา และโฆษณาในบัญชีของคุณผ่าน Facebook Login ทุกอย่างเป็น Paused ให้ตรวจก่อนเปิด</div></button>
         </div>
         <div id="pubBody" style="margin-top:14px"></div>
       </section>
@@ -5822,6 +5843,14 @@ window.__adInterest=async(q,loc)=>{if(!TOK)throw new Error('notok');q=String(q||
  const r=await G('search',{type:'adinterest',q,limit:'12',locale:loc});const d=(Array.isArray(r)?r:[]).map(x=>({id:String(x.id),name:x.name,lo:+x.audience_size_lower_bound||0,hi:+x.audience_size_upper_bound||0,path:Array.isArray(x.path)?x.path:[],topic:x.topic||''}));try{localStorage.setItem(K,JSON.stringify({t:Date.now(),d}));}catch(e){}return d;};
 /* R132 Page posts for the creative picker: pages linked to the ad account, read with page tokens (asks pages_show_list + pages_read_engagement on a click) */
 window.__askPagePerm=()=>new Promise(res=>{if(!window.FB)return res(false);FB.login(r=>{if(r&&r.authResponse){TOK=r.authResponse.accessToken;res(true);}else res(false);},{scope:'ads_read,pages_show_list,pages_read_engagement',auth_type:'rerequest'});});
+/* R529 write helpers for "ส่งไป Meta (Paused)": ask ads_management only when needed, POST with the signed-in token */
+window.__apGraph={
+ hasPerm:async p=>{if(!TOK)return false;try{const L=await G('me/permissions',{});return(Array.isArray(L)?L:[]).some(x=>x.permission===p&&x.status==='granted');}catch(e){return false;}},
+ ask:()=>new Promise(res=>{if(!window.FB)return res(false);FB.login(r=>{if(r&&r.authResponse){TOK=r.authResponse.accessToken;res(true);}else res(false);},{scope:'ads_read,ads_management,pages_show_list,pages_read_engagement',auth_type:'rerequest'});}),
+ get:(path,params)=>{if(!TOK)return Promise.reject(new Error('notok'));return G(path,params||{});},
+ post:async(path,params)=>{if(!TOK)throw new Error('notok');const b=new URLSearchParams();Object.entries(params||{}).forEach(([k,v])=>{if(v==null)return;b.append(k,typeof v==='object'?JSON.stringify(v):String(v));});b.append('access_token',TOK);
+  const r=await fetch(GR+path,{method:'POST',body:b});const j=await r.json().catch(()=>({error:{message:'HTTP '+r.status}}));if(j&&j.error){const e=new Error(j.error.error_user_msg||j.error.message||'Meta error');e.meta=j.error;throw e;}return j;},
+ on:()=>!!TOK};
 window.__fetchPagePosts=async(acc,force,pids)=>{if(!TOK)throw new Error('ยังไม่ได้เชื่อม Facebook');acc=String(acc||'').replace(/^act_/,'');acc=acc&&acc!=='__all'?'act_'+acc:'';pids=(Array.isArray(pids)?pids:[]).filter(Boolean);const K='ap-pp3-'+(pids.length?pids.join('.'):acc);
  if(!force){try{const c=JSON.parse(localStorage.getItem(K)||'null');if(c&&Date.now()-c.t<3600e3)return c.d;}catch(e){}}
  const P=await G('me/permissions',{}).catch(()=>[]);const ok=n=>(Array.isArray(P)?P:[]).some(x=>x.permission===n&&x.status==='granted');
@@ -6692,6 +6721,85 @@ function renderPub(){[...$('pub').children].forEach(b=>b.classList.toggle('on',b
   $('cf').onchange=e=>{$('go').disabled=!e.target.checked||!nA;};
   $('go').onclick=()=>{$('go').disabled=true;const steps=['[ok] เชื่อมต่อ Meta Ads MCP · '+(ACT||'-'),E?'[ok] ใช้ แคมเปญ เดิม > '+E.n:'[ok] ads_create_campaign > '+N.c+' (PAUSED)',...(S.mode==='creative'?[]:N.sets.map(x=>'[ok] ads_create_ad_set > '+x.n+' (PAUSED)')),...N.sets.flatMap(x=>x.ads.map((d,i)=>'[ok] ads_create_ad > '+d+' · ข้อความ: '+tpn(x.st,x.st.crs[i])+(S.mode==='creative'?' ใน '+x.n:'')+' (PAUSED)')),'เสร็จแล้ว · '+parts.join(', ')+' รอคุณตรวจและเปิดใช้ (จำลอง)'];
    const lg=document.createElement('div');lg.className='log';$('log').replaceChildren(lg);let i=0;const tick=()=>{const d=document.createElement('div');d.textContent=steps[i];lg.appendChild(d);i++;if(i<steps.length)setTimeout(tick,220);};tick();};}}
+/* R529 real send to Meta (always PAUSED) through the person's own Facebook Login, plus drafts kept in AdPilot */
+const MPK='ap-cdrafts';
+function mpDrList(){try{return JSON.parse(localStorage.getItem(MPK)||'[]')||[];}catch(e){return[];}}
+function mpDrSave(){const N=names();const keep={};Object.keys(S).forEach(k=>{if(k==='saved')return;try{keep[k]=JSON.parse(JSON.stringify(S[k]));}catch(e){}});
+ const L=mpDrList();const o={id:Date.now(),t:new Date().toISOString(),n:N.c||'ร่างแคมเปญ',sets:(N.sets||[]).length,ads:(N.sets||[]).reduce((a,x)=>a+x.ads.length,0),brief:($('brief')||{}).value||'',bid:($('bid')||{}).value||'',S:keep};
+ L.unshift(o);try{localStorage.setItem(MPK,JSON.stringify(L.slice(0,30)));toast('บันทึกร่างแล้ว · '+o.n,1);}catch(e){toast('บันทึกไม่สำเร็จ พื้นที่เก็บในเบราว์เซอร์เต็ม');}renderPub();}
+function mpDrLoad(id){const o=mpDrList().find(x=>String(x.id)===String(id));if(!o)return;Object.keys(o.S||{}).forEach(k=>{try{S[k]=o.S[k];}catch(e){}});if($('brief'))$('brief').value=o.brief||'';if($('bid')&&o.bid)$('bid').value=o.bid;
+ try{renderAll();}catch(e){}try{renderMode();}catch(e){}try{r524Draw();}catch(e){}MPS.open=false;toast('เปิดร่างแล้ว · '+o.n,1);}
+function mpDrDel(id){try{localStorage.setItem(MPK,JSON.stringify(mpDrList().filter(x=>String(x.id)!==String(id))));}catch(e){}renderPub();}
+const MPS={open:false,busy:false,acc:'',res:null};
+function mpAccs(){const L=(window.__ACCTS||[]).filter(a=>a&&a.id&&a.id!=='act___all');return L;}
+function mpAcc(){const L=mpAccs();if(MPS.acc&&L.some(a=>a.id===MPS.acc))return MPS.acc;if(typeof ACT==='string'&&ACT&&ACT!=='act___all'&&/^act_\d+$/.test(ACT))return ACT;if(window.__ACCF)return'act_'+window.__ACCF;return L.length===1?L[0].id:'';}
+const MPOB={msg:{o:'OUTCOME_ENGAGEMENT',g:'CONVERSATIONS',d:'MESSENGER',pg:1},tp:{o:'OUTCOME_ENGAGEMENT',g:'THRUPLAY',d:'ON_VIDEO'},aware:{o:'OUTCOME_AWARENESS',g:'REACH'},leads:{o:'OUTCOME_TRAFFIC',g:'LANDING_PAGE_VIEWS',d:'WEBSITE'}};
+const MPPL={FBF:[['facebook','facebook_positions','feed']],IGF:[['instagram','instagram_positions','stream']],IGR:[['instagram','instagram_positions','reels']],FBR:[['facebook','facebook_positions','facebook_reels']],STR:[['facebook','facebook_positions','story'],['instagram','instagram_positions','story']],MSN:[['messenger','messenger_positions','messenger_home']],AN:[['audience_network','audience_network_positions','classic']]};
+function mpSid(cr){if(!cr)return'';const v=String(cr.sid||cr.ps||'');return/^\d+_\d+$/.test(v)?v:'';}
+function mpPlan(){const N=names(),M=MPOB[S.obj]||MPOB.msg,cbo=S.btype!=='ABO',life=S.btm==='life',W=[],P={camp:null,sets:[]};
+ const crOf=(st,j)=>CR.find(c=>c.id===st.crs[j]);let page='';N.sets.forEach(x=>x.ads.forEach((d,j)=>{const sd=mpSid(crOf(x.st,j));if(sd&&!page)page=sd.split('_')[0];}));
+ const bud=v=>Math.round((+v||0)*100);
+ P.camp={name:N.c,objective:M.o,status:'PAUSED',special_ad_categories:[],buying_type:'AUCTION'};
+ if(cbo){if(life)P.camp.lifetime_budget=bud(S.life);else P.camp.daily_budget=bud(S.bud);P.camp.bid_strategy='LOWEST_COST_WITHOUT_CAP';}else P.camp.is_adset_budget_sharing_enabled=false;
+ if(!/ต้นทุนต่ำสุด/.test(($('bid')||{}).value||'ต้นทุนต่ำสุด'))W.push('กลยุทธ์ประมูลจะส่งเป็น "ต้นทุนต่ำสุด" ก่อน ถ้าต้องการกำหนดเป้าต้นทุนหรือ ROAS ให้แก้ใน Ads Manager');
+ if(life&&!S.dE)W.push('งบตลอดอายุต้องมีวันจบ ตั้งวันจบในขั้นวัตถุประสงค์ก่อน');
+ if(M.pg&&!page)W.push('แคมเปญข้อความต้องรู้เพจ เลือกครีเอทีฟที่เป็นโพสต์จริงของเพจอย่างน้อย 1 ชิ้น');
+ N.sets.forEach(x=>{const st=x.st;const tg={age_min:Math.max(18,+st.amin||18),age_max:Math.min(65,+st.amax||65)};if(st.gen==='f')tg.genders=[2];else if(st.gen==='m')tg.genders=[1];
+  const ints=(x.a.k==='broad'?[]:(st.ints||[])).map(n=>TAX.find(t=>t.n===n)).filter(Boolean);const ok=ints.filter(t=>t.id&&/^\d+$/.test(String(t.id))),miss=ints.filter(t=>!(t.id&&/^\d+$/.test(String(t.id))));
+  if(ok.length)tg.flexible_spec=[{interests:ok.map(t=>({id:String(t.id),name:t.n}))}];if(miss.length)W.push(x.n+': ข้ามความสนใจที่ยังไม่มี ID จาก Meta ('+miss.map(t=>t.n).join(', ')+')');
+  const inc=(st.inc||[]).filter(i=>/^\d+$/.test(String(i))),exc=(st.exc||[]).filter(i=>/^\d+$/.test(String(i)));if(inc.length)tg.custom_audiences=inc.map(id=>({id:String(id)}));if(exc.length)tg.excluded_custom_audiences=exc.map(id=>({id:String(id)}));
+  tg.targeting_automation={advantage_audience:x.a.k==='broad'?1:0};
+  if(st.plMode!=='adv'){const pf=new Set(),pos={};(st.pls||[]).forEach(k=>(MPPL[k]||[]).forEach(([p,f,v])=>{pf.add(p);(pos[f]=pos[f]||[]).includes(v)||pos[f].push(v);}));if(pf.size){tg.publisher_platforms=[...pf];Object.assign(tg,pos);}}
+  const o={name:x.n,status:'PAUSED',billing_event:'IMPRESSIONS',optimization_goal:M.g,targeting:tg,locs:st.locs||[]};if(M.d)o.destination_type=M.d;if(M.pg&&page)o.promoted_object={page_id:page};
+  if(!cbo){o.daily_budget=bud(st.bud);o.bid_strategy='LOWEST_COST_WITHOUT_CAP';}
+  const today=isoD(new Date());if(S.dS&&S.dS>today)o.start_time=S.dS+'T00:00:00+0700';if(S.dE&&(life||S.dE>=today))o.end_time=S.dE+'T23:59:00+0700';
+  o.ads=x.ads.map((d,j)=>{const cr=crOf(st,j),sd=mpSid(cr);if(!sd)W.push('โฆษณา "'+d+'" ยังไม่มีโพสต์จริงบนเพจ ('+((cr&&cr.n)||st.crs[j]||'ครีเอทีฟ')+') จะข้ามตัวนี้');return{name:d,sid:sd,cr:(cr&&cr.n)||''};}).filter(a=>a.sid);
+  P.sets.push(o);});
+ return{P,W,page,N};}
+async function mpGeo(locs){const k=(locs||[]).slice().sort().join('|');mpGeo.c=mpGeo.c||{};if(mpGeo.c[k])return mpGeo.c[k];
+ if(!locs||!locs.length||locs.length>=PROV.length)return mpGeo.c[k]={g:{countries:['TH']},miss:[]};const R=[],miss=[];
+ for(const n of locs){const pv=PROV.find(p=>p.n===n);const q=(pv&&pv.k)||n;try{const L=await window.__apGraph.get('search',{type:'adgeolocation',location_types:'["region"]',q,country_code:'TH',locale:'th_TH',limit:'3'});const h=(Array.isArray(L)?L:[]).find(x=>x&&x.key);if(h&&!R.some(r=>r.key===h.key))R.push({key:String(h.key)});else if(!h)miss.push(n);}catch(e){miss.push(n);}}
+ return mpGeo.c[k]=R.length?{g:{regions:R},miss}:{g:{countries:['TH']},miss:locs.slice()};}
+function mpLog(t,c){const L=$('mpLog');if(!L)return;const d=document.createElement('div');d.className='mp-l '+(c||'');d.innerHTML=t;L.appendChild(d);L.scrollTop=L.scrollHeight;}
+async function mpSend(){if(MPS.busy)return;const AG=window.__apGraph;const go=$('go');const acc=mpAcc();const lg=$('mpLog');if(lg)lg.innerHTML='';MPS.res=null;
+ if(S.mode!=='new'){mpLog(I('alert','s')+'ตอนนี้ส่งจริงได้เฉพาะ "สร้างแคมเปญใหม่" ก่อน','err');return;}
+ if(!AG||!AG.on()){mpLog(I('alert','s')+'ยังไม่ได้เข้าสู่ระบบ Facebook · เข้าสู่ระบบก่อนแล้วกดอีกครั้ง','err');return;}
+ if(!acc){mpLog(I('alert','s')+'เลือกบัญชีโฆษณาที่จะสร้างก่อน','err');return;}
+ const {P,W,page}=mpPlan();if(!P.sets.length||!P.sets.some(s=>s.ads.length)){mpLog(I('alert','s')+'ยังไม่มีโฆษณาที่ใช้โพสต์จริงบนเพจ เลือกครีเอทีฟจากโพสต์ของเพจในขั้นครีเอทีฟก่อน','err');return;}
+ if((MPOB[S.obj]||{}).pg&&!page){mpLog(I('alert','s')+'แคมเปญข้อความต้องรู้เพจ เลือกครีเอทีฟที่เป็นโพสต์จริงของเพจ','err');return;}
+ if(S.btm==='life'&&!S.dE){mpLog(I('alert','s')+'งบตลอดอายุต้องมีวันจบ','err');return;}
+ MPS.busy=true;if(go)go.disabled=true;const made={c:null,s:[],a:[]};
+ try{mpLog(I('shield','s')+'ตรวจสิทธิ์สร้างโฆษณา (ads_management)…');let ok=await AG.hasPerm('ads_management');
+  if(!ok){mpLog(I('lock','s')+'ขอสิทธิ์เพิ่มจาก Facebook (หน้าต่างอนุญาตจะเด้งขึ้น)');await AG.ask();ok=await AG.hasPerm('ads_management');}
+  if(!ok)throw new Error('ยังไม่ได้รับสิทธิ์ ads_management · ถ้ากดอนุญาตแล้วยังไม่ได้ แอปอาจยังไม่ผ่าน App Review สำหรับสิทธิ์นี้ (ผู้ดูแลแอปและผู้ทดสอบใช้ได้ก่อน)');
+  mpLog(I('check','s')+'มีสิทธิ์แล้ว · บัญชี '+esc(acc.replace('act_','')),'ok');
+  const c=await AG.post(acc+'/campaigns',P.camp);made.c=c.id;mpLog(I('check','s')+'สร้างแคมเปญ <b>'+esc(P.camp.name)+'</b> · ID '+esc(c.id)+' (Paused)','ok');
+  for(const st of P.sets){const geo=await mpGeo(st.locs);if(geo.miss.length)mpLog(I('alert','s')+'หาพื้นที่ใน Meta ไม่เจอ: '+esc(geo.miss.join(', '))+(geo.g.countries?' · ใช้ทั้งประเทศไทยแทน':''),'warn');
+   const body=Object.assign({},st,{campaign_id:c.id,targeting:Object.assign({geo_locations:geo.g},st.targeting)});delete body.ads;delete body.locs;
+   const a=await AG.post(acc+'/adsets',body);made.s.push(a.id);mpLog(I('check','s')+'สร้างชุดโฆษณา <b>'+esc(st.name)+'</b> · ID '+esc(a.id)+' (Paused)','ok');
+   for(const ad of st.ads){const cr=await AG.post(acc+'/adcreatives',{name:ad.name,object_story_id:ad.sid});const d=await AG.post(acc+'/ads',{name:ad.name,adset_id:a.id,creative:{creative_id:cr.id},status:'PAUSED'});made.a.push(d.id);
+    mpLog(I('check','s')+'สร้างโฆษณา <b>'+esc(ad.name)+'</b> · ID '+esc(d.id)+' (Paused)','ok');}}
+  const u='https://adsmanager.facebook.com/adsmanager/manage/campaigns?act='+encodeURIComponent(acc.replace('act_',''))+'&selected_campaign_ids='+encodeURIComponent(made.c);
+  mpLog(I('check','s')+'<b>เสร็จแล้ว</b> สร้าง 1 แคมเปญ, '+made.s.length+' ชุดโฆษณา, '+made.a.length+' โฆษณา ทั้งหมดเป็น Paused · <a href="'+u+'" target="_blank" rel="noopener">เปิดใน Ads Manager '+I('ext','s')+'</a>','done');
+  W.forEach(w=>mpLog(I('bulb','s')+esc(w),'warn'));MPS.res={ok:1,made,u};toast('สร้างใน Meta แล้ว (Paused)',1);
+ }catch(e){mpLog(I('alert','s')+'<b>หยุดที่ขั้นนี้:</b> '+esc(e.message||String(e)),'err');
+  if(made.c)mpLog(I('bulb','s')+'สร้างไปแล้ว: แคมเปญ '+esc(made.c)+(made.s.length?' · ชุดโฆษณา '+made.s.map(esc).join(', '):'')+(made.a.length?' · โฆษณา '+made.a.length+' ชิ้น':'')+' (ทั้งหมด Paused) ลบหรือแก้ต่อได้ใน Ads Manager','warn');MPS.res={ok:0,made};}
+ MPS.busy=false;if(go)go.disabled=!($('cf')&&$('cf').checked);}
+function mpBar(){const L=mpDrList();return'<div class="mp-bar"><button type="button" class="btn sec sm" data-mpsave>'+I('doc','s')+'บันทึกร่างใน AdPilot</button>'+(L.length?'<button type="button" class="btn sec sm" data-mpdr aria-expanded="'+MPS.open+'">'+I('history','s')+'ร่างที่บันทึกไว้ <b>'+L.length+'</b></button>':'')+'<span class="xs mut">ร่างเก็บในเบราว์เซอร์นี้ ยังไม่ส่งไป Meta</span></div>'
+ +(MPS.open&&L.length?'<ul class="mp-drs">'+L.map(o=>'<li><div><b>'+esc(o.n)+'</b><small>'+esc(new Date(o.t).toLocaleString('th-TH',{dateStyle:'medium',timeStyle:'short'}))+' · '+o.sets+' ชุดโฆษณา · '+o.ads+' โฆษณา</small></div><button type="button" class="btn sec sm" data-mpld="'+o.id+'">'+I('edit','s')+'เปิด</button><button type="button" class="mp-x" data-mpdel="'+o.id+'" aria-label="ลบร่าง" title="ลบร่าง">'+I('trash','s')+'</button></li>').join('')+'</ul>':'');}
+{const _rpb=renderPub;renderPub=function(){_rpb.apply(this,arguments);const B=$('pubBody');if(!B)return;B.insertAdjacentHTML('afterbegin',mpBar());if(S.pub!=='mcp')return;
+ const go=$('go');if(!go)return;const L=mpAccs(),acc=mpAcc(),live=!!(window.__apGraph&&window.__apGraph.on());const {W}=mpPlan();
+ go.innerHTML=I('send')+'ส่งไป Meta (Paused)';go.onclick=mpSend;
+ const sum=B.querySelector('.pp-sum span');if(sum&&acc)sum.innerHTML=sum.innerHTML.replace(/ในบัญชี [^ ]+/,'ในบัญชี '+esc(acc.replace('act_','')));
+ let h='<div class="mp-pre">'+(L.length>1?'<label class="xs mut" for="mpAcc">สร้างในบัญชี</label><select class="inp" id="mpAcc">'+(acc?'':'<option value="">เลือกบัญชีโฆษณา</option>')+L.map(a=>'<option value="'+esc(a.id)+'"'+(a.id===acc?' selected':'')+'>'+esc(a.n)+'</option>').join('')+'</select>':'')
+  +(live?'':'<p class="mp-w">'+I('lock','s')+'ต้องเข้าสู่ระบบ Facebook ก่อน ระบบจะขอสิทธิ์ "จัดการโฆษณา" เพิ่มตอนกดส่งครั้งแรก</p>')
+  +(S.mode!=='new'?'<p class="mp-w">'+I('alert','s')+'ตอนนี้ส่งจริงได้เฉพาะ "สร้างแคมเปญใหม่" ก่อน</p>':'')
+  +(W.length?'<ul class="mp-ws">'+W.map(w=>'<li>'+I('bulb','s')+esc(w)+'</li>').join('')+'</ul>':'')+'</div>';
+ go.insertAdjacentHTML('beforebegin',h);const sel=$('mpAcc');if(sel)sel.onchange=e=>{MPS.acc=e.target.value;};
+ const lg=$('log');if(lg){lg.id='mpLog';lg.className='mp-log';}
+ if(MPS.res&&MPS.res.ok&&$('mpLog'))mpLog(I('check','s')+'ส่งล่าสุดสำเร็จ · <a href="'+MPS.res.u+'" target="_blank" rel="noopener">เปิดใน Ads Manager '+I('ext','s')+'</a>','done');};}
+document.addEventListener('click',e=>{if(e.target.closest('[data-mpsave]')){mpDrSave();return;}if(e.target.closest('[data-mpdr]')){MPS.open=!MPS.open;renderPub();return;}
+ const l=e.target.closest('[data-mpld]');if(l){mpDrLoad(l.dataset.mpld);return;}const d=e.target.closest('[data-mpdel]');if(d){mpDrDel(d.dataset.mpdel);}});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-ppc]');if(!b)return;try{navigator.clipboard.writeText(b.dataset.ppc).then(()=>{b.classList.add('ok');setTimeout(()=>b.classList.remove('ok'),1200);toast('คัดลอกแล้ว',1);},()=>toast('คัดลอกไม่สำเร็จ'));}catch(x){toast('คัดลอกไม่สำเร็จ');}});
 /* ---- mode + ad set bar ---- */
 function aiCr(){const E=EXIST[S.ec];return topCr('broad',3,CR.filter(c=>S.tg.some(i=>E.sets[i].crs.includes(c.id))).map(c=>c.id));}
@@ -9071,7 +9179,7 @@ if(REALON){const t=new Date(REAL.pulled_at);const b=document.createElement('butt
  const tf=x=>new Date(x).toLocaleString('th-TH',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
  const paint=()=>{const sy=window.__apSync||{},miss=(REAL.partial||[]),ts=tf(REAL.pulled_at);let cls='ok',ic='check',tx='ข้อมูลครบ · '+ts;
   const fT=x=>{x=Math.max(1,Math.round(x));return x>=60?Math.floor(x/60)+' นาที '+(x%60)+' วิ':x+' วิ';};if(sy.state==='ready'&&sy.auto){location.reload();return;}if(sy.state==='sync'){cls='sy';ic='';tx=(sy.rng?'กำลังดึงช่วงใหม่':'กำลังอัปเดต')+(sy.pct!=null?' '+sy.pct+'%':'...')+(sy.eta!=null?' · เหลือ ~'+fT(sy.eta):'');}else if(sy.state==='ready'){cls='nw';ic='refresh';tx='มีข้อมูลใหม่แล้ว · กดโหลด';}else if(sy.state==='err'){cls='wn';ic='alert';tx='อัปเดตไม่สำเร็จ · ใช้ข้อมูล '+ts;}else if(miss.length){cls='wn';ic='alert';tx='ข้อมูลไม่ครบ '+miss.length+' ส่วน';}
-  b.className='live-b '+cls;b.innerHTML=(cls==='sy'?'<span class="lb-sp"></span>':I(ic,'s'))+'<span>'+tx+'</span>';
+  b.className='live-b '+cls;/* R530 readable status pill: icon + short label, full text in the tooltip */const sh=cls==='ok'?'อัปเดตล่าสุด '+(new Date(REAL.pulled_at).toDateString()===new Date().toDateString()?new Date(REAL.pulled_at).toLocaleTimeString('th-TH',{hour:'2-digit',minute:'2-digit'})+' น.':ts):cls==='sy'?'กำลังอัปเดต'+(sy.pct!=null?' '+sy.pct+'%':''):cls==='nw'?'มีข้อมูลใหม่ กดโหลด':sy.state==='err'?'อัปเดตไม่สำเร็จ':'ข้อมูลไม่ครบ';b.dataset.t=tx+' · กดดูสถานะข้อมูล';b.innerHTML=(cls==='sy'?'<span class="lb-sp"></span>':I(ic,'s'))+'<span class="lb-t">'+sh+'</span>';
   const st=sy.state==='sync'?'<p class="sp-st sy"><span class="lb-sp"></span>'+(sy.rng?'กำลังดึงข้อมูลช่วง '+rgTxt(RG)+' จาก Meta ระหว่างนี้กราฟและตัวเลขรวมใช้ข้อมูลรายวันที่มีอยู่แล้ว ตารางแอดยังเป็นช่วงเดิม':'กำลังดึงข้อมูลล่าสุดจาก Meta อยู่เบื้องหลัง')+(sy.pct!=null?' เสร็จแล้ว '+sy.pct+'%':'')+(sy.eta!=null?' เหลืออีกราว '+fT(sy.eta):'')+' ระหว่างนี้แสดงข้อมูลที่เก็บไว้เมื่อ '+ts+'</p><div class="sp-bar"><i style="width:'+(sy.pct||3)+'%"></i></div>':sy.state==='ready'?'<p class="sp-st nw">ดึงข้อมูลล่าสุดเสร็จแล้ว กดปุ่มด้านล่างเพื่อแสดง</p>':sy.state==='err'?'<p class="sp-st wn">อัปเดตไม่สำเร็จ ตอนนี้ใช้ข้อมูลเมื่อ '+ts+'</p>':'';
   const ms=miss.length?'<b class="sp-h">ส่วนที่ยังไม่ได้ข้อมูล</b><ul>'+miss.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul><p class="xs mut">ส่วนอื่นครบแล้ว ส่วนที่ขาดจะแสดงว่าไม่มีข้อมูล กดดึงใหม่เพื่อลองอีกครั้ง</p>':'<p class="sp-ok">'+I('check','s')+'ดึงครบทุกส่วน: แคมเปญชุดโฆษณาแอด รายวัน เพศและอายุ ต้นทุน 7/14/30 วัน วิดีโอ และรายละเอียดการซื้อ</p>';
   pop.innerHTML='<div class="sp-top"><b>สถานะข้อมูล</b><button type="button" class="sp-x" aria-label="ปิด">✕</button></div>'+st+
@@ -9597,7 +9705,7 @@ window.__apWelcome=function(name){try{if(sessionStorage.getItem('ap-wel'))return
   document.addEventListener('click',e=>{if(!dd.contains(e.target)){dd.classList.remove('open');b.setAttribute('aria-expanded','false');}});
   document.addEventListener('keydown',e=>{if(e.key==='Escape')dd.classList.remove('open');});}
  /* data status: icon only; its text becomes the tooltip, click still opens the details */
- const lv=()=>{const x=document.querySelector('header.top .live-b');if(!x)return;const t=x.textContent.trim();if(t&&x.title!==t){x.title=t;x.setAttribute('aria-label',t);}};
+ const lv=()=>{const x=document.querySelector('header.top .live-b');if(!x)return;const t=(x.dataset.t||x.textContent).trim();if(t&&x.title!==t){x.title=t;x.setAttribute('aria-label',t);}};
  lv();const lb=document.querySelector('header.top .live-b');if(lb)new MutationObserver(lv).observe(lb,{childList:true,subtree:true,characterData:true});else setTimeout(lv,1500);
 })();
 
