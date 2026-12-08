@@ -5428,6 +5428,18 @@ html body #v-setup .side .btn.cta span{font-size:13.5px!important;line-height:1.
 html body #v-setup .side .btn.cta small{font-size:11px!important;opacity:.8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 html body #v-setup .side .btn.cta i{width:34px!important;height:34px!important;border-radius:11px!important}
 html body #v-setup .side .btn.cta i .vi{width:16px;height:16px}
+
+/* R548 cost alert stat boxes */
+.cpal-l li{align-items:center}
+.cpal-i{gap:4px!important}
+.cpal-k{gap:4px 8px}
+.cpal-k .cpal-ov{color:#d1435b!important;font-weight:600}
+.cpal-st{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin-top:2px}
+.cps-c{display:flex;flex-direction:column;gap:0;padding:4px 8px;border-radius:9px;background:light-dark(#f6f4fc,#1a1824);min-width:0}
+.cps-c small{font-size:10px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cps-c b{font-size:14px;font-weight:700;color:var(--ink);white-space:nowrap;line-height:1.3}
+.cps-c.bad{background:light-dark(#fdecef,#2a1419)}
+.cps-c.bad b{color:#d1435b}
 </style>
 
 <div class="bgfx" aria-hidden="true"><i></i><i></i><i></i></div>
@@ -8082,7 +8094,7 @@ function renderCpAl(){let w=$('cpAlW');const bar=document.querySelector('#v-perf
  w.innerHTML='<button type="button" class="cpal-b'+(n?' hot':'')+'" data-cpal aria-expanded="'+R518CP.open+'" title="ครีเอทีฟที่ต้นทุนต่อแชทเกินเป้า '+n+' ตัว" aria-label="ครีเอทีฟที่ต้นทุนต่อแชทเกินเป้า '+n+' ตัว"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 1112 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10.3 20a1.9 1.9 0 003.4 0"/></svg>'+(n?'<b class="cpal-n">'+n+'</b>':'')+'<i class="cpal-v">แอดแพง</i></button>'
  +(R518CP.open?'<div class="cpal-m" role="dialog" aria-label="ครีเอทีฟที่ต้นทุนต่อแชทเกินเป้า"><div class="cpal-h"><div><b>ครีเอทีฟที่ต้นทุนต่อแชทเกินเป้า</b><small>เป้า '+(T.v?fm(Math.round(T.v))+' ฿/แชท':'-')+' · '+(T.user?'ตั้งไว้เอง':'ค่าเฉลี่ยบัญชี (ยังไม่ได้ตั้งเป้า)')+' · แคมเปญข้อความ · '+esc(rgTxt(RG))+'</small></div><button type="button" class="cpal-x" data-cpalx aria-label="ปิด">'+I('x','s')+'</button></div>'
   +'<div class="cpal-seg"><button type="button" data-cpo="on" class="'+(R518CP.only==='on'?'on':'')+'">กำลังเปิดอยู่ <b>'+n+'</b></button><button type="button" data-cpo="all" class="'+(R518CP.only==='all'?'on':'')+'">ทั้งหมด <b>'+nAll+'</b></button></div>'
-  +(LS.length?'<ul class="cpal-l">'+LS.slice(0,60).map(x=>{const d=x.d;return'<li><span class="cpal-th">'+(typeof trThumb==='function'?trThumb(d,'#d1435b'):'')+'</span><div class="cpal-i"><b title="'+esc(d.n)+'">'+esc(d.n)+'</b><span class="cpal-p" title="'+esc(x.c+' › '+d.par)+'">'+I('target','s')+esc(x.c||'-')+' <i>›</i> '+I('users','s')+esc(d.par)+'</span><span class="cpal-k"><em class="'+(x.on?'on':'off')+'">'+(x.on?'เปิดอยู่':'ปิดแล้ว')+'</em>'+(x.cpc!=null?'<b class="bad">'+fm(Math.round(x.cpc))+' ฿/แชท</b><small>+'+Math.round(x.over)+'% จากเป้า</small>':'<b class="bad">ยังไม่มีแชท</b><small>ใช้ไป '+fm(Math.round(d.sp))+' ฿</small>')+'<small>'+fm(d.chat||0)+' แชท · ใช้ '+fm(Math.round(d.sp))+' ฿</small></span></div><button type="button" class="cpal-go" data-cpgo="'+esc(d.id||d.n)+'">ไปดู'+I('arrow','s')+'</button></li>';}).join('')+'</ul>':'<div class="cpal-e">'+I('check')+'<b>ไม่มีครีเอทีฟที่เกินเป้า</b><span>'+(R518CP.only==='on'?'ตัวที่เปิดอยู่ทั้งหมดต้นทุนต่อแชทไม่เกินเป้า':'ไม่มีตัวที่เกินเป้าในช่วงนี้')+'</span></div>')
+  +(LS.length?'<ul class="cpal-l">'+LS.slice(0,60).map(x=>{const d=x.d;return'<li><span class="cpal-th">'+(typeof trThumb==='function'?trThumb(d,'#d1435b'):'')+'</span><div class="cpal-i"><b title="'+esc(d.n)+'">'+esc(d.n)+'</b><span class="cpal-p" title="'+esc(x.c+' › '+d.par)+'">'+I('target','s')+esc(x.c||'-')+' <i>›</i> '+I('users','s')+esc(d.par)+'</span><span class="cpal-k"><em class="'+(x.on?'on':'off')+'">'+(x.on?'เปิดอยู่':'ปิดแล้ว')+'</em>'+(x.cpc!=null?'<small class="cpal-ov">แพงกว่าเป้า +'+Math.round(x.over)+'%</small>':'<small class="cpal-ov">ใช้เงินแล้วยังไม่มีแชท</small>')+'</span>'+cpalStats(d,x)+'</div><button type="button" class="cpal-go" data-cpgo="'+esc(d.id||d.n)+'">ไปดู'+I('arrow','s')+'</button></li>';}).join('')+'</ul>':'<div class="cpal-e">'+I('check')+'<b>ไม่มีครีเอทีฟที่เกินเป้า</b><span>'+(R518CP.only==='on'?'ตัวที่เปิดอยู่ทั้งหมดต้นทุนต่อแชทไม่เกินเป้า':'ไม่มีตัวที่เกินเป้าในช่วงนี้')+'</span></div>')
   +'<p class="cpal-f">'+I('bulb','s')+'กด "ไปดู" ระบบจะติ๊กแคมเปญและชุดโฆษณาของตัวนั้นให้ แล้วเปิดระดับโฆษณาพร้อมไฮไลต์แถว · แก้เป้าได้ที่ช่อง "เป้าต้นทุน/แชท"</p></div>':'');}
 /* R526 laser highlight on table rows that match the over-target alert (ads, and the ad sets / campaigns holding them) */
 function cpMark(){try{const {L}=cpOver(),M=L.filter(x=>x.on||R518CP.only==='all'),ids=new Set(M.map(x=>x.d.id||x.d.n)),cn=new Set(M.map(x=>x.c)),an=new Set(M.filter(x=>x.a).map(x=>akey(x.a))),rs=pfRows();
@@ -8324,6 +8336,11 @@ document.addEventListener('click',e=>{const c=e.target.closest&&e.target.closest
 
 /* R547 7-day cost alert also fires when a message ad spent over 300 ฿ in 7 days with no chat at all */
 function z7(r){return!!r&&r.ty==='msg'&&!(r.ch7>0)&&(+r.sp7||0)>300&&!(r.cp7>300);}
+
+/* R548 cost alert rows: chats, cost/chat, ad age and lifetime spend as clear stat boxes */
+function cpalStats(d,x){const lt=+d.splt>0?+d.splt:null,ag=d.age!=null?+d.age:null,ch=+d.chat||0;
+ const c=(l,v,cl,t)=>'<span class="cps-c'+(cl?' '+cl:'')+'"'+(t?' title="'+esc(t)+'"':'')+'><small>'+l+'</small><b>'+v+'</b></span>';
+ return'<div class="cpal-st">'+c('แชท',fm(ch),ch?'':'bad','จำนวนแชทในช่วงที่เลือก')+c('ต้นทุน/แชท',x.cpc!=null?fm(Math.round(x.cpc))+' ฿':'ไม่มีแชท','bad','ต้นทุนต่อแชทในช่วงที่เลือก')+c('อายุแอด',ag!=null?fm(ag)+' วัน':'-','','นับจากวันที่สร้างแอด')+c('ใช้ตลอดอายุ',fm(Math.round(lt!=null?lt:(+d.sp||0)))+' ฿','',lt!=null?'งบที่ใช้ไปตั้งแต่เริ่มแอดจนถึงวันนี้':'ยอดใช้จ่ายในช่วงที่เลือก (ยังไม่มีข้อมูลตลอดอายุ)')+'</div>';}
 async function exportFixPdf(ids){openPdfPreview(ids);}
 document.addEventListener('click',e=>{const g=e.target.closest('[data-pdfgo]');if(g){e.preventDefault();pdfDownload();return;}const pr=e.target.closest('[data-pdfpr]');if(pr){e.preventDefault();const w=pdfWin();try{w.focus();w.print();}catch(x){}return;}const b=e.target.closest('[data-pdf],[data-pdf1]');if(!b)return;e.preventDefault();openPdfPreview(b.dataset.pdf1?[b.dataset.pdf1]:null);});
 /* Top chats (dashboard) */
