@@ -4789,6 +4789,24 @@ html[data-theme=dark] .pq-pid{background:linear-gradient(135deg,#221d36,#1d1830)
 .d-top.on{opacity:1;transform:none;pointer-events:auto}.d-top:hover{background:#6c4df6;color:#fff}
 @media (max-width:760px){.d-top{right:16px;bottom:88px}}
 html[data-theme=dark] .ch-h .or-all,html[data-theme=dark] .d-top{background:#1b1a23}html[data-theme=dark] .dbn button b{background:#2a2540}
+
+/* R510 active ads preview: open/close motion, skeleton while loading, no jumping */
+#acM:not([hidden]){animation:acOv .28s ease both}
+#acM:not([hidden]) .ac-bx{animation:acBx .42s cubic-bezier(.2,.9,.25,1.08) both}
+#acM.ac-out{animation:acOvO .22s ease both}#acM.ac-out .ac-bx{animation:acBxO .22s ease both}
+@keyframes acOv{from{background-color:rgba(20,15,45,0);backdrop-filter:blur(0)}}
+@keyframes acBx{from{opacity:0;transform:translateY(26px) scale(.965)}to{opacity:1;transform:none}}
+@keyframes acOvO{to{opacity:0}}
+@keyframes acBxO{to{opacity:0;transform:translateY(14px) scale(.98)}}
+.ac-sc{position:relative;scroll-behavior:smooth;overscroll-behavior:contain;scrollbar-gutter:stable}
+.ac-sk{display:none;flex-direction:column;gap:16px;width:min(1280px,100%)}
+.ac-sk i{display:block;aspect-ratio:16/9;border-radius:12px;background:linear-gradient(100deg,#f4f2fb 30%,#fff 50%,#f4f2fb 70%) 0 0/300% 100%;animation:acSh 1.2s linear infinite;box-shadow:0 0 0 1px #e2ddf3}
+@keyframes acSh{from{background-position:100% 0}to{background-position:0 0}}
+#acM.ac-ld .ac-sk{display:flex}
+#acM.ac-ld .ac-fw{position:absolute;left:16px;top:16px;visibility:hidden;opacity:0}
+#acM .ac-fw{transition:opacity .35s ease}
+#acM .ac-fr{will-change:transform}
+@media (prefers-reduced-motion:reduce){#acM,#acM .ac-bx,.ac-sk i{animation:none!important}}
 </style>
 
 <div class="bgfx" aria-hidden="true"><i></i><i></i><i></i></div>
@@ -7356,17 +7374,22 @@ function acSlides(L,lay){const R=REAL.range,acn=ACA||(REAL.account||{}).name||''
  return{h:ACSS+h,n:pg};}
 function acPick(){const D=actList();if(!D)return null;return D.L.filter(x=>(ACX.f==='all'||x.ty===ACX.f)&&acQOk(x,ACQ));}
 function openActPreview(){const D=actList();if(!D||!D.L.length){toast('ไม่มีแอดที่เปิดอยู่ให้ส่งออก');return;}if(!window.__repKit){toast('เครื่องมือส่งออกยังโหลดไม่เสร็จ ลองอีกครั้ง');return;}ACX.f=ACF;
- let m=$('acM');if(!m){m=document.createElement('div');m.id='acM';m.className='pd-ov';m.innerHTML='<div class="pd-bx ac-bx" role="dialog" aria-modal="true" aria-label="พรีวิวไฟล์แอดที่เปิดอยู่"><header><div><b>พรีวิวไฟล์ · แอดที่เปิดอยู่</b><small class="pd-mn"></small></div><button type="button" class="pd-pr" data-acpr>พิมพ์</button><button type="button" class="pd-pr" data-accsv>Excel (CSV)</button><button type="button" class="pd-pr" data-acgo="pptx">'+I('dl','s')+'สไลด์ (.pptx)</button><button type="button" class="pdf-btn pd-go" data-acgo="pdf">'+I('dl','s')+'ดาวน์โหลด PDF</button><button type="button" class="fx-m-x" data-acxx aria-label="ปิด">'+I('x')+'</button></header><div class="pd-opt"></div><div class="ac-st" hidden></div><div class="ac-sc"><div class="rp-fw ac-fw"><iframe class="ac-fr" title="พรีวิวไฟล์" scrolling="no"></iframe></div></div></div>';document.body.appendChild(m);
-  m.addEventListener('click',e=>{if(e.target===m||e.target.closest('[data-acxx]')){m.hidden=true;document.body.classList.remove('mopen');return;}const f=e.target.closest('[data-acpf]');if(f){ACX.f=f.dataset.acpf;acRender();return;}const l=e.target.closest('[data-acpl]');if(l){ACX.lay=l.dataset.acpl;acRender();return;}
+ let m=$('acM');if(!m){m=document.createElement('div');m.id='acM';m.className='pd-ov';m.innerHTML='<div class="pd-bx ac-bx" role="dialog" aria-modal="true" aria-label="พรีวิวไฟล์แอดที่เปิดอยู่"><header><div><b>พรีวิวไฟล์ · แอดที่เปิดอยู่</b><small class="pd-mn"></small></div><button type="button" class="pd-pr" data-acpr>พิมพ์</button><button type="button" class="pd-pr" data-accsv>Excel (CSV)</button><button type="button" class="pd-pr" data-acgo="pptx">'+I('dl','s')+'สไลด์ (.pptx)</button><button type="button" class="pdf-btn pd-go" data-acgo="pdf">'+I('dl','s')+'ดาวน์โหลด PDF</button><button type="button" class="fx-m-x" data-acxx aria-label="ปิด">'+I('x')+'</button></header><div class="pd-opt"></div><div class="ac-st" hidden></div><div class="ac-sc"><div class="ac-sk" aria-hidden="true"><i></i><i></i><i></i></div><div class="rp-fw ac-fw"><iframe class="ac-fr" title="พรีวิวไฟล์" scrolling="no"></iframe></div></div></div>';document.body.appendChild(m);
+  m.addEventListener('click',e=>{if(e.target===m||e.target.closest('[data-acxx]')){acClose();return;}const f=e.target.closest('[data-acpf]');if(f){ACX.f=f.dataset.acpf;acRender();return;}const l=e.target.closest('[data-acpl]');if(l){ACX.lay=l.dataset.acpl;acRender();return;}
    const g=e.target.closest('[data-acgo]');if(g){acExp(g.dataset.acgo,g);return;}if(e.target.closest('[data-accsv]')){acCsv();return;}if(e.target.closest('[data-acpr]')){const w=m.querySelector('.ac-fr').contentWindow;try{w.focus();w.print();}catch(x){}}});
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!m.hidden){m.hidden=true;document.body.classList.remove('mopen');}});
   window.addEventListener('resize',()=>{if(!m.hidden)acFitFr();});}
- acRender();m.hidden=false;document.body.classList.add('mopen');}
+ m.classList.remove('ac-out');acRender();m.hidden=false;document.body.classList.add('mopen');}
+function acClose(){const m=$('acM');if(!m||m.hidden)return;m.classList.add('ac-out');setTimeout(()=>{m.hidden=true;m.classList.remove('ac-out');document.body.classList.remove('mopen');},220);}
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){const m=$('acM');if(m&&!m.hidden)acClose();}});
 function acFitFr(){const m=$('acM');if(!m)return;const fw=m.querySelector('.ac-fw'),fr=m.querySelector('.ac-fr');if(!fw||!fr)return;const k=Math.min(1,(fw.parentElement.clientWidth-2)/1280);let h=0;try{h=fr.contentDocument.body.scrollHeight;}catch(e){}fr.style.transform='scale('+k+')';fr.style.height=h+'px';fw.style.width=Math.floor(1280*k)+'px';fw.style.height=Math.ceil(h*k)+'px';}
 function acRender(){const m=$('acM'),D=actList();if(!m||!D)return;const cnt=t=>D.L.filter(x=>(t==='all'||x.ty===t)&&acQOk(x,ACQ)).length;if(ACX.f!=='all'&&!cnt(ACX.f))ACX.f='all';const L=acPick();
  m.querySelector('.pd-opt').innerHTML='<div class="pd-og"><span class="pd-ol">ส่วนที่จะส่งออก</span><div class="pd-seg">'+['all'].concat(ACTY).filter(t=>cnt(t)).map(t=>'<button type="button" data-acpf="'+t+'" class="'+(ACX.f===t?'on':'')+'">'+(t==='all'?'ทั้งหมด':ACTN[t])+' <i>'+cnt(t)+'</i></button>').join('')+'</div></div><div class="pd-og"><span class="pd-ol">รูปแบบ</span><div class="pd-seg"><button type="button" data-acpl="card" class="'+(ACX.lay==='card'?'on':'')+'">รูปใหญ่ 12 ต่อหน้า</button><button type="button" data-acpl="list" class="'+(ACX.lay==='list'?'on':'')+'">รายการ 14 ต่อหน้า</button></div></div>';
  const S=acSlides(L,ACX.lay);m.querySelector('.pd-mn').textContent=L.length+' แอด · '+S.n+' หน้าสไลด์ 16:9 ขนาดเดียวกับหน้ารายงาน'+(ACA?' · บัญชี '+ACA:'')+(ACQ?' · ตามคำค้น "'+ACQ+'"':'');
- const fr=m.querySelector('.ac-fr');fr.onload=()=>{acFitFr();setTimeout(acFitFr,400);};fr.srcdoc=window.__repKit.doc(S.h);const st=m.querySelector('.ac-st');if(st)st.hidden=true;}
+ const fr=m.querySelector('.ac-fr'),tk=(acRender.k=(acRender.k||0)+1);m.classList.add('ac-ld');
+ fr.onload=async()=>{const d=fr.contentDocument;try{const st=d.createElement('style');st.textContent='@keyframes acIn{from{opacity:0;transform:translateY(18px) scale(.985)}to{opacity:1;transform:none}}.s{animation:acIn .55s cubic-bezier(.2,.8,.2,1) both}'+[1,2,3,4,5,6].map(i=>'.s:nth-of-type('+i+'){animation-delay:'+(i-1)*90+'ms}').join('')+'.s:nth-of-type(n+7){animation-delay:540ms}';d.head.appendChild(st);}catch(e){}
+  acFitFr();try{await Promise.race([d.fonts.ready,new Promise(r=>setTimeout(r,1200))]);}catch(e){}if(tk!==acRender.k)return;acFitFr();requestAnimationFrame(()=>{m.classList.remove('ac-ld');setTimeout(acFitFr,600);});};
+ fr.srcdoc=window.__repKit.doc(S.h);const st=m.querySelector('.ac-st');if(st)st.hidden=true;}
 const acFn=ext=>'แอดที่เปิดอยู่-'+(ACA?ACA.replace(/[\\/:*?"<>|]+/g,' ')+'-':'')+(ACX.f==='all'?'ทั้งหมด':ACX.f.toUpperCase())+'-'+new Date().toISOString().slice(0,10)+(ext?'.'+ext:'');
 async function acExp(kind,b){const m=$('acM'),w=m&&m.querySelector('.ac-fr').contentWindow,K=window.__repKit;if(!w||!K||acExp.busy)return;acExp.busy=1;const old=b.innerHTML,st=m.querySelector('.ac-st'),say=t=>{st.hidden=false;st.textContent=t;};b.disabled=true;
  try{const r=await K.exp(kind,w,acFn(''),say);const ok=await K.save(r.blob,r.fn);say(ok?'ส่งออกแล้ว: '+r.fn+' ('+r.n+' หน้า)'+(kind==='pptx'?' · ข้อความแก้ไขได้ใน PowerPoint / Keynote / Google Slides':''):'ยกเลิกการบันทึกไฟล์');if(ok)toast(kind==='pdf'?'ดาวน์โหลด PDF แล้ว':'ดาวน์โหลดสไลด์แล้ว',1);}
