@@ -5504,6 +5504,7 @@ html body #perf tbody tr.cp-ov>td:first-child::after{width:calc(var(--trw,100vw)
 @media (prefers-reduced-motion:reduce){html body #perf tbody tr.cp-ov>td:first-child::after{animation:none!important}}
 
 /* R555 chat quality card */
+.cr-pend{color:#6c4df6;font-weight:500}
 .cq-tb tr.cq-rest td{color:var(--mut)}.cq-tb tr.cq-tot td{border-top:1.5px solid #e2dcf5;border-bottom:0}
 .cr-cap{color:#c23b4e;font-weight:600}
 .cr-cq .ch-h{flex-wrap:wrap;gap:8px 10px}
@@ -10918,25 +10919,34 @@ function dupPairs(m,cname){const out=[],seen=new Map();m.forEach((y,k)=>{if(y.c)
  if(seen.has(t)&&y.t-m[seen.get(t)].t<=30*6e4)out.push([seen.get(t),k]);else seen.set(t,k);});return out;}
 
 /* data: conversations active since the start of the previous period (for the % change pills) */
-async function fetchRep(r){const K=r.since+'|'+r.until;const hit=RP.data[K];if(hit&&Date.now()-hit.t<5*6e4)return hit;
+/* R558 two-phase load: the chosen period is listed + read in full first and shown right away; the previous period (only used for the % pills) loads after in the background */
+async function fetchRep(r){const K=r.since+'|'+r.until;const hit=RP.data[K];if(hit&&(hit.pend||Date.now()-hit.t<5*6e4))return hit;
  const P=await loadPages();const a=+new Date(r.since+'T00:00:00'),e=Math.min(Date.now(),+new Date(crAdd(r.until,1)+'T00:00:00'));const since=a-(e-a);
- const raws=[],errs=[],capHit=[];const pf={};const prog=()=>{const f=P.reduce((t,p)=>t+(pf[p.id]||0),0)/Math.max(1,P.length);setProg(f*0.25);};
- /* R326 step 1: light list of conversations (no messages) - fast, 100 per call */
- await Promise.all(P.map(async p=>{try{let url=GV+p.id+'/conversations?'+qs({platform:'messenger',fields:'id,updated_time,message_count,link,participants',limit:100,access_token:p.tok}),n=0;
-  while(url&&n<50000){const j=await gj(url);const L=j.data||[];let stop=false;for(const c of L){if(T(c.updated_time)<since){stop=true;break;}raws.push([c,p]);n++;}url=!stop&&j.paging&&j.paging.next;pf[p.id]=url?Math.min(.9,1-1/(1+n/150)):1;prog();}if(url)capHit.push(p.name);}
-  catch(er){errs.push([p,er]);}finally{pf[p.id]=1;prog();}}));
- setProg(.25);
- /* step 2: messages only for chats that changed since the last report (kept on this device in IndexedDB) */
- const C=await rcGet(raws.map(x=>x[0].id)),convs=[],todo=[];
- raws.forEach(([raw,p])=>{const c=conv2(Object.assign({},raw,{messages:{data:[]}}),p);c.u=raw.updated_time;c.full=false;c.first=null;const k=C[raw.id];
-  if(k&&k.u===raw.updated_time){c.msgs=k.msgs;c.full=k.full;}else todo.push([c,k]);convs.push(c);});
- const tot=todo.length;let dn=0;const st=$('crStep');if(st&&tot)st.textContent='กำลังดึงข้อความ '+tot+' แชทที่มีอัปเดต'+(convs.length>tot?' (อีก '+(convs.length-tot)+' แชทใช้ข้อมูลที่จำไว้)':'')+'...';
- let qi=0;const worker=async()=>{while(qi<todo.length){const [c,k]=todo[qi++];try{await rcFetch(c,k,since);}catch(er){}dn++;setProg(.25+.75*dn/Math.max(1,tot));}};
- await Promise.all(Array.from({length:Math.min(8,tot)},worker));
- convs.forEach(c=>{const f=c.msgs.find(m=>m.c);c.first=c.full&&f?f.t:null;c.last=c.msgs.length?c.msgs[c.msgs.length-1].t:T(c.u);c.more=null;c._adm=null;});
- rcPut(todo.map(x=>x[0]));
- setProg(1);
- const out={t:Date.now(),a,e,pa:since,convs,errs,capHit,partial:convs.filter(c=>!c.full).length};RP.data[K]=out;return out;}
+ const errs=[],capHit=[],ST={},pf={};const prog=()=>{const f=P.reduce((t,p)=>t+(pf[p.id]||0),0)/Math.max(1,P.length);setProg(f*0.25);};
+ /* list a page's chats (newest first, 100 per call) until updated_time < stopAt; keeps the cursor + leftovers so the next phase continues where this stopped */
+ const listTo=async(p,stopAt,out,live)=>{const s=ST[p.id]=ST[p.id]||{url:GV+p.id+'/conversations?'+qs({platform:'messenger',fields:'id,updated_time,message_count,link,participants',limit:100,access_token:p.tok}),held:[],n:0,done:false};
+  const take=L=>{for(let i=0;i<L.length;i++){const c=L[i];if(T(c.updated_time)<stopAt){s.held=L.slice(i);return true;}out.push([c,p]);s.n++;}s.held=[];return false;};
+  if(s.done)return;if(take(s.held))return;
+  while(s.url&&s.n<50000){const j=await gj(s.url);const L=j.data||[];s.url=j.paging&&j.paging.next||null;if(take(L))return;if(live){pf[p.id]=s.url?Math.min(.9,1-1/(1+s.n/150)):1;prog();}}
+  if(s.url)capHit.push(p.name);s.done=true;};
+ /* read messages only for chats that changed since the last report (kept on this device in IndexedDB) */
+ const readAll=async(raws,live)=>{const C=await rcGet(raws.map(x=>x[0].id)),convs=[],todo=[];
+  raws.forEach(([raw,p])=>{const c=conv2(Object.assign({},raw,{messages:{data:[]}}),p);c.u=raw.updated_time;c.full=false;c.first=null;const k=C[raw.id];
+   if(k&&k.u===raw.updated_time){c.msgs=k.msgs;c.full=k.full;}else todo.push([c,k]);convs.push(c);});
+  const tot=todo.length;let dn=0;const st=live&&$('crStep');if(st&&tot)st.textContent='กำลังดึงข้อความ '+tot+' แชทที่มีอัปเดต'+(convs.length>tot?' (อีก '+(convs.length-tot)+' แชทใช้ข้อมูลที่จำไว้)':'')+'...';
+  let qi=0;const worker=async()=>{while(qi<todo.length){const [c,k]=todo[qi++];try{await rcFetch(c,k,since);}catch(er){}dn++;if(live)setProg(.25+.75*dn/Math.max(1,tot));}};
+  await Promise.all(Array.from({length:Math.min(12,tot)},worker));
+  convs.forEach(c=>{const f=c.msgs.find(m=>m.c);c.first=c.full&&f?f.t:null;c.last=c.msgs.length?c.msgs[c.msgs.length-1].t:T(c.u);c.more=null;c._adm=null;});
+  rcPut(todo.map(x=>x[0]));return convs;};
+ const rawA=[];await Promise.all(P.map(async p=>{try{await listTo(p,a,rawA,true);}catch(er){errs.push([p,er]);ST[p.id]&&(ST[p.id].done=true);}finally{pf[p.id]=1;prog();}}));
+ setProg(.25);const convs=await readAll(rawA,true);setProg(1);
+ const out={t:Date.now(),a,e,pa:a,since,convs,errs,capHit,pend:true,partial:convs.filter(c=>!c.full).length};RP.data[K]=out;
+ /* phase 2 (background): previous period for the comparison pills */
+ (async()=>{try{const rawB=[];await Promise.all(P.map(async p=>{try{await listTo(p,since,rawB,false);}catch(er){errs.push([p,er]);}}));
+   const seen=new Set(convs.map(c=>c.id));const more=await readAll(rawB.filter(x=>!seen.has(x[0].id)),false);out.convs=convs.concat(more);out.partial=out.convs.filter(c=>!c.full).length;}
+  catch(er){console.warn('rep prev',er);}
+  out.pa=since;out.pend=false;out.t=Date.now();if(RP.data[K]===out&&RP.D===out&&location.hash==='#chatrep'&&!RP.busy){const y=scrollY;renderRep(out);scrollTo(0,y);}})();
+ return out;}
 function conv2(c,p){const cu=((c.participants&&c.participants.data)||[]).find(x=>x.id!==p.id)||{};avTok(cu.id,p.tok);
  const M=((c.messages&&c.messages.data)||[]).map(m=>({t:T(m.created_time),c:!(m.from&&m.from.id===p.id),text:m.message||''})).sort((x,y)=>x.t-y.t);
  const full=(c.message_count||0)<=M.length;const fc=M.find(m=>m.c);
@@ -11285,7 +11295,8 @@ function cqHTML(C,a,e,pa){const S=cqStats(C,a,e),P=cqStats(C,pa,a);if(!S.n)retur
 document.addEventListener('click',ev=>{const b=ev.target.closest('[data-cqcp]');if(!b||!RP.cqAns)return;const done=()=>{const o=b.innerHTML;b.textContent='คัดลอกแล้ว';setTimeout(()=>{b.innerHTML=o;},1600);};
  try{navigator.clipboard.writeText(RP.cqAns).then(done,()=>{});}catch(_){}});
 window.__crRender=D=>renderRep(D);
-{const _r0=renderRep;renderRep=function(D){const r=_r0.apply(this,arguments);try{const el=$('crBody'),C=RP.C;if(el&&D.capHit&&D.capHit.length){const hn=el.querySelector('.cr-hint');if(hn&&!hn.querySelector('.cr-cap'))hn.insertAdjacentHTML('beforeend','<b class="cr-cap"> · ดึงไม่ครบ: '+D.capHit.map(esc).join(', ')+' มีแชทเกิน 50,000 ห้อง</b>');}
+{const _r0=renderRep;renderRep=function(D){const r=_r0.apply(this,arguments);try{const el=$('crBody'),C=RP.C;if(el&&D.pend){const hn=el.querySelector('.cr-hint');if(hn)hn.insertAdjacentHTML('beforeend','<span class="cr-pend"> · กำลังโหลดช่วงก่อนหน้าเพื่อเทียบ % (ตัวเลขช่วงที่เลือกครบแล้ว)</span>');}
+ if(el&&D.capHit&&D.capHit.length){const hn=el.querySelector('.cr-hint');if(hn&&!hn.querySelector('.cr-cap'))hn.insertAdjacentHTML('beforeend','<b class="cr-cap"> · ดึงไม่ครบ: '+D.capHit.map(esc).join(', ')+' มีแชทเกิน 50,000 ห้อง</b>');}
  if(el&&C&&C.length&&!el.querySelector('.cr-cq')){const x=cqHTML(C,D.a,D.e,D.pa);if(x){const hn=el.querySelector('.cr-hint');hn?hn.insertAdjacentHTML('afterend',x):el.insertAdjacentHTML('afterbegin',x);}}}catch(err){console.warn('cq',err);}return r;};}
 
 {const _rr=renderRep;renderRep=function(D){const r=_rr.apply(this,arguments);try{crTabsApply();}catch(e){console.warn(e);}return r;};}
