@@ -5005,6 +5005,40 @@ html[data-theme=dark] .pv-stage{background:#18171f}html[data-theme=dark] html bo
 #perf tr.cp-hit td,.pfc.cp-hit{animation:cpHit 2.4s ease}
 @keyframes cpHit{0%,60%{background:#ffe3e9}100%{background:transparent}}
 html[data-theme=dark] .cpal-b.hot,html[data-theme=dark] .cp-bc{background:#2b1a20}html[data-theme=dark] .cpal-l li:hover{background:#241a20}
+
+/* R519 balanced steps + easier summary */
+html body #suL>.stepnav{width:100%!important;max-width:none!important;box-sizing:border-box;align-self:stretch}
+html body #suL>.stepnav button{box-sizing:border-box}
+html body #suL>.stepnav button .si{border-radius:11px!important}
+html body #suL>aside.side{width:100%!important}
+#suL .sumhd{display:flex;align-items:center;gap:6px}#suL .sumhd h2{flex:1}
+.sum-x{border:0;background:var(--sf);width:28px;height:28px;border-radius:8px;display:grid;place-items:center;color:var(--mut);cursor:pointer;flex:none}.sum-x:hover{color:#6c4df6;background:#efebff}.sum-x svg{width:13px;height:13px}
+#suL #tree,.sum-tree{display:flex;flex-direction:column;gap:8px;margin-top:10px!important}
+#suL #tree .lv,.sum-tree .lv{display:grid!important;grid-template-columns:22px minmax(0,1fr);gap:8px;align-items:start;padding:0!important;margin:0!important;background:none!important;border:0!important}
+#suL #tree .ic,.sum-tree .ic{width:22px!important;height:22px!important;border-radius:7px!important;font-size:11px!important;display:grid!important;place-items:center;margin:0!important}
+#suL #tree .nm,.sum-tree .nm{font-size:12px!important;line-height:1.45!important;font-weight:600;color:var(--ink);overflow-wrap:anywhere;word-break:normal}
+#suL #tree .tsb,.sum-tree .tsb{font-size:11px!important;color:var(--mut);margin-top:2px;display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center}
+.sum-n{font-size:10.5px;font-weight:600;background:var(--sf);border-radius:999px;padding:0 7px;color:var(--mut)}
+#suL #tree>.lv.c,.sum-tree>.lv.c{background:#f5f2ff!important;border-radius:12px;padding:9px!important}
+#suL #tree .newp,.sum-tree .newp{margin-left:6px;font-size:10px;vertical-align:1px}
+#suL #tree .a,.sum-tree .a{border:1px solid var(--line)!important;border-radius:12px!important;padding:9px 9px 7px!important;margin:0!important;background:var(--bg)!important;display:flex;flex-direction:column;gap:5px;cursor:pointer;transition:border-color .15s,box-shadow .15s}
+#suL #tree .a:hover{border-color:#cfc4ff}
+#suL #tree .a.cur{border-color:#6c4df6!important;box-shadow:0 0 0 3px rgba(108,77,246,.12)!important}
+#suL #tree .lv.ad,.sum-tree .lv.ad{grid-template-columns:22px minmax(0,1fr);position:relative}
+#suL #tree .lv.ad .ic,.sum-tree .lv.ad .ic{font-size:0!important;background:none!important;width:22px!important;height:18px!important;position:relative}
+#suL #tree .lv.ad .ic::before,.sum-tree .lv.ad .ic::before{content:'';width:7px;height:7px;border-radius:2px;background:#b9a8ff}
+#suL #tree .lv.ad .ic::after,.sum-tree .lv.ad .ic::after{content:'';position:absolute;left:10px;top:-8px;width:1.5px;height:12px;background:#e6e0ff}
+#suL #tree .lv.ad .nm,.sum-tree .lv.ad .nm{font-size:11.5px!important;font-weight:400!important;color:var(--ink2,#4a4766)}
+.sum-m{position:fixed;inset:0;z-index:1200;background:rgba(20,15,45,.45);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);display:grid;place-items:center;padding:20px}
+.sum-m[hidden]{display:none}
+.sum-bx{width:min(1100px,100%);max-height:calc(100vh - 40px);display:flex;flex-direction:column;background:var(--bg);border-radius:20px;box-shadow:0 30px 80px -30px rgba(20,15,45,.6);animation:cpIn .25s cubic-bezier(.2,.8,.2,1)}
+.sum-h{display:flex;align-items:center;justify-content:space-between;padding:14px 18px;border-bottom:1px solid var(--line)}.sum-h b{display:inline-flex;align-items:center;gap:8px;font-size:15px}.sum-h b svg{width:16px;height:16px;color:#6c4df6}
+.sum-b{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:18px;padding:16px 18px;overflow:auto}
+.sum-tree{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));align-items:start}.sum-tree>.lv.c{grid-column:1/-1}
+.sum-tree .nm{font-size:12.5px!important}.sum-tree .lv.ad .nm{font-size:12px!important}
+.sum-side{display:flex;flex-direction:column;gap:12px}
+@media (max-width:760px){.sum-b{grid-template-columns:1fr}}
+html[data-theme=dark] #suL #tree>.lv.c,html[data-theme=dark] .sum-tree>.lv.c{background:#24203a!important}
 </style>
 
 <div class="bgfx" aria-hidden="true"><i></i><i></i><i></i></div>
@@ -6534,6 +6568,16 @@ setTimeout(function(){const lay=document.querySelector('#v-setup>.lay'),hd=$('se
  const P=document.createElement('aside');P.id='suPv';P.setAttribute('aria-label','ภาพตัวอย่างโฆษณา');sm.after(P);
  const fit=()=>{document.documentElement.style.setProperty('--suH',(hd.offsetHeight||0)+'px');};fit();try{new ResizeObserver(fit).observe(hd);}catch(e){}addEventListener('resize',fit);
  try{renderPv();}catch(e){}},0);
+/* R519 summary: easier to read tree (soft breaks at " - ", dots for ads, counts) + full screen view */
+function sumTidy(){const t=$('tree');if(!t)return;t.querySelectorAll('.nm').forEach(n=>{if(n.dataset.td)return;n.dataset.td='1';const nw=[...n.childNodes].filter(x=>x.nodeType===3);nw.forEach(x=>{const f=document.createDocumentFragment();String(x.textContent).split(' - ').forEach((seg,i)=>{if(i){f.appendChild(document.createTextNode(' - '));f.appendChild(document.createElement('wbr'));}f.appendChild(document.createTextNode(seg));});x.replaceWith(f);});n.title=n.textContent.replace(/ใหม่$/,'');});
+ t.querySelectorAll('.a').forEach(a=>{const ads=a.querySelectorAll(':scope>.lv').length-1;const h=a.querySelector(':scope>.lv .tsb');if(h&&!h.querySelector('.sum-n'))h.insertAdjacentHTML('beforeend','<span class="sum-n">'+ads+' โฆษณา</span>');a.querySelectorAll(':scope>.lv:not(:first-child)').forEach(l=>l.classList.add('ad'));});
+ const hd=document.querySelector('#suL .sumhd');if(hd&&!hd.querySelector('[data-sumx]'))hd.insertAdjacentHTML('beforeend','<button type="button" class="sum-x" data-sumx title="ดูสรุปเต็มจอ" aria-label="ดูสรุปเต็มจอ">'+I('ext','s')+'</button>');}
+function sumOpen(){let m=$('sumM');if(!m){m=document.createElement('div');m.id='sumM';m.className='sum-m';m.hidden=true;document.body.appendChild(m);m.addEventListener('click',e=>{if(e.target===m||e.target.closest('[data-sumc]'))sumClose();});}
+ const t=$('tree'),kv=$('kv'),est=$('est');m.innerHTML='<div class="sum-bx" role="dialog" aria-modal="true" aria-label="สรุปการตั้งค่า"><div class="sum-h"><b>'+I('layers','s')+'สรุปการตั้งค่าทั้งหมด</b><button type="button" class="cv-x" data-sumc aria-label="ปิด">'+I('x','s')+'</button></div><div class="sum-b"><div class="tree sum-tree">'+(t?t.innerHTML:'')+'</div><div class="sum-side">'+(kv?'<dl class="kv">'+kv.innerHTML+'</dl>':'')+(est?'<div class="est">'+est.innerHTML+'</div>':'')+'</div></div></div>';
+ m.querySelectorAll('[data-i]').forEach(x=>x.removeAttribute('data-i'));m.hidden=false;document.body.style.overflow='hidden';}
+function sumClose(){const m=$('sumM');if(!m||m.hidden)return;m.hidden=true;document.body.style.overflow='';}
+document.addEventListener('click',e=>{if(e.target.closest('[data-sumx]'))sumOpen();});document.addEventListener('keydown',e=>{if(e.key==='Escape')sumClose();});
+{const _rs2=renderSum;renderSum=function(){_rs2.apply(this,arguments);try{sumTidy();}catch(e){}};}
 /* ---- events ---- */
 $('run').onclick=runAI;
 document.querySelectorAll('[data-ex]').forEach(b=>b.onclick=()=>{$('brief').value=b.dataset.ex;runAI();});
