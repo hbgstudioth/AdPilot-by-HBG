@@ -6192,8 +6192,8 @@ function names0(){const b=baseCtx();
 
 function uniqN(N){let fixed=[];const E=N.ex;const us=new Set(E?E.sets.map(x=>x.n):[]);
  if(S.mode!=='creative')N.sets.forEach(x=>{let n=x.n,k=2;while(us.has(n))n=x.n+'_'+(k++);if(n!==x.n){fixed.push([x.n,n]);x.n=n;}us.add(n);});
- const ua=new Set();if(E)E.sets.forEach(x=>x.ads.forEach(a=>ua.add(a)));
- N.sets.forEach(x=>{x.ads=x.ads.map(a=>{let n=a;if(ua.has(n)){let k=2;n=a+'_'+k;while(ua.has(n))n=a+'_'+(++k);fixed.push([a,n]);}ua.add(n);return n;});});
+ /* R517 ad names only need to be unique inside their own ad set (Meta allows the same ad name in different ad sets) */
+ N.sets.forEach(x=>{const ua=new Set();if(E)E.sets.filter(es=>es.n===x.n).forEach(es=>es.ads.forEach(a=>ua.add(a)));x.ads=x.ads.map(a=>{let n=a;if(ua.has(n)){let k=2;n=a+'_'+k;while(ua.has(n))n=a+'_'+(++k);fixed.push([a,n]);}ua.add(n);return n;});});
  N.fixed=fixed;return N;}
 function renderNames(){const N=names();$('pc').innerHTML='ตัวอย่าง: <b>'+esc(N.c)+'</b>';$('pa').innerHTML='ตัวอย่าง: <b>'+esc(N.sets[0]?N.sets[0].n:'-')+'</b>';$('pd').innerHTML='ตัวอย่าง: <b>'+esc(N.sets[0]&&N.sets[0].ads[0]?N.sets[0].ads[0]:'-')+'</b>';const tot=N.sets.length+N.sets.reduce((a,x)=>a+x.ads.length,0);$('nUniq').className='uniq'+(N.fixed.length?' fx':'');$('nUniq').innerHTML=I(N.fixed.length?'spark':'check','s')+'<div><b>'+(N.fixed.length?'ปรับชื่อซ้ำให้แล้ว '+N.fixed.length+' ชื่อ':'ชื่อทั้ง '+tot+' รายการไม่ซ้ำกัน')+'</b><small>'+(N.fixed.length?'ระบบเติมเลขลำดับท้ายชื่อที่ซ้ำ เช่น '+esc(N.fixed[0][1]):'ตรวจทั้งชุดโฆษณา และครีเอทีฟรวมถึงชื่อที่มีอยู่แล้วในแคมเปญ')+'</small></div>';}
 
@@ -8053,7 +8053,7 @@ function countUp(root){return;if(matchMedia('(prefers-reduced-motion: reduce)').
  const f=n=>(dec?n.toFixed(dec):Math.round(n).toLocaleString('th-TH'));const step=now=>{const k=Math.min(1,(now-st)/D);const e=1-Math.pow(1-k,3);el.textContent=m[1]+f(end*e)+m[3];if(k<1)requestAnimationFrame(step);else el.textContent=t;};requestAnimationFrame(step);});}
 addEventListener('hashchange',()=>setTimeout(()=>{const v=document.querySelector('.view:not([hidden])');if(v)countUp(v);},30));
 const NVAR=[['brand','แบรนด์'],['obj','วัตถุประสงค์'],['date','วันที่'],['aud','กลุ่มเป้าหมาย'],['age','อายุ'],['gender','เพศ'],['geo','พื้นที่'],['place','ตำแหน่ง'],['cr','รหัสครีเอทีฟ'],['format','รูปแบบ'],['hook','Hook'],['ver','เวอร์ชัน']],NDSC=['สั้น อ่านง่าย ใช้ทั่วไป','ครบทุกรายละเอียด เหมาะกับทีมใหญ่','สั้นที่สุด สำหรับทดสอบเร็ว'];let NFOC=null;
-function renderNList(){const ex=t=>fill(t,{...baseCtx(),aud:'BRD',cr:'CR01',format:'REELS',hook:'รีวิว',ver:1});
+function renderNList(){const ex=t=>fill(t,{sex:'F',amin:25,amax:45,ctype:'VDO',case:'',pillar:'Educate',postid:'122190417050828544',...baseCtx(),aud:'BRD',cr:'CR01',format:'REELS',hook:'รีวิว',ver:1});
  $('nVars').innerHTML='<div class="nv-t">'+I('tag','s')+'<b>ตัวแปร</b><span>คลิกช่องที่จะแก้ แล้วกดตัวแปรเพื่อแทรก</span></div><div class="nv-c">'+NVAR.map(v=>'<button type="button" data-v="'+v[0]+'"><code>{'+v[0]+'}</code><small>'+v[1]+'</small></button>').join('')+'</div>';
  $('nList').innerHTML='<div class="nt-g">'+TPL.map((t,i)=>{const on=S.tpl===String(i);return'<section class="nt2'+(on?' on':'')+'"><header><div><b>'+TNM[i]+'</b><small>'+(NDSC[i]||'')+'</small></div>'+(on?'<span class="nt-def">'+I('check','s')+'ใช้อยู่</span>':'<button class="nt-set" data-def="'+i+'">ตั้งเป็นค่าเริ่มต้น</button>')+'</header>'+
  ['แคมเปญ','ชุดโฆษณา','โฆษณา'].map((l,j)=>'<div class="nt-r"><label>'+I(['target','users','image'][j],'s')+l+'</label><input class="inp" spellcheck="false" data-i="'+i+'" data-j="'+j+'" value="'+esc(t[j])+'"><div class="prev"><span>ตัวอย่าง</span><code>'+esc(ex(t[j]))+'</code></div></div>').join('')+'</section>';}).join('')+'</div>';}
@@ -8103,7 +8103,7 @@ $('copySel').onchange=()=>{$('copySel').dataset.auto='';renderCopySel();};
   return{ctype:o.ctype||(mt&&NC.ctype.find(x=>x.toLowerCase()===mt[1].toLowerCase()))||autoT,case:o.case!==undefined?o.case:(mt&&mt[2]||''),pillar:o.pillar||pil||V.pillar(),postid:o.postid!==undefined?o.postid:(pid||(im&&im[1])||'')};}
  const isAP=()=>S.tpl===String(APX);
  /* ---- template + context hooks ---- */
- const APX=TPL.length;TPL.push(['[{page}][{service}] - {funnel} - {objective}.{goal}({audience}) - {budget} - {ddmmyy}','[{page}][{service}] - {objective}.{audience} - {sex}{amin} - {amax} - {ddmmyy}','[{page}][{service}] - {objective}.{audience} {ctype}({case}) - {pillar} - id.{postid} - {ddmmyy}']);
+ const APX=TPL.length;TPL.push(['[{page}][{service}] - {funnel} - {objective}.{goal}({audience}) - {budget} - {ddmmyy}','[{page}][{service}] - {audience} - {sex}{amin} - {amax} - {ddmmyy}','[{page}][{service}] - {ctype}({case}) - {pillar} - id.{postid} - {ddmmyy}']);
  TNM.push('AdPilot Message Template');NDSC[APX]='รูปแบบเดียวกับชื่อแอดของทีม เลือกรหัสแบบกดได้ตอนสร้างแคมเปญ';
  const opt=document.createElement('option');opt.value=String(APX);opt.textContent='AdPilot Message Template';const sel=$('tpl');sel.insertBefore(opt,sel.firstChild);
  [['page','เพจ (รหัส)'],['service','บริการ'],['funnel','Funnel'],['objective','Objective'],['goal','Goal'],['audience','Audience'],['budget','ABO/CBO'],['ddmmyy','วันที่ DDMMYY'],['sex','เพศ B/M/F'],['amin','อายุต่ำสุด'],['amax','อายุสูงสุด'],['ctype','CreativeType'],['case','CaseName'],['pillar','Pillar'],['postid','Post ID']].forEach(v=>{if(!NVAR.some(x=>x[0]===v[0]))NVAR.push(v);});
