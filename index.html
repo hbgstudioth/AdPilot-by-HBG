@@ -5039,6 +5039,25 @@ html body #suL>aside.side{width:100%!important}
 .sum-side{display:flex;flex-direction:column;gap:12px}
 @media (max-width:760px){.sum-b{grid-template-columns:1fr}}
 html[data-theme=dark] #suL #tree>.lv.c,html[data-theme=dark] .sum-tree>.lv.c{background:#24203a!important}
+
+/* R521 round alert button with a nudge */
+#v-performance .pf-bar .cpal-w{align-self:flex-end;flex:none}
+.cpal-b{position:relative!important;width:40px!important;height:40px!important;padding:0!important;border-radius:50%!important;display:grid!important;place-items:center;gap:0!important;border:1px solid #e6e0ff!important;background:#fff!important;color:#6c4df6!important;box-shadow:0 1px 2px rgba(30,27,75,.05)}
+.cpal-b>svg{width:19px!important;height:19px!important;color:inherit!important;animation:none}
+.cpal-b .cpal-v{position:absolute;bottom:-6px;left:50%;transform:translateX(-50%);font-style:normal;font-size:9.5px;font-weight:700;line-height:14px;padding:0 5px;border-radius:7px;background:#6c4df6;color:#fff;white-space:nowrap;box-shadow:0 0 0 2px #fff}
+.cpal-b .cpal-n{position:absolute;top:-6px;right:-7px;min-width:19px;height:19px;padding:0 5px;border-radius:999px;display:grid;place-items:center;font-size:10.5px;font-weight:800;background:#e5384f!important;color:#fff!important;box-shadow:0 0 0 2px #fff;z-index:2}
+.cpal-b.hot{background:linear-gradient(145deg,#ff6b81,#e5384f)!important;border-color:transparent!important;color:#fff!important;box-shadow:0 8px 18px -8px rgba(229,56,79,.75)!important}
+.cpal-b.hot .cpal-v{background:#e5384f}
+.cpal-b.hot .cpal-n{background:#fff!important;color:#e5384f!important;box-shadow:0 0 0 2px #e5384f}
+.cpal-b.hot>svg{animation:cpRing 2.6s ease-in-out infinite;transform-origin:50% 12%}
+.cpal-b.hot::before,.cpal-b.hot::after{content:'';position:absolute;inset:-1px;border-radius:50%;border:2px solid rgba(229,56,79,.55);animation:cpPulse 2.6s cubic-bezier(.2,.6,.3,1) infinite;pointer-events:none}
+.cpal-b.hot::after{animation-delay:1.3s}
+@keyframes cpPulse{0%{transform:scale(1);opacity:.85}70%,100%{transform:scale(1.75);opacity:0}}
+.cpal-b.hot:hover{transform:translateY(-1px) scale(1.05)}.cpal-b{transition:transform .18s}
+.cpal-b[aria-expanded=true]::before,.cpal-b[aria-expanded=true]::after{animation:none;opacity:0}
+.cpal-m{left:auto!important;right:-60px}
+@media (prefers-reduced-motion:reduce){.cpal-b.hot>svg,.cpal-b.hot::before,.cpal-b.hot::after{animation:none!important}}
+html[data-theme=dark] .cpal-b:not(.hot){background:#1b1a23!important;border-color:#2c2a3a!important}
 </style>
 
 <div class="bgfx" aria-hidden="true"><i></i><i></i><i></i></div>
@@ -7569,9 +7588,11 @@ let R518CP={open:false,only:'on',hit:''};
 function cpTarget(){let u=null;try{u=+localStorage.getItem('ap-tgt-cpchat-'+(REAL&&REAL.account&&REAL.account.id||''))||null;}catch(e){}if(u>0)return{v:u,user:true};const a=tavg('d',null).cpchat;return{v:a,user:false};}
 function cpOver(){const T=cpTarget();if(!T.v)return{T,L:[]};const L=ROWS.d.filter(d=>d.ty==='msg'&&(d.sp||0)>0&&accOk(d)&&((d.chat>0&&d.sp/d.chat>T.v)||(!d.chat&&d.sp>T.v))).map(d=>{const a=ROWS.a.find(x=>x.n===d.par&&(!d.accId||!x.accId||x.accId===d.accId))||ROWS.a.find(x=>x.n===d.par);const cpc=d.chat?d.sp/d.chat:null;return{d,a,c:a?a.par:'',cpc,on:effOn(d,'d'),over:cpc!=null?(cpc-T.v)/T.v*100:null};});
  L.sort((x,y)=>(y.on-x.on)||((y.over==null?1e9:y.over)-(x.over==null?1e9:x.over)));return{T,L};}
-function renderCpAl(){let w=$('cpAlW');const bar=document.querySelector('#v-performance .pf-bar');if(!bar)return;if(!w){w=document.createElement('div');w.id='cpAlW';w.className='cpal-w';const tg=bar.querySelector('.tgt-g');(tg||bar.firstElementChild).after(w);}
+function renderCpAl(){let w=$('cpAlW');const bar=document.querySelector('#v-performance .pf-bar');if(!bar)return;if(!w){w=document.createElement('div');w.id='cpAlW';w.className='cpal-w';const pdf=bar.querySelector('.pdf-btn');if(pdf){pdf.before(w);}else{const tg=bar.querySelector('.tgt-g');(tg||bar.firstElementChild).after(w);}}
+ /* R521 round alert button next to the other round tools */
+ {const pdf=bar.querySelector('.pdf-btn');if(pdf){if(w.nextElementSibling!==pdf)pdf.before(w);w.style.order=getComputedStyle(pdf).order;}}
  const {T,L}=cpOver(),LS=L.filter(x=>R518CP.only==='all'||x.on),n=L.filter(x=>x.on).length,nAll=L.length;
- w.innerHTML='<button type="button" class="cpal-b'+(n?' hot':'')+'" data-cpal aria-expanded="'+R518CP.open+'" title="ครีเอทีฟที่ต้นทุนต่อแชทเกินเป้า">'+I('alert','s')+'<span>เกินเป้า</span><b>'+n+'</b></button>'
+ w.innerHTML='<button type="button" class="cpal-b'+(n?' hot':'')+'" data-cpal aria-expanded="'+R518CP.open+'" title="ครีเอทีฟที่ต้นทุนต่อแชทเกินเป้า '+n+' ตัว" aria-label="ครีเอทีฟที่ต้นทุนต่อแชทเกินเป้า '+n+' ตัว"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 1112 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10.3 20a1.9 1.9 0 003.4 0"/></svg>'+(n?'<b class="cpal-n">'+n+'</b>':'')+'<i class="cpal-v">เกินเป้า</i></button>'
  +(R518CP.open?'<div class="cpal-m" role="dialog" aria-label="ครีเอทีฟที่ต้นทุนต่อแชทเกินเป้า"><div class="cpal-h"><div><b>ครีเอทีฟที่ต้นทุนต่อแชทเกินเป้า</b><small>เป้า '+(T.v?fm(Math.round(T.v))+' ฿/แชท':'-')+' · '+(T.user?'ตั้งไว้เอง':'ค่าเฉลี่ยบัญชี (ยังไม่ได้ตั้งเป้า)')+' · แคมเปญข้อความ · '+esc(rgTxt(RG))+'</small></div><button type="button" class="cpal-x" data-cpalx aria-label="ปิด">'+I('x','s')+'</button></div>'
   +'<div class="cpal-seg"><button type="button" data-cpo="on" class="'+(R518CP.only==='on'?'on':'')+'">กำลังเปิดอยู่ <b>'+n+'</b></button><button type="button" data-cpo="all" class="'+(R518CP.only==='all'?'on':'')+'">ทั้งหมด <b>'+nAll+'</b></button></div>'
   +(LS.length?'<ul class="cpal-l">'+LS.slice(0,60).map(x=>{const d=x.d;return'<li><span class="cpal-th">'+(typeof trThumb==='function'?trThumb(d,'#d1435b'):'')+'</span><div class="cpal-i"><b title="'+esc(d.n)+'">'+esc(d.n)+'</b><span class="cpal-p" title="'+esc(x.c+' › '+d.par)+'">'+I('target','s')+esc(x.c||'-')+' <i>›</i> '+I('users','s')+esc(d.par)+'</span><span class="cpal-k"><em class="'+(x.on?'on':'off')+'">'+(x.on?'เปิดอยู่':'ปิดแล้ว')+'</em>'+(x.cpc!=null?'<b class="bad">'+fm(Math.round(x.cpc))+' ฿/แชท</b><small>+'+Math.round(x.over)+'% จากเป้า</small>':'<b class="bad">ยังไม่มีแชท</b><small>ใช้ไป '+fm(Math.round(d.sp))+' ฿</small>')+'<small>'+fm(d.chat||0)+' แชท · ใช้ '+fm(Math.round(d.sp))+' ฿</small></span></div><button type="button" class="cpal-go" data-cpgo="'+esc(d.id||d.n)+'">ไปดู'+I('arrow','s')+'</button></li>';}).join('')+'</ul>':'<div class="cpal-e">'+I('check')+'<b>ไม่มีครีเอทีฟที่เกินเป้า</b><span>'+(R518CP.only==='on'?'ตัวที่เปิดอยู่ทั้งหมดต้นทุนต่อแชทไม่เกินเป้า':'ไม่มีตัวที่เกินเป้าในช่วงนี้')+'</span></div>')
