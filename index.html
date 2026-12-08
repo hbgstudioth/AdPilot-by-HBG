@@ -5394,6 +5394,19 @@ html .bdg-i>.bdg-pv .chip.pv{font-size:10.5px;padding:2px 8px;border-radius:999p
 html .bdg-i.u{display:block!important;background:none;border:0;padding:2px 0 0}
 html .bdg-i.u::before{display:none}
 html .bdg:has(>.bdg-i.u)::before{bottom:36px}
+
+/* R544 setbar balanced: title row, structure panel full width, ad set tabs left + tools right */
+html body #setupMain #setbar:has(#cstW){display:grid!important;grid-template-columns:minmax(0,1fr) auto;column-gap:16px;row-gap:12px;align-items:center;padding:16px 18px!important}
+html body #setupMain #setbar:has(#cstW)>.hd{grid-column:1/-1;margin:0!important;display:flex;align-items:center;gap:10px}
+html body #setupMain #setbar:has(#cstW)>.hd>.xs{display:inline!important;margin-left:auto}
+html body #setupMain #setbar:has(#cstW)>#cstW{grid-column:1/-1;margin:0!important;width:auto!important;max-width:none!important}
+html body #setupMain #setbar:has(#cstW)>.stabs{grid-column:1;grid-row:3;margin:0!important;min-width:0}
+html body #setupMain #setbar:has(#cstW)>.stools{grid-column:2;grid-row:3;justify-self:end;display:flex;align-items:center;gap:8px;flex-wrap:nowrap;margin:0!important}
+html body #setupMain #setbar:has(#cstW)>.stools #setBud{width:110px}
+html body #setupMain #cstW .cst-seg{display:flex}html body #setupMain #cstW .cst-seg>button{flex:1 1 0;justify-content:center;text-align:center}
+html body #setupMain #setbar:has(#cstW){container:sbar/inline-size}
+html body #cstW .cst-note{display:block!important}html body #cstW .cst-note svg{vertical-align:-2px;margin-right:6px}
+@container sbar (max-width:980px){#setbar>.stabs,#setbar>.stools{grid-column:1/-1!important}#setbar>.stabs{grid-row:3!important}#setbar>.stools{grid-row:4!important}#cstW .cst-a{flex:1 1 100%!important}#setbar>.stools{justify-self:start!important;flex-wrap:wrap!important}#setbar>.hd>.xs{display:none!important}#cstW .cst-row{flex-wrap:wrap}#cstW .cst-seg{flex:1 1 100%!important;width:100%}#cstW .cst-seg>button{white-space:nowrap;flex:1 1 auto!important;padding-left:8px!important;padding-right:8px!important}}
 </style>
 
 <div class="bgfx" aria-hidden="true"><i></i><i></i><i></i></div>
@@ -7012,7 +7025,7 @@ function renderMode(){[...$('mode').children].forEach(b=>b.classList.toggle('on'
 function renderSets(){if(S.mode==='creative')return;const ad=S.mode==='adset';
  $('sbTitle').textContent=ad?'ชุดโฆษณา ใหม่ที่จะเพิ่ม':'ชุดโฆษณา ในแคมเปญนี้';
  $('stabs').innerHTML=S.sets.map((x,i)=>'<button class="stab'+(i===S.cur?' on':'')+'" data-i="'+i+'">'+(S.sets.length>1?'<span class="stab-x" role="button" data-dx="'+i+'" title="ลบชุดโฆษณา '+(i+1)+'" aria-label="ลบชุดโฆษณา '+(i+1)+'">'+I('x','s')+'</span>':'')+'<b>'+(ad?'ใหม่ ':'')+'ชุดโฆษณา '+(i+1)+'</b><span>'+AUD.find(a=>a.k===x.aud).t.split(' ')[0]+' · '+x.amin+'-'+x.amax+' · '+x.crs.length+' โฆษณา</span></button>').join('')+'<button class="stab add" data-a="add">'+I('plus','s')+'เพิ่มชุดโฆษณา</button>';
- $('stools').innerHTML=(S.btype==='ABO'?'<label class="xs mut" for="setBud">งบชุดโฆษณา นี้</label><input class="inp num" id="setBud" type="number" min="100" step="50" value="'+S.sets[S.cur].bud+'"><span class="xs mut">บาท/วัน</span>':'')+'<button class="btn sec sm" data-a="dup">'+I('copy','s')+'ทำซ้ำ</button><button class="btn sec sm" data-a="all" title="ใช้อายุ เพศ พื้นที่ ตำแหน่งการจัดวาง ของชุดนี้กับทุกชุดโฆษณา">'+I('layers','s')+'ใช้กับทุกชุด</button>';
+ $('stools').innerHTML=(S.btype==='ABO'?'<label class="xs mut" for="setBud">งบชุดโฆษณา นี้</label><input class="inp num" id="setBud" type="number" min="100" step="50" placeholder="เช่น 300" value="'+(S.sets[S.cur].bud||'')+'"><span class="xs mut">บาท/วัน</span>':'')+'<button class="btn sec sm" data-a="dup">'+I('copy','s')+'ทำซ้ำ</button><button class="btn sec sm" data-a="all" title="ใช้อายุ เพศ พื้นที่ ตำแหน่งการจัดวาง ของชุดนี้กับทุกชุดโฆษณา">'+I('layers','s')+'ใช้กับทุกชุด</button>';
  const sb=$('setBud');if(sb)sb.oninput=()=>{S.sets[S.cur].bud=Math.max(0,+sb.value||0);renderObj();renderSum();renderPub();};}
 $('mode').onclick=e=>{const b=e.target.closest('.opt');if(b)setMode(b.dataset.m);};
 $('stabs').onclick=e=>{const dx=e.target.closest('[data-dx]');if(dx){e.stopPropagation();const i=+dx.dataset.dx;if(S.sets.length<2)return;S.sets.splice(i,1);if(S.cur>=i)S.cur=Math.max(0,S.cur-(S.cur>i||S.cur>=S.sets.length?1:0));toast('ลบชุดโฆษณา '+(i+1)+' แล้ว',1);renderAll();return;}const b=e.target.closest('.stab');if(!b)return;if(b.dataset.a==='add'){const a=S.mode==='adset'?suggestAud():(AUD.find(x=>!S.sets.some(y=>y.aud===x.k))||AUD[0]).k;const st=mk(a,cs());st.crs=topCr(a,3);st.bud=S.sets[S.cur].bud;S.sets.push(st);S.cur=S.sets.length-1;toast('เพิ่มชุดโฆษณาแล้ว ตั้งค่าต่อด้านล่าง',1);}else S.cur=+b.dataset.i;renderAll();};
