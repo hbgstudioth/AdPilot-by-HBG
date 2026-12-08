@@ -5307,6 +5307,50 @@ html body main.view .sm-go .sm-y{transform-origin:center bottom!important;transf
 #v-spy section.card.sp-tn .spy-of li b{color:var(--tn)}
 #v-spy section.card[data-spk="i-tag"] .spy-of li:first-child{background:color-mix(in srgb,var(--tn) 9%,transparent);border-radius:9px;padding-left:8px;padding-right:8px;font-weight:600}
 #v-spy section.card[data-spk="i-coin"] .spy-bud b{color:var(--tn);font-size:30px}
+
+/* R537 Spy pane soft fade (no whole-page blink) */
+html body main.view #v-spy .spy-pane.sp-fd{animation:smFd .35s ease-out both!important}
+/* R537 gender headcount strip */
+#v-dashboard .dgs{grid-column:1/-1}
+#v-dashboard .dgs[hidden]{display:none!important}
+.dgs .ch-h{margin-bottom:12px}
+.gs-lead{font-size:12.5px;font-weight:600;color:#b4466a;background:#fde8ef;border-radius:999px;padding:4px 12px}
+.gs-w{display:grid;grid-template-columns:minmax(0,1fr) minmax(180px,.8fr) minmax(0,1fr);gap:16px;align-items:center}
+.gs-t{background:linear-gradient(150deg,color-mix(in srgb,var(--gc) 13%,var(--card,#fff)),color-mix(in srgb,var(--gc) 4%,var(--card,#fff)));border-radius:18px;padding:14px 18px;box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--gc) 25%,transparent)}
+.gs-h{display:flex;align-items:center;gap:6px;font-size:14px}.gs-h b{color:var(--gc)}.gs-h em{margin-left:auto;font-style:normal;font-weight:700;font-size:13px;color:#fff;background:var(--gc);border-radius:999px;padding:2px 10px}
+.gs-v{font-size:34px;font-weight:700;line-height:1.15;color:var(--gc);margin:6px 0 8px}.gs-v small{font-size:14px;font-weight:500;margin-left:6px;color:var(--mut)}
+.gs-m{display:flex;gap:8px;flex-wrap:wrap}.gs-m span{flex:1;min-width:90px;display:flex;flex-direction:column;background:color-mix(in srgb,var(--card,#fff) 80%,transparent);border-radius:10px;padding:6px 10px;font-size:11.5px;color:var(--mut)}.gs-m b{font-size:15px;color:var(--ink,#1e1b4b)}.gs-m i{font-style:normal;font-size:11px;color:var(--gc);font-weight:600}
+.gs-mid{display:flex;flex-direction:column;gap:8px}
+.gs-bar{display:flex;height:16px;border-radius:999px;overflow:hidden;background:var(--sf2);gap:3px}.gs-bar i{display:block;height:100%;border-radius:999px}
+.gs-bl{display:flex;justify-content:space-between;align-items:center;font-weight:700;font-size:15px}.gs-bl span:first-child{color:#d0708a}.gs-bl span:last-child{color:#6c5ce7}.gs-bl small{font-weight:400;font-size:11px;color:var(--mut)}
+@media (max-width:900px){.gs-w{grid-template-columns:1fr}}
+html body main.view .sm-go .gs-t{animation:smUp .5s cubic-bezier(.25,.6,.3,1) both!important}
+html body main.view .sm-go .gs-bar i{transform-origin:left center;animation:smX .9s cubic-bezier(.25,.6,.3,1) .15s both!important}
+/* R537 gender rows easier to read */
+#v-dashboard .gl2{padding:8px 12px!important}#v-dashboard .gl2 .num{font-size:16px!important}#v-dashboard .gl2 .gl-p{font-size:14px!important;font-weight:700}
+#v-dashboard .wsl{display:flex!important;gap:8px;font-size:12px!important}#v-dashboard .wsl>span{flex:1;border-radius:10px;padding:5px 10px;background:#fde8ef}#v-dashboard .wsl>span:last-child{background:#ecebff}html[data-theme=dark] #v-dashboard .wsl>span{background:#2a1d26}html[data-theme=dark] #v-dashboard .wsl>span:last-child{background:#211e3a}#v-dashboard .wsl b{font-size:15px}
+#v-dashboard .wsx{height:10px!important;border-radius:999px;overflow:hidden;gap:2px}
+/* R537 location empty state centred */
+#rgW:has(>.lm-empty){display:flex;align-items:center;justify-content:center;min-height:240px}
+/* R537 placements: two columns end level */
+#plcW.plc-w,#plcW .plc-w{align-items:stretch!important}
+#plcW .plc-lc{display:flex;flex-direction:column;gap:12px;min-width:0}
+#plcW .plc-lc>.plc-c:last-child{flex:1}
+@media (min-width:761px){#plcW .plc-side{display:flex!important;flex-direction:column}}#plcW .plc-side{align-content:stretch}#plcW .plc-side>.plc-c{flex:1;display:flex;flex-direction:column}#plcW .plc-side>.plc-c>:last-child{margin-top:auto}
+#plcW .plc-bl.two{display:grid!important;grid-template-columns:1fr 1fr;column-gap:22px}
+
+/* R538 Spy categories heat table */
+#v-spy .spy-hm-w{overflow-x:auto;margin:4px 0 8px}
+#v-spy .spy-hm{width:100%;border-collapse:separate;border-spacing:4px 3px;font-size:13px}#v-spy .spy-hm tr{height:auto!important}#v-spy .spy-hm{table-layout:fixed;min-width:620px}#v-spy .spy-hm th:first-child{width:150px}#v-spy .spy-hm th:last-child{width:130px}
+#v-spy .spy-hm th{font-size:12px;font-weight:600;color:var(--mut);text-align:center;padding:2px 6px;white-space:nowrap}
+#v-spy .spy-hm th:first-child{text-align:left}#v-spy .spy-hm th i.spy-dot{margin-right:5px}
+#v-spy .spy-hm td{height:auto!important;line-height:1.3!important;border:0!important;vertical-align:middle!important;text-align:center;border-radius:8px;padding:6px 8px!important;background:color-mix(in srgb,var(--c,#6c4df6) var(--a,8%),transparent);white-space:nowrap}
+#v-spy .spy-hm td:first-child{text-align:left;background:none;font-weight:600;padding-left:2px;white-space:normal}
+#v-spy .spy-hm td b{font-size:14px}#v-spy .spy-hm td small{display:inline!important;margin-left:5px;font-size:11px;color:var(--mut)}
+#v-spy .spy-hm td.hm-top{box-shadow:inset 0 0 0 2px var(--c);background:color-mix(in srgb,var(--c) 22%,transparent)!important}#v-spy .spy-hm td.hm-top b{color:var(--c)}
+#v-spy .spy-hm td.hm-no{background:none;color:#c9c6dc}
+#v-spy .spy-hm td.hm-ld{background:none;text-align:left}#v-spy .spy-hm td.hm-ld span{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:600;color:var(--c)}
+#v-spy .spy-hm tbody tr:hover td:not(.hm-ld):not(:first-child){filter:brightness(.97)}
 </style>
 
 <div class="bgfx" aria-hidden="true"><i></i><i></i><i></i></div>
@@ -7660,27 +7704,18 @@ document.addEventListener('click',e=>{const o=e.target.closest('#v-dashboard [da
 var HHX=false;
 /* R508 Hook x Hold background motion: drifting aurora, moving dot grid, scan sweep, glowing "good" quadrant (dashboard only, pauses off-screen) */
 function hhFx(sv){if(sv.querySelector('.hh-fx'))return;const NS='http://www.w3.org/2000/svg',Q=[...sv.children].filter(e=>e.tagName==='rect'&&!e.hasAttribute('rx')).slice(0,4);if(Q.length<4)return;
- const n=(e,k)=>+e.getAttribute(k)||0,x0=Math.min(...Q.map(e=>n(e,'x'))),y0=Math.min(...Q.map(e=>n(e,'y'))),x1=Math.max(...Q.map(e=>n(e,'x')+n(e,'width'))),y1=Math.max(...Q.map(e=>n(e,'y')+n(e,'height'))),w=x1-x0,h=y1-y0;
- const gq=Q.find(e=>e.getAttribute('fill')==='#e6f7f0')||Q[1],gx=n(gq,'x')+n(gq,'width')/2,gy=n(gq,'y')+n(gq,'height')/2,gr=Math.max(n(gq,'width'),n(gq,'height'))*.55;
- const id='hx'+(hhFx.n=(hhFx.n||0)+1),u=k=>'url(#'+id+k+')';
+ /* R536 smoother: each zone keeps its own colour (no glow bleeding across zones), slow eased drift only */
+ const n=(e,k)=>+e.getAttribute(k)||0,id='hx'+(hhFx.n=(hhFx.n||0)+1),u=k=>'url(#'+id+k+')',C=['#ffb02e','#18b98f','#f0587a','#4f7fea'];
+ const x0=Math.min(...Q.map(e=>n(e,'x'))),y0=Math.min(...Q.map(e=>n(e,'y'))),x1=Math.max(...Q.map(e=>n(e,'x')+n(e,'width'))),y1=Math.max(...Q.map(e=>n(e,'y')+n(e,'height')));
+ const sp='.42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1';
+ let defs=`<pattern id="${id}p" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="9" cy="9" r="1" fill="#6c4df6" fill-opacity=".16"/></pattern>`,body='';
+ Q.forEach((q,k)=>{const qx=n(q,'x'),qy=n(q,'y'),qw=n(q,'width'),qh=n(q,'height');if(qw<2||qh<2)return;const r=Math.max(qw,qh)*.62,cx=qx+qw*(k%2?.62:.38),cy=qy+qh*(k<2?.4:.6),dx=qw*.12,dy=qh*.12,d=[22,26,24,28][k];
+  defs+=`<clipPath id="${id}c${k}"><rect x="${qx}" y="${qy}" width="${qw}" height="${qh}"/></clipPath><radialGradient id="${id}g${k}"><stop offset="0" stop-color="${C[k]}" stop-opacity="${k===1?.34:.26}"/><stop offset=".55" stop-color="${C[k]}" stop-opacity="${k===1?.12:.08}"/><stop offset="1" stop-color="${C[k]}" stop-opacity="0"/></radialGradient>`;
+  body+=`<g clip-path="${u('c'+k)}"><circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${r.toFixed(1)}" fill="${u('g'+k)}"><animateTransform attributeName="transform" type="translate" values="0 0;${dx.toFixed(1)} ${(-dy).toFixed(1)};${(-dx).toFixed(1)} ${(dy*.6).toFixed(1)};${(dx*.4).toFixed(1)} ${dy.toFixed(1)};0 0" keyTimes="0;.25;.5;.75;1" dur="${d}s" repeatCount="indefinite" calcMode="spline" keySplines="${sp}"/></circle></g>`;});
+ const ax=n(Q[1],'x'),ay=n(Q[2],'y');
  const g=document.createElementNS(NS,'g');g.setAttribute('class','hh-fx');g.setAttribute('pointer-events','none');g.setAttribute('aria-hidden','true');
- g.innerHTML=`<defs><clipPath id="${id}c"><rect x="${x0}" y="${y0}" width="${w}" height="${h}"/></clipPath>
-<pattern id="${id}p" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="9" cy="9" r="1" fill="#6c4df6" fill-opacity=".22"/><animateTransform attributeName="patternTransform" type="translate" from="0 0" to="18 -18" dur="7s" repeatCount="indefinite"/></pattern>
-<radialGradient id="${id}a"><stop offset="0" stop-color="#8b6cff" stop-opacity=".34"/><stop offset="1" stop-color="#8b6cff" stop-opacity="0"/></radialGradient>
-<radialGradient id="${id}b"><stop offset="0" stop-color="#2fc4a8" stop-opacity=".3"/><stop offset="1" stop-color="#2fc4a8" stop-opacity="0"/></radialGradient>
-<radialGradient id="${id}d"><stop offset="0" stop-color="#ff9a6b" stop-opacity=".22"/><stop offset="1" stop-color="#ff9a6b" stop-opacity="0"/></radialGradient>
-<radialGradient id="${id}g"><stop offset="0" stop-color="#1fbf9b" stop-opacity=".38"/><stop offset=".6" stop-color="#1fbf9b" stop-opacity=".08"/><stop offset="1" stop-color="#1fbf9b" stop-opacity="0"/></radialGradient>
-<linearGradient id="${id}s" x1="0" x2="1"><stop offset="0" stop-color="#8b6cff" stop-opacity="0"/><stop offset=".75" stop-color="#8b6cff" stop-opacity=".16"/><stop offset=".97" stop-color="#b7a6ff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>
-<g clip-path="${u('c')}">
-<rect x="${x0}" y="${y0}" width="${w}" height="${h}" fill="${u('p')}"/>
-<circle cx="${x0+w*.25}" cy="${y0+h*.3}" r="${w*.38}" fill="${u('a')}"><animateTransform attributeName="transform" type="translate" values="0 0;${w*.32} ${h*.22};${w*.12} ${h*.5};0 0" dur="19s" repeatCount="indefinite" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1;.45 0 .55 1"/></circle>
-<circle cx="${x0+w*.8}" cy="${y0+h*.75}" r="${w*.34}" fill="${u('b')}"><animateTransform attributeName="transform" type="translate" values="0 0;${-w*.36} ${-h*.3};${-w*.1} ${-h*.55};0 0" dur="23s" repeatCount="indefinite" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1;.45 0 .55 1"/></circle>
-<circle cx="${x0+w*.55}" cy="${y0+h*.15}" r="${w*.26}" fill="${u('d')}"><animateTransform attributeName="transform" type="translate" values="0 0;${-w*.25} ${h*.5};${w*.2} ${h*.35};0 0" dur="27s" repeatCount="indefinite" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1;.45 0 .55 1"/></circle>
-<circle cx="${gx}" cy="${gy}" r="${gr}" fill="${u('g')}"><animate attributeName="opacity" values=".35;1;.35" dur="4.8s" repeatCount="indefinite" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1"/><animate attributeName="r" values="${gr*.85};${gr*1.05};${gr*.85}" dur="4.8s" repeatCount="indefinite" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1"/></circle>
-<rect y="${y0}" width="${Math.max(60,w*.18)}" height="${h}" fill="${u('s')}" x="${x0-w*.2}"><animate attributeName="x" values="${x0-w*.2};${x1+10}" dur="6.5s" begin="1.2s" repeatCount="indefinite" calcMode="spline" keySplines=".6 0 .4 1"/></rect>
-<line x1="${x0}" x2="${x1}" y1="${y0}" y2="${y0}" stroke="#8b6cff" stroke-opacity=".35" stroke-width="1"><animate attributeName="y1" values="${y0};${y1};${y0}" dur="11s" repeatCount="indefinite" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1"/><animate attributeName="y2" values="${y0};${y1};${y0}" dur="11s" repeatCount="indefinite" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1"/></line>
-</g>`;
- Q[3].after(g);Q.forEach(e=>e.setAttribute('fill-opacity','.72'));
+ g.innerHTML=`<defs>${defs}</defs>${body}<rect x="${x0}" y="${y0}" width="${x1-x0}" height="${y1-y0}" fill="${u('p')}"/><line x1="${ax}" x2="${ax}" y1="${y0}" y2="${y1}" stroke="#fff" stroke-width="3"/><line x1="${x0}" x2="${x1}" y1="${ay}" y2="${ay}" stroke="#fff" stroke-width="3"/>`;
+ Q[3].after(g);Q.forEach(e=>e.setAttribute('fill-opacity','1'));
  if(matchMedia('(prefers-reduced-motion: reduce)').matches){sv.pauseAnimations&&sv.pauseAnimations();return;}
  if('IntersectionObserver' in window){if(hhFx.io)hhFx.io.disconnect();hhFx.io=new IntersectionObserver(es=>es.forEach(e=>{try{e.isIntersecting?sv.unpauseAnimations():sv.pauseAnimations();}catch(x){}}));hhFx.io.observe(sv);}}
 function hhMotion(box,R){const c=box.querySelector('.hh-c'),sv=c&&c.querySelector('svg');if(!sv)return;clearInterval(hhMotion.t);
@@ -8130,7 +8165,31 @@ function spyTone(){const B=$('spBody');if(!B)return;
   if(t&&t[1]&&!c.querySelector('.sp-key')){c.classList.add('sp-imp');const h=c.querySelector('h3');if(h)h.insertAdjacentHTML('beforeend','<em class="sp-key">'+t[2]+'</em>');}});
  const G=[...B.querySelectorAll('.spy-g2')],C=G.flatMap(g=>[...g.children].filter(x=>x.matches('section.card')));
  if(G.length>=3&&SPYP.every(k=>C.some(x=>x.dataset.spk===k))&&C.length===SPYP.length){const S=SPYP.map(k=>C.find(x=>x.dataset.spk===k));G.slice(0,3).forEach((g,i)=>{g.appendChild(S[i*2]);g.appendChild(S[i*2+1]);});}}
-(function(){const B=$('spBody');if(!B)return;let t=0;new MutationObserver(()=>{clearTimeout(t);t=setTimeout(()=>{spyTone();smGo(B);},30);}).observe(B,{childList:true});})();
+/* R538 Spy compare "categories": compact heat table (rows = categories, columns = clinics, leader of each row ringed) */
+function spyCatHM(){const B=$('spBody');if(!B)return;const c=B.querySelector('section.card[data-spk="i-layers"]');if(!c)return;const R=[...c.querySelectorAll(':scope>.spy-ct')];if(!R.length||!R[0].querySelectorAll('.spy-ctb').length||R[0].querySelectorAll('.spy-ctb').length<2)return;
+ const H=[...B.querySelectorAll('.spy-cmp thead .spy-cl')].map(b=>{const d=b.querySelector('.spy-dot');return{n:b.textContent.trim(),c:d?d.style.background:'#6c4df6'};});const nc=R[0].querySelectorAll('.spy-ctb').length;if(H.length!==nc)return;
+ const rows=R.map(r=>{const v=[...r.querySelectorAll('.spy-ctb>b')].map(b=>{const t=b.firstChild?b.firstChild.nodeValue||'':'',n=parseInt(String(t).replace(/[^\d]/g,''),10),sm=b.querySelector('small'),pc=sm?parseFloat(sm.textContent.replace(/[^\d.]/g,'')):null;return{n:isNaN(n)?null:n,p:pc};});return{l:r.querySelector(':scope>span').textContent,v};});
+ const e=t=>String(t).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
+ const t='<div class="spy-hm-w"><table class="spy-hm"><thead><tr><th>หมวด</th>'+H.map(h=>'<th style="--c:'+h.c+'"><i class="spy-dot" style="background:'+h.c+'"></i>'+e(h.n)+'</th>').join('')+'<th>นำโดย</th></tr></thead><tbody>'+rows.map(r=>{const mx=Math.max(0,...r.v.map(x=>x.p||0)),li=r.v.findIndex(x=>x.p===mx&&mx>0);
+  return'<tr><td>'+e(r.l)+'</td>'+r.v.map((x,i)=>x.n==null?'<td class="hm-no">–</td>':'<td class="hm-c'+(i===li?' hm-top':'')+'" style="--c:'+H[i].c+';--a:'+Math.round(6+(mx?(x.p||0)/mx:0)*30)+'%"><b>'+x.n+'</b><small>'+(x.p!=null?x.p+'%':'')+'</small></td>').join('')+'<td class="hm-ld">'+(li>=0?'<span style="--c:'+H[li].c+'"><i class="spy-dot" style="background:'+H[li].c+'"></i>'+e(H[li].n)+'</span>':'–')+'</td></tr>';}).join('')+'</tbody></table></div>';
+ R[0].insertAdjacentHTML('beforebegin',t);R.forEach(r=>r.remove());c.classList.add('sp-hmc');}
+{const _st=spyTone;spyTone=function(){_st.apply(this,arguments);try{spyCatHM();}catch(x){console.warn('spyCat',x);}};}
+(function(){const B=$('spBody');if(!B)return;let t=0;new MutationObserver(()=>{clearTimeout(t);t=setTimeout(()=>{spyTone();/* R537 only a new company animates the whole page; card/tab clicks only fade the pane softly */const h=B.querySelector('h2'),k=h?h.textContent:'';if(k!==B._k){B._k=k;smGo(B);return;}const pn=B.querySelector('.spy-pane');if(pn){pn.classList.remove('sp-fd');void pn.offsetWidth;pn.classList.add('sp-fd');}},30);}).observe(B,{childList:true});})();
+/* R537 audience tab: gender headcount strip on top (reach = people), then spend / chats / purchases per gender */
+function renderGS(){const g=document.querySelector('#v-dashboard .dgrid');if(!g||typeof GA==='undefined')return;let c=g.querySelector('.dgs');
+ if(!c){c=document.createElement('section');c.className='card dgs';c.dataset.dt='aud';c.style.setProperty('--ic','#d0708a');const a=g.querySelector('.dga');if(!a)return;a.before(c);c.hidden=a.hidden;}
+ const S=x=>{const t=[0,0,0,0,0];(GA[x]&&GA[x].d||[]).forEach(r=>r.forEach((v,i)=>t[i]+=+v||0));return t;},F=S('F'),M=S('M'),U=S('U');
+ const ri=REALON?4:2,rl=REALON?'คนเห็นโฆษณา (การเข้าถึง)':'ข้อความ',tot=F[ri]+M[ri]+U[ri]||1,pf=F[ri]/tot*100,pm=M[ri]/tot*100,ts=F[0]+M[0]||1,tc=F[2]+M[2],tp=F[1]+M[1];
+ const pc=v=>(v<10&&v>0?v.toFixed(1):Math.round(v))+'%',sh=(a,b)=>b?Math.round(a/b*100)+'%':'-';
+ const tile=(x,n,t,c,p)=>'<div class="gs-t" style="--gc:'+c+'"><div class="gs-h">'+gI(x)+'<b>'+n+'</b><em>'+pc(p)+'</em></div><div class="gs-v num">'+fm(t[ri])+'<small>'+(REALON?'คน':'ข้อความ')+'</small></div><div class="gs-m"><span>ใช้งบ<b>'+fm(t[0])+' ฿</b><i>'+sh(t[0],ts)+'</i></span>'+(REALON?'<span>แชท<b>'+fm(t[2])+'</b><i>'+sh(t[2],tc)+'</i></span>':'')+'<span>ซื้อ<b>'+fm(t[1])+'</b><i>'+sh(t[1],tp)+'</i></span></div></div>';
+ const lead=pf>=pm?['หญิง',pf]:['ชาย',pm];
+ c.innerHTML='<div class="ch-h"><h2>'+I('users')+'ชาย หญิง เห็นโฆษณากี่คน <small class="xs mut">'+rl+' · รวม '+fm(tot)+(REALON?' คน':'')+'</small></h2><span class="gs-lead">'+lead[0]+'เป็นกลุ่มหลัก '+pc(lead[1])+'</span></div>'+
+  '<div class="gs-w">'+tile('F','หญิง',F,GA.F.c,pf)+'<div class="gs-mid"><div class="gs-bar"><i style="width:'+pf.toFixed(1)+'%;background:'+GA.F.c+'"></i><i style="width:'+pm.toFixed(1)+'%;background:'+GA.M.c+'"></i></div><div class="gs-bl"><span>'+pc(pf)+'</span>'+(U[ri]?'<small>ไม่ระบุ '+fm(U[ri])+'</small>':'')+'<span>'+pc(pm)+'</span></div></div>'+tile('M','ชาย',M,GA.M.c,pm)+'</div>';}
+{const _ga=renderGA;renderGA=function(){const r=_ga.apply(this,arguments);try{renderGS();}catch(e){console.warn('gs',e);}return r;};}
+{const _sd2=setDT;setDT=function(k){try{renderGS();}catch(e){}const r=_sd2.apply(this,arguments);const c=document.querySelector('#v-dashboard .dgs');if(c)c.hidden=k!=='aud';return r;};}
+setTimeout(()=>{try{renderGS();const t=document.querySelector('#dTabs [data-dt].on,#dTabs [data-dt][aria-selected=true]'),c=document.querySelector('#v-dashboard .dgs');if(c)c.hidden=!(t&&t.dataset.dt==='aud');}catch(e){}},0);
+/* R537 placements: purchases card sits under the table so both columns end level */
+{const _rp=renderPlc;renderPlc=function(){const r=_rp.apply(this,arguments);try{const w=$('plcW'),m=w&&w.querySelector('.plc-main'),sd=w&&w.querySelector('.plc-side');if(m&&sd&&sd.children.length>1){const lc=document.createElement('div');lc.className='plc-lc';m.before(lc);lc.appendChild(m);lc.appendChild(sd.lastElementChild);const bl=lc.querySelector('.plc-bl');if(bl&&bl.children.length>3)bl.classList.add('two');}}catch(e){}return r;};}
 async function exportFixPdf(ids){openPdfPreview(ids);}
 document.addEventListener('click',e=>{const g=e.target.closest('[data-pdfgo]');if(g){e.preventDefault();pdfDownload();return;}const pr=e.target.closest('[data-pdfpr]');if(pr){e.preventDefault();const w=pdfWin();try{w.focus();w.print();}catch(x){}return;}const b=e.target.closest('[data-pdf],[data-pdf1]');if(!b)return;e.preventDefault();openPdfPreview(b.dataset.pdf1?[b.dataset.pdf1]:null);});
 /* Top chats (dashboard) */
@@ -11603,16 +11662,16 @@ function donut(parts,cv,cl,un){parts=parts.filter(p=>p[1]>0);const T=parts.reduc
 const url0=c=>c?(c.s?'https://www.facebook.com/'+c.s:c.pv||c.ig||''):'',lnk=u=>u?`<a class="pl" href="${E(u)}" target="_blank" rel="noopener">ดูโพสต์ ›</a>`:'<span class="pl no-l">–</span>',thm=u=>u?`<span class="im xs"><img src="${E(u)}" crossorigin="anonymous" referrerpolicy="no-referrer" alt=""></span>`:'<span class="im xs ph"></span>';
 const top7=(O,n)=>{const L=Object.entries(O).sort((p,q)=>q[1]-p[1]);if(L.length<=n)return L;const r=L.slice(n).reduce((t,x)=>t+x[1],0);return L.slice(0,n).concat([['อื่นๆ',r]]);};
 /* R500 Hook x Hold scatter, shared with the dashboard (window.__hhSCT) */
-function hhSCT(Q,ax,ay,W,Hh,big){const pc=v=>v==null?'–':(v<10?v.toFixed(1):Math.round(v))+'%',zone=(q,ax,ay)=>q.x>=ax?(q.y>=ay?'ดีทั้งคู่':'Hold ต่ำ'):(q.y>=ay?'Hook ต่ำ':'ต่ำทั้งคู่'),zc={'ดีทั้งคู่':'#1f9e8a','Hold ต่ำ':'#d9822b','Hook ต่ำ':'#d9822b','ต่ำทั้งคู่':'#d1435b'};const pl=big?62:52,pb=big?40:34,pt=8,pr=10,fs=big?12:10.5,mX=Math.max(...Q.map(q=>q.x),ax||0)*1.1||1,mY=Math.max(...Q.map(q=>q.y),ay||0)*1.1||1,sx=t=>pl+t/mX*(W-pl-pr),sy=t=>Hh-pb-t/mY*(Hh-pb-pt),X0=pl,X1=W-pr,Y0=pt,Y1=Hh-pb,AX=sx(ax),AY=sy(ay);
+function hhSCT(Q,ax,ay,W,Hh,big){const pc=v=>v==null?'–':(v<10?v.toFixed(1):Math.round(v))+'%',zone=(q,ax,ay)=>q.x>=ax?(q.y>=ay?'ดีทั้งคู่':'Hold ต่ำ'):(q.y>=ay?'Hook ต่ำ':'ต่ำทั้งคู่'),zc={'ดีทั้งคู่':'#1f9e8a','Hold ต่ำ':'#3a6fd6','Hook ต่ำ':'#d9822b','ต่ำทั้งคู่':'#d1435b'};const pl=big?62:52,pb=big?40:34,pt=8,pr=10,fs=big?12:10.5,mX=Math.max(...Q.map(q=>q.x),ax||0)*1.1||1,mY=Math.max(...Q.map(q=>q.y),ay||0)*1.1||1,sx=t=>pl+t/mX*(W-pl-pr),sy=t=>Hh-pb-t/mY*(Hh-pb-pt),X0=pl,X1=W-pr,Y0=pt,Y1=Hh-pb,AX=sx(ax),AY=sy(ay);
     const cnt=z=>{const L=Q.filter(q=>zone(q,ax,ay)===z);return[L.length,L.filter(q=>q.p).length];};
     const QDS={'Hook ต่ำ':'คนเลื่อนผ่านเร็ว แต่คนที่หยุดดู ดูต่อ','ดีทั้งคู่':'คนหยุดดู และดูต่อ','ต่ำทั้งคู่':'คนเลื่อนผ่านเร็ว และไม่ค่อยดูต่อ','Hold ต่ำ':'คนหยุดดู แต่ไม่ค่อยดูต่อ'},dh=big?fs+4:0;
-    const QG={'Hook ต่ำ':[0,1],'ดีทั้งคู่':[1,1],'ต่ำทั้งคู่':[0,0],'Hold ต่ำ':[1,0]},ph=fs+7,tw=t=>t.replace(/[\u0E31\u0E34-\u0E3A\u0E47-\u0E4E]/g,'').length*fs*.56+14;
-    const pill=(x,y,t,g,an)=>{const w=tw(t),x0=an==='end'?x-w:x;return[`<rect x="${x0.toFixed(1)}" y="${y}" width="${w.toFixed(1)}" height="${ph}" rx="${ph/2}" fill="${g?'#d9f3ea':'#fde0e6'}" stroke="${g?'#1f9e8a':'#d1435b'}" stroke-width="1"/><text x="${(x0+w/2).toFixed(1)}" y="${y+ph-4.5}" text-anchor="middle" font-size="${fs}" font-weight="700" fill="${g?'#137a69':'#b3263f'}">${t}</text>`,w];};
-    const QR=[],qd=[['Hook ต่ำ',X0,Y0,AX,AY,'#fff4e6','start',X0+6,1],['ดีทั้งคู่',AX,Y0,X1,AY,'#e6f7f0','end',X1-6,1],['ต่ำทั้งคู่',X0,AY,AX,Y1,'#fdecef','start',X0+6,0],['Hold ต่ำ',AX,AY,X1,Y1,'#fff4e6','end',X1-6,0]].map(([z,x0,y0,x1,y1,f,an,tx,top])=>{const[n,np]=cnt(z),[gk,gd]=QG[z],t1=(gk?'✓ Hook ดี':'✗ Hook ต่ำ'),t2=(gd?'✓ Hold ดี':'✗ Hold ต่ำ');
-     const blockH=ph+4+fs+2+(big?fs+4:0),yp=top?Y0+5:Y1-5-blockH;let pills='',cx=tx;
+    const lf=big?8.4:fs,QG={'Hook ต่ำ':[0,1],'ดีทั้งคู่':[1,1],'ต่ำทั้งคู่':[0,0],'Hold ต่ำ':[1,0]},ph=lf+7,tw=t=>t.replace(/[\u0E31\u0E34-\u0E3A\u0E47-\u0E4E]/g,'').length*lf*.56+14;
+    const pill=(x,y,t,g,an)=>{const w=tw(t),x0=an==='end'?x-w:x;return[`<rect x="${x0.toFixed(1)}" y="${y}" width="${w.toFixed(1)}" height="${ph}" rx="${ph/2}" fill="${g?'#d9f3ea':'#fde0e6'}" stroke="${g?'#1f9e8a':'#d1435b'}" stroke-width="1"/><text x="${(x0+w/2).toFixed(1)}" y="${y+ph-4.5}" text-anchor="middle" font-size="${lf}" font-weight="700" fill="${g?'#137a69':'#b3263f'}">${t}</text>`,w];};
+    const QR=[],qd=[['Hook ต่ำ',X0,Y0,AX,AY,'#ffeccf','start',X0+6,1],['ดีทั้งคู่',AX,Y0,X1,AY,'#d6f3e6','end',X1-6,1],['ต่ำทั้งคู่',X0,AY,AX,Y1,'#fde0e6','start',X0+6,0],['Hold ต่ำ',AX,AY,X1,Y1,'#e2ebff','end',X1-6,0]].map(([z,x0,y0,x1,y1,f,an,tx,top])=>{const[n,np]=cnt(z),[gk,gd]=QG[z],t1=(gk?'✓ Hook ดี':'✗ Hook ต่ำ'),t2=(gd?'✓ Hold ดี':'✗ Hold ต่ำ');
+     const blockH=ph+4+lf+2+(big?lf+4:0),yp=top?Y0+5:Y1-5-blockH;let pills='',cx=tx;
      if(an==='end'){const[b2,w2]=pill(cx,yp,t2,gd,'end');cx-=w2+5;const[b1]=pill(cx,yp,t1,gk,'end');pills=b1+b2;}else{const[b1,w1]=pill(cx,yp,t1,gk,'start');cx+=w1+5;const[b2]=pill(cx,yp,t2,gd,'start');pills=b1+b2;}
-     const yl=yp+ph+fs+3,bw=Math.max(tw(t1)+tw(t2)+5,tw(z+' · ได้ Purchase 00 / 00 ตัว'),big?tw(QDS[z]):0)+6,bx=an==='end'?tx-bw+3:tx-3;
-     QR.push(`<rect x="${x0}" y="${y0}" width="${Math.max(0,x1-x0)}" height="${Math.max(0,y1-y0)}" fill="${f}"/>`);return`<rect x="${bx.toFixed(1)}" y="${yp-3}" width="${bw.toFixed(1)}" height="${blockH+7}" rx="8" fill="#fff" fill-opacity=".9"/>${pills}<text x="${tx}" y="${yl}" text-anchor="${an}" font-size="${fs}" font-weight="700" fill="${zc[z]}">${z} <tspan fill="#6c4df6">· ได้ Purchase ${np}</tspan><tspan fill="#9a97b8" font-weight="500"> / ${n} ตัว</tspan></text>${big?`<text x="${tx}" y="${yl+fs+4}" text-anchor="${an}" font-size="${fs-1}" fill="#6b6890">${QDS[z]}</text>`:''}`;}).join('');
+     const yl=yp+ph+lf+3,bw=Math.max(tw(t1)+tw(t2)+5,tw(z+' · ได้ Purchase 00 / 00 ตัว'),big?tw(QDS[z]):0)+6,bx=an==='end'?tx-bw+3:tx-3;
+     QR.push(`<rect x="${x0}" y="${y0}" width="${Math.max(0,x1-x0)}" height="${Math.max(0,y1-y0)}" fill="${f}"/>`);return`<rect x="${bx.toFixed(1)}" y="${yp-3}" width="${bw.toFixed(1)}" height="${blockH+7}" rx="8" fill="#fff" fill-opacity=".82"/>${pills}<text x="${tx}" y="${yl}" text-anchor="${an}" font-size="${lf}" font-weight="700" fill="${zc[z]}">${z} <tspan fill="#6c4df6">· ได้ Purchase ${np}</tspan><tspan fill="#9a97b8" font-weight="500"> / ${n} ตัว</tspan></text>${big?`<text x="${tx}" y="${yl+lf+4}" text-anchor="${an}" font-size="${lf-1}" fill="#6b6890">${QDS[z]}</text>`:''}`;}).join('');
     const tk=[0,1].map(f=>`<text x="${sx(mX*f)}" y="${Y1+fs+4}" text-anchor="middle" font-size="${fs}" fill="#9a97b8">${pc(mX*f)}</text><text x="${pl-6}" y="${sy(mY*f)+4}" text-anchor="end" font-size="${fs}" fill="#9a97b8">${pc(mY*f)}</text>`).join('');
     const avl=`<line x1="${AX}" y1="${Y0}" x2="${AX}" y2="${Y1}" stroke="#ff8a4c" stroke-width="1.5" stroke-dasharray="5 4"/><line x1="${X0}" y1="${AY}" x2="${X1}" y2="${AY}" stroke="#ff8a4c" stroke-width="1.5" stroke-dasharray="5 4"/>`;
     const rk=Q.filter(q=>q.p).sort((a,b)=>b.p-a.p);
