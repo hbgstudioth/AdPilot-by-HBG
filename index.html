@@ -4635,6 +4635,30 @@ html[data-theme=dark]:not(#_) body.sb-min .sb .acct2{background:#1b1a23!importan
 @media (hover:none){.pac-o{opacity:1}}
 .pac-sep{height:1px;background:var(--line);margin:4px 6px}
 html[data-theme=dark] .pac-o:hover{background:#2a2540}
+
+/* R504 chat list: page / show / owner as compact dropdowns */
+.cxd-row{display:flex;gap:6px;flex-wrap:nowrap;overflow:visible!important;margin:0}
+.cxd{position:relative;flex:1 1 0;min-width:0}
+.cxd-b{width:100%;display:flex;align-items:center;gap:6px;height:36px;padding:0 10px;border:0;border-radius:11px;background:var(--bg);box-shadow:inset 0 0 0 1px var(--line);font:inherit;font-size:12.5px;color:var(--ink);cursor:pointer;text-align:left}
+.cxd-b:hover,.cxd.open .cxd-b{box-shadow:inset 0 0 0 1.5px #b9a8ff}
+.cxd-b.act{box-shadow:inset 0 0 0 1.5px #6c4df6;background:#f5f2ff}
+.cxd-b>svg:first-child{flex:none;color:#7a7596}
+.cxd-k{flex:none;color:var(--mut)}
+.cxd-v{flex:1;min-width:0;display:flex;align-items:center;gap:5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cxd-v small{font-weight:500;color:var(--mut)}
+.cxd-n{flex:none;font-size:10.5px;background:#e5484d;color:#fff;border-radius:999px;padding:0 6px;line-height:17px}
+.cxd-cv{flex:none;width:13px;height:13px;color:var(--mut);transition:transform .2s}.cxd.open .cxd-cv{transform:rotate(180deg)}
+.cxd-m{position:absolute;left:0;top:calc(100% + 5px);z-index:70;min-width:100%;width:max-content;max-width:300px;max-height:min(380px,60vh);overflow-y:auto;background:var(--bg);border-radius:13px;box-shadow:0 12px 36px rgba(15,33,66,.18),0 0 0 1px var(--line);padding:5px}
+.cxd-row .cxd:last-child:not(:first-child) .cxd-m{left:auto;right:0}
+.cxd-i{width:100%;display:flex;align-items:center;gap:8px;border:0;background:none;font:inherit;font-size:13px;color:var(--ink);text-align:left;padding:8px 10px;border-radius:9px;cursor:pointer}
+.cxd-i:hover{background:var(--sf)}
+.cxd-i.on{background:#f0ebff;color:#5b3fd6;font-weight:600}
+.cxd-i span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cxd-i b{flex:none;font-size:11px;font-weight:600;color:var(--mut);background:var(--sf);border-radius:999px;padding:1px 7px}
+.cxd-i.on b{background:#6c4df6;color:#fff}
+.cxd-dot{flex:none;width:9px;height:9px;border-radius:50%;background:var(--pc,#6c4df6);display:inline-block}.cxd-dot.all{background:conic-gradient(#6c4df6 0 33%,#e0699a 0 66%,#3a9aa3 0)}
+#chPgs.cxd-row{margin-bottom:8px}#chPgs[hidden]{display:none}.cxd-i.on b{color:#fff!important}#chFl.cxd-row{margin-top:8px}
+html[data-theme=dark] .cxd-b.act{background:#221d36}html[data-theme=dark] .cxd-i.on{background:#2a2540;color:#c9bbff}
 </style>
 
 <div class="bgfx" aria-hidden="true"><i></i><i></i><i></i></div>
@@ -5033,9 +5057,9 @@ html[data-theme=dark] .pac-o:hover{background:#2a2540}
   <div class="cx" id="cx">
     <aside class="cx-l">
       <div class="cx-f">
-        <div class="cx-pgs" id="chPgs" role="tablist" aria-label="เลือกเพจ"></div>
-        <label class="pf-q cx-q"><svg class="vi s"><use href="#i-search"/></svg><input id="chQ" type="search" autocomplete="off" placeholder="ค้นหาชื่อลูกค้า หรือข้อความ" aria-label="ค้นหาแชท"></label>
-        <div class="cx-flw"><div class="seg" id="chFl" role="tablist" aria-label="กรองแชท"><button type="button" data-f="all" class="on">ทั้งหมด</button></div><button type="button" class="cx-fbtn" id="chFb" aria-expanded="false">ตัวกรอง</button><div class="cx-fp" id="chFp" hidden></div></div>
+        <div class="cxd-row" id="chPgs"></div>
+        <label class="pf-q cx-q"><svg class="vi s"><use href="#i-search"/></svg><input id="chQ" type="search" autocomplete="off" placeholder="ค้นหาชื่อลูกค้า ข้อความ หรือ Ad ID" aria-label="ค้นหาแชท"></label>
+        <div class="cx-flw cxd-row" id="chFl"></div><div class="cx-fp" id="chFp" hidden></div>
       </div>
       <div class="cx-list" id="chList" data-noi18n></div>
     </aside>
@@ -6932,7 +6956,7 @@ function pdfCount(){const {L}=pdfList();document.querySelectorAll('.pdf-n').forE
 var FQ='';
 let QCH=[],QDR='';try{QCH=JSON.parse(sessionStorage.getItem('ap-qch')||'[]');}catch(e){}if(!QCH.length&&PQ)QCH=qTerms(PQ);
 function qSync(){PQ=QCH.concat(QDR.trim()?[QDR.trim()]:[]).join(',');try{sessionStorage.setItem('ap-qch',JSON.stringify(QCH));if(PQ)sessionStorage.setItem('ap-q',PQ);else sessionStorage.removeItem('ap-q');}catch(e){}}
-function qChips(){document.querySelectorAll('.pf-q').forEach(l=>{if(l.closest('.dfx'))return;l.querySelectorAll('.qchip').forEach(c=>c.remove());const i=l.querySelector('input');QCH.forEach((t,k)=>{const c=document.createElement('span');c.className='qchip';c.innerHTML=esc(t)+'<button type="button" data-qrm="'+k+'" aria-label="ลบคำค้น '+esc(t)+'">'+I('x','s')+'</button>';l.insertBefore(c,i);});i.placeholder=QCH.length?'เพิ่มคำค้น แล้วกด Enter':'ชื่อ หรือ ID · กด Enter เพื่อค้นหลายคำ';l.classList.toggle('has',QCH.length>0);const x=l.querySelector('[data-qx]');if(x)x.hidden=!QCH.length&&!QDR;});}
+function qChips(){document.querySelectorAll('.pf-q').forEach(l=>{if(l.closest('.dfx')||l.classList.contains('cx-q'))return;l.querySelectorAll('.qchip').forEach(c=>c.remove());const i=l.querySelector('input');QCH.forEach((t,k)=>{const c=document.createElement('span');c.className='qchip';c.innerHTML=esc(t)+'<button type="button" data-qrm="'+k+'" aria-label="ลบคำค้น '+esc(t)+'">'+I('x','s')+'</button>';l.insertBefore(c,i);});i.placeholder=QCH.length?'เพิ่มคำค้น แล้วกด Enter':'ชื่อ หรือ ID · กด Enter เพื่อค้นหลายคำ';l.classList.toggle('has',QCH.length>0);const x=l.querySelector('[data-qx]');if(x)x.hidden=!QCH.length&&!QDR;});}
 function qRun(){qSync();SEL=0;try{renderPerf();}catch(e){}try{pdfCount();}catch(e){}}
 function setQ(v){QCH=[];QDR='';if(v)QCH=qTerms(v);document.querySelectorAll('#pfQ').forEach(i=>i.value='');qChips();qRun();}
 function qAdd(i){const parts=i.value.split(',').map(t=>t.trim()).filter(Boolean);parts.forEach(t=>{if(!QCH.some(q=>q.toLowerCase()===t.toLowerCase()))QCH.push(t);});i.value='';QDR='';qChips();qRun();}
@@ -9154,7 +9178,14 @@ function fillPageSel(){if(CH.pg!=='all'&&!(CH.pages||[]).some(p=>p.id===CH.pg))C
 const pgShort=n=>{let t=String(n||'').replace(/\s+by\s+.*$/i,'').trim()||String(n||'');return t.length>22?t.slice(0,21)+'…':t;};
 function renderPgs(){const el=$('chPgs');if(!el)return;const P=CH.pages||[];el.hidden=P.length<2;if(P.length<2){CH.pg=P[0]?P[0].id:'all';return;}
  const w=pid=>Object.values(CH.convs).filter(c=>(pid==='all'||c.pid===pid)&&!c.last.fromPage).length;
- el.innerHTML=[{id:'all',name:'ทุกเพจ'}].concat(P).map(p=>{const n=w(p.id);return'<button type="button" data-pg="'+esc(p.id)+'" class="'+(CH.pg===p.id?'on':'')+'" title="'+esc(p.name)+'">'+(p.id==='all'?'':'<i style="--pc:'+colOf(p.id)+'"></i>')+'<span>'+esc(p.id==='all'?p.name:pgShort(p.name))+'</span>'+(n?'<b>'+(n>99?'99+':n)+'</b>':'')+'</button>';}).join('');}
+ const cur=P.find(p=>p.id===CH.pg),tw=w('all');
+ el.innerHTML=cxDD('pg',ic('layout',1)+'<span class="cxd-k">เพจ</span><span class="cxd-v">'+(cur?'<i class="cxd-dot" style="--pc:'+colOf(cur.id)+'"></i>'+esc(pgShort(cur.name)):'ทุกเพจ <small>'+P.length+'</small>')+'</span>'+(tw&&!cur?'<b class="cxd-n" title="รอตอบ">'+(tw>99?'99+':tw)+'</b>':''),
+  [{id:'all',name:'ทุกเพจ'}].concat(P).map(p=>{const n=w(p.id);return'<button type="button" class="cxd-i'+(CH.pg===p.id?' on':'')+'" data-pg="'+esc(p.id)+'" title="'+esc(p.name)+'">'+(p.id==='all'?'<i class="cxd-dot all"></i>':'<i class="cxd-dot" style="--pc:'+colOf(p.id)+'"></i>')+'<span>'+esc(p.id==='all'?'ทุกเพจ ('+P.length+')':p.name)+'</span>'+(n?'<b title="รอตอบ">'+(n>99?'99+':n)+'</b>':'')+'</button>';}).join(''),CH.pg!=='all');}
+/* R504 compact dropdowns for the chat list (page / show / owner) */
+function cxDD(k,lab,items,act){const o=CH.dd===k;return'<div class="cxd'+(o?' open':'')+'"><button type="button" class="cxd-b'+(act?' act':'')+'" data-cxdd="'+k+'" aria-haspopup="menu" aria-expanded="'+o+'">'+lab+'<svg class="vi s cxd-cv"><use href="#i-chev"/></svg></button>'+(o?'<div class="cxd-m" role="menu">'+items+'</div>':'')+'</div>';}
+document.addEventListener('click',e=>{const t=e.target,b=t.closest('[data-cxdd]');if(b){e.stopImmediatePropagation();CH.dd=CH.dd===b.dataset.cxdd?null:b.dataset.cxdd;renderPgs();renderFl();return;}
+ if(!CH.dd)return;if(t.closest('.cxd-m [data-pg],.cxd-m [data-f],.cxd-m [data-fown]')){CH.dd=null;return;}if(!t.closest('.cxd-m')){CH.dd=null;renderPgs();renderFl();}},true);
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&CH.dd){CH.dd=null;renderPgs();renderFl();}});
 function normConv(c,p){const cu=((c.participants&&c.participants.data)||[]).find(x=>x.id!==p.id)||{};avTok(cu.id,p.tok);const m=((c.messages&&c.messages.data)||[])[0]||{};
  const fromPage=m.from?m.from.id===p.id:false;
  return{id:c.id,pid:p.id,cust:{id:cu.id||'',name:cu.name||'ลูกค้า'},upd:c.updated_time,unread:c.unread_count||0,n:c.message_count||0,canReply:c.can_reply!==false,link:c.link||'',
@@ -9686,17 +9717,16 @@ const allTags=()=>{const m=tagUse();Object.keys(TGR).forEach(t=>{if(!(t in m))m[
 const tagChip=(t,rm)=>'<span class="cx-ctag" style="--tc:'+tagCol(t)+'"'+(rm==null?' data-tagq="'+esc(t)+'"':'')+'>'+esc(t)+(rm!=null?'<button type="button" data-cirm="'+rm+'" aria-label="ลบแท็ก">×</button>':'')+'</span>';
 const CF=[['all','ทั้งหมด'],['wait','รอตอบ'],['unread','ยังไม่อ่าน'],['ad','จากโฆษณา'],['org','ออร์แกนิก'],['phone','มีเบอร์'],['tag','มีแท็ก'],['appt','มีนัด']];
 function fOk(c,f){if(f==='all')return true;const r=crmGet(c);return f==='wait'?!c.last.fromPage:f==='unread'?(c.unread>0||!!r.ur):f==='ad'?!!(r.ad||adOf(c)):f==='org'?srcOf(c)==='org':f==='phone'?phs(c).length>0:f==='tag'?!!(r.tags&&r.tags.length):f==='appt'?!!nextAppt(c):true;}
-function srch(c){const r=crmGet(c);return(c.cust.name+' '+c.last.text+' '+(r.tags||[]).join(' ')+' '+phs(c).join(' ')+' '+(r.note||'')).toLowerCase();}
+function srch(c){const r=crmGet(c),A=(typeof ADR!=='undefined'&&ADR[c.pid]&&ADR[c.pid][c.cust.id])||[];return(c.cust.name+' '+c.last.text+' '+(r.tags||[]).join(' ')+' '+phs(c).join(' ')+' '+(r.note||'')+' '+A.map(x=>(x.ad_id||'')+' '+(x.ad_title||'')+' '+(x.post_id||'')).join(' ')+' '+(c.cust.id||'')).toLowerCase();}
 /* R327 filters: the 3 used most in one row, everything else (and owner) behind the Filter button */
 const CFP=['all','wait','unread'];
 function ownOk(c,o){if(!o)return true;const n=ownerOf(c);return o==='@none'?!n:o==='@me'?!!n&&n===meName():n===o;}
 const ownLbl=o=>o==='@me'?'ของฉัน':o==='@none'?'ยังไม่มีผู้ดูแล':o;
 function renderFl(){const el=$('chFl');if(!el)return;const P=Object.values(CH.convs).filter(c=>CH.pg==='all'||c.pid===CH.pg);
- const cnt=k=>k==='all'?0:P.filter(c=>fOk(c,k)).length,btn=(k,l)=>{const n=cnt(k);return'<button type="button" data-f="'+k+'" class="'+(CH.f===k?'on':'')+'">'+l+(n?' <b>'+(n>99?'99+':n)+'</b>':'')+'</button>';};
- const ex=CF.find(([k])=>k===CH.f&&!CFP.includes(k)),na=(ex?1:0)+(CH.own?1:0);
- el.innerHTML=CF.filter(([k])=>CFP.includes(k)).map(([k,l])=>btn(k,l)).join('')+(ex?btn(ex[0],ex[1]):'')+(CH.own?'<button type="button" class="on" data-fown="">'+esc(ownLbl(CH.own))+' ×</button>':'');
- const fb=$('chFb');if(fb){fb.className='cx-fbtn'+(na?' act':'')+($('chFp').hidden?'':' open');fb.setAttribute('aria-expanded',String(!$('chFp').hidden));fb.innerHTML=ic('filter',1)+'<span>ตัวกรอง</span>'+(na?'<b>'+na+'</b>':'');}
- const fp=$('chFp');if(fp&&!fp.hidden)renderFp();}
+ const n=k=>k==='all'?P.length:P.filter(c=>fOk(c,k)).length,fl=(CF.find(([k])=>k===CH.f)||CF[0])[1],A=['@me','@none'].concat(teamList());
+ const it=(attr,v,on,l,c)=>'<button type="button" class="cxd-i'+(on?' on':'')+'" '+attr+'="'+esc(v)+'"><span>'+l+'</span><b>'+(c>999?'999+':c)+'</b></button>';
+ el.innerHTML=cxDD('f',ic('filter',1)+'<span class="cxd-k">แสดง</span><span class="cxd-v">'+esc(fl)+'</span>',CF.map(([k,l])=>it('data-f',k,CH.f===k,esc(l),n(k))).join(''),CH.f!=='all')+
+  cxDD('own',ic('users',1)+'<span class="cxd-k">ผู้ดูแล</span><span class="cxd-v">'+esc(CH.own?ownLbl(CH.own):'ทุกคน')+'</span>',it('data-fown','',!CH.own,'ทุกคน',P.length)+A.map(o=>it('data-fown',o,CH.own===o,esc(ownLbl(o)),P.filter(c=>ownOk(c,o)).length)).join(''),!!CH.own);}
 function renderFp(){const fp=$('chFp');if(!fp)return;const P=Object.values(CH.convs).filter(c=>CH.pg==='all'||c.pid===CH.pg);
  const A=['@me','@none'].concat(teamList());
  fp.innerHTML='<div class="cx-fpg"><small>แสดงแชท</small><div>'+CF.map(([k,l])=>{const n=k==='all'?P.length:P.filter(c=>fOk(c,k)).length;return'<button type="button" data-f="'+k+'" class="'+(CH.f===k?'on':'')+'">'+l+'<b>'+n+'</b></button>';}).join('')+'</div></div>'+
