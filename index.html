@@ -5105,6 +5105,22 @@ html body #setbar .stabs .stab.add{padding:6px 12px!important;border-style:dashe
 html body #setbar .stools{margin:0!important;padding:0!important;border-top:0!important;gap:6px!important;flex:none}
 html body #setbar .stools .btn{padding:5px 12px!important}
 html body #setbar .stools .btn[data-a=del]{margin-left:0}
+
+/* R525 dashboard filter button pinned to the right end of the tab card */
+html body #dTabs{position:relative;padding-right:56px!important}
+html body #dTabs>#dType.dty{position:absolute!important;right:10px;top:50%;transform:translateY(-50%);margin:0!important;order:0}
+html body #dTabs>#dType .ib-m{left:auto!important;right:0!important}
+
+/* R524 brief guide */
+.br-hint .bh-c{width:auto!important;flex:none!important;margin:0!important;height:auto!important;min-height:0!important}
+.br-hint{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:8px}
+.bh-l{display:inline-flex;align-items:center;gap:5px;font-size:12px;color:var(--mut);margin-right:2px}.bh-l svg{width:13px;height:13px;color:#e0a100}.bh-l b{color:#5a3ee0;font-weight:700}
+.bh-c{display:inline-flex;align-items:center;gap:5px;border:1px dashed #cfc4ff;background:transparent;color:#5a3ee0;border-radius:999px;padding:3px 10px;font:inherit;font-size:12px;cursor:pointer;transition:background .2s,border-color .2s,color .2s}
+.bh-c svg{width:12px;height:12px}.bh-c small{font-size:10px;color:var(--mut)}
+.bh-c:hover{background:#f3efff;border-style:solid}
+.bh-c.ok{border:1px solid #bfe7d4;background:#ecf9f2;color:#16855a}.bh-c.ok svg{color:#16855a}
+.bh-c.opt:not(.ok){border-color:var(--line);color:var(--mut)}
+html[data-theme=dark] .bh-c:hover{background:#2a2450}html[data-theme=dark] .bh-c.ok{background:#14382a;border-color:#22684a;color:#6fe0ad}
 </style>
 
 <div class="bgfx" aria-hidden="true"><i></i><i></i><i></i></div>
@@ -5205,7 +5221,7 @@ html body #setbar .stools .btn[data-a=del]{margin-left:0}
       <section class="card brief" id="briefCard">
         <div class="br-h"><span class="br-av"><svg class="vi"><use href="#i-spark"/></svg></span><div><h1>อยากยิงแอดแบบไหน เล่าให้ฟังได้เลย</h1>
         <p>บอกบริการ วัตถุประสงค์ งบ และพื้นที่ AI ตั้งค่าให้ครบทุกขั้น</p></div></div>
-        <textarea id="brief" aria-label="รายละเอียดที่ต้องการ">คลินิกความงาม อยากให้ผู้หญิงอายุ 25-45 ทักแชทจองคิวโปรโบท็อกซ์และฟิลเลอร์ งบวันละ 1,500 บาท เน้นกรุงเทพและปริมณฑล</textarea>
+        <textarea id="brief" aria-label="รายละเอียดที่ต้องการ" placeholder="บอก AI ว่า ขายอะไร · อยากได้ผลแบบไหน (ทักแชท / ยอดขาย / คนรู้จัก) · ลูกค้าเป็นใคร อายุ เพศ · อยู่ที่ไหน · งบเท่าไหร่ · มีโปรอะไร"></textarea>
         <div class="row">
           <button class="chip" data-ex="อยากให้คนทัก inbox จองคิว HIFU ยกกระชับ ผู้หญิง 30-50 งบ 800 บาทต่อวัน กรุงเทพ นนทบุรี"><svg class="vi s"><use href="#i-msg"/></svg> HIFU · ทักจองคิว</button>
           <button class="chip" data-ex="ขายแพ็กเกจเลเซอร์หน้าใสออนไลน์ อายุ 22-35 งบวันละ 2,000 บาท อยากได้ยอดซื้อ กรุงเทพ ชลบุรี"><svg class="vi s"><use href="#i-cart"/></svg> แพ็กเกจเลเซอร์ · ยอดขาย</button>
@@ -6460,6 +6476,18 @@ function brClose(){const m=$('brM');if(!m||m.hidden)return;m.hidden=true;documen
  const h=el.querySelector('.ba-h');if(h){h.removeAttribute('data-bat');h.setAttribute('data-brc','');h.setAttribute('aria-label','ปิด');const cv=h.querySelector('.ba-cv');if(cv)cv.outerHTML=I('x','s ba-xx');}
  if(btn){const rn=$('run');if(rn&&rn.nextElementSibling!==btn)rn.after(btn);btn.hidden=el.hidden;const sm=el.querySelector('.ba-s');$('brBs').textContent=sm?sm.textContent:'';if(open)btn.classList.add('new');}if(el.hidden)brClose();};}
 $('brBtn').onclick=brOpen;document.addEventListener('keydown',e=>{if(e.key==='Escape')brClose();});
+/* R524 brief guide: tells the user what to give the AI, ticks each item as it is typed */
+const R524H=[['svc','tag','ขายอะไร','บริการหรือสินค้า เช่น โบท็อกซ์, เสริมจมูก',' บริการ '],['obj','target','อยากได้ผลแบบไหน','ทักแชท / ยอดขาย / ฟอร์ม / ให้คนรู้จัก',' อยากให้ทักแชท'],['aud','users','ลูกค้าเป็นใคร','อายุ เพศ เช่น ผู้หญิง 25-45',' ผู้หญิง 25-45'],['loc','pin','อยู่ที่ไหน','จังหวัด หรือ ทั่วประเทศ',' กรุงเทพ'],['bud','wallet','งบเท่าไหร่','งบต่อวัน หรือ งบรวม + กี่วัน',' งบวันละ 1,000 บาท'],['pro','spark','โปร / ราคา','ใส่ถ้ามี จะช่วยเขียนแคปชั่นให้ตรง',' โปรลด 20%']];
+function r524Chk(t){const o={};let r={};try{r=parse(t)||{};}catch(e){}const l=t.toLowerCase();
+ o.svc=!!(r.svc||r.cat);o.obj=!!r.obj;o.aud=!!(r.amin||r.gen);o.loc=!!(r.locs&&r.locs.length)||/ทั่วประเทศ|รัศมี/.test(l);
+ o.bud=!!r.bud||/งบ[^0-9]{0,8}\d/.test(t)||/\d[\d,]*\s*(?:บาท|฿)?\s*(?:\/|ต่อ)\s*(?:วัน|สัปดาห์|เดือน)/.test(t);
+ o.pro=/โปร|ราคา|ส่วนลด|ลด\s*\d|\d\s*%|แถม|ฟรี/.test(l);return o;}
+function r524Draw(){const h=$('brHint'),ta=$('brief');if(!h||!ta)return;const t=ta.value.trim(),o=r524Chk(t);const n=R524H.slice(0,5).filter(x=>o[x[0]]).length;
+ h.innerHTML='<span class="bh-l">'+I('bulb','s')+'บอก AI ให้ครบ <b>'+n+'/5</b></span>'+R524H.map(x=>'<button type="button" class="bh-c'+(o[x[0]]?' ok':'')+(x[0]==='pro'?' opt':'')+'" data-bh="'+x[0]+'" title="'+esc(x[3])+'">'+I(o[x[0]]?'check':x[1],'s')+esc(x[2])+(x[0]==='pro'?'<small>ถ้ามี</small>':'')+'</button>').join('');}
+setTimeout(()=>{const ta=$('brief');if(!ta)return;const h=document.createElement('div');h.id='brHint';h.className='br-hint';(ta.closest('.br-in')||ta).after(h);
+ ta.addEventListener('input',r524Draw);h.addEventListener('click',e=>{const b=e.target.closest('[data-bh]');if(!b)return;const x=R524H.find(z=>z[0]===b.dataset.bh);if(b.classList.contains('ok')){toast(x[2]+': ใส่แล้ว');return;}
+  ta.value=(ta.value.trim()+x[4]).trim();ta.focus();ta.setSelectionRange(ta.value.length,ta.value.length);r524Draw();toast('แก้ตัวอย่าง "'+x[4].trim()+'" ให้ตรงกับของคุณได้เลย',1);});
+ document.querySelectorAll('[data-ex]').forEach(b=>b.addEventListener('click',()=>setTimeout(r524Draw,0)));r524Draw();},0);
 function renderOverlap(){const others=(S.mode==='adset'?EXIST[S.ec].sets.map(x=>({n:x.n,aud:x.aud})):[]).concat(S.sets.map((x,i)=>({n:(S.mode==='adset'?'ชุดโฆษณา ใหม่ ':'ชุดโฆษณา ')+(i+1),aud:x.aud,i})).filter(o=>o.i!==S.cur));
  const d=others.filter(o=>o.aud===S.aud);$('whyAud').textContent=d.length?'Audience แบบเดียวกับ '+d.map(o=>o.n).join(', ')+' จะแข่งประมูลกันเอง (audience overlap) ควรเปลี่ยนแบบ หรือแยกอายุ/พื้นที่ไม่ให้ทับกัน':'ไม่ซ้อนกับชุดโฆษณาอื่นในแคมเปญนี้ ทดสอบได้ชัดเจน';}
 function renderAud(){const c=CAT[S.cat];$('pTitle').textContent='Persona: '+c.n;$('pText').textContent=c.p;
