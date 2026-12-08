@@ -4976,6 +4976,35 @@ html body #suL>aside.side .sumhd h2{font-size:13.5px}
 @media (max-width:1180px){html body #v-setup>.lay.su3{grid-template-columns:220px minmax(0,1fr)!important;grid-template-areas:"hd hd" "nv mn" "nv pv"}#v-setup>.lay.su3>#suPv{position:static;max-height:none}}
 @media (max-width:900px){html body #v-setup>.lay.su3{grid-template-columns:minmax(0,1fr)!important;grid-template-areas:"hd" "nv" "mn" "pv"}#v-setup>.lay.su3>#suL{position:static;max-height:none}html body #suL>.stepnav{flex-direction:row;overflow-x:auto}html body #suL>.stepnav button{width:150px!important;flex:none}html body #suL>aside.side{display:none}.su-lh{display:none}}
 html[data-theme=dark] .pv-stage{background:#18171f}html[data-theme=dark] html body #suL>.stepnav button.on{background:#2a2540!important}
+
+/* R518 cost alert */
+.cpal-w{position:relative;display:flex;align-items:flex-end}
+.cpal-b{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-size:12.5px;font-weight:600;cursor:pointer;white-space:nowrap}
+.cpal-b svg{width:15px;height:15px;color:var(--mut)}.cpal-b b{min-width:20px;height:20px;border-radius:999px;display:inline-grid;place-items:center;font-size:11px;background:var(--sf);color:var(--mut);padding:0 6px}
+.cpal-b.hot{border-color:#f3b8c2;background:#fff5f7;color:#b3263f}.cpal-b.hot svg{color:#d1435b;animation:cpRing 2.4s ease-in-out infinite;transform-origin:50% 10%}.cpal-b.hot b{background:#d1435b;color:#fff}
+@keyframes cpRing{0%,80%,100%{transform:none}84%{transform:rotate(14deg)}88%{transform:rotate(-12deg)}92%{transform:rotate(8deg)}96%{transform:rotate(-4deg)}}
+.cpal-m{position:absolute;top:calc(100% + 8px);left:0;z-index:60;width:min(520px,92vw);max-height:min(560px,70vh);display:flex;flex-direction:column;background:var(--bg);border-radius:16px;box-shadow:0 0 0 1px var(--line),0 24px 50px -20px rgba(40,25,110,.45);padding:12px;animation:cpIn .22s cubic-bezier(.2,.8,.2,1)}
+@keyframes cpIn{from{opacity:0;transform:translateY(-6px) scale(.98)}}
+.cpal-h{display:flex;gap:10px;align-items:flex-start}.cpal-h>div{flex:1;min-width:0}.cpal-h b{font-size:14px}.cpal-h small{display:block;color:var(--mut);font-size:11.5px;margin-top:2px}
+.cpal-x{border:0;background:none;width:28px;height:28px;border-radius:8px;display:grid;place-items:center;cursor:pointer;color:var(--mut)}.cpal-x:hover{background:var(--sf)}.cpal-x svg{width:14px;height:14px}
+.cpal-seg{display:flex;gap:4px;margin:10px 0 8px;background:var(--sf);border-radius:10px;padding:3px;align-self:flex-start}.cpal-seg button{border:0;background:none;font:inherit;font-size:12px;font-weight:600;color:var(--mut);border-radius:8px;padding:4px 10px;cursor:pointer}.cpal-seg button.on{background:var(--bg);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.08)}.cpal-seg b{color:#d1435b;margin-left:2px}
+.cpal-l{list-style:none;margin:0;padding:0;overflow-y:auto;display:grid;gap:6px}
+.cpal-l li{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px;border-radius:12px;border:1px solid var(--line)}
+.cpal-l li:hover{border-color:#f3b8c2;background:#fffafb}
+.cpal-th .tr-th{width:44px;height:44px;border-radius:9px}
+.cpal-i{min-width:0;display:flex;flex-direction:column;gap:2px}.cpal-i>b{font-size:12.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cpal-p{display:flex;align-items:center;gap:4px;font-size:11px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.cpal-p svg{width:11px;height:11px;flex:none}.cpal-p i{font-style:normal;opacity:.6}
+.cpal-k{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;font-size:11px}.cpal-k em{font-style:normal;font-size:10px;font-weight:700;border-radius:999px;padding:1px 7px}.cpal-k em.on{background:#e4f6ee;color:#1f8a5f}.cpal-k em.off{background:var(--sf);color:var(--mut)}.cpal-k b.bad{color:#d1435b;font-size:12px}.cpal-k small{color:var(--mut)}
+.cpal-go{display:inline-flex;align-items:center;gap:4px;border:0;background:#6c4df6;color:#fff;font:inherit;font-size:12px;font-weight:600;border-radius:9px;padding:7px 10px;cursor:pointer;white-space:nowrap}.cpal-go:hover{background:#5a3fd6}.cpal-go svg{width:13px;height:13px}
+.cpal-e{display:flex;flex-direction:column;align-items:center;gap:4px;padding:22px;color:var(--mut);font-size:12px;text-align:center}.cpal-e svg{width:26px;height:26px;color:#1f8a5f}.cpal-e b{color:var(--ink);font-size:13px}
+.cpal-f{display:flex;gap:6px;font-size:11px;color:var(--mut);margin:10px 0 0;line-height:1.4}.cpal-f svg{width:13px;height:13px;flex:none;margin-top:1px}
+.cp-bc{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin:0 0 10px;padding:8px 12px;border-radius:12px;background:#fff5f7;box-shadow:inset 0 0 0 1px #f3b8c2;font-size:12.5px;color:#7a2234}
+.cp-bc>svg{width:14px;height:14px;color:#d1435b}.cp-bc b{display:inline-flex;align-items:center;gap:4px;font-weight:600;max-width:320px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.cp-bc b svg{width:12px;height:12px;flex:none}.cp-bc i{font-style:normal;opacity:.5}.cp-bc em{font-style:normal;font-weight:700;color:#d1435b;margin-left:4px}
+.cp-bc button{margin-left:auto;display:inline-flex;align-items:center;gap:4px;border:0;background:#fff;border-radius:999px;padding:4px 10px;font:inherit;font-size:11.5px;font-weight:600;color:#7a2234;cursor:pointer;box-shadow:0 0 0 1px #f3b8c2}.cp-bc button svg{width:11px;height:11px}
+.cp-bc[hidden]{display:none}
+#perf tr.cp-hit td,.pfc.cp-hit{animation:cpHit 2.4s ease}
+@keyframes cpHit{0%,60%{background:#ffe3e9}100%{background:transparent}}
+html[data-theme=dark] .cpal-b.hot,html[data-theme=dark] .cp-bc{background:#2b1a20}html[data-theme=dark] .cpal-l li:hover{background:#241a20}
 </style>
 
 <div class="bgfx" aria-hidden="true"><i></i><i></i><i></i></div>
@@ -7491,6 +7520,32 @@ var FQ='';
 let QCH=[],QDR='';try{QCH=JSON.parse(sessionStorage.getItem('ap-qch')||'[]');}catch(e){}if(!QCH.length&&PQ)QCH=qTerms(PQ);
 function qSync(){PQ=QCH.concat(QDR.trim()?[QDR.trim()]:[]).join(',');try{sessionStorage.setItem('ap-qch',JSON.stringify(QCH));if(PQ)sessionStorage.setItem('ap-q',PQ);else sessionStorage.removeItem('ap-q');}catch(e){}}
 function qChips(){document.querySelectorAll('.pf-q').forEach(l=>{if(l.closest('.dfx')||l.classList.contains('cx-q'))return;l.querySelectorAll('.qchip').forEach(c=>c.remove());const i=l.querySelector('input');QCH.forEach((t,k)=>{const c=document.createElement('span');c.className='qchip';c.innerHTML=esc(t)+'<button type="button" data-qrm="'+k+'" aria-label="ลบคำค้น '+esc(t)+'">'+I('x','s')+'</button>';l.insertBefore(c,i);});i.placeholder=QCH.length?'เพิ่มคำค้น แล้วกด Enter':'ชื่อ หรือ ID · กด Enter เพื่อค้นหลายคำ';l.classList.toggle('has',QCH.length>0);const x=l.querySelector('[data-qx]');if(x)x.hidden=!QCH.length&&!QDR;});}
+/* R518 cost alert: creatives whose cost per chat is over the target, with a jump that ticks their campaign + ad set and shows the ad */
+let R518CP={open:false,only:'on',hit:''};
+function cpTarget(){let u=null;try{u=+localStorage.getItem('ap-tgt-cpchat-'+(REAL&&REAL.account&&REAL.account.id||''))||null;}catch(e){}if(u>0)return{v:u,user:true};const a=tavg('d',null).cpchat;return{v:a,user:false};}
+function cpOver(){const T=cpTarget();if(!T.v)return{T,L:[]};const L=ROWS.d.filter(d=>d.ty==='msg'&&(d.sp||0)>0&&accOk(d)&&((d.chat>0&&d.sp/d.chat>T.v)||(!d.chat&&d.sp>T.v))).map(d=>{const a=ROWS.a.find(x=>x.n===d.par&&(!d.accId||!x.accId||x.accId===d.accId))||ROWS.a.find(x=>x.n===d.par);const cpc=d.chat?d.sp/d.chat:null;return{d,a,c:a?a.par:'',cpc,on:effOn(d,'d'),over:cpc!=null?(cpc-T.v)/T.v*100:null};});
+ L.sort((x,y)=>(y.on-x.on)||((y.over==null?1e9:y.over)-(x.over==null?1e9:x.over)));return{T,L};}
+function renderCpAl(){let w=$('cpAlW');const bar=document.querySelector('#v-performance .pf-bar');if(!bar)return;if(!w){w=document.createElement('div');w.id='cpAlW';w.className='cpal-w';const tg=bar.querySelector('.tgt-g');(tg||bar.firstElementChild).after(w);}
+ const {T,L}=cpOver(),LS=L.filter(x=>R518CP.only==='all'||x.on),n=L.filter(x=>x.on).length,nAll=L.length;
+ w.innerHTML='<button type="button" class="cpal-b'+(n?' hot':'')+'" data-cpal aria-expanded="'+R518CP.open+'" title="ครีเอทีฟที่ต้นทุนต่อแชทเกินเป้า">'+I('alert','s')+'<span>เกินเป้า</span><b>'+n+'</b></button>'
+ +(R518CP.open?'<div class="cpal-m" role="dialog" aria-label="ครีเอทีฟที่ต้นทุนต่อแชทเกินเป้า"><div class="cpal-h"><div><b>ครีเอทีฟที่ต้นทุนต่อแชทเกินเป้า</b><small>เป้า '+(T.v?fm(Math.round(T.v))+' ฿/แชท':'-')+' · '+(T.user?'ตั้งไว้เอง':'ค่าเฉลี่ยบัญชี (ยังไม่ได้ตั้งเป้า)')+' · แคมเปญข้อความ · '+esc(rgTxt(RG))+'</small></div><button type="button" class="cpal-x" data-cpalx aria-label="ปิด">'+I('x','s')+'</button></div>'
+  +'<div class="cpal-seg"><button type="button" data-cpo="on" class="'+(R518CP.only==='on'?'on':'')+'">กำลังเปิดอยู่ <b>'+n+'</b></button><button type="button" data-cpo="all" class="'+(R518CP.only==='all'?'on':'')+'">ทั้งหมด <b>'+nAll+'</b></button></div>'
+  +(LS.length?'<ul class="cpal-l">'+LS.slice(0,60).map(x=>{const d=x.d;return'<li><span class="cpal-th">'+(typeof trThumb==='function'?trThumb(d,'#d1435b'):'')+'</span><div class="cpal-i"><b title="'+esc(d.n)+'">'+esc(d.n)+'</b><span class="cpal-p" title="'+esc(x.c+' › '+d.par)+'">'+I('target','s')+esc(x.c||'-')+' <i>›</i> '+I('users','s')+esc(d.par)+'</span><span class="cpal-k"><em class="'+(x.on?'on':'off')+'">'+(x.on?'เปิดอยู่':'ปิดแล้ว')+'</em>'+(x.cpc!=null?'<b class="bad">'+fm(Math.round(x.cpc))+' ฿/แชท</b><small>+'+Math.round(x.over)+'% จากเป้า</small>':'<b class="bad">ยังไม่มีแชท</b><small>ใช้ไป '+fm(Math.round(d.sp))+' ฿</small>')+'<small>'+fm(d.chat||0)+' แชท · ใช้ '+fm(Math.round(d.sp))+' ฿</small></span></div><button type="button" class="cpal-go" data-cpgo="'+esc(d.id||d.n)+'">ไปดู'+I('arrow','s')+'</button></li>';}).join('')+'</ul>':'<div class="cpal-e">'+I('check')+'<b>ไม่มีครีเอทีฟที่เกินเป้า</b><span>'+(R518CP.only==='on'?'ตัวที่เปิดอยู่ทั้งหมดต้นทุนต่อแชทไม่เกินเป้า':'ไม่มีตัวที่เกินเป้าในช่วงนี้')+'</span></div>')
+  +'<p class="cpal-f">'+I('bulb','s')+'กด "ไปดู" ระบบจะติ๊กแคมเปญและชุดโฆษณาของตัวนั้นให้ แล้วเปิดระดับโฆษณาพร้อมไฮไลต์แถว · แก้เป้าได้ที่ช่อง "เป้าต้นทุน/แชท"</p></div>':'');}
+function cpGo(id){const x=cpOver().L.find(y=>(y.d.id||y.d.n)===id);if(!x)return;const d=x.d;
+ SELX.c.clear();SELX.a.clear();SELX.d.clear();if(x.c)SELX.c.add(x.c);if(x.a)SELX.a.add(akey(x.a));PTY='all';PST='all';SORT=null;LV='d';try{if(PQ&&$('pfQ')){$('pfQ').value='';qRun();}}catch(e){}
+ try{document.querySelectorAll('#lvl button[data-l]').forEach(b=>b.classList.toggle('on',b.dataset.l==='d'));}catch(e){}
+ R518CP.open=false;R518CP.hit=id;LASTV='d:'+id;try{sessionStorage.setItem('ap-lastv',LASTV);}catch(e){}const rs=pfRows();const i=rs.findIndex(r=>(r.id||r.n)===id);SEL=Math.max(0,i);renderPerf();
+ let bc=$('cpBc');if(!bc){bc=document.createElement('div');bc.id='cpBc';bc.className='cp-bc';const t=$('perf');const host=t&&(t.closest('.tblw,.card')||t);host.before(bc);}
+ bc.innerHTML=I('alert','s')+'<span>ต้นทุนเกินเป้า:</span><b>'+I('target','s')+esc(x.c||'-')+'</b><i>›</i><b>'+I('users','s')+esc(d.par)+'</b><i>›</i><b class="ad">'+I('image','s')+esc(d.n)+'</b>'+(x.cpc!=null?'<em>'+fm(Math.round(x.cpc))+' ฿/แชท</em>':'<em>ยังไม่มีแชท</em>')+'<button type="button" data-cpbcx>ล้างตัวกรอง'+I('x','s')+'</button>';bc.hidden=false;
+ requestAnimationFrame(()=>{const tr=document.querySelector('#perf tbody tr[data-i="'+Math.max(0,i)+'"]')||document.querySelector('#v-performance .pfc[data-i="'+Math.max(0,i)+'"]');if(tr){tr.classList.add('lastv','cp-hit');tr.scrollIntoView({behavior:'smooth',block:'center'});setTimeout(()=>tr.classList.remove('cp-hit'),2600);}});}
+document.addEventListener('click',e=>{if(e.target.closest('[data-cpal]')){R518CP.open=!R518CP.open;renderCpAl();return;}if(e.target.closest('[data-cpalx]')){R518CP.open=false;renderCpAl();return;}
+ const o=e.target.closest('[data-cpo]');if(o){R518CP.only=o.dataset.cpo;renderCpAl();return;}const g=e.target.closest('[data-cpgo]');if(g){cpGo(g.dataset.cpgo);return;}
+ if(e.target.closest('[data-cpbcx]')){SELX.c.clear();SELX.a.clear();SELX.d.clear();const b=$('cpBc');if(b)b.hidden=true;renderPerf();return;}
+ if(R518CP.open&&!e.target.closest('#cpAlW')){R518CP.open=false;renderCpAl();}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&R518CP.open){R518CP.open=false;renderCpAl();}});
+{const _rp=renderPerf;renderPerf=function(){_rp.apply(this,arguments);try{renderCpAl();}catch(e){console.warn('cp alert',e);}};}
+try{renderCpAl();}catch(e){}
 function qRun(){qSync();SEL=0;try{renderPerf();}catch(e){}try{pdfCount();}catch(e){}}
 function setQ(v){QCH=[];QDR='';if(v)QCH=qTerms(v);document.querySelectorAll('#pfQ').forEach(i=>i.value='');qChips();qRun();}
 function qAdd(i){const parts=i.value.split(',').map(t=>t.trim()).filter(Boolean);parts.forEach(t=>{if(!QCH.some(q=>q.toLowerCase()===t.toLowerCase()))QCH.push(t);});i.value='';QDR='';qChips();qRun();}
