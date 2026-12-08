@@ -5504,6 +5504,28 @@ html body #perf tbody tr.cp-ov>td:first-child::after{width:calc(var(--trw,100vw)
 @media (prefers-reduced-motion:reduce){html body #perf tbody tr.cp-ov>td:first-child::after{animation:none!important}}
 
 /* R555 chat quality card */
+/* R566 calmer layout: argument lines as tiles, tabbed questions, answer as quote card */
+html body .cq-why ul,html body .cq-rb ul{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:8px}
+html body .cq-why li,html body .cq-rb li{background:#fff;border:1px solid #eee9f8;border-left:4px solid #22a06b;border-radius:12px;padding:9px 11px;gap:9px;align-items:flex-start}
+html body .cq-why li.b,html body .cq-rb li.b{border-left-color:#be123c;background:#fffafb}
+html body .cq-why li>svg,html body .cq-rb li>svg{width:26px!important;height:26px!important;padding:5px;border-radius:50%;margin-top:0!important;box-sizing:border-box}
+html body .cq-why li.g>svg,html body .cq-rb li.g>svg{background:#dcf3e7}html body .cq-why li.b>svg,html body .cq-rb li.b>svg{background:#fde1e5}
+.cq-why li>span>b,.cq-rb li>span>b{line-height:1.45}.cq-why li>span>small,.cq-rb li>span>small{margin-top:2px;line-height:1.4}
+.cq-why h3,.cq-rb h3{padding-bottom:8px;margin-bottom:10px!important;border-bottom:1px solid rgba(0,0,0,.06)}
+.cq-why h3>svg{width:18px!important;height:18px!important;color:#6c4df6}
+.cq-qa{margin-top:14px;border-radius:18px;padding:14px;background:#fff7ef;border:2px solid #f0b37e}
+.cq-qh{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.cq-qh>svg{width:20px!important;height:20px!important;color:#c2410c}.cq-qh b{font-size:15px}.cq-qh small{color:var(--mut);font-size:12px}
+.cq-qt{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.cq-qt button{display:flex;align-items:center;gap:7px;padding:8px 14px;border-radius:12px;border:1.5px solid #f0cfae;background:#fff;font:inherit;font-size:13px;font-weight:500;color:#7c2d12;cursor:pointer}
+.cq-qt button svg{width:16px;height:16px}.cq-qt button.on{background:#c2410c;border-color:#c2410c;color:#fff}
+html body .cq-qa .cq-rb{margin:0;padding:0;border:0;background:none}
+.cq-qa .cq-rb>h3{display:none}
+.cq-rba{flex-direction:column;align-items:stretch!important;background:#fff;border:0!important;border-left:4px solid #be123c!important;border-radius:12px;padding:12px 14px!important;margin-top:12px!important;position:relative}
+.cq-rbl{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:600;color:#be123c}
+.cq-rba .btn{position:absolute;top:8px;right:10px}
+.cq-rba p{font-size:14px!important;line-height:1.75!important}
+html[data-theme="dark"] .cq-why li,html[data-theme="dark"] .cq-rb li,html[data-theme="dark"] .cq-rba,html[data-theme="dark"] .cq-qt button{background:#17151f;border-color:#2a2733}html[data-theme="dark"] .cq-qa{background:#1f1710;border-color:#4d3a17}
+@media(max-width:760px){html body .cq-why ul,html body .cq-rb ul{grid-template-columns:1fr}.cq-qt button{flex:1 1 100%}}
 .cq-nm{font-weight:700;font-size:1.12em;color:#1e1b4b;font-variant-numeric:tabular-nums}.cq-why li.b .cq-nm,.cq-rb li.b .cq-nm{color:#be123c}.cq-why li.g .cq-nm,.cq-rb li.g .cq-nm{color:#15803d}.cq-hl .cq-nm{color:#fff}html[data-theme="dark"] .cq-nm{color:#fff}
 .cq-key{display:flex;align-items:center;gap:14px;margin-top:12px;padding:14px 18px;border-radius:16px;background:linear-gradient(135deg,#9f1239,#be123c);color:#fff;box-shadow:0 8px 22px -12px rgba(159,18,57,.6)}
 .cq-key.w{background:linear-gradient(135deg,#9a3412,#c2410c)}
@@ -11327,7 +11349,7 @@ function cqHTML(C,a,e,pa){const S=cqStats(C,a,e),P=cqStats(C,pa,a);if(!S.n)retur
  const rbAns=!hasP?'':bi===3?(stable?'ถ้าแอดได้คนไม่มีเงิน อัตราที่ลูกค้าถามราคาและคุยต่อต้องตกด้วย แต่ถามราคา '+cqF(r3)+' (ช่วงก่อน '+cqF(p3)+') คุยต่อ '+cqF(r2)+' (ช่วงก่อน '+cqF(p2)+') ':'')+'แชทเข้า '+fN(S.n)+' ห้อง ('+chT(chg(S.n,P.n))+' จากช่วงก่อน)'+(cpc!=null&&pcpc!=null?' ต้นทุน/แชท ฿'+fN(Math.round(cpc))+' (ช่วงก่อน ฿'+fN(Math.round(pcpc))+')':'')+' ค่าที่ตกคือปิดจองหลังถามราคา '+cqF(r4)+' (ช่วงก่อน '+cqF(p4)+')'+(S.noPrice?' และยังมี '+fN(S.noPrice)+' คนที่ถามราคาแล้วไม่ได้ตัวเลข':'')+(S.s3?' คนที่บ่นแพง/ขอผ่อนมีแค่ '+pct(S.obj,S.s3)+' ของคนที่ถามราคา':'')+' ควรแก้ขั้นตอนหลังถามราคาก่อน ไม่ใช่เปลี่ยน Audience'
   :bi===1?'ถ้าแอดได้คนไม่สนใจ คนจะไม่ถามราคา/คิว แต่ '+pct(S.ask,S.n)+' ของคนที่ทักพิมพ์ถามเอง (คนที่คุยต่อถาม '+cqF(r3)+', ช่วงก่อน '+cqF(p3)+') ที่หลุดคือหลังแอดมินตอบแล้วลูกค้าเงียบ '+pct(S.ghost,S.n)+' และไม่มีคนตอบ '+pct(S.noAns,S.n)+' ควรแก้ข้อความแรกและความเร็วตอบก่อน ไม่ใช่เปลี่ยน Audience'
   :'คนที่คุยต่อ '+cqF(r2)+' (ช่วงก่อน '+cqF(p2)+') แชทเข้า '+chT(chg(S.n,P.n))+' แอดพาคนมาคุยได้ตามปกติ ที่หลุดคือคุยแล้วยังไม่ไปถึงเรื่องราคา/คิว ควรแก้การพาคุยไปถึงราคา/นัดก่อน ไม่ใช่เปลี่ยน Audience';
- h+='<div class="cq-rb"><h3>'+crI('alert')+' ถ้ามีคนถามว่า "'+RB+'"<span class="cq-tg o">ใช้ตอบ</span></h3><ul>'+rb.join('')+'</ul>'+(rbAns?'<div class="cq-rba"><p>'+hl(rbAns)+'</p><button type="button" class="btn sec xs-b" data-cqcp="rb">'+crI('copy')+' คัดลอก</button></div>':'')+'</div>';RP.cqRb=rbAns;
+ const h0=h.length;h+='<div class="cq-rb"><h3>'+crI('alert')+' ถ้ามีคนถามว่า "'+RB+'"<span class="cq-tg o">ใช้ตอบ</span></h3><ul>'+rb.join('')+'</ul>'+(rbAns?'<div class="cq-rba"><div class="cq-rbl">'+crI('msg')+' คำตอบพร้อมส่ง</div><p>'+hl(rbAns)+'</p><button type="button" class="btn sec xs-b" data-cqcp="rb">'+crI('copy')+' คัดลอก</button></div>':'')+'</div>';RP.cqRb=rbAns;
 
  /* R563 second rebuttal: "wrong audience?" */
  if(AU){const ar=[],al=(ok,t,sub)=>ar.push('<li class="'+(ok?'g':'b')+'">'+crI(ok?'check':'alert')+'<span><b>'+t+'</b>'+(sub?'<small>'+sub+'</small>':'')+'</span></li>');
@@ -11341,7 +11363,7 @@ function cqHTML(C,a,e,pa){const S=cqStats(C,a,e),P=cqStats(C,pa,a);if(!S.n)retur
    if(T>=10){const top=Object.entries(byA).sort((p,q)=>q[1]-p[1]).slice(0,2),ts=top.reduce((t,x)=>t+x[1],0);dem=(F>=M?'หญิง '+pct(F,T):'ชาย '+pct(M,T))+' · อายุ '+top.map(x=>x[0]).join(' และ ')+' รวม '+pct(ts,T);al(true,'แชทมาจาก '+dem,'จากข้อมูลอายุ/เพศของ Meta ช่วงที่ดึงบนแดชบอร์ด · เทียบกับกลุ่มลูกค้าจริงของบริการ');}}catch(_){}
   const auAns='ทุก Audience ('+AU.L.map(g=>CQ_AUN[g.k]).join(', ')+') '+(contA.length===AU.L.length?'ได้แชทเข้าทุกสัปดาห์':'ได้แชทเข้าต่อเนื่อง '+contA.length+' จาก '+AU.L.length+' กลุ่ม')+(avg?' ต้นทุน/แชทเฉลี่ย ฿'+fN(Math.round(avg)):'')+' และ '+pct(S.ask,S.n)+' ของคนที่ทักพิมพ์ถามราคา/โปร/คิวเอง'+(P.n?' (ช่วงก่อน '+pct(P.ask,P.n)+')':'')+(dem?' แชทส่วนใหญ่มาจาก '+dem:'')+' แปลว่าแอดเจอคนที่สนใจบริการจริง ไม่ใช่ยิงผิด Audience'+(hi.length?' ยกเว้น '+hi.map(g=>CQ_AUN[g.k]).join(', ')+' ที่ต้นทุน/แชทสูง ควรปรับเฉพาะกลุ่มนั้น':'');
   RP.cqAu=auAns;const k2='ไม่ใช่ยิงผิด Audience',hl2=t=>esc(t).replace(k2,'<strong class="cq-hl">'+k2+'</strong>');
-  h+='<div class="cq-rb"><h3>'+crI('alert')+' ถ้ามีคนถามว่า "ยิงผิด Audience หรือเปล่า?"<span class="cq-tg o">ใช้ตอบ</span></h3><ul>'+ar.join('')+'</ul><div class="cq-rba"><p>'+hl2(auAns)+'</p><button type="button" class="btn sec xs-b" data-cqcp="au">'+crI('copy')+' คัดลอก</button></div></div>';}
+  h+='<div class="cq-rb"><h3>'+crI('alert')+' ถ้ามีคนถามว่า "ยิงผิด Audience หรือเปล่า?"<span class="cq-tg o">ใช้ตอบ</span></h3><ul>'+ar.join('')+'</ul><div class="cq-rba"><div class="cq-rbl">'+crI('msg')+' คำตอบพร้อมส่ง</div><p>'+hl2(auAns)+'</p><button type="button" class="btn sec xs-b" data-cqcp="au">'+crI('copy')+' คัดลอก</button></div></div>';}
 
  /* R564 third rebuttal: many chats, no bookings, and it is not price */
  {const O=S.L.filter(x=>x.eng&&!x.book),nO=O.length;if(nO){const xr=[],xl=(ok,t,sub)=>xr.push('<li class="'+(ok?'g':'b')+'">'+crI(ok?'check':'alert')+'<span><b>'+t+'</b>'+(sub?'<small>'+sub+'</small>':'')+'</span></li>');
@@ -11357,7 +11379,13 @@ function cqHTML(C,a,e,pa){const S=cqStats(C,a,e),P=cqStats(C,pa,a);if(!S.n)retur
   const top=RS.map(([w])=>w.name).slice(0,2);
   const ppAns='คนที่คุยต่อแล้วยังไม่จองมี '+fN(nO)+' คน ติดเรื่องราคาแค่ '+pct(nPr,nO)+(top.length?' ที่เหลือส่วนใหญ่คือ '+top.join(' และ '):'')+(noCta?' และ '+pct(noCta,nO)+' ของห้องเหล่านี้แอดมินยังไม่ได้ชวนนัดหรือส่งลิงก์มัดจำ':'')+(wd?' มี '+fN(wd)+' คนที่อยากนัดแล้วแต่ยังไม่ได้มัดจำ':'')+(lagM!=null?' ปกติคนที่จองใช้เวลาตัดสินใจราว '+(lagM<1?'ไม่ถึง 1':lagM.toFixed(1))+' วัน':'')+' ปัญหาจึงอยู่ที่การ follow-up และการชวนนัด ไม่ใช่แอดหรือราคา';
   RP.cqPp=ppAns;const k3='ไม่ใช่แอดหรือราคา';
-  h+='<div class="cq-rb"><h3>'+crI('alert')+' ถ้ามีคนถามว่า "แชทเยอะแต่ทำไมปิดไม่ได้ (ไม่ใช่เรื่องราคา)?"<span class="cq-tg o">ใช้ตอบ</span></h3><ul>'+xr.join('')+'</ul><div class="cq-rba"><p>'+esc(ppAns).replace(k3,'<strong class="cq-hl">'+k3+'</strong>')+'</p><button type="button" class="btn sec xs-b" data-cqcp="pp">'+crI('copy')+' คัดลอก</button></div></div>';}}
+  h+='<div class="cq-rb"><h3>'+crI('alert')+' ถ้ามีคนถามว่า "แชทเยอะแต่ทำไมปิดไม่ได้ (ไม่ใช่เรื่องราคา)?"<span class="cq-tg o">ใช้ตอบ</span></h3><ul>'+xr.join('')+'</ul><div class="cq-rba"><div class="cq-rbl">'+crI('msg')+' คำตอบพร้อมส่ง</div><p>'+esc(ppAns).replace(k3,'<strong class="cq-hl">'+k3+'</strong>')+'</p><button type="button" class="btn sec xs-b" data-cqcp="pp">'+crI('copy')+' คัดลอก</button></div></div>';}}
+
+ /* R566 the three "if someone asks" boxes become one tabbed card */
+ {const parts=h.slice(h0).split('<div class="cq-rb">').filter(Boolean);if(parts.length){const IC=['wallet','target','msg'];if(RP.cqQ==null||RP.cqQ>=parts.length)RP.cqQ=0;
+  const qs=parts.map(p=>{const m=p.match(/ถ้ามีคนถามว่า "([^"]*)"/);return m?m[1]:'';});
+  h=h.slice(0,h0)+'<div class="cq-qa"><div class="cq-qh">'+crI('bulb')+'<b>ตอบคำถามที่เจอบ่อย</b><small>เลือกคำถาม แล้วใช้ตัวเลขด้านล่างตอบ</small></div><div class="cq-qt" role="tablist">'+qs.map((q,i)=>'<button type="button" role="tab" data-cqq="'+i+'" class="'+(i===RP.cqQ?'on':'')+'">'+crI(IC[i]||'msg')+'<span>'+q+'</span></button>').join('')+'</div>'+
+   parts.map((p,i)=>'<div class="cq-rb" data-cqp="'+i+'"'+(i===RP.cqQ?'':' hidden')+'>'+p).join('')+'</div>';}}
  /* audience table */
  if(AU){const mx=Math.max(1,...AU.L.flatMap(g=>g.daily)),hasM=Object.keys(AC.by).length>0;
   h+='<div class="cq-au"><div class="cq-st2">'+crI('users')+' แยกตาม Audience <small>แชทจาก Meta ของแคมเปญทัก · ช่วงเดียวกัน'+(hasM?' · ถามราคา/ปิดจอง นับจากลูกค้าที่กดแอด (Ad ID)':'')+'</small></div><div class="cq-tw"><table class="cq-tb"><thead><tr><th>Audience</th><th>แชทใหม่ (Meta)</th><th>ต้นทุน/แชท</th><th>วันที่มีแชท</th><th>สัปดาห์ที่มีแชท</th><th>แชทรายวัน</th>'+(hasM?'<th>ห้องในแชท</th><th>ถามราคา/คิว</th><th>ปิดจอง (%)</th>':'')+'</tr></thead><tbody>'+
@@ -11372,8 +11400,9 @@ function cqHTML(C,a,e,pa){const S=cqStats(C,a,e),P=cqStats(C,pa,a);if(!S.n)retur
  h+='<div class="cq-ans"><div class="cq-st2">'+crI('msg')+' สรุปไว้ตอบ <small>ใช้ตอบเวลามีคนถามว่าแชทเยอะแต่ทำไมปิดไม่ได้</small><button type="button" class="btn sec xs-b" data-cqcp>'+crI('copy')+' คัดลอก</button></div><p>'+hl(ans)+'</p></div>'+
   '<p class="xs mut cq-n">คุยต่อ = ลูกค้าพิมพ์ตอบหลังแอดมินตอบ หรือพิมพ์เองตั้งแต่ 2 ข้อความ · ถามราคา/คิว = ข้อความลูกค้าเรื่องราคา โปร ผ่อน นัด คิว จอง · ปิดจอง = แอดมินส่งลิงก์ชำระเงิน/สร้างคำสั่งซื้อในช่วงนี้ · เกณฑ์ดีเป็นค่าตั้งต้น ใช้ดูทิศทาง</p></section>';
  /* R565 numbers first: bold every number in the argument lines and answers */
- h=h.replace(/(<li class="[gb]">[\s\S]*?<span><b>)([^<]*)(<\/b>)/g,(m,x,t,z)=>x+t.replace(/(฿?\d[\d,.]*%?)/g,'<span class="cq-nm">$1</span>')+z).replace(/(<div class="cq-rba"><p>|<div class="cq-ans">[\s\S]*?<\/div><p>)([\s\S]*?)(<\/p>)/g,(m,x,t,z)=>x+t.replace(/(^|[^\w#"=-])(฿?\d[\d,.]*%?)/g,'$1<span class="cq-nm">$2</span>')+z);
+ h=h.replace(/(<li class="[gb]">[\s\S]*?<span><b>)([^<]*)(<\/b>)/g,(m,x,t,z)=>x+t.replace(/(฿?\d[\d,.]*%?)/g,'<span class="cq-nm">$1</span>')+z).replace(/(<div class="cq-rbl">[\s\S]*?<\/div><p>|<div class="cq-ans">[\s\S]*?<\/div><p>)([\s\S]*?)(<\/p>)/g,(m,x,t,z)=>x+t.replace(/(^|[^\w#"=-])(฿?\d[\d,.]*%?)/g,'$1<span class="cq-nm">$2</span>')+z);
  return h;}
+document.addEventListener('click',ev=>{const q=ev.target.closest('[data-cqq]');if(q){const w=q.closest('.cq-qa');RP.cqQ=+q.dataset.cqq;w.querySelectorAll('[data-cqq]').forEach(x=>x.classList.toggle('on',x===q));w.querySelectorAll('[data-cqp]').forEach(x=>x.hidden=x.dataset.cqp!==q.dataset.cqq);return;}});
 document.addEventListener('click',ev=>{const b=ev.target.closest('[data-cqcp]');const tx=b&&(b.dataset.cqcp==='rb'?RP.cqRb:b.dataset.cqcp==='au'?RP.cqAu:b.dataset.cqcp==='pp'?RP.cqPp:RP.cqAns);if(!b||!tx)return;const done=()=>{const o=b.innerHTML;b.textContent='คัดลอกแล้ว';setTimeout(()=>{b.innerHTML=o;},1600);};
  try{navigator.clipboard.writeText(tx).then(done,()=>{});}catch(_){}});
 window.__crRender=D=>renderRep(D);
