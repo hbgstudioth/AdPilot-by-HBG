@@ -5232,6 +5232,44 @@ html body main.view #plcW.plc-go .plc-bl li,html body main.view #plcW.plc-go .pl
 @keyframes plcFade{from{opacity:0}to{opacity:.55}}
 html[data-theme=dark] .plc-hl em.g{background:#14382a;color:#6fe0ad}html[data-theme=dark] .plc-hl em.r{background:#3d1a1c;color:#ff9a9a}
 @media (prefers-reduced-motion:reduce){html body main.view #plcW.plc-go *{animation:none!important}}
+
+/* R532 placements: compact side-by-side layout + soft motion */
+html body #plcW.plc-w{grid-template-columns:minmax(0,1.75fr) minmax(300px,1fr);gap:12px}
+#plcW .plc-c{padding:14px 16px!important}
+#plcW .plc-c .ch-h h2{font-size:14px}
+#plcW .plc-hl{margin-top:8px;padding:8px 12px}#plcW .plc-hl p{font-size:13px}
+#plcW .plc-2{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:16px;align-items:center;margin-top:10px}
+#plcW .plc-2 .plc-ks{margin-top:0;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#plcW .plc-k{padding:8px 10px;grid-template-columns:24px minmax(0,1fr);column-gap:8px}#plcW .plc-ki{width:24px;height:24px;border-radius:8px}#plcW .plc-ki svg{width:12px;height:12px}
+#plcW .plc-k b{font-size:12.5px}#plcW .plc-k small,#plcW .plc-k em{font-size:10.5px}
+#plcW .plc-2 .plc-pf{margin-top:0}
+#plcW .plc-sr{grid-template-columns:58px minmax(0,1fr);gap:8px;margin-bottom:5px}#plcW .plc-sb{height:16px;border-radius:6px}#plcW .plc-sb i{font-size:9.5px}
+#plcW .plc-lg{margin-left:66px;font-size:10.5px;gap:3px 10px}
+#plcW .plc-tw{margin-top:6px}
+#plcW .plc-t{min-width:560px;font-size:12px}
+#plcW .plc-t th{padding:5px 7px}#plcW .plc-t td{padding:5px 7px}
+#plcW .plc-n{gap:7px}#plcW .plc-n b{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:190px}
+#plcW .plc-t td.r small.plc-pc{display:inline;font-size:10.5px;color:var(--mut);font-weight:500;margin-left:3px}
+#plcW .plc-cb{grid-template-columns:minmax(60px,90px) auto;gap:6px}#plcW .plc-ct{height:6px}
+#plcW .plc-v{font-size:10.5px;padding:1px 7px}
+#plcW .plc-main:not(.all) tr.plc-x{display:none}
+.plc-more{display:flex;align-items:center;gap:4px;margin:8px auto 0;border:0;background:var(--sf);color:#5a3ee0;font:inherit;font-size:12px;font-weight:600;border-radius:999px;padding:5px 14px;cursor:pointer}.plc-more svg{width:12px;height:12px;transition:transform .25s}.plc-main.all .plc-more svg{transform:rotate(180deg)}
+#plcW .plc-side{display:flex;flex-direction:column;gap:12px;min-width:0}
+#plcW .plc-ai{margin-top:8px;gap:6px}#plcW .plc-ai li{padding:7px 9px;grid-template-columns:22px minmax(0,1fr);gap:8px}#plcW .plc-ai li>span{width:22px;height:22px;border-radius:7px}
+#plcW .plc-ai p{font-size:12px;line-height:1.45}#plcW .plc-ai small{font-size:10.5px}
+.plc-fn{display:flex;gap:6px;align-items:flex-start;margin:8px 0 0;font-size:10.5px;color:var(--mut);line-height:1.45}.plc-fn svg{width:12px;height:12px;flex:none;margin-top:1px;color:#e0a100}
+#plcW .plc-bl{margin-top:8px;gap:7px}#plcW .plc-bl li{grid-template-columns:9px minmax(0,120px) minmax(0,1fr) auto;gap:7px}#plcW .plc-bn b{font-size:12px}#plcW .plc-bb{height:8px}
+@media (max-width:1180px){html body #plcW.plc-w{grid-template-columns:minmax(0,1fr)}#plcW .plc-side{display:grid;grid-template-columns:1fr 1fr}}
+@media (max-width:760px){#plcW .plc-2,#plcW .plc-side{grid-template-columns:minmax(0,1fr)}}
+/* soft motion: gentle fade + small rise, no spin or bounce */
+html body main.view #plcW.plc-go .plc-c,html body main.view #plcW.plc-go .plc-side>.plc-c{animation:plcSoft .5s cubic-bezier(.25,.6,.3,1) both!important}
+html body main.view #plcW.plc-go .plc-main{animation-delay:.06s!important}html body main.view #plcW.plc-go .plc-side>.plc-c:first-child{animation-delay:.1s!important}html body main.view #plcW.plc-go .plc-side>.plc-c:last-child{animation-delay:.14s!important}
+html body main.view #plcW.plc-go .plc-hl,html body main.view #plcW.plc-go .plc-k,html body main.view #plcW.plc-go .plc-t tbody tr,html body main.view #plcW.plc-go .plc-bl li,html body main.view #plcW.plc-go .plc-ai li,html body main.view #plcW.plc-go .plc-v,html body main.view #plcW.plc-go .plc-ct em{animation:plcFadeS .5s ease-out both!important;animation-delay:calc(.12s + var(--i,0)*.03s)!important}
+html body main.view #plcW.plc-go .plc-k .plc-ki{animation:none!important}
+html body main.view #plcW.plc-go .plc-sb i,html body main.view #plcW.plc-go .plc-ct i,html body main.view #plcW.plc-go .plc-bb i{animation:plcGrowS .9s cubic-bezier(.25,.6,.3,1) both!important;animation-delay:calc(.15s + var(--j,var(--i,0))*.03s)!important}
+@keyframes plcSoft{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@keyframes plcFadeS{from{opacity:0}to{opacity:1}}
+@keyframes plcGrowS{from{transform:scaleX(0);opacity:.4}to{transform:scaleX(1);opacity:1}}
 </style>
 
 <div class="bgfx" aria-hidden="true"><i></i><i></i><i></i></div>
@@ -8202,7 +8240,7 @@ function setDT(k){DT=k;try{localStorage.setItem('ap-dtab',k);}catch(e){}document
 /* R528 placements tab: how each placement performs, what to keep or cut, where purchases come from */
 const PLNM={'facebook|feed':'ฟีด Facebook','facebook|facebook_reels':'Reels Facebook','facebook|facebook_reels_overlay':'โฆษณาซ้อนบน Reels','facebook|facebook_stories':'Stories Facebook','facebook|instream_video':'วิดีโอในสตรีม','facebook|marketplace':'Marketplace','facebook|right_hand_column':'คอลัมน์ด้านขวา','facebook|search':'ผลการค้นหา Facebook','facebook|video_feeds':'ฟีดวิดีโอ Facebook','facebook|profile_feed':'ฟีดโปรไฟล์ Facebook','facebook|notification':'การแจ้งเตือน Facebook','instagram|feed':'ฟีด Instagram','instagram|instagram_reels':'Reels Instagram','instagram|instagram_stories':'Stories Instagram','instagram|instagram_explore':'Explore Instagram','instagram|instagram_explore_grid_home':'หน้าแรก Explore','instagram|instagram_profile_feed':'ฟีดโปรไฟล์ Instagram','instagram|instagram_search':'ผลการค้นหา Instagram','instagram|instagram_profile_reels':'Reels ในโปรไฟล์ IG','messenger|messenger_inbox':'กล่องข้อความ Messenger','messenger|messenger_stories':'Stories Messenger','messenger|sponsored_messages':'ข้อความที่ได้รับการสนับสนุน','audience_network|an_classic':'แอปและเว็บไซต์ (AN)','audience_network|rewarded_video':'วิดีโอรับรางวัล (AN)','audience_network|instream_video':'วิดีโอในสตรีม (AN)','threads|threads_feed':'ฟีด Threads'};
 const PLPF={facebook:['Facebook','#1877f2'],instagram:['Instagram','#d62976'],messenger:['Messenger','#7a5cff'],audience_network:['Audience Network','#e0a100'],threads:['Threads','#3d3d4e'],whatsapp:['WhatsApp','#25a35a'],unknown:['อื่นๆ','#9a98ad']};
-let PLS='sp';
+let PLS='sp',PLALL=false;
 function plcMet(){const t=typeof CTY!=='undefined'?CTY:'all';if(t==='tp')return{k:'tp',n:'ThruPlay',u:'฿/ThruPlay',i:8,dec:2};if(t==='aware')return{k:'cpm',n:'การแสดงผล',u:'฿ CPM',i:3,dec:0,cpm:1};if(t==='leads')return{k:'clk',n:'คลิกลิงก์',u:'฿/คลิก',i:5,dec:1};return{k:'chat',n:'แชท',u:'฿/แชท',i:6,dec:0};}
 function plcData(){if(typeof REALON==='undefined'||!REALON||!REAL||!REAL.plc)return null;const t=typeof CTY!=='undefined'?CTY:'all';const M=plcMet(),R={},P={};let any=false;
  (REAL.campaigns||[]).filter(c=>t==='all'||ctyOf(c)===t).forEach(c=>(REAL.plc[c.id]||[]).forEach(x=>{any=true;const k=x[0]+'|'+x[1],o=R[k]||(R[k]={k,pf:x[0],pos:x[1],sp:0,imp:0,reach:0,clk:0,chat:0,pur:0,tp:0});o.sp+=+x[2]||0;o.imp+=+x[3]||0;o.reach+=+x[4]||0;o.clk+=+x[5]||0;o.chat+=+x[6]||0;o.pur+=+x[7]||0;o.tp+=+x[8]||0;}));
@@ -8228,31 +8266,31 @@ function renderPlc(){const host=$('plcW');if(!host)return;const D=plcData();
  const pfs='<div class="plc-pf"><h4>'+I('chart','s')+'งบไปที่ไหน เทียบกับผลที่ได้</h4>'+bar('งบ',f=>f.sp,T.sp)+bar(M.cpm?'การแสดงผล':M.n,f=>f.res,D.res)+(T.pur?bar('ยอดซื้อ',f=>f.pur,T.pur):'')
   +'<div class="plc-lg">'+D.P.map(f=>'<span>'+dot(f.pf)+esc((PLPF[f.pf]||[f.pf])[0])+'</span>').join('')+'</div></div>';
  const srt=L.slice().sort(PLS==='cost'?(a,b)=>(a.cost==null?1e12:a.cost)-(b.cost==null?1e12:b.cost):PLS==='pur'?(a,b)=>b.pur-a.pur||b.sp-a.sp:(a,b)=>b.sp-a.sp);const mxC=Math.min(Math.max(avg||0,...L.map(o=>o.cost||0))*1.05,(avg||1)*2.5)||1;
- const tbl='<div class="plc-tw"><table class="plc-t"><thead><tr><th>ตำแหน่ง</th><th class="r">ยอดใช้จ่าย</th><th class="r">CPM</th><th class="r">CTR</th><th class="r">'+(M.cpm?'การแสดงผล':M.n)+'</th><th>ต้นทุน'+(M.cpm?' (CPM)':'/'+M.n)+' <small>เทียบเฉลี่ย</small></th><th class="r">ซื้อ</th><th class="r">ต้นทุน/ซื้อ</th><th>คำแนะนำ</th></tr></thead><tbody>'
-  +srt.map(o=>{const vv=PLV[o.v],cw=o.cost!=null?Math.min(100,o.cost/mxC*100):0,aw=avg?Math.min(100,avg/mxC*100):0;return'<tr class="v-'+o.v+'"><td><div class="plc-n">'+dot(o.pf)+'<span><b>'+esc(o.n)+'</b><small>'+esc((PLPF[o.pf]||[o.pf])[0])+'</small></span></div></td>'
-   +'<td class="r"><b>'+B(o.sp)+' ฿</b><div class="plc-mb"><i style="width:'+Math.round(o.sh*100)+'%"></i></div><small>'+Math.round(o.sh*100)+'%</small></td><td class="r">'+(o.cpm!=null?B(o.cpm)+' ฿':'-')+'</td><td class="r">'+(o.ctr!=null?o.ctr.toFixed(2)+'%':'-')+'</td><td class="r">'+fm(o.res)+'</td>'
+ const tbl='<div class="plc-tw"><table class="plc-t"><thead><tr><th>ตำแหน่ง</th><th class="r">ยอดใช้จ่าย</th><th class="r">'+(M.cpm?'แสดงผล':M.n)+'</th><th>ต้นทุน'+(M.cpm?' (CPM)':'/'+M.n)+' <small>| = เฉลี่ย</small></th><th class="r">ซื้อ</th><th>คำแนะนำ</th></tr></thead><tbody>'
+  +srt.map((o,ri)=>{const vv=PLV[o.v],cw=o.cost!=null?Math.min(100,o.cost/mxC*100):0,aw=avg?Math.min(100,avg/mxC*100):0;return'<tr class="v-'+o.v+(ri>=6?' plc-x':'')+'" title="'+esc((PLPF[o.pf]||[o.pf])[0]+' · CPM '+(o.cpm!=null?B(o.cpm)+' ฿':'-')+' · CTR '+(o.ctr!=null?o.ctr.toFixed(2)+'%':'-')+(o.cpp!=null?' · ต้นทุน/ซื้อ '+B(o.cpp)+' ฿':''))+'"><td><div class="plc-n">'+dot(o.pf)+'<b>'+esc(o.n)+'</b></div></td>'
+   +'<td class="r"><b>'+B(o.sp)+' ฿</b> <small class="plc-pc">'+Math.round(o.sh*100)+'%</small></td><td class="r">'+fm(o.res)+'</td>'
    +'<td><div class="plc-cb"><div class="plc-ct"><i class="'+(o.cost==null?'z':o.cost<=avg*.85?'g':o.cost>=avg*1.4?'r':'n')+'" style="width:'+cw+'%"></i><em style="left:'+aw+'%" title="เฉลี่ย '+F(avg)+'"></em></div><b>'+(o.cost!=null?F(o.cost)+' ฿':'ยังไม่มี'+(M.cpm?'':M.n))+'</b></div></td>'
-   +'<td class="r">'+(o.pur?fm(o.pur):'-')+'</td><td class="r">'+(o.cpp!=null?B(o.cpp)+' ฿':'-')+'</td><td><span class="plc-v '+vv[1]+'">'+I(vv[2],'s')+vv[0]+'</span></td></tr>';}).join('')
-  +'</tbody><tfoot><tr><td><b>รวมทุกตำแหน่ง</b></td><td class="r"><b>'+B(T.sp)+' ฿</b></td><td class="r">'+(T.imp?B(T.sp/T.imp*1000)+' ฿':'-')+'</td><td class="r">'+(T.imp?(T.clk/T.imp*100).toFixed(2)+'%':'-')+'</td><td class="r">'+fm(D.res)+'</td><td><b>'+(avg?F(avg)+' ฿':'-')+'</b> <small class="mut">เฉลี่ย</small></td><td class="r">'+(T.pur?fm(T.pur):'-')+'</td><td class="r">'+(T.pur?B(T.sp/T.pur)+' ฿':'-')+'</td><td></td></tr></tfoot></table></div>';
+   +'<td class="r">'+(o.pur?fm(o.pur):'-')+'</td><td><span class="plc-v '+vv[1]+'">'+I(vv[2],'s')+vv[0]+'</span></td></tr>';}).join('')
+  +'</tbody><tfoot><tr><td><b>รวมทุกตำแหน่ง</b></td><td class="r"><b>'+B(T.sp)+' ฿</b></td><td class="r">'+fm(D.res)+'</td><td><b>'+(avg?F(avg)+' ฿':'-')+'</b> <small class="mut">เฉลี่ย</small></td><td class="r">'+(T.pur?fm(T.pur):'-')+'</td><td></td></tr></tfoot></table></div>'+(L.length>6?'<button type="button" class="plc-more" data-plall>'+(PLALL?'ย่อเหลือ 6 ตำแหน่ง':'ดูทั้งหมด '+L.length+' ตำแหน่ง')+I('chev','s')+'</button>':'');
  const buy=pb.length?'<ul class="plc-bl">'+pb.slice(0,8).map(o=>'<li>'+dot(o.pf)+'<span class="plc-bn"><b>'+esc(o.n)+'</b><small>ต้นทุน/ซื้อ '+B(o.cpp)+' ฿</small></span><div class="plc-bb"><i style="width:'+Math.round(o.pur/pb[0].pur*100)+'%;--c:'+(PLPF[o.pf]||PLPF.unknown)[1]+'"></i></div><b class="plc-bv">'+fm(o.pur)+'<small>'+Math.round(o.pur/T.pur*100)+'%</small></b></li>').join('')+'</ul>':'<p class="plc-none">'+I('cart','s')+'ยังไม่มียอดซื้อในช่วงวันที่และประเภทแคมเปญนี้</p>';
  const keep=L.filter(o=>o.v==='keep').sort((a,b)=>a.cost-b.cost),cut=L.filter(o=>o.v==='cut').sort((a,b)=>b.sp-a.sp),few=L.filter(o=>o.v==='few');const save=cut.reduce((t,o)=>t+o.sp,0);
  const tips=[];if(keep.length)tips.push(['g','check','ใช้ต่อ / เพิ่มน้ำหนัก: '+keep.slice(0,3).map(o=>'<b>'+esc(o.n)+'</b> ('+F(o.cost)+' ฿)').join(', '),'ต้นทุนต่ำกว่าเฉลี่ยตั้งแต่ 15% ขึ้นไป ถ้าทำครีเอทีฟเพิ่ม ทำสัดส่วนให้ตรงกับตำแหน่งเหล่านี้']);
  if(cut.length)tips.push(['r','alert','พิจารณาตัด: '+cut.slice(0,3).map(o=>'<b>'+esc(o.n)+'</b> ('+(o.cost!=null?F(o.cost)+' ฿':'ยังไม่มี'+M.n)+')').join(', '),'รวมใช้ไป '+B(save)+' ฿ ('+Math.round(save/T.sp*100)+'% ของงบ) ถ้าตัดออก งบส่วนนี้จะย้ายไปตำแหน่งที่คุ้มกว่า'+(pb.some(o=>cut.includes(o))?' · ระวัง: บางตำแหน่งในนี้มียอดซื้อ ดูคอลัมน์ "ซื้อ" ก่อนตัด':'')]);
  if(few.length)tips.push(['m','clock','ข้อมูลยังน้อย '+few.length+' ตำแหน่ง','ใช้งบไม่ถึงต้นทุนเฉลี่ย 1.5 เท่า ยังสรุปไม่ได้ ปล่อยให้ Meta ทดลองต่อ']);
  const anP=L.filter(o=>o.pf==='audience_network').reduce((t,o)=>t+o.sp,0);if(anP>T.sp*.05&&!M.cpm)tips.push(['r','alert','Audience Network ใช้งบ '+Math.round(anP/T.sp*100)+'%','แอปและเว็บไซต์ภายนอกมักได้คลิกหลุดและแชทน้อย ถ้าเป้าหมายคือแชทหรือยอดซื้อ ลองปิดตำแหน่งนี้']);
- tips.push(['n','bulb','ตัดอย่างไรให้ปลอดภัย','ถ้าชุดโฆษณาใช้ Advantage+ placements อยู่ Meta ย้ายงบเองบางส่วนแล้ว ควรตัดเฉพาะตำแหน่งที่แพงต่อเนื่องอย่างน้อย 7 วัน โดยเปลี่ยนเป็น "ตำแหน่งที่เลือกเอง" ในชุดโฆษณา แล้วเทียบผลอีก 7 วัน']);
- const ai='<ul class="plc-ai">'+tips.map(t=>'<li class="'+t[0]+'"><span>'+I(t[1],'s')+'</span><div><p>'+t[2]+'</p><small>'+t[3]+'</small></div></li>').join('')+'</ul>';
+ 
+ const ai='<ul class="plc-ai">'+tips.map(t=>'<li class="'+t[0]+'"><span>'+I(t[1],'s')+'</span><div><p>'+t[2]+'</p><small>'+t[3]+'</small></div></li>').join('')+'</ul><p class="plc-fn">'+I('bulb','s')+'ตัดเฉพาะตำแหน่งที่แพงต่อเนื่อง 7 วันขึ้นไป โดยเปลี่ยนชุดโฆษณาเป็น "ตำแหน่งที่เลือกเอง" แล้วเทียบผลอีก 7 วัน</p>';
  const seg='<div class="seg plc-sg">'+[['sp','งบมากสุด'],['cost','คุ้มสุด'],['pur','ยอดซื้อ']].map(x=>'<button type="button" data-pls="'+x[0]+'" class="'+(PLS===x[0]?'on':'')+'">'+x[1]+'</button>').join('')+'</div>';
  /* R531 one plain sentence on top */
  const tp0=D.P[0],tpn=tp0?(PLPF[tp0.pf]||[tp0.pf])[0]:'',tps=tp0&&T.sp?Math.round(tp0.sp/T.sp*100):0,tpr=tp0&&D.res?Math.round(tp0.res/D.res*100):0;
  const hl='<div class="plc-hl">'+I('bulb','s')+'<p>'+(tp0?'งบ <b>'+tps+'%</b> ไปที่ <b>'+esc(tpn)+'</b> ได้'+(M.cpm?'การแสดงผล':M.n)+'กลับมา <b>'+tpr+'%</b>'+(tpr>=tps+5?' <em class="g">คุ้ม</em>':tpr>=tps-5?' <em class="n">พอดีกับงบ</em>':' <em class="r">ยังไม่คุ้ม</em>'):'')+(keep.length?' · ควรเพิ่ม <b class="g">'+esc(keep[0].n)+'</b>':'')+(cut.length?' · ควรตัด <b class="r">'+esc(cut[0].n)+'</b>':'')+'</p></div>';
  const sub='เทียบ'+(M.cpm?'ค่า CPM':'ต้นทุนต่อ'+M.n)+' · '+esc(typeof rgTxt==='function'&&typeof RG!=='undefined'?rgTxt(RG):'');
- host.innerHTML='<section class="card plc-c plc-wide"><div class="ch-h"><h2>'+I('layout')+'ตำแหน่งการแสดงผล <small class="xs mut">'+sub+'</small></h2></div>'+hl+kps+pfs+'</section>'
-  +'<section class="card plc-c plc-wide"><div class="ch-h"><h2>'+I('target')+'ผลรายตำแหน่ง <small class="xs mut">'+L.length+' ตำแหน่ง · เส้นขีดคือค่าเฉลี่ย</small></h2>'+seg+'</div>'+tbl+'</section>'
-  +'<section class="card plc-c"><div class="ch-h"><h2>'+I('cart')+'ยอดซื้อมาจากตำแหน่งไหน</h2></div>'+buy+'</section>'
-  +'<section class="card plc-c"><div class="ch-h"><h2>'+I('spark')+'AI แนะนำ ควรใช้ / ควรตัด</h2></div>'+ai+'</section>';}
+ host.innerHTML='<section class="card plc-c plc-wide plc-top"><div class="ch-h"><h2>'+I('layout')+'ตำแหน่งการแสดงผล <small class="xs mut">'+sub+'</small></h2></div>'+hl+'<div class="plc-2">'+kps+pfs+'</div></section>'
+  +'<section class="card plc-c plc-main'+(PLALL?' all':'')+'"><div class="ch-h"><h2>'+I('target')+'ผลรายตำแหน่ง <small class="xs mut">'+L.length+' ตำแหน่ง · ชี้ที่แถวเพื่อดู CPM / CTR</small></h2>'+seg+'</div>'+tbl+'</section>'
+  +'<div class="plc-side"><section class="card plc-c"><div class="ch-h"><h2>'+I('spark')+'AI แนะนำ ควรใช้ / ควรตัด</h2></div>'+ai+'</section>'
+  +'<section class="card plc-c"><div class="ch-h"><h2>'+I('cart')+'ยอดซื้อมาจากตำแหน่งไหน</h2></div>'+buy+'</section></div>';}
 {const g=document.querySelector('#v-dashboard .dgrid');if(g){const w=document.createElement('div');w.id='plcW';w.className='plc-w';w.dataset.dt='plc';w.hidden=true;g.appendChild(w);
- w.addEventListener('click',e=>{const b=e.target.closest('[data-pls]');if(b){PLS=b.dataset.pls;renderPlc();}});}}
+ w.addEventListener('click',e=>{const b=e.target.closest('[data-pls]');if(b){PLS=b.dataset.pls;renderPlc();return;}if(e.target.closest('[data-plall]')){PLALL=!PLALL;const m=w.querySelector('.plc-main');if(m)m.classList.toggle('all',PLALL);const x=w.querySelector('[data-plall]');if(x)x.innerHTML=(PLALL?'ย่อเหลือ 6 ตำแหน่ง':'ดูทั้งหมด '+w.querySelectorAll('.plc-t tbody tr').length+' ตำแหน่ง')+I('chev','s');}});}}
 {const _rpl=renderPlc;renderPlc=function(){_rpl.apply(this,arguments);const w=$('plcW');if(!w)return;w.classList.remove('plc-go');void w.offsetWidth;w.classList.add('plc-go');w.querySelectorAll('.plc-t tbody tr').forEach((r,i)=>r.style.setProperty('--i',i));w.querySelectorAll('.plc-k').forEach((r,i)=>r.style.setProperty('--i',i));w.querySelectorAll('.plc-sr').forEach((r,i)=>r.style.setProperty('--i',i));w.querySelectorAll('.plc-sb i').forEach((r,i)=>r.style.setProperty('--j',i));w.querySelectorAll('.plc-bl li,.plc-ai li').forEach((r,i)=>r.style.setProperty('--i',i));};}
 {const _sd=setDT;setDT=function(k){_sd.apply(this,arguments);if(k==='plc')renderPlc();};const _sc=setCTY;setCTY=function(){_sc.apply(this,arguments);if(DT==='plc')renderPlc();};}
 $('dTabs').onclick=e=>{const b=e.target.closest('[data-dt]');if(b)setDT(b.dataset.dt);};
