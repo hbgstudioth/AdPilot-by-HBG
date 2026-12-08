@@ -5504,6 +5504,7 @@ html body #perf tbody tr.cp-ov>td:first-child::after{width:calc(var(--trw,100vw)
 @media (prefers-reduced-motion:reduce){html body #perf tbody tr.cp-ov>td:first-child::after{animation:none!important}}
 
 /* R555 chat quality card */
+.cq-st .cq-df{margin:6px 0 0;padding-top:6px;border-top:1px dashed #ddd6f5;font-size:11px;line-height:1.45;color:var(--mut)}
 .cr-pend{color:#6c4df6;font-weight:500}
 .cq-tb tr.cq-rest td{color:var(--mut)}.cq-tb tr.cq-tot td{border-top:1.5px solid #e2dcf5;border-bottom:0}
 .cr-cap{color:#c23b4e;font-weight:600}
@@ -11240,6 +11241,7 @@ function cqStats(C,a,e){const L=C.map(c=>cqConv(c,a,e)).filter(Boolean),n=L.leng
  return{L,n,s2:s2.length,s3:s3.length,s4:k(x=>x.book),ask:k(x=>x.ask),lead:k(x=>x.lead),ghost:k(x=>x.ghost),noAns:k(x=>x.noAns),wait:k(x=>x.waitLast),askP:k(x=>x.askP),noPrice:k(x=>x.noPrice),
   med:rts.length?rts[rts.length>>1]:null,in15:rts.length?rts.filter(v=>v<=9e5).length/rts.length:null,sp,chat:adsMsgs(a,e)};}
 const CQ_BM=[null,[.55,.40],[.60,.40],[.10,.05]];
+const CQ_DEF=['ลูกค้าส่งข้อความเข้ามาในช่วงนี้ (รวมกดปุ่มจากแอด)','ลูกค้าพิมพ์ตอบกลับหลังแอดมินตอบ หรือพิมพ์เองตั้งแต่ 2 ข้อความ (ไม่นับปุ่มอัตโนมัติ/ข้อความระบบ)','คนที่คุยต่อ และพิมพ์ถามเรื่องราคา โปร ผ่อน นัด คิว จอง หรือปรึกษา','แอดมินส่งลิงก์ชำระเงิน (Omise) หรือสร้างคำสั่งซื้อในแชทช่วงนี้'];
 const cqPct=(x,y)=>y?x/y:null,cqF=v=>v==null?'-':(v*100).toFixed(v<.1&&v>0?1:0)+'%';
 const CQ_AUN={lal:'LAL',int:'Interest',broad:'Broad',rtg:'RT',demo:'Demo',oth:'อื่นๆ'},CQ_AUC={lal:'#6c4df6',int:'#1f9e8a',broad:'#3b82f6',rtg:'#e0699a',demo:'#d9822b',oth:'#94a3b8'};
 /* audience continuity from Meta data: message campaigns grouped by the audience in their name */
@@ -11261,7 +11263,7 @@ function cqHTML(C,a,e,pa){const S=cqStats(C,a,e),P=cqStats(C,pa,a);if(!S.n)retur
  const bnTxt=['','ทักแล้วไม่คุยต่อ','คุยแล้วยังไม่ถึงเรื่องราคา/คิว','ถามราคา/คิวแล้วไม่ปิดจอง'][bi];
  let h='<section class="card cr-cq"><div class="ch-h"><h2><svg class="vi"><use href="#i-chart"/></svg>คุณภาพแชท</h2><span class="cq-vd '+vd[0]+'">'+vd[1]+'</span><span class="cq-bn">จุดที่หลุดมากสุด: <b>'+bnTxt+'</b></span></div>'+
   '<div class="cq-fn">'+st.map((x,i)=>'<div class="cq-st'+(i===bi?' bn':'')+(i&&sc[i]!=null?' s'+sc[i]:'')+'"><small>'+crI(x[4])+' '+x[0]+'</small><b>'+fN(x[1])+'</b>'+
-   (i?'<em>'+cqF(x[3])+' <span>ของขั้นก่อน</span></em><i class="cq-bm">เกณฑ์ดี ≥ '+Math.round(CQ_BM[i][0]*100)+'%</i>'+dpill(x[3],pst[i]):'<em>ห้องที่ลูกค้าทักในช่วงนี้</em>'+dpill(x[1],x[2]))+'</div>').join('<span class="cq-ar">›</span>')+'</div>';
+   (i?'<em>'+cqF(x[3])+' <span>ของขั้นก่อน</span></em><i class="cq-bm">เกณฑ์ดี ≥ '+Math.round(CQ_BM[i][0]*100)+'%</i>'+dpill(x[3],pst[i]):'<em>ห้องที่ลูกค้าทักในช่วงนี้</em>'+dpill(x[1],x[2]))+'<p class="cq-df">'+CQ_DEF[i]+'</p></div>').join('<span class="cq-ar">›</span>')+'</div>';
  /* the argument: numbers from both sides */
  const pct=(x,y)=>y?(x/y*100).toFixed(0)+'%':'-',days=Math.max(1,Math.round((e-a)/864e5));
  const cpc=S.sp!=null&&S.chat?S.sp/S.chat:null,pcpc=P.sp!=null&&P.chat?P.sp/P.chat:null,cpb=S.sp!=null&&S.s4?S.sp/S.s4:null,pcpb=P.sp!=null&&P.s4?P.sp/P.s4:null;
