@@ -5203,6 +5203,35 @@ html body header.top .live-b svg{width:15px!important;height:15px!important}
 html body header.top .live-b:is(.wn){color:#a8641c!important}html body header.top .live-b.nw{color:#5b3fd6!important}html body header.top .live-b.sy{color:#5b3fd6!important}
 html[data-theme=dark] body header.top .live-b{color:#7fe0b4!important}
 @media (max-width:760px){html body header.top .live-b{width:36px!important;padding:0!important;justify-content:center!important}html body header.top .live-b .lb-t{display:none}}
+
+/* R531 placements: headline + motion */
+.plc-hl{display:flex;gap:10px;align-items:flex-start;margin-top:10px;padding:11px 14px;border-radius:14px;background:linear-gradient(90deg,color-mix(in srgb,#6c4df6 9%,var(--bg)),var(--bg));border:1px solid color-mix(in srgb,#6c4df6 18%,var(--line))}
+.plc-hl svg{width:16px;height:16px;color:#e0a100;flex:none;margin-top:2px}.plc-hl p{margin:0;font-size:14px;line-height:1.55}
+.plc-hl em{font-style:normal;font-size:11.5px;font-weight:700;border-radius:999px;padding:1px 8px;margin-left:2px}.plc-hl em.g{background:#e4f6ec;color:#16855a}.plc-hl em.r{background:#fde8e8;color:#c0262d}
+.plc-hl em.n{background:var(--sf);color:var(--ink)}.plc-hl b.g{color:#16855a}.plc-hl b.r{color:#c0262d}
+html body main.view #plcW.plc-go .plc-c{animation:plcUp .55s cubic-bezier(.2,.8,.2,1) both!important}html body main.view #plcW.plc-go .plc-c:nth-child(2){animation-delay:.08s!important}html body main.view #plcW.plc-go .plc-c:nth-child(3){animation-delay:.16s!important}html body main.view #plcW.plc-go .plc-c:nth-child(4){animation-delay:.22s!important}
+html body main.view #plcW.plc-go .plc-hl{animation:plcUp .5s .1s cubic-bezier(.2,.8,.2,1) both!important}
+html body main.view #plcW.plc-go .plc-k{animation:plcPop .5s cubic-bezier(.2,.9,.25,1.15) both!important;animation-delay:calc(.15s + var(--i,0)*.07s)!important}
+html body main.view #plcW.plc-go .plc-k .plc-ki{animation:plcSpin .7s cubic-bezier(.2,.8,.2,1) both!important;animation-delay:calc(.25s + var(--i,0)*.07s)!important}
+html body main.view #plcW.plc-go .plc-sb i{transform-origin:left center;animation:plcGrow .7s cubic-bezier(.2,.8,.2,1) both!important;animation-delay:calc(.3s + var(--j,0)*.06s)!important}
+html body main.view #plcW.plc-go .plc-t tbody tr{animation:plcRow .45s cubic-bezier(.2,.8,.2,1) both!important;animation-delay:calc(.25s + var(--i,0)*.045s)!important}
+html body main.view #plcW.plc-go .plc-ct i,html body main.view #plcW.plc-go .plc-mb i,html body main.view #plcW.plc-go .plc-bb i{transform-origin:left center;animation:plcGrow .8s cubic-bezier(.2,.8,.2,1) both!important;animation-delay:calc(.45s + var(--i,0)*.045s)!important}
+html body main.view #plcW.plc-go .plc-mb i{transform-origin:right center}
+html body main.view #plcW.plc-go .plc-ct em{animation:plcFade .4s 1s both!important}
+html body main.view #plcW.plc-go .plc-v{animation:plcPop .45s cubic-bezier(.2,.9,.25,1.2) both!important;animation-delay:calc(.6s + var(--i,0)*.045s)!important}
+html body main.view #plcW.plc-go .plc-bl li,html body main.view #plcW.plc-go .plc-ai li{animation:plcRow .45s cubic-bezier(.2,.8,.2,1) both!important;animation-delay:calc(.35s + var(--i,0)*.07s)!important}
+.plc-bl li .plc-bb i{animation-delay:calc(.5s + var(--i,0)*.07s)!important}
+.plc-t tr.v-cut td:first-child{box-shadow:inset 3px 0 0 #e5484d}.plc-t tr.v-keep td:first-child{box-shadow:inset 3px 0 0 #2fb37a}
+.plc-t tbody tr{transition:background .2s}.plc-t tbody tr:hover td{background:color-mix(in srgb,#6c4df6 6%,var(--bg))}
+.plc-k{transition:transform .2s,box-shadow .2s}.plc-k:hover{transform:translateY(-2px);box-shadow:0 10px 22px -16px rgba(108,77,246,.6)}
+@keyframes plcUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes plcPop{from{opacity:0;transform:scale(.85)}to{opacity:1;transform:none}}
+@keyframes plcSpin{from{transform:rotate(-90deg) scale(.4);opacity:0}to{transform:none;opacity:1}}
+@keyframes plcGrow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes plcRow{from{opacity:0;transform:translateX(-10px)}to{opacity:1;transform:none}}
+@keyframes plcFade{from{opacity:0}to{opacity:.55}}
+html[data-theme=dark] .plc-hl em.g{background:#14382a;color:#6fe0ad}html[data-theme=dark] .plc-hl em.r{background:#3d1a1c;color:#ff9a9a}
+@media (prefers-reduced-motion:reduce){html body main.view #plcW.plc-go *{animation:none!important}}
 </style>
 
 <div class="bgfx" aria-hidden="true"><i></i><i></i><i></i></div>
@@ -8214,13 +8243,17 @@ function renderPlc(){const host=$('plcW');if(!host)return;const D=plcData();
  tips.push(['n','bulb','ตัดอย่างไรให้ปลอดภัย','ถ้าชุดโฆษณาใช้ Advantage+ placements อยู่ Meta ย้ายงบเองบางส่วนแล้ว ควรตัดเฉพาะตำแหน่งที่แพงต่อเนื่องอย่างน้อย 7 วัน โดยเปลี่ยนเป็น "ตำแหน่งที่เลือกเอง" ในชุดโฆษณา แล้วเทียบผลอีก 7 วัน']);
  const ai='<ul class="plc-ai">'+tips.map(t=>'<li class="'+t[0]+'"><span>'+I(t[1],'s')+'</span><div><p>'+t[2]+'</p><small>'+t[3]+'</small></div></li>').join('')+'</ul>';
  const seg='<div class="seg plc-sg">'+[['sp','งบมากสุด'],['cost','คุ้มสุด'],['pur','ยอดซื้อ']].map(x=>'<button type="button" data-pls="'+x[0]+'" class="'+(PLS===x[0]?'on':'')+'">'+x[1]+'</button>').join('')+'</div>';
+ /* R531 one plain sentence on top */
+ const tp0=D.P[0],tpn=tp0?(PLPF[tp0.pf]||[tp0.pf])[0]:'',tps=tp0&&T.sp?Math.round(tp0.sp/T.sp*100):0,tpr=tp0&&D.res?Math.round(tp0.res/D.res*100):0;
+ const hl='<div class="plc-hl">'+I('bulb','s')+'<p>'+(tp0?'งบ <b>'+tps+'%</b> ไปที่ <b>'+esc(tpn)+'</b> ได้'+(M.cpm?'การแสดงผล':M.n)+'กลับมา <b>'+tpr+'%</b>'+(tpr>=tps+5?' <em class="g">คุ้ม</em>':tpr>=tps-5?' <em class="n">พอดีกับงบ</em>':' <em class="r">ยังไม่คุ้ม</em>'):'')+(keep.length?' · ควรเพิ่ม <b class="g">'+esc(keep[0].n)+'</b>':'')+(cut.length?' · ควรตัด <b class="r">'+esc(cut[0].n)+'</b>':'')+'</p></div>';
  const sub='เทียบ'+(M.cpm?'ค่า CPM':'ต้นทุนต่อ'+M.n)+' · '+esc(typeof rgTxt==='function'&&typeof RG!=='undefined'?rgTxt(RG):'');
- host.innerHTML='<section class="card plc-c plc-wide"><div class="ch-h"><h2>'+I('layout')+'ตำแหน่งการแสดงผล <small class="xs mut">'+sub+'</small></h2></div>'+kps+pfs+'</section>'
+ host.innerHTML='<section class="card plc-c plc-wide"><div class="ch-h"><h2>'+I('layout')+'ตำแหน่งการแสดงผล <small class="xs mut">'+sub+'</small></h2></div>'+hl+kps+pfs+'</section>'
   +'<section class="card plc-c plc-wide"><div class="ch-h"><h2>'+I('target')+'ผลรายตำแหน่ง <small class="xs mut">'+L.length+' ตำแหน่ง · เส้นขีดคือค่าเฉลี่ย</small></h2>'+seg+'</div>'+tbl+'</section>'
   +'<section class="card plc-c"><div class="ch-h"><h2>'+I('cart')+'ยอดซื้อมาจากตำแหน่งไหน</h2></div>'+buy+'</section>'
   +'<section class="card plc-c"><div class="ch-h"><h2>'+I('spark')+'AI แนะนำ ควรใช้ / ควรตัด</h2></div>'+ai+'</section>';}
 {const g=document.querySelector('#v-dashboard .dgrid');if(g){const w=document.createElement('div');w.id='plcW';w.className='plc-w';w.dataset.dt='plc';w.hidden=true;g.appendChild(w);
  w.addEventListener('click',e=>{const b=e.target.closest('[data-pls]');if(b){PLS=b.dataset.pls;renderPlc();}});}}
+{const _rpl=renderPlc;renderPlc=function(){_rpl.apply(this,arguments);const w=$('plcW');if(!w)return;w.classList.remove('plc-go');void w.offsetWidth;w.classList.add('plc-go');w.querySelectorAll('.plc-t tbody tr').forEach((r,i)=>r.style.setProperty('--i',i));w.querySelectorAll('.plc-k').forEach((r,i)=>r.style.setProperty('--i',i));w.querySelectorAll('.plc-sr').forEach((r,i)=>r.style.setProperty('--i',i));w.querySelectorAll('.plc-sb i').forEach((r,i)=>r.style.setProperty('--j',i));w.querySelectorAll('.plc-bl li,.plc-ai li').forEach((r,i)=>r.style.setProperty('--i',i));};}
 {const _sd=setDT;setDT=function(k){_sd.apply(this,arguments);if(k==='plc')renderPlc();};const _sc=setCTY;setCTY=function(){_sc.apply(this,arguments);if(DT==='plc')renderPlc();};}
 $('dTabs').onclick=e=>{const b=e.target.closest('[data-dt]');if(b)setDT(b.dataset.dt);};
 (()=>{const n=REALON&&REAL.ads?REAL.ads.filter(a=>a.pur>0).reduce((t,a)=>t+a.pur,0):0;const el=$('dtBuyN');if(el)el.textContent=n?n:'';})();setDT(DT);
