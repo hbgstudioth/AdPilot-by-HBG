@@ -11403,7 +11403,7 @@ function cqHTML(C,a,e,pa){const S=cqStats(C,a,e),P=cqStats(C,pa,a);if(!S.n)retur
  /* R566 the three "if someone asks" boxes become one tabbed card */
  {const parts=h.slice(h0).split('<div class="cq-rb">').filter(Boolean);if(parts.length){const IC=['wallet','target','msg','chart'];if(RP.cqQ==null||RP.cqQ>=parts.length)RP.cqQ=0;
   const qs=parts.map(p=>{const m=p.match(/ถ้ามีคนถามว่า "([^"]*)"/);return m?m[1]:'';});
-  h=h.slice(0,h0)+'<div class="cq-qa"><div class="cq-qh">'+crI('bulb')+'<b>ตอบคำถามที่เจอบ่อย</b><small>เลือกคำถาม แล้วใช้ตัวเลขด้านล่างตอบ</small></div><div class="cq-qt" role="tablist">'+qs.map((q,i)=>'<button type="button" role="tab" data-cqq="'+i+'" class="'+(i===RP.cqQ?'on':'')+'">'+crI(IC[i]||'msg')+'<span>'+q+'</span></button>').join('')+'</div>'+
+  h=h.slice(0,h0)+'<div class="cq-qa"><div class="cq-qh">'+crI('bulb')+'<b>คำถามที่คนยิงแอดมักโดนถาม</b><small>เลือกคำถาม แล้วใช้ตัวเลขด้านล่างตอบ</small></div><div class="cq-qt" role="tablist">'+qs.map((q,i)=>'<button type="button" role="tab" data-cqq="'+i+'" class="'+(i===RP.cqQ?'on':'')+'">'+crI(IC[i]||'msg')+'<span>'+q+'</span></button>').join('')+'</div>'+
    parts.map((p,i)=>'<div class="cq-rb" data-cqp="'+i+'"'+(i===RP.cqQ?'':' hidden')+'>'+p).join('')+'</div>';}}
  /* audience table */
  if(AU){const mx=Math.max(1,...AU.L.flatMap(g=>g.daily)),hasM=Object.keys(AC.by).length>0;
