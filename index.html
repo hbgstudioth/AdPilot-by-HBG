@@ -5504,6 +5504,24 @@ html body #perf tbody tr.cp-ov>td:first-child::after{width:calc(var(--trw,100vw)
 @media (prefers-reduced-motion:reduce){html body #perf tbody tr.cp-ov>td:first-child::after{animation:none!important}}
 
 /* R555 chat quality card */
+.cq-key{display:flex;align-items:center;gap:14px;margin-top:12px;padding:14px 18px;border-radius:16px;background:linear-gradient(135deg,#9f1239,#be123c);color:#fff;box-shadow:0 8px 22px -12px rgba(159,18,57,.6)}
+.cq-key.w{background:linear-gradient(135deg,#9a3412,#c2410c)}
+.cq-key>div{display:flex;flex-direction:column;gap:2px;min-width:0}.cq-key b{font-size:17px;font-weight:600;line-height:1.35}.cq-key small{font-size:12px;opacity:.85}
+.cq-key .cq-tg{background:rgba(255,255,255,.2);color:#fff;flex:none;margin-left:0}
+.cq-tg{display:inline-flex;align-items:center;gap:4px;padding:2px 10px;border-radius:99px;font-size:11.5px;font-weight:600;margin-left:auto;white-space:nowrap}
+.cq-tg.g{background:#dcf3e7;color:#15803d}.cq-tg.a{background:#fff1d6;color:#b45309}.cq-tg.r{background:#fde1e5;color:#be123c}.cq-tg.o{background:#c2410c;color:#fff}
+.cq-st{position:relative}.cq-st .cq-in{display:flex;flex-direction:column;gap:3px}
+.cq-st .cq-in>b{font-size:26px;line-height:1.1;font-weight:600}@media(max-width:760px){.cq-st .cq-in>b{font-size:22px}}
+html body .cq-st.bn{border:2px solid #be123c;background:#fff1f3;box-shadow:0 6px 18px -10px rgba(190,18,60,.55)}
+.cq-fb{position:absolute;top:-10px;right:12px;background:#be123c;color:#fff;font-size:11px;font-weight:600;padding:2px 10px;border-radius:99px}
+.cq-why>.cq-bx{border:1.5px solid transparent}
+.cq-bx.g{border-color:#bfe8d2;background:#f5fcf8}.cq-bx.a{border-color:#f4d9a8;background:#fffaf0}.cq-bx.r{border-color:#f3b4bd;background:#fff6f7}
+.cq-bx.r h3{color:#9f1239}
+.cq-why li.b b,.cq-rb li.b b{color:#9f1239;font-weight:600}
+.cq-rb{border:2px solid #f0b37e;background:#fff7ef}
+.cq-hl{display:inline;background:#be123c;color:#fff;padding:1px 6px;border-radius:6px;font-weight:600;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+html[data-theme="dark"] .cq-bx.g{background:#0f1f17;border-color:#1f4d35}html[data-theme="dark"] .cq-bx.a{background:#21190b;border-color:#4d3a17}html[data-theme="dark"] .cq-bx.r,html[data-theme="dark"] .cq-st.bn{background:#2a1015;border-color:#7f1d2d}
+@media(max-width:760px){.cq-key{flex-direction:column;align-items:flex-start;gap:8px}.cq-key b{font-size:15px}}
 .cq-rb{margin-top:14px;border-radius:16px;padding:12px 14px;background:#fff7f0;border:1px solid #f6dcc4}.cq-rb h3{font-size:13.5px;font-weight:600;margin:0 0 8px;display:flex;gap:6px;align-items:center}.cq-rb h3 svg{color:#d9822b}
 .cq-rb ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:7px 16px}.cq-rb li{display:flex;gap:8px;font-size:13px}.cq-rb li>svg{flex:none;margin-top:2px;width:15px;height:15px}.cq-rb li.g>svg{color:#15803d}.cq-rb li.b>svg{color:#c23b4e}.cq-rb li span{display:flex;flex-direction:column}.cq-rb li b{font-weight:500}.cq-rb li small{color:var(--mut);font-size:11.5px}
 .cq-rba{display:flex;gap:10px;align-items:flex-start;margin-top:10px;padding-top:10px;border-top:1px dashed #f0cfae}.cq-rba p{margin:0;flex:1;font-size:13.5px;line-height:1.6}
@@ -5523,7 +5541,7 @@ html[data-theme="dark"] .cq-rb{background:#1f1710;border-color:#3a2a1a}
 .cq-st>b{font-size:26px;line-height:1.1;font-weight:600}
 .cq-st em{font-style:normal;font-size:13px;font-weight:600}.cq-st em span{font-weight:400;color:var(--mut);font-size:11.5px}
 .cq-st .cq-bm{font-style:normal;font-size:11px;color:var(--mut)}
-.cq-st.s2 em{color:#15803d}.cq-st.s1 em{color:#b45309}.cq-st.s0 em{color:#c23b4e}
+.cq-st.s2 em{color:#15803d}.cq-st.s1 em{color:#b45309}.cq-st.s0 em{color:#c23b4e}.cq-in.s2>em{color:#15803d}.cq-in.s1>em{color:#b45309}.cq-in.s0>em{color:#c23b4e}
 .cq-st.bn{border-color:#f3b4bd;background:#fff5f6}
 .cq-st .dp{align-self:flex-start;margin-top:2px}
 .cq-ar{align-self:center;color:#b9b2d9;font-size:22px}
@@ -11266,9 +11284,13 @@ function cqHTML(C,a,e,pa){const S=cqStats(C,a,e),P=cqStats(C,pa,a);if(!S.n)retur
  let bi=1,bv=9;[1,2,3].forEach(i=>{if(st[i][3]==null)return;const v=st[i][3]/CQ_BM[i][0];if(v<bv){bv=v;bi=i;}});
  const S3=sc.slice(1).filter(v=>v!=null),vd=S3.some(v=>v===0)?['bad','ต้องดู']:S3.every(v=>v===2)?['ok','ดี']:['mid','พอใช้'];
  const bnTxt=['','ทักแล้วไม่คุยต่อ','คุยแล้วยังไม่ถึงเรื่องราคา/คิว','ถามราคา/คิวแล้วไม่ปิดจอง'][bi];
+ const CQ_KEY={1:'ควรแก้ข้อความแรกและความเร็วตอบก่อน ไม่ใช่เปลี่ยน Audience',2:'ควรแก้การพาคุยไปถึงราคา/นัดก่อน ไม่ใช่เปลี่ยน Audience',3:'ควรแก้ขั้นตอนหลังถามราคาก่อน ไม่ใช่เปลี่ยน Audience'}[bi];
+ const kq=(c,p)=>c!=null&&p!=null&&p>0&&(c-p)/p<-.1,adDrop=P.n>0&&(kq(cqPct(S.s2,S.n),cqPct(P.s2,P.n))||kq(cqPct(S.s3,S.s2),cqPct(P.s3,P.s2))||kq(S.n,P.n));
+ const hl=t=>{const k=esc(CQ_KEY);t=esc(t);return t.includes(k)?t.replace(k,'<strong class="cq-hl">'+k+'</strong>'):t.replace('ถ้าเปลี่ยน Audience ตอนนี้ แชทใหม่ก็จะไปหลุดที่จุดเดิม','<strong class="cq-hl">ถ้าเปลี่ยน Audience ตอนนี้ แชทใหม่ก็จะไปหลุดที่จุดเดิม</strong>');};
+ const KEYB='<div class="cq-key'+(adDrop?' w':'')+'"><span class="cq-tg">'+crI('bolt')+' โฟกัสก่อน</span><div><b>'+esc(adDrop?'ตัวเลขฝั่งแอดก็ลดลงด้วย ดูทั้งแอดและการตอบแชท':CQ_KEY)+'</b><small>'+(adDrop?'แชทเข้า / คุยต่อ / ถามราคา ลดลงเกิน 10% จากช่วงก่อน':'ฝั่งแอดยังส่งคนเข้ามาได้ปกติ · จุดที่หลุดมากสุดคือ "'+['','ทักแล้วไม่คุยต่อ','คุยแล้วยังไม่ถึงเรื่องราคา/คิว','ถามราคา/คิวแล้วไม่ปิดจอง'][bi]+'"')+'</small></div></div>';
  let h='<section class="card cr-cq"><div class="ch-h"><h2><svg class="vi"><use href="#i-chart"/></svg>คุณภาพแชท</h2><span class="cq-vd '+vd[0]+'">'+vd[1]+'</span><span class="cq-bn">จุดที่หลุดมากสุด: <b>'+bnTxt+'</b></span></div>'+
-  '<div class="cq-fn">'+st.map((x,i)=>'<div class="cq-st'+(i===bi?' bn':'')+(i&&sc[i]!=null?' s'+sc[i]:'')+'"><small>'+crI(x[4])+' '+x[0]+'</small><b>'+fN(x[1])+'</b>'+
-   (i?'<em>'+cqF(x[3])+' <span>ของขั้นก่อน</span></em><i class="cq-bm">เกณฑ์ดี ≥ '+Math.round(CQ_BM[i][0]*100)+'%'+(i===3?' · <b>'+cqF(cqPct(S.s4,S.n))+'</b> ของแชททั้งหมด':'')+'</i>'+dpill(x[3],pst[i]):'<em>ห้องที่ลูกค้าทักในช่วงนี้</em>'+dpill(x[1],x[2]))+'<p class="cq-df">'+CQ_DEF[i]+'</p></div>').join('<span class="cq-ar">›</span>')+'</div>';
+  KEYB+'<div class="cq-fn">'+st.map((x,i)=>'<div class="cq-st'+(i===bi?' bn':'')+'">'+(i===bi?'<span class="cq-fb">โฟกัสก่อน</span>':'')+'<div class="cq-in'+(i&&sc[i]!=null?' s'+sc[i]:'')+'"><small>'+crI(x[4])+' '+x[0]+'</small><b>'+fN(x[1])+'</b>'+
+   (i?'<em>'+cqF(x[3])+' <span>ของขั้นก่อน</span></em><i class="cq-bm">เกณฑ์ดี ≥ '+Math.round(CQ_BM[i][0]*100)+'%'+(i===3?' · <b>'+cqF(cqPct(S.s4,S.n))+'</b> ของแชททั้งหมด':'')+'</i>'+dpill(x[3],pst[i]):'<em>ห้องที่ลูกค้าทักในช่วงนี้</em>'+dpill(x[1],x[2]))+'<p class="cq-df">'+CQ_DEF[i]+'</p></div></div>').join('<span class="cq-ar">›</span>')+'</div>';
  /* the argument: numbers from both sides */
  const pct=(x,y)=>y?(x/y*100).toFixed(0)+'%':'-',days=Math.max(1,Math.round((e-a)/864e5));
  const cpc=S.sp!=null&&S.chat?S.sp/S.chat:null,pcpc=P.sp!=null&&P.chat?P.sp/P.chat:null,cpb=S.sp!=null&&S.s4?S.sp/S.s4:null,pcpb=P.sp!=null&&P.s4?P.sp/P.s4:null;
@@ -11284,7 +11306,8 @@ function cqHTML(C,a,e,pa){const S=cqStats(C,a,e),P=cqStats(C,pa,a);if(!S.n)retur
  ln(afL,S.ghost/S.n<=.45,'แอดมินตอบแล้วลูกค้าเงียบ '+fN(S.ghost)+' ห้อง ('+pct(S.ghost,S.n)+')','ดูข้อความแรกที่ตอบ: ให้ข้อมูลที่ถามก่อน แล้วปิดท้ายด้วยคำถามง่าย ๆ');
  if(S.askP)ln(afL,S.noPrice/S.askP<=.2,'ถามราคาแล้วยังไม่ได้ตัวเลข '+fN(S.noPrice)+' จาก '+fN(S.askP)+' คน ('+pct(S.noPrice,S.askP)+')','ลูกค้าที่ไม่ได้ราคามักเงียบไปเทียบที่อื่น');
  ln(afL,S.s3?S.s4/S.s3>=.1:false,'ถามราคา/คิว '+fN(S.s3)+' คน → ปิดจอง '+fN(S.s4)+' คน ('+pct(S.s4,S.s3)+')',cpb!=null?'ต้นทุนต่อการจอง ฿'+fN(Math.round(cpb))+(pcpb!=null?' · ช่วงก่อน ฿'+fN(Math.round(pcpb)):''):'');
- h+='<div class="cq-why"><div><h3>'+crI('mega')+' ฝั่งโฆษณา: ส่งคนเข้ามาได้ไหม</h3><ul>'+adL.join('')+'</ul></div><div><h3>'+crI('users')+' หลังแชทเข้า: หลุดตรงไหน</h3><ul>'+afL.join('')+'</ul></div></div>';
+ const adBad=adL.filter(x=>x.startsWith('<li class="b"')).length,afBad=afL.filter(x=>x.startsWith('<li class="b"')).length;
+ h+='<div class="cq-why"><div class="cq-bx '+(adBad?'a':'g')+'"><h3>'+crI('mega')+' ฝั่งโฆษณา: ส่งคนเข้ามาได้ไหม<span class="cq-tg '+(adBad?'a':'g')+'">'+(adBad?'ต้องดู '+adBad+' ข้อ':'ปกติ')+'</span></h3><ul>'+adL.join('')+'</ul></div><div class="cq-bx '+(afBad?'r':'g')+'"><h3>'+crI('users')+' หลังแชทเข้า: หลุดตรงไหน<span class="cq-tg '+(afBad?'r':'g')+'">'+(afBad?'ต้องแก้ '+afBad+' ข้อ':'ปกติ')+'</span></h3><ul>'+afL.join('')+'</ul></div></div>';
 
  /* R560 rebuttal: the usual blame for the bottleneck step, answered with this vs previous period */
  const chg=(c,p)=>c!=null&&p!=null&&p>0?(c-p)/p:null,chT=v=>v==null?'':(v>=0?'+':'')+(v*100).toFixed(0)+'%',same=v=>v!=null&&Math.abs(v)<.1;
@@ -11302,8 +11325,22 @@ function cqHTML(C,a,e,pa){const S=cqStats(C,a,e),P=cqStats(C,pa,a);if(!S.n)retur
  const stable=hasP&&!(chg(r3,p3)<-.1)&&!(chg(r2,p2)<-.1);
  const rbAns=!hasP?'':bi===3?(stable?'ถ้าแอดได้คนไม่มีเงิน อัตราที่ลูกค้าถามราคาและคุยต่อต้องตกด้วย แต่ถามราคา '+cqF(r3)+' (ช่วงก่อน '+cqF(p3)+') คุยต่อ '+cqF(r2)+' (ช่วงก่อน '+cqF(p2)+') ':'')+'แชทเข้า '+fN(S.n)+' ห้อง ('+chT(chg(S.n,P.n))+' จากช่วงก่อน)'+(cpc!=null&&pcpc!=null?' ต้นทุน/แชท ฿'+fN(Math.round(cpc))+' (ช่วงก่อน ฿'+fN(Math.round(pcpc))+')':'')+' ค่าที่ตกคือปิดจองหลังถามราคา '+cqF(r4)+' (ช่วงก่อน '+cqF(p4)+')'+(S.noPrice?' และยังมี '+fN(S.noPrice)+' คนที่ถามราคาแล้วไม่ได้ตัวเลข':'')+(S.s3?' คนที่บ่นแพง/ขอผ่อนมีแค่ '+pct(S.obj,S.s3)+' ของคนที่ถามราคา':'')+' ควรแก้ขั้นตอนหลังถามราคาก่อน ไม่ใช่เปลี่ยน Audience'
   :bi===1?'ถ้าแอดได้คนไม่สนใจ คนจะไม่ถามราคา/คิว แต่ '+pct(S.ask,S.n)+' ของคนที่ทักพิมพ์ถามเอง (คนที่คุยต่อถาม '+cqF(r3)+', ช่วงก่อน '+cqF(p3)+') ที่หลุดคือหลังแอดมินตอบแล้วลูกค้าเงียบ '+pct(S.ghost,S.n)+' และไม่มีคนตอบ '+pct(S.noAns,S.n)+' ควรแก้ข้อความแรกและความเร็วตอบก่อน ไม่ใช่เปลี่ยน Audience'
-  :'คนที่คุยต่อ '+cqF(r2)+' (ช่วงก่อน '+cqF(p2)+') แชทเข้า '+chT(chg(S.n,P.n))+' แอดพาคนมาคุยได้ตามปกติ ที่หลุดคือคุยแล้วยังไม่ไปถึงเรื่องราคา/คิว ควรให้ข้อมูลแล้วชวนคุยเรื่องราคา/นัดเร็วขึ้น';
- h+='<div class="cq-rb"><h3>'+crI('alert')+' ถ้ามีคนถามว่า "'+RB+'"</h3><ul>'+rb.join('')+'</ul>'+(rbAns?'<div class="cq-rba"><p>'+esc(rbAns)+'</p><button type="button" class="btn sec xs-b" data-cqcp="rb">'+crI('copy')+' คัดลอก</button></div>':'')+'</div>';RP.cqRb=rbAns;
+  :'คนที่คุยต่อ '+cqF(r2)+' (ช่วงก่อน '+cqF(p2)+') แชทเข้า '+chT(chg(S.n,P.n))+' แอดพาคนมาคุยได้ตามปกติ ที่หลุดคือคุยแล้วยังไม่ไปถึงเรื่องราคา/คิว ควรแก้การพาคุยไปถึงราคา/นัดก่อน ไม่ใช่เปลี่ยน Audience';
+ h+='<div class="cq-rb"><h3>'+crI('alert')+' ถ้ามีคนถามว่า "'+RB+'"<span class="cq-tg o">ใช้ตอบ</span></h3><ul>'+rb.join('')+'</ul>'+(rbAns?'<div class="cq-rba"><p>'+hl(rbAns)+'</p><button type="button" class="btn sec xs-b" data-cqcp="rb">'+crI('copy')+' คัดลอก</button></div>':'')+'</div>';RP.cqRb=rbAns;
+
+ /* R563 second rebuttal: "wrong audience?" */
+ if(AU){const ar=[],al=(ok,t,sub)=>ar.push('<li class="'+(ok?'g':'b')+'">'+crI(ok?'check':'alert')+'<span><b>'+t+'</b>'+(sub?'<small>'+sub+'</small>':'')+'</span></li>');
+  const tSp=AU.L.reduce((t,g)=>t+g.sp,0),tCh=AU.L.reduce((t,g)=>t+g.chat,0),avg=tCh?tSp/tCh:null,hi=AU.L.filter(g=>avg&&g.chat>=3&&g.sp/g.chat>avg*1.5),low=AU.L.filter(g=>g.chat<3&&g.sp>0);
+  const contA=AU.L.filter(g=>g.cont);al(contA.length===AU.L.length,(contA.length===AU.L.length?'ทุก Audience':contA.length+' จาก '+AU.L.length+' Audience')+' ได้แชทเข้าทุกสัปดาห์',AU.L.map(g=>CQ_AUN[g.k]+' '+g.wOn+'/'+g.wSp+' สัปดาห์').join(' · '));
+  if(avg)al(!hi.length,hi.length?hi.map(g=>CQ_AUN[g.k]).join(', ')+' ต้นทุน/แชทสูงกว่าเฉลี่ยเกิน 1.5 เท่า':'ต้นทุน/แชททุก Audience อยู่ในช่วงปกติ',AU.L.filter(g=>g.chat).map(g=>CQ_AUN[g.k]+' ฿'+fN(Math.round(g.sp/g.chat))).join(' · ')+' · เฉลี่ย ฿'+fN(Math.round(avg)));
+  const am=Object.entries(AC.by).filter(([k,o])=>o.n>=5&&k!=='oth'),ovA=S.n?S.ask/S.n:0;
+  if(am.length){const lw=am.filter(([k,o])=>o.ask/o.n<ovA*.7);al(!lw.length,lw.length?lw.map(([k])=>CQ_AUN[k]).join(', ')+' ถามราคา/คิวน้อยกว่ากลุ่มอื่นชัดเจน':'ทุก Audience ถามราคา/คิวใกล้เคียงกัน',am.map(([k,o])=>CQ_AUN[k]+' '+pct(o.ask,o.n)).join(' · ')+' · ทั้งหมด '+pct(S.ask,S.n)+' (นับจากลูกค้าที่มี Ad ID)');}
+  al(ovA>=.2,pct(S.ask,S.n)+' ของคนที่ทักพิมพ์ถามราคา / โปร / คิวเอง'+(P.n?' · ช่วงก่อน '+pct(P.ask,P.n):''),'ถ้ายิงผิดกลุ่ม คนจะทักแล้วไม่ถามเรื่องบริการ ตัวนี้จะตก');
+  let dem='';try{const G=(window.__REAL&&window.__REAL.agegender)||{};let F=0,M=0,T=0;const byA={};Object.entries(G).forEach(([age,g])=>Object.entries(g).forEach(([k,v])=>{const c=+v[2]||0;T+=c;if(k==='F')F+=c;if(k==='M')M+=c;byA[age]=(byA[age]||0)+c;}));
+   if(T>=10){const top=Object.entries(byA).sort((p,q)=>q[1]-p[1]).slice(0,2),ts=top.reduce((t,x)=>t+x[1],0);dem=(F>=M?'หญิง '+pct(F,T):'ชาย '+pct(M,T))+' · อายุ '+top.map(x=>x[0]).join(' และ ')+' รวม '+pct(ts,T);al(true,'แชทมาจาก '+dem,'จากข้อมูลอายุ/เพศของ Meta ช่วงที่ดึงบนแดชบอร์ด · เทียบกับกลุ่มลูกค้าจริงของบริการ');}}catch(_){}
+  const auAns='ทุก Audience ('+AU.L.map(g=>CQ_AUN[g.k]).join(', ')+') '+(contA.length===AU.L.length?'ได้แชทเข้าทุกสัปดาห์':'ได้แชทเข้าต่อเนื่อง '+contA.length+' จาก '+AU.L.length+' กลุ่ม')+(avg?' ต้นทุน/แชทเฉลี่ย ฿'+fN(Math.round(avg)):'')+' และ '+pct(S.ask,S.n)+' ของคนที่ทักพิมพ์ถามราคา/โปร/คิวเอง'+(P.n?' (ช่วงก่อน '+pct(P.ask,P.n)+')':'')+(dem?' แชทส่วนใหญ่มาจาก '+dem:'')+' แปลว่าแอดเจอคนที่สนใจบริการจริง ไม่ใช่ยิงผิด Audience'+(hi.length?' ยกเว้น '+hi.map(g=>CQ_AUN[g.k]).join(', ')+' ที่ต้นทุน/แชทสูง ควรปรับเฉพาะกลุ่มนั้น':'');
+  RP.cqAu=auAns;const k2='ไม่ใช่ยิงผิด Audience',hl2=t=>esc(t).replace(k2,'<strong class="cq-hl">'+k2+'</strong>');
+  h+='<div class="cq-rb"><h3>'+crI('alert')+' ถ้ามีคนถามว่า "ยิงผิด Audience หรือเปล่า?"<span class="cq-tg o">ใช้ตอบ</span></h3><ul>'+ar.join('')+'</ul><div class="cq-rba"><p>'+hl2(auAns)+'</p><button type="button" class="btn sec xs-b" data-cqcp="au">'+crI('copy')+' คัดลอก</button></div></div>';}
  /* audience table */
  if(AU){const mx=Math.max(1,...AU.L.flatMap(g=>g.daily)),hasM=Object.keys(AC.by).length>0;
   h+='<div class="cq-au"><div class="cq-st2">'+crI('users')+' แยกตาม Audience <small>แชทจาก Meta ของแคมเปญทัก · ช่วงเดียวกัน'+(hasM?' · ถามราคา/ปิดจอง นับจากลูกค้าที่กดแอด (Ad ID)':'')+'</small></div><div class="cq-tw"><table class="cq-tb"><thead><tr><th>Audience</th><th>แชทใหม่ (Meta)</th><th>ต้นทุน/แชท</th><th>วันที่มีแชท</th><th>สัปดาห์ที่มีแชท</th><th>แชทรายวัน</th>'+(hasM?'<th>ห้องในแชท</th><th>ถามราคา/คิว</th><th>ปิดจอง (%)</th>':'')+'</tr></thead><tbody>'+
@@ -11315,10 +11352,10 @@ function cqHTML(C,a,e,pa){const S=cqStats(C,a,e),P=cqStats(C,pa,a);if(!S.n)retur
  const ans='ช่วงนี้แชทเข้ามา '+fN(S.n)+' ห้อง (เฉลี่ย '+(S.n/days).toFixed(1)+' ห้อง/วัน) '+audTxt+'และ '+pct(S.ask,S.n)+' ของคนที่ทักพิมพ์ถามราคา/โปร/คิวเอง แปลว่าโฆษณาพาคนที่สนใจจริงเข้ามาได้ต่อเนื่อง'+(cpc!=null?' ต้นทุน/แชท ฿'+fN(Math.round(cpc)):'')+
   ' จุดที่หลุดมากสุดอยู่หลังแชทเข้า คือ "'+bnTxt+'" ('+cqF(st[bi][3])+' จากเกณฑ์ดี '+Math.round(CQ_BM[bi][0]*100)+'%) ถ้าเปลี่ยน Audience ตอนนี้ แชทใหม่ก็จะไปหลุดที่จุดเดิม แนะนำแก้ก่อน: '+fix;
  RP.cqAns=ans;
- h+='<div class="cq-ans"><div class="cq-st2">'+crI('msg')+' สรุปไว้ตอบ <small>ใช้ตอบเวลามีคนถามว่าแชทเยอะแต่ทำไมปิดไม่ได้</small><button type="button" class="btn sec xs-b" data-cqcp>'+crI('copy')+' คัดลอก</button></div><p>'+esc(ans)+'</p></div>'+
+ h+='<div class="cq-ans"><div class="cq-st2">'+crI('msg')+' สรุปไว้ตอบ <small>ใช้ตอบเวลามีคนถามว่าแชทเยอะแต่ทำไมปิดไม่ได้</small><button type="button" class="btn sec xs-b" data-cqcp>'+crI('copy')+' คัดลอก</button></div><p>'+hl(ans)+'</p></div>'+
   '<p class="xs mut cq-n">คุยต่อ = ลูกค้าพิมพ์ตอบหลังแอดมินตอบ หรือพิมพ์เองตั้งแต่ 2 ข้อความ · ถามราคา/คิว = ข้อความลูกค้าเรื่องราคา โปร ผ่อน นัด คิว จอง · ปิดจอง = แอดมินส่งลิงก์ชำระเงิน/สร้างคำสั่งซื้อในช่วงนี้ · เกณฑ์ดีเป็นค่าตั้งต้น ใช้ดูทิศทาง</p></section>';
  return h;}
-document.addEventListener('click',ev=>{const b=ev.target.closest('[data-cqcp]');const tx=b&&(b.dataset.cqcp==='rb'?RP.cqRb:RP.cqAns);if(!b||!tx)return;const done=()=>{const o=b.innerHTML;b.textContent='คัดลอกแล้ว';setTimeout(()=>{b.innerHTML=o;},1600);};
+document.addEventListener('click',ev=>{const b=ev.target.closest('[data-cqcp]');const tx=b&&(b.dataset.cqcp==='rb'?RP.cqRb:b.dataset.cqcp==='au'?RP.cqAu:RP.cqAns);if(!b||!tx)return;const done=()=>{const o=b.innerHTML;b.textContent='คัดลอกแล้ว';setTimeout(()=>{b.innerHTML=o;},1600);};
  try{navigator.clipboard.writeText(tx).then(done,()=>{});}catch(_){}});
 window.__crRender=D=>renderRep(D);
 {const _r0=renderRep;renderRep=function(D){const r=_r0.apply(this,arguments);try{const el=$('crBody'),C=RP.C;if(el&&D.pend){const hn=el.querySelector('.cr-hint');if(hn)hn.insertAdjacentHTML('beforeend','<span class="cr-pend"> · กำลังโหลดช่วงก่อนหน้าเพื่อเทียบ % (ตัวเลขช่วงที่เลือกครบแล้ว)</span>');}
