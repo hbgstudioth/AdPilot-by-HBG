@@ -4688,6 +4688,30 @@ html[data-theme=dark] .cxd-b.act{background:#221d36}html[data-theme=dark] .cxd-i
 .hh-all:hover{background:#f5f2ff}.hh-all svg{width:13px;height:13px;transition:transform .2s}.hh-all[aria-expanded=true] svg{transform:rotate(180deg)}
 html[data-theme=dark] .hh-l li.pt{background:#2a2540}html[data-theme=dark] .hh-all{background:#1b1a23}
 @media (prefers-reduced-motion:reduce){.hh-c svg.hh-in *{animation:none!important}.hh-tip,.hh-ring,.hh-l li{transition:none}}
+
+/* R506 report sections as an ordered list */
+#rpSecs.rp-ol{display:flex;flex-direction:column;flex-wrap:nowrap;gap:4px}
+#rpSecs.rp-ol>label{display:flex;align-items:center;gap:8px;width:100%;box-sizing:border-box;min-height:40px;padding:4px 8px 4px 6px;border-radius:12px;font-size:13px;background:var(--bg);border:1px solid var(--line);color:var(--mut);font-weight:500;cursor:pointer;transition:background .15s,border-color .15s}
+#rpSecs.rp-ol>label.on{background:#f7f5ff;border-color:#ddd5ff;color:var(--ink);font-weight:600}
+#rpSecs.rp-ol>label:hover{border-color:#b9a8ff}
+#rpSecs.rp-ol>label em{flex:none;width:22px;font-size:11px;font-weight:700;color:#a9a3cf;opacity:1;font-variant-numeric:tabular-nums}
+#rpSecs.rp-ol>label.on em{color:#6c4df6}
+#rpSecs.rp-ol .rp-gr{flex:none;width:24px;height:30px;margin:0;border-radius:8px}
+#rpSecs.rp-ol .rp-tt{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#rpSecs.rp-ol .rp-sv{flex:none}
+.rp-mv{flex:none;display:inline-flex;gap:2px;opacity:.35;transition:opacity .15s}
+#rpSecs.rp-ol>label:hover .rp-mv,.rp-mv:focus-within{opacity:1}
+.rp-mv button{width:26px;height:26px;display:grid;place-items:center;border:0;border-radius:8px;background:transparent;color:#6c4df6;cursor:pointer;padding:0}
+.rp-mv button:hover{background:#efebff}.rp-mv button:disabled{color:#d4d0e6;cursor:default;background:none}
+.rp-sw{flex:none;position:relative;width:32px;height:18px;border-radius:999px;background:#d9d5ea;transition:background .2s}
+.rp-sw::after{content:"";position:absolute;left:2px;top:2px;width:14px;height:14px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.2);transition:transform .2s}
+#rpSecs.rp-ol>label.on .rp-sw{background:#6c4df6}#rpSecs.rp-ol>label.on .rp-sw::after{transform:translateX(14px)}
+#rpSecs.rp-ol>label.rp-drag{opacity:1;background:repeating-linear-gradient(-45deg,#f5f2ff 0 6px,#ece7ff 6px 12px);border:1.5px dashed #b9a8ff}
+#rpSecs.rp-ol>label.rp-drag>*{visibility:hidden}
+#rpSecs.rp-ol>label.rp-hit{background:#efe9ff;border-color:#8f76ff}
+.rp-ghost.on,.rp-ghost{position:fixed!important;z-index:400;pointer-events:none;margin:0!important;border-radius:12px!important;transform:scale(1.02)!important;box-shadow:0 18px 36px -12px rgba(40,25,110,.45),0 0 0 1.5px #8f76ff!important;background:#fff!important;cursor:grabbing}
+html[data-theme=dark] #rpSecs.rp-ol>label.on{background:#221d36;border-color:#3a3160}html[data-theme=dark] .rp-ghost{background:#1b1a23!important}
+@media (hover:none){.rp-mv{opacity:1}}
 </style>
 
 <div class="bgfx" aria-hidden="true"><i></i><i></i><i></i></div>
@@ -10806,7 +10830,7 @@ function panel(X){const svs=[...new Set(X.C.map(c=>svOf(c.n)).filter(Boolean))],
  return`${rgCard(X)}<div class="rpx">
  <section class="card rpk"><div class="rpkh"><h3>${I('doc','s')}รายงาน</h3></div><label class="rp-f"><span>ชื่อรายงาน</span><input data-rpv="ttl" value="${E(ST.ttl)}"></label>
   <div class="rpl">บัญชีในรายงาน</div><div class="rp-acc">${X.accs.map(a=>{const on=!ST.hid.includes(a.id);return`<button type="button" data-rpa="${E(a.id)}" class="${on?'on':''}" aria-pressed="${on}" style="--ac:${a.c}"><i></i>${E(a.n)}</button>`;}).join('')}</div>
-  <div class="rpl">ส่วนที่ใส่ในรายงาน <small>${nOn} / ${SECS.length}</small></div><div class="rp-sec2" id="rpSecs">${ordL().map(k=>[k,(SECS.find(x=>x[0]===k)||[k,k])[1]]).map(([k,t],i)=>`<label class="${ST.sec[k]?'on':''}" data-sk="${k}"><span class="rp-gr" data-rpgr title="ลากเพื่อสลับลำดับ" aria-label="ลากเพื่อสลับลำดับ"><svg viewBox="0 0 10 16" width="8" height="13" aria-hidden="true"><g fill="currentColor"><circle cx="2.5" cy="3" r="1.4"/><circle cx="7.5" cy="3" r="1.4"/><circle cx="2.5" cy="8" r="1.4"/><circle cx="7.5" cy="8" r="1.4"/><circle cx="2.5" cy="13" r="1.4"/><circle cx="7.5" cy="13" r="1.4"/></g></svg></span><input type="checkbox" data-rps="${k}"${ST.sec[k]?' checked':''}><em>${String(i+1).padStart(2,'0')}</em>${t}${ST.sec[k]?`<button type="button" class="rp-sv" data-rpos="${k}" title="พรีวิวเฉพาะส่วนนี้" aria-label="พรีวิว ${t}">${I('eye','s')}</button>`:''}</label>`).join('')}</div><p class="xs mut" style="margin:6px 0 0">ลาก ⋮⋮ เพื่อสลับลำดับในรายงาน · กด ${I('eye','s')} เพื่อพรีวิวเฉพาะส่วน${Array.isArray(ST.ord)&&ST.ord.join()!==ORD0.join()?' · <button type="button" class="rp-ordr" data-rpordr>ใช้ลำดับเดิม</button>':''}</p></section>
+  <div class="rpl">ส่วนที่ใส่ในรายงาน <small>${nOn} / ${SECS.length}</small></div><div class="rp-sec2 rp-ol" id="rpSecs" role="list">${ordL().map(k=>[k,(SECS.find(x=>x[0]===k)||[k,k])[1]]).map(([k,t],i,A)=>`<label class="${ST.sec[k]?'on':''}" data-sk="${k}" role="listitem"><span class="rp-gr" data-rpgr title="ลากเพื่อสลับลำดับ" aria-label="ลากเพื่อสลับลำดับ"><svg viewBox="0 0 10 16" width="8" height="13" aria-hidden="true"><g fill="currentColor"><circle cx="2.5" cy="3" r="1.4"/><circle cx="7.5" cy="3" r="1.4"/><circle cx="2.5" cy="8" r="1.4"/><circle cx="7.5" cy="8" r="1.4"/><circle cx="2.5" cy="13" r="1.4"/><circle cx="7.5" cy="13" r="1.4"/></g></svg></span><input type="checkbox" data-rps="${k}"${ST.sec[k]?' checked':''}><em>${String(i+1).padStart(2,'0')}</em><span class="rp-tt">${t}</span>${ST.sec[k]?`<button type="button" class="rp-sv" data-rpos="${k}" title="พรีวิวเฉพาะส่วนนี้" aria-label="พรีวิว ${t}">${I('eye','s')}</button>`:''}<span class="rp-mv"><button type="button" data-rpmv="${k}" data-d="-1" title="เลื่อนขึ้น" aria-label="เลื่อน ${t} ขึ้น"${i?'':' disabled'}><svg viewBox="0 0 12 12" width="11" height="11"><path d="M2.5 7.5L6 4l3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button type="button" data-rpmv="${k}" data-d="1" title="เลื่อนลง" aria-label="เลื่อน ${t} ลง"${i<A.length-1?'':' disabled'}><svg viewBox="0 0 12 12" width="11" height="11"><path d="M2.5 4.5L6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></span><i class="rp-sw" title="${ST.sec[k]?'ใส่ในรายงาน กดเพื่อเอาออก':'ไม่ใส่ในรายงาน กดเพื่อใส่'}"></i></label>`).join('')}</div><p class="xs mut" style="margin:8px 0 0">ลาก ⋮⋮ หรือกดลูกศร เพื่อสลับลำดับ · สวิตช์ขวา = ใส่/ไม่ใส่ในรายงาน · กด ${I('eye','s')} เพื่อพรีวิวเฉพาะส่วน${Array.isArray(ST.ord)&&ST.ord.join()!==ORD0.join()?' · <button type="button" class="rp-ordr" data-rpordr>ใช้ลำดับเดิม</button>':''}</p></section>
  <section class="card rpk"><div class="rpkh"><h3>${I('chart','s')}เกณฑ์ และเป้า</h3></div><div class="rp-g3"><label class="rp-f"><span>เกณฑ์ปิด (฿/Message)</span><input type="number" min="0" data-rpv="thr" value="${E(ST.thr)}"></label><label class="rp-f"><span>เป้า Purchase/สัปดาห์</span><input type="number" min="0" data-rpv="tgP" value="${E(ST.tgP||'')}" placeholder="–"></label><label class="rp-f"><span>เป้า ฿/Purchase</span><input type="number" min="0" data-rpv="tgC" value="${E(ST.tgC||'')}" placeholder="–"></label></div>
   <div class="rpkh" style="margin-top:6px"><h3>${I('clock','s')}รอบสัปดาห์ <small>ใช้กับตารางรายสัปดาห์ทุกหน้า</small></h3></div><div class="rp-g2"><label class="rp-f"><span>เริ่มวัน</span><select data-rpv="wkS"><option value="">นับย้อนจากวันสุดท้าย</option>${DOW.map(([v,t])=>`<option value="${v}"${String(ST.wkS)===String(v)?' selected':''}>วัน${t} – ${DWN[(v+6)%7]}</option>`).join('')}</select></label><label class="rp-f"><span>จำนวนสัปดาห์</span><select data-rpv="wkN"><option value="">อัตโนมัติ (สูงสุด 6)</option>${[2,3,4,5,6,8].map(n=>`<option value="${n}"${String(ST.wkN)===String(n)?' selected':''}>${n} สัปดาห์</option>`).join('')}</select></label></div><div id="rpWk" class="rp-wk2"></div></section>
  ${bkCard(svs)}
@@ -10963,18 +10987,24 @@ async function exportAs(kind,btn){if(BUSY||!BUILT)return;const fr=el('rpFrame'),
 window.__repKit={doc:frameDoc,exp:expFrame,save:saveB};
 window.__repRoute=()=>{render();};
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-bkt]');if(!b)return;BKT=b.dataset.bkt;KEEP=0;render();});
-/* R500 drag to reorder report sections */
+/* R506 reorder report sections: vertical list, drag the handle (rows slide out of the way) or use the arrows */
 (function(){let D=null;
- const chips=()=>[...document.querySelectorAll('#rpSecs>label')];
- document.addEventListener('pointerdown',e=>{const g=e.target.closest&&e.target.closest('[data-rpgr]');if(!g)return;const c=g.closest('label'),box=c&&c.parentElement;if(!c||!box)return;e.preventDefault();
-  const r=c.getBoundingClientRect(),gh=c.cloneNode(true);gh.className=(c.className+' rp-ghost').trim();gh.style.width=r.width+'px';gh.style.left=r.left+'px';gh.style.top=r.top+'px';document.body.appendChild(gh);
-  c.classList.add('rp-drag');D={c,box,gh,dx:e.clientX-r.left,dy:e.clientY-r.top,moved:0};try{g.setPointerCapture(e.pointerId);}catch(x){}});
- document.addEventListener('pointermove',e=>{if(!D)return;D.moved=1;D.gh.style.left=(e.clientX-D.dx)+'px';D.gh.style.top=(e.clientY-D.dy)+'px';
-  const t=chips().find(x=>{if(x===D.c)return false;const r=x.getBoundingClientRect();return e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom;});
-  if(t){const r=t.getBoundingClientRect(),after=e.clientX>r.left+r.width/2;D.box.insertBefore(D.c,after?t.nextSibling:t);chips().forEach((x,i)=>{const em=x.querySelector('em');if(em)em.textContent=String(i+1).padStart(2,'0');});}});
- const end=()=>{if(!D)return;const o=D;D=null;o.gh.remove();o.c.classList.remove('rp-drag');if(!o.moved)return;ST.ord=chips().map(x=>x.dataset.sk);save();render();};
+ const rows=()=>[...document.querySelectorAll('#rpSecs>label:not(.rp-ghost)')];
+ const renum=()=>rows().forEach((x,i,A)=>{const em=x.querySelector('em');if(em)em.textContent=String(i+1).padStart(2,'0');const u=x.querySelector('[data-d="-1"]'),d=x.querySelector('[data-d="1"]');if(u)u.disabled=!i;if(d)d.disabled=i===A.length-1;});
+ const flip=(fn,skip)=>{const R=rows(),F=new Map(R.map(x=>[x,x.getBoundingClientRect().top]));fn();R.forEach(x=>{if(x===skip)return;const dy=F.get(x)-x.getBoundingClientRect().top;if(!dy)return;x.style.transition='none';x.style.transform='translateY('+dy+'px)';requestAnimationFrame(()=>{x.style.transition='transform .22s cubic-bezier(.2,.8,.2,1)';x.style.transform='';});});};
+ const commit=()=>{ST.ord=rows().map(x=>x.dataset.sk);save();};
+ document.addEventListener('pointerdown',e=>{const g=e.target.closest&&e.target.closest('#rpSecs [data-rpgr]');if(!g)return;const c=g.closest('label'),box=c&&c.parentElement;if(!c||!box)return;e.preventDefault();
+  const r=c.getBoundingClientRect(),gh=c.cloneNode(true);gh.className=(c.className+' rp-ghost').trim();gh.style.width=r.width+'px';gh.style.height=r.height+'px';gh.style.left=r.left+'px';gh.style.top=r.top+'px';box.appendChild(gh);
+  c.classList.add('rp-drag');D={c,box,gh,dy:e.clientY-r.top,x0:r.left,moved:0};try{g.setPointerCapture(e.pointerId);}catch(x){}});
+ document.addEventListener('pointermove',e=>{if(!D)return;D.moved=1;D.gh.style.top=(e.clientY-D.dy)+'px';
+  const R=rows().filter(x=>x!==D.c),y=e.clientY;let before=null;for(const x of R){const r=x.getBoundingClientRect();if(y<r.top+r.height/2){before=x;break;}}
+  if(D.c.nextElementSibling!==before)flip(()=>{D.box.insertBefore(D.c,before);renum();},D.c);{const ge=D.gh.querySelector('em'),ce=D.c.querySelector('em');if(ge&&ce)ge.textContent=ce.textContent;}
+  const bx=D.box.getBoundingClientRect();if(e.clientY<bx.top+20)scrollBy(0,-8);else if(e.clientY>innerHeight-30)scrollBy(0,8);});
+ const end=()=>{if(!D)return;const o=D;D=null;const r=o.c.getBoundingClientRect();o.gh.style.transition='top .18s ease,transform .18s ease,box-shadow .18s';o.gh.style.top=r.top+'px';o.gh.style.transform='none';setTimeout(()=>{o.gh.remove();o.c.classList.remove('rp-drag');if(o.moved){commit();render();}},170);};
  document.addEventListener('pointerup',end);document.addEventListener('pointercancel',end);
- document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('[data-rpgr]')){e.preventDefault();return;}if(e.target.closest&&e.target.closest('[data-rpordr]')){e.preventDefault();delete ST.ord;save();render();}},true);
+ document.addEventListener('click',e=>{const t=e.target.closest&&e.target;if(!t)return;if(t.closest('#rpSecs [data-rpgr]')){e.preventDefault();return;}
+  const mv=t.closest('#rpSecs [data-rpmv]');if(mv){e.preventDefault();e.stopPropagation();const c=mv.closest('label'),d=+mv.dataset.d,box=c.parentElement;flip(()=>{if(d<0&&c.previousElementSibling)box.insertBefore(c,c.previousElementSibling);else if(d>0&&c.nextElementSibling)box.insertBefore(c.nextElementSibling,c);renum();});c.classList.add('rp-hit');setTimeout(()=>c.classList.remove('rp-hit'),500);commit();clearTimeout(end.t);end.t=setTimeout(()=>{const k=c.dataset.sk,dd=d;render();const b=document.querySelector('#rpSecs label[data-sk="'+k+'"] [data-d="'+dd+'"]');if(b&&!b.disabled)b.focus();},650);return;}
+  if(t.closest('[data-rpordr]')){e.preventDefault();delete ST.ord;save();render();}},true);
 })();
 
 window.__repBuild=build;
