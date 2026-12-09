@@ -10990,6 +10990,11 @@ const CFIELDS='id,updated_time,unread_count,message_count,can_reply,link,snippet
 async function fetchConvs(p,more){const nx=more?CH.cursor[p.id]:null;if(more&&!nx)return[];
  const j=await gj(nx||GV+p.id+'/conversations?'+qs({platform:'messenger',fields:CFIELDS,limit:25,access_token:p.tok}));
  CH.cursor[p.id]=(j.paging&&j.paging.next)||null;return(j.data||[]).map(c=>normConv(c,p));}
+/* R580 open a chat from the report even when it is older than what the inbox has loaded: fetch that one conversation */
+async function chOpenAny(id,pid){if(CH.convs[id]){openConv(id);try{renderList();}catch(_){}return;}
+ try{const P=await loadPages(),L=pid?P.filter(x=>x.id===pid).concat(P.filter(x=>x.id!==pid)):P;
+  for(const p of L){try{const j=await gj(GV+id+'?'+qs({fields:CFIELDS,access_token:p.tok}));if(j&&j.id){const c=normConv(j,p);CH.convs[c.id]=c;try{renderList();}catch(_){}openConv(c.id);return;}}catch(e){}}
+  throw new Error('not found');}catch(e){const th=$('chThread');if(th)th.innerHTML='<div class="cr-load">เปิดแชทนี้ไม่ได้ อาจถูกลบไปแล้ว หรือเพจนี้ไม่ได้เชื่อมกับระบบ</div>';}}
 async function refreshInbox(more){const P=await loadPages();const errs=[];
  await Promise.all(P.map(async p=>{try{const L=await fetchConvs(p,more);L.forEach(c=>{const o=CH.convs[c.id];if(o&&o.upd!==c.upd&&!c.last.fromPage)c._new=1;if(o&&!more&&o._new&&o.upd===c.upd)c._new=0;CH.convs[c.id]=c;});}catch(e){errs.push([p,e]);}}));
  CH.last=Date.now();CH.err=errs.length===P.length&&P.length?errs[0][1]:null;CH.pageErr=errs;return errs;}
@@ -11015,7 +11020,7 @@ function errBox(e,where){const pe=permErr(e);return'<div class="cx-err"><b>'+(pe
 async function inbox(first){if(CH.busy){CH.again=1;return;}CH.busy=true;if(first&&!Object.keys(CH.convs).length&&!chCacheLoad())$('chList').innerHTML='<div class="cr-load">กำลังโหลดแชท...</div>';
  try{await refreshInbox();renderList();adrLoad();if(CH.err)throw CH.err;chCacheSave();rtStart();
   const bad=(CH.pageErr||[]).length;setLive('อัปเดต '+hm(Date.now())+(RT.ok?' · ทันที':'')+(bad?' · '+bad+' เพจโหลดไม่ได้':'')+(CH.accFail?' · หาเพจของ '+CH.accFail+' บัญชีไม่ได้':''),bad||CH.accFail?'err':'on');
-  if(CH.open){const o=CH.open;CH.open=null;if(CH.convs[o])openConv(o);}
+  if(CH.open){const o=CH.open;CH.open=null;chOpenAny(o,CH.openPid);}
   else if(CH.sel&&CH.convs[CH.sel]&&CH.convs[CH.sel].upd!==CH.selUpd)loadThread(CH.sel,true);}
  catch(e){setLive('เชื่อมต่อไม่ได้','err');if(!Object.keys(CH.convs).length)$('chList').innerHTML=errBox(e,'inbox');}
  finally{CH.busy=false;if(CH.again){CH.again=0;setTimeout(inbox,50);}}}
@@ -11244,7 +11249,7 @@ function dpill(cur,prev,better){if(cur==null||prev==null||!isFinite(cur)||!isFin
 function adsMsgs(a,e){const D=(window.__REAL&&window.__REAL.daily)||[];if(!D.length)return null;const s=dkey(a),u=dkey(e-1);const L=D.filter(x=>x.d>=s&&x.d<=u);if(!L.length)return null;return L.reduce((t,x)=>t+(+x.chat||0),0);}
 const bar=(v,mx,col)=>'<span class="ob"><i style="width:'+(mx?Math.max(v?2:0,v/mx*100):0).toFixed(1)+'%;background:'+col+'"></i></span>';
 const vbars=(arr,labels,hiIdx,col,fmt)=>{const mx=Math.max(1,...arr);return'<div class="vb">'+arr.map((v,i)=>'<span class="'+(i===hiIdx?'hi':'')+'" title="'+esc(labels[i])+' · '+fN(v)+'"><b>'+(v?(fmt?fmt(v):fN(v)):'')+'</b><i style="height:'+(v/mx*100).toFixed(1)+'%;'+(col?'background:'+col:'')+'"></i><small>'+esc(labels[i])+'</small></span>').join('')+'</div>';};
-const openBtn=c=>'<span class="ob-b"><button type="button" class="btn sec xs-b" data-open="'+esc(c.id)+'">เปิดแชท</button>'+(c.link?'<a class="btn sec xs-b" href="'+esc(c.link)+'" target="_blank" rel="noopener">Meta</a>':'')+'</span>';
+const openBtn=c=>'<span class="ob-b"><button type="button" class="btn sec xs-b" data-open="'+esc(c.id)+'" data-opid="'+esc(c.pid||'')+'">เปิดแชท</button>'+(c.link?'<a class="btn sec xs-b" href="'+esc(c.link)+'" target="_blank" rel="noopener">Meta</a>':'')+'</span>';
 function modal(title,sub,body){let ic='';title=String(title).replace(/^@(\w+)\|/,(_,k)=>{ic=k;return'';});let m=$('crModal');if(!m){document.body.insertAdjacentHTML('beforeend','<div class="crm" id="crModal" hidden><div class="crm-b"><div class="crm-h"><div><b id="crmT"></b><small id="crmS"></small></div><button type="button" class="ibtn" id="crmX" aria-label="ปิด"><svg class="vi"><use href="#i-x"/></svg></button></div><div class="crm-c" id="crmC" data-noi18n></div></div></div>');m=$('crModal');}
  $('crmT').innerHTML=(ic?crI(ic)+' ':'')+esc(title);$('crmS').innerHTML=sub||'';$('crmC').innerHTML=body;m.hidden=false;}
 const lines=(c,m,from,to,mark,notes)=>m.slice(from,to).map((y,i)=>{const k=from+i,bad=mark&&mark.get(k),adm=adminOf(c);return(notes&&notes.has(k)?'<div class="fl-gap">'+crI('clock')+' '+esc(notes.get(k))+'</div>':'')+
@@ -11983,7 +11988,7 @@ document.addEventListener('click',async e=>{const t=e.target;let b;
  if(t.closest('#cxQrAll'))return qrPick();
  if(t.closest('#crRg .rg-b')){const m=$('crRg').querySelector('.rg-m');if(m.hidden)crOpen();m.hidden=!m.hidden;return;}
  if((b=t.closest('#crRg [data-rk]'))){let r;if(b.dataset.rk==='custom'){const x=CRC.cs,u=CRC.cu;if(!x||!u)return;r={k:'custom',since:x,until:u};if(crDays(r)>400)return alert('เลือกได้ไม่เกิน 400 วัน');}else r=crRange(b.dataset.rk);RP.d=r;try{localStorage.setItem('ap-chat-range',JSON.stringify(r));}catch(e){}crRG();return report();}
- if((b=t.closest('[data-open]'))&&t.closest('#crBody,#crModal')){const m=$('crModal');if(m)m.hidden=true;CH.open=b.dataset.open;location.hash='#chat';return;}
+ if((b=t.closest('[data-open]'))&&t.closest('#crBody,#crModal')){const m=$('crModal');if(m)m.hidden=true;CH.open=b.dataset.open;CH.openPid=b.dataset.opid||'';/* R580 never leave the previous chat showing while the chosen one loads */CH.sel=null;try{const th=$('chThread');if(th)th.innerHTML='<div class="cr-load">กำลังเปิดแชท...</div>';}catch(_){}location.hash='#chat';if(Object.keys(CH.convs).length&&!CH.busy){const o=CH.open;CH.open=null;chOpenAny(o,CH.openPid);}return;}
  if(t.closest('#crmX')||t.id==='crModal'){$('crModal').hidden=true;return;}
  if((b=t.closest('#crPages [data-pg]'))){RP.pg=b.dataset.pg;return RP.D&&renderRep(RP.D);}
  const rr=()=>RP.D&&renderRep(RP.D);
