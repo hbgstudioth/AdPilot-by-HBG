@@ -5780,6 +5780,13 @@ html body .age-in .inp:focus{border-color:#d9657f!important;box-shadow:0 0 0 3px
 .age-in small.age-hint{flex-basis:100%;text-align:right;font-size:10.5px;color:#d9657f}
 html[data-theme=dark] .age-in .inp{background-color:#111017!important}
 .dm-age .dm-h h3{white-space:nowrap}
+/* R594 radius suggestions */
+.rad-s{position:absolute;left:0;top:calc(100% + 6px);z-index:60;width:min(440px,100%);max-height:320px;overflow:auto;background:var(--bg);border-radius:14px;padding:6px;box-shadow:0 18px 40px -12px rgba(30,27,75,.35),0 0 0 1px rgba(108,77,246,.15)}
+.rad-s button{display:flex;gap:9px;align-items:flex-start;width:100%;border:0;background:none;text-align:left;padding:7px 9px;border-radius:10px;cursor:pointer;color:var(--ink);font:inherit}.rad-s button:hover{background:#f5f2ff}
+.rad-s button span{display:grid}.rad-s button b{font-size:13px;font-weight:600}.rad-s button small{font-size:11px;color:var(--mut,#6b7280)}.rad-s button .vi{color:#d9657f;margin-top:2px;flex:none}
+.rad-s .rad-tx{border-top:1px dashed var(--line);border-radius:0 0 10px 10px;margin-top:4px}.rad-s .rad-tx .vi{color:#6c4df6}
+.rad-sh{font-size:11px;color:var(--mut,#6b7280);padding:6px 9px}
+html[data-theme=dark] .rad-s{background:#16151d}html[data-theme=dark] .rad-s button:hover{background:#231f3a}
 </style>
 
 <div class="bgfx" aria-hidden="true"><i></i><i></i><i></i></div>
@@ -8906,7 +8913,7 @@ async function mpZip(zips){const R=[],miss=[];for(const z of zips||[]){try{const
 /* R589 radius targeting (pin + km) per ad set: address/place or "lat, lng" with 1-80 km, sent as Meta custom_locations */
 function radDraw(){const el=$('radW');if(!el)return;const st=typeof cs==='function'?cs():null;if(!st||S.mode==='creative'){el.innerHTML='';return;}const R=st.rads||[];
  el.innerHTML='<div class="zip-h">'+I('target','s')+'<b>รัศมีรอบจุด</b><small>'+(R.length?R.length+' จุด':'ไม่บังคับ')+'</small><button type="button" class="sgi" data-radi aria-label="อธิบาย">i</button></div>'
- +'<div class="zip-in rad-in"><input class="inp" id="radQ" placeholder="ที่อยู่/สถานที่ หรือพิกัด เช่น 13.7466, 100.5393" autocomplete="off"><span class="rad-km"><input class="inp num" id="radK" type="number" min="1" max="80" value="'+(window.__radK||5)+'" aria-label="รัศมี กม."><small>กม.</small></span><button type="button" class="btn sec sm" data-radadd>เพิ่ม</button></div>'
+ +'<div class="zip-in rad-in"><input class="inp" id="radQ" placeholder="พิมพ์ชื่อสถานที่ เช่น สยามพารากอน, ตลาดนัดจตุจักร หรือวางพิกัด" autocomplete="off"><span class="rad-km"><input class="inp num" id="radK" type="number" min="1" max="80" value="'+(window.__radK||5)+'" aria-label="รัศมี กม."><small>กม.</small></span><button type="button" class="btn sec sm" data-radadd>เพิ่ม</button></div>'
  +'<div class="rad-pre">'+[1,3,5,10,20].map(k=>'<button type="button" data-radk="'+k+'">'+k+' กม.</button>').join('')+'</div>'
  +(R.length?'<div class="zip-ch">'+R.map((r,i)=>'<span class="chip rad">'+I('pin','s')+esc(r.q)+' · '+r.r+' กม.<button type="button" data-radx="'+i+'" aria-label="ลบจุดนี้">'+I('x','s')+'</button></span>').join('')+'</div>':'')
  +'<p class="zip-n" hidden id="radN">ยิงเฉพาะคนที่อยู่ในวงรัศมีรอบจุด เหมาะกับคลินิก/ร้านสาขา (1-80 กม.) ใส่ได้ทั้งที่อยู่หรือพิกัดจาก Google Maps (กดค้างบนแผนที่แล้วคัดลอกเลขพิกัด) · ถ้ามีจังหวัดเลือกไว้ด้วย Meta จะรวมทั้งจังหวัดและวงรัศมี ถ้าอยากยิงเฉพาะรอบสาขาให้กด "ล้าง" จังหวัดออกก่อน · วงเล็กกว่า 3 กม. ในต่างจังหวัดคนอาจน้อยเกินไป</p>';}
@@ -8935,6 +8942,28 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-anx]');if(
  if(k==='ca'){const c=$('ca');if(c){c.scrollIntoView({behavior:'smooth',block:'center'});c.classList.remove('ca-hl');void c.offsetWidth;c.classList.add('ca-hl');setTimeout(()=>c.classList.remove('ca-hl'),1600);}return;}
  setSub('s3',k);const s=document.querySelector('#s3 .subtabs');s&&s.scrollIntoView({behavior:'smooth',block:'start'});});
 (function(){const _a=advDraw;advDraw=function(){_a.apply(this,arguments);try{audNxDraw();}catch(e){}};setTimeout(()=>{try{audNxDraw();}catch(e){}},0);})();
+
+/* R594 radius suggestions while typing: well-known places with coordinates (approx.), plus "use what I typed" */
+const RADP=[['สยามพารากอน','ห้าง · กรุงเทพฯ',13.7462,100.5347],['เซ็นทรัลเวิลด์','ห้าง · กรุงเทพฯ',13.7466,100.5393],['ไอคอนสยาม','ห้าง · กรุงเทพฯ',13.7266,100.5106],['เทอร์มินอล 21 อโศก','ห้าง · กรุงเทพฯ',13.7377,100.5604],['เอ็มควอเทียร์ / เอ็มโพเรียม','ห้าง · กรุงเทพฯ',13.7310,100.5697],
+ ['เซ็นทรัล ลาดพร้าว','ห้าง · กรุงเทพฯ',13.8166,100.5610],['เซ็นทรัล พระราม 9','ห้าง · กรุงเทพฯ',13.7588,100.5660],['เซ็นทรัล บางนา','ห้าง · กรุงเทพฯ',13.6690,100.6340],['เซ็นทรัล พระราม 2','ห้าง · กรุงเทพฯ',13.6640,100.4380],['เซ็นทรัล ปิ่นเกล้า','ห้าง · กรุงเทพฯ',13.7780,100.4760],['เซ็นทรัล เวสต์เกต','ห้าง · นนทบุรี',13.8770,100.4110],
+ ['เดอะมอลล์ บางกะปิ','ห้าง · กรุงเทพฯ',13.7660,100.6430],['เดอะมอลล์ งามวงศ์วาน','ห้าง · นนทบุรี',13.8550,100.5420],['เดอะมอลล์ บางแค','ห้าง · กรุงเทพฯ',13.7130,100.4080],['เมกาบางนา','ห้าง · สมุทรปราการ',13.6470,100.6800],['ฟิวเจอร์พาร์ค รังสิต','ห้าง · ปทุมธานี',13.9890,100.6170],['ซีคอนสแควร์','ห้าง · กรุงเทพฯ',13.6940,100.6480],['แฟชั่นไอส์แลนด์','ห้าง · กรุงเทพฯ',13.8250,100.6790],
+ ['ตลาดนัดจตุจักร','ตลาด · กรุงเทพฯ',13.7999,100.5507],['สยามสแควร์','ย่าน · กรุงเทพฯ',13.7450,100.5340],['สีลม','ย่าน · กรุงเทพฯ',13.7280,100.5340],['อโศก / สุขุมวิท','ย่าน · กรุงเทพฯ',13.7370,100.5600],['ทองหล่อ','ย่าน · กรุงเทพฯ',13.7300,100.5830],['อารีย์','ย่าน · กรุงเทพฯ',13.7797,100.5446],['อนุสาวรีย์ชัยสมรภูมิ','ย่าน · กรุงเทพฯ',13.7649,100.5383],['รามคำแหง','ย่าน · กรุงเทพฯ',13.7560,100.6200],
+ ['สนามบินสุวรรณภูมิ','สนามบิน · สมุทรปราการ',13.6900,100.7501],['สนามบินดอนเมือง','สนามบิน · กรุงเทพฯ',13.9126,100.6068],
+ ['นิมมานเหมินท์','ย่าน · เชียงใหม่',18.7990,98.9680],['เซ็นทรัลเฟสติวัล เชียงใหม่','ห้าง · เชียงใหม่',18.8070,99.0180],['ตลาดวโรรส (กาดหลวง)','ตลาด · เชียงใหม่',18.7900,99.0000],['พัทยา','เมือง · ชลบุรี',12.9276,100.8771],['ป่าตอง','ย่าน · ภูเก็ต',7.8961,98.2964],['เซ็นทรัล ภูเก็ต','ห้าง · ภูเก็ต',7.8910,98.3680],
+ ['หาดใหญ่','เมือง · สงขลา',7.0084,100.4747],['เซ็นทรัล ขอนแก่น','ห้าง · ขอนแก่น',16.4330,102.8250],['เทอร์มินอล 21 โคราช','ห้าง · นครราชสีมา',14.9800,102.0900],['เซ็นทรัล อุดรธานี','ห้าง · อุดรธานี',17.4070,102.8000],['หัวหิน','เมือง · ประจวบคีรีขันธ์',12.5684,99.9577]];
+function radNorm(t){return String(t||'').toLowerCase().replace(/\s+/g,'').replace(/ล์/g,'ล').replace(/มอลล?/g,'มอล');}
+function radSug(){const q=$('radQ');if(!q)return;let m=$('radS');if(!m){m=document.createElement('div');m.id='radS';m.className='rad-s';q.parentElement.style.position='relative';q.parentElement.appendChild(m);}
+ const v=q.value.trim(),n=radNorm(v),isLL=/^\s*-?\d{1,2}\.\d+\s*,\s*-?\d{1,3}\.\d+\s*$/.test(v);
+ const L=(n?RADP.filter(p=>radNorm(p[0]+p[1]).includes(n)):RADP.slice(0,8)).slice(0,8);
+ m.innerHTML=(n?'':'<div class="rad-sh">ตัวอย่างสถานที่ (พิมพ์เพื่อค้นหา)</div>')+L.map(p=>'<button type="button" data-radp="'+RADP.indexOf(p)+'">'+I('pin','s')+'<span><b>'+esc(p[0])+'</b><small>'+esc(p[1])+'</small></span></button>').join('')
+  +(v&&!isLL?'<button type="button" data-radtxt class="rad-tx">'+I('doc','s')+'<span><b>ใช้ "'+esc(v)+'" เป็นที่อยู่</b><small>ให้ Meta หาตำแหน่งจากข้อความ ควรพิมพ์ชื่อเต็ม + เขต/จังหวัด เช่น "ตลาดบางใหญ่ นนทบุรี"</small></span></button>':'')
+  +(isLL?'<button type="button" data-radtxt class="rad-tx">'+I('target','s')+'<span><b>ใช้พิกัด '+esc(v)+'</b><small>ตำแหน่งแม่นที่สุด</small></span></button>':'')
+  +(v&&!L.length&&!isLL?'<div class="rad-sh">ไม่พบในรายการ · ถ้าต้องการตำแหน่งแม่นๆ คัดลอกพิกัดจาก Google Maps (กดค้างที่จุด) มาวาง</div>':'');
+ m.hidden=false;}
+document.addEventListener('input',e=>{if(e.target&&e.target.id==='radQ')radSug();});
+document.addEventListener('focusin',e=>{if(e.target&&e.target.id==='radQ')radSug();});
+document.addEventListener('click',e=>{const p=e.target.closest('[data-radp]');if(p){const x=RADP[+p.dataset.radp],st=cs();if(!x||!st)return;let r=Math.round(+(($('radK')||{}).value)||window.__radK||5);r=Math.max(1,Math.min(80,r));window.__radK=r;st.rads=(st.rads||[]).concat([{q:x[0],lat:x[2],lng:x[3],r}]);radDraw();try{renderAll();}catch(_){}toast('เพิ่ม '+x[0]+' รัศมี '+r+' กม.',1);return;}
+ if(e.target.closest('[data-radtxt]')){radAdd();return;}const m=$('radS');if(m&&!m.hidden&&!e.target.closest('#radS,#radQ'))m.hidden=true;});
 
 async function exportFixPdf(ids){openPdfPreview(ids);}
 document.addEventListener('click',e=>{const g=e.target.closest('[data-pdfgo]');if(g){e.preventDefault();pdfDownload();return;}const pr=e.target.closest('[data-pdfpr]');if(pr){e.preventDefault();const w=pdfWin();try{w.focus();w.print();}catch(x){}return;}const b=e.target.closest('[data-pdf],[data-pdf1]');if(!b)return;e.preventDefault();openPdfPreview(b.dataset.pdf1?[b.dataset.pdf1]:null);});
