@@ -5676,6 +5676,21 @@ html[data-theme=dark] .an-et.lot,html[data-theme=dark] .an-et.pay,html[data-them
 .fbg-bh b{font-size:13px}.fbg-bh small{font-size:11.5px;color:#7a7790}
 .fbg-ba{margin-left:auto;border:1px solid #e3dcff;background:#f6f4fd;color:#6c4df6;border-radius:999px;font:500 11.5px Prompt,sans-serif;padding:3px 10px;cursor:pointer}
 .fbg-bl{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:6px}
+/* R578 two-pane business picker */
+.fbl.grp{display:grid!important;grid-template-columns:240px minmax(0,1fr)!important;gap:14px;overflow:hidden!important;height:min(calc(100vh - 300px),520px);max-height:none!important}
+.fbg-sd{display:flex;flex-direction:column;gap:4px;overflow-y:auto;padding-right:4px;border-right:1px solid #eee9fb}
+.fbg-sd button{display:grid;grid-template-columns:1fr auto;align-items:center;column-gap:6px;text-align:left;border:1px solid transparent;background:transparent;border-radius:10px;padding:4px 10px;cursor:pointer;font-family:Prompt,sans-serif;color:#1e1b4b;line-height:1.35}
+.fbg-sd button b{font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fbg-sd button small{grid-column:1;font-size:11px;color:#8a86a3}
+.fbg-sd button i{grid-row:1/3;grid-column:2;font-style:normal;font-size:11px;font-weight:700;background:#6c4df6;color:#fff;border-radius:999px;min-width:20px;padding:1px 7px;text-align:center}
+.fbg-sd button:hover{background:#f6f4fd}
+.fbg-sd button.on{background:#efebff;border-color:#d9d0ff}
+.fbg-sd .fbg-sel{background:#f6f4fd;margin-bottom:6px}.fbg-sd .fbg-sel b{color:#6c4df6}
+.fbg-mn{display:flex;flex-direction:column;min-height:0;text-align:left}
+.fbg-mh{display:flex;align-items:center;gap:8px;padding:2px 2px 10px;color:#1e1b4b}.fbg-mh b{font-size:14px}.fbg-mh small{font-size:11.5px;color:#7a7790}
+.fbl.grp .fbg-bl{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:6px;overflow-y:auto;align-content:start;padding-right:2px}
+.fbl.grp .fbi{padding:6px 10px}
+@media(max-width:760px){.fbl.grp{grid-template-columns:minmax(0,1fr)!important;grid-template-rows:auto 1fr;height:calc(100vh - 260px)}.fbg-sd{flex-direction:row;overflow-x:auto;overflow-y:hidden;border-right:0;border-bottom:1px solid #eee9fb;padding:0 0 6px}.fbg-sd button{flex:none;max-width:180px}}
 </style>
 
 <div class="bgfx" aria-hidden="true"><i></i><i></i><i></i></div>
@@ -6716,11 +6731,17 @@ function picker(L,pre){const sel=new Set(pre);st('');
   /* R577 group by Business */const it=([a,i])=>'<label class="fbi'+(sel.has(a.account_id)?' on':'')+'"><input type="checkbox" data-i="'+i+'"'+(sel.has(a.account_id)?' checked':'')+'><span>'+esc(a.name)+'<small>act_'+esc(a.account_id)+' · '+esc(a.currency)+'</small></span></label>';
    const V=L.map((a,i)=>[a,i]).filter(([a])=>!q||(a.name+' '+a.account_id+' '+((a.business&&a.business.name)||'')).toLowerCase().includes(q)),G0={};V.forEach(x=>{const b=x[0].business,k=b&&b.id?b.id:'_';(G0[k]=G0[k]||{n:b&&b.name?b.name:'ไม่อยู่ใน Business (บัญชีส่วนตัว)',L:[]}).L.push(x);});
    const GK=Object.keys(G0).sort((x,y)=>x==='_'?1:y==='_'?-1:G0[x].n.localeCompare(G0[y].n,'th')),hasB=GK.some(k=>k!=='_');
-   $g('fbgL').innerHTML=!V.length?'<div class="fbn">ไม่พบบัญชี</div>':!hasB?V.map(it).join(''):GK.map(k=>{const g=G0[k],on=g.L.filter(([a])=>sel.has(a.account_id)).length;return'<section class="fbg-b"><div class="fbg-bh"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M9 7h2M13 7h2M9 11h2M13 11h2M9 15h2M13 15h2"/></svg><b>'+esc(g.n)+'</b><small>'+g.L.length+' บัญชี'+(on?' · เลือก '+on:'')+'</small><button type="button" class="fbg-ba" data-bk="'+esc(k)+'">'+(on===g.L.length?'ไม่เลือกทั้งหมด':'เลือกทั้งหมด')+'</button></div><div class="fbg-bl">'+g.L.map(it).join('')+'</div></section>';}).join('');
-   $g('fbgL').classList.toggle('grp',hasB);$g('fbgL').onclick=e=>{const b=e.target.closest('[data-bk]');if(!b)return;e.preventDefault();const g=G0[b.dataset.bk];if(!g)return;const all=g.L.every(([a])=>sel.has(a.account_id));g.L.forEach(([a])=>all?sel.delete(a.account_id):sel.add(a.account_id));draw();};
+   /* R578 two panes: Business list left, its accounts right (no long scroll) */
+   const cnt=k=>G0[k].L.filter(([a])=>sel.has(a.account_id)).length;if(!picker.cb||(!G0[picker.cb]&&picker.cb!=='__sel'))picker.cb=GK.find(k=>cnt(k))||GK[0];if(q&&!G0[picker.cb])picker.cb=GK[0];
+   const selL=L.map((a,i)=>[a,i]).filter(([a])=>sel.has(a.account_id)),cb=picker.cb,cur=cb==='__sel'?{n:'บัญชีที่เลือกไว้',L:selL}:G0[cb];
+   const side='<nav class="fbg-sd">'+(sel.size?'<button type="button" data-cb="__sel" class="fbg-sel'+(cb==='__sel'?' on':'')+'"><b>ที่เลือกไว้</b><i>'+sel.size+'</i></button>':'')+GK.map(k=>{const n=cnt(k);return'<button type="button" data-cb="'+esc(k)+'" class="'+(cb===k?'on':'')+'"><b>'+esc(G0[k].n)+'</b><small>'+G0[k].L.length+' บัญชี</small>'+(n?'<i>'+n+'</i>':'')+'</button>';}).join('')+'</nav>';
+   const all=cur&&cur.L.length&&cur.L.every(([a])=>sel.has(a.account_id));
+   const main='<div class="fbg-mn"><div class="fbg-mh"><b>'+esc(cur?cur.n:'')+'</b><small>'+(cur?cur.L.length:0)+' บัญชี</small>'+(cb!=='__sel'&&cur&&cur.L.length?'<button type="button" class="fbg-ba" data-bk="'+esc(cb)+'">'+(all?'ไม่เลือกทั้งหมด':'เลือกทั้งหมด')+'</button>':'')+'</div><div class="fbg-bl">'+(cur&&cur.L.length?cur.L.map(it).join(''):'<div class="fbn">ยังไม่ได้เลือกบัญชี</div>')+'</div></div>';
+   $g('fbgL').innerHTML=!V.length?'<div class="fbn">ไม่พบบัญชี</div>':!hasB?V.map(it).join(''):side+main;
+   $g('fbgL').classList.toggle('grp',hasB&&!!V.length);$g('fbgL').onclick=e=>{const c=e.target.closest('[data-cb]');if(c){picker.cb=c.dataset.cb;draw();return;}const b=e.target.closest('[data-bk]');if(!b)return;e.preventDefault();const g=G0[b.dataset.bk];if(!g)return;const al=g.L.every(([a])=>sel.has(a.account_id));g.L.forEach(([a])=>al?sel.delete(a.account_id):sel.add(a.account_id));draw();};
   const n=sel.size;$g('fbgGo').disabled=!n;$g('fbgGo').textContent=n?'เชื่อมต่อ '+n+' บัญชี':'เลือกอย่างน้อย 1 บัญชี';};
  $g('fbgQ').oninput=draw;
- $g('fbgL').onchange=e=>{const c=e.target.closest('[data-i]');if(!c)return;const id=L[+c.dataset.i].account_id;c.checked?sel.add(id):sel.delete(id);c.closest('.fbi').classList.toggle('on',c.checked);if($g('fbgL').classList.contains('grp')){const y=$g('fbgL').scrollTop;draw();$g('fbgL').scrollTop=y;return;}const n=sel.size;$g('fbgGo').disabled=!n;$g('fbgGo').textContent=n?'เชื่อมต่อ '+n+' บัญชี':'เลือกอย่างน้อย 1 บัญชี';};
+ $g('fbgL').onchange=e=>{const c=e.target.closest('[data-i]');if(!c)return;const id=L[+c.dataset.i].account_id;c.checked?sel.add(id):sel.delete(id);c.closest('.fbi').classList.toggle('on',c.checked);if($g('fbgL').classList.contains('grp')){const m=$g('fbgL').querySelector('.fbg-bl'),y=m?m.scrollTop:0;draw();const m2=$g('fbgL').querySelector('.fbg-bl');if(m2)m2.scrollTop=y;return;}const n=sel.size;$g('fbgGo').disabled=!n;$g('fbgGo').textContent=n?'เชื่อมต่อ '+n+' บัญชี':'เลือกอย่างน้อย 1 บัญชี';};
  $g('fbgGo').onclick=()=>{{const bx=$g('fbgBody').closest('.bx');if(bx)bx.classList.remove('wide');}const C=L.filter(a=>sel.has(a.account_id));LS.set('ap-live-accs',C.map(a=>a.account_id));if(C.length>1)LS.set('ap-live-acc','__all');const cur=LS.get('ap-live-acc','');go(C.find(a=>a.account_id===cur)||C[0],C);};
  draw();setTimeout(()=>$g('fbgQ').focus(),50);}
 async function afterLogin(){st('กำลังตรวจสิทธิ์บัญชีโฆษณา...');
