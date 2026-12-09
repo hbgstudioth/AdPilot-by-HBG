@@ -5822,6 +5822,8 @@ html[data-theme=dark] .nt-tg{background:#16151d;border-color:rgba(255,255,255,.1
 .apk-f .inp{border-radius:12px}.apk-f .inp.apk-bad{border-color:#e5484d!important;box-shadow:0 0 0 3px rgba(229,72,77,.15)}
 .apk-b{display:flex;justify-content:flex-end;gap:8px;margin-top:2px}
 html[data-theme=dark] .apk{background:#16151d}html[data-theme=dark] .apk-f label span{color:#bdb8d4}
+.acc-nosb{display:flex;gap:10px;align-items:flex-start;margin:12px 0;padding:12px 14px;border-radius:14px;background:#fff7ed;border:1px solid #fed7aa;color:#9a3412;font-size:12.5px}.acc-nosb>div{display:grid;gap:3px}.acc-nosb b{font-size:13.5px}
+html[data-theme=dark] .acc-nosb{background:#2a1d12;border-color:#5a3a1a;color:#fdba74}
 </style>
 
 <div class="bgfx" aria-hidden="true"><i></i><i></i><i></i></div>
@@ -6708,7 +6710,8 @@ const PCSS='.pm-k{grid-template-columns:repeat(auto-fit,minmax(140px,1fr));margi
  '.pm-note{margin-top:0;font-size:12px;line-height:1.5;color:var(--mut)}'+
  '@media(max-width:560px){.pm-r>.ibtn{grid-column:-2/-1;grid-row:1}.pm-r.pm-l{grid-template-columns:minmax(0,1fr) auto}}@media(max-width:700px){.pm-em .pm-row,.pm-acf,.pm-r.pm-ap .pm-row{grid-template-columns:minmax(0,1fr)}.pm-col{padding:12px}}'+
  '@media(max-width:1100px){.pm-lay{grid-template-columns:minmax(0,1fr)}}@media(max-width:560px){.pm-r{grid-template-columns:30px minmax(0,1fr) auto}.pm-r>:nth-child(3){grid-column:2}}';
-window.__renderAccess=(B,h)=>{window.__permH=h;renderPerm(B,h);};
+/* R599 without the permission system (no Supabase URL) the access page falls back to the in-app view instead of a blank page */
+if(PERM_ON)window.__renderAccess=(B,h)=>{window.__permH=h;renderPerm(B,h);};
 
 const NODEC=['JPY','KRW','VND','IDR','CLP','COP','CRC','HUF','ISK','PYG','TWD'];
 function liveRange(){const t=ymd(new Date()),ad=(x,n)=>{const d=new Date(x+'T00:00:00');d.setDate(d.getDate()+n);return ymd(d);},y=ad(t,-1);
@@ -9848,6 +9851,7 @@ function acctRows(c,owner){return c.accts.length?'<div class="scroll"><table cla
 function addForm(c){const used=c.accts.filter(a=>a.st!=='off').length,full=used>=c.quota;return'<form class="acc-add" data-c="'+c.id+'"><input class="inp" name="n" placeholder="ชื่อบัญชีโฆษณา" aria-label="ชื่อบัญชีโฆษณา"'+(full?' disabled':'')+'><input class="inp num" name="id" placeholder="เลขบัญชี เช่น act_1234567890" aria-label="เลขบัญชีโฆษณา"'+(full?' disabled':'')+'><button class="btn pri sm"'+(full?' disabled':'')+'>'+I('plus','s')+'เพิ่มบัญชี</button></form>'+(full?'<p class="xs" style="color:var(--warn);margin-top:6px">ใช้ครบโควตา '+c.quota+' บัญชีแล้ว'+(USER.role==='owner'?' เพิ่มโควตาด้านบนเพื่อเพิ่มบัญชี':' ติดต่อผู้ดูแลระบบเพื่อขอเพิ่มโควตา')+'</p>':'');}
 function quotaBar(c){const used=c.accts.filter(a=>a.st!=='off').length;return'<div class="qb"><div class="bar"><i class="in" style="width:'+Math.min(100,used/c.quota*100)+'%"></i></div><span class="xs mut nw">ใช้ '+used+' / '+c.quota+' บัญชี</span></div>';}
 function renderAccess(){if(!USER)return;const B=$('accBody');if(window.__renderAccess){window.__renderAccess(B,{I,esc,toast});return;}
+ setTimeout(()=>{try{if(!B.querySelector('.acc-nosb')){const n=document.createElement('div');n.className='acc-nosb';n.innerHTML=I('lock','s')+'<div><b>ลิงก์นี้ยังไม่ได้เชื่อมระบบสิทธิ์ (Supabase)</b><span>ตอนนี้แสดงบัญชีโฆษณาที่เชื่อมผ่าน Facebook ในเครื่องนี้ ข้อมูลบริษัท ผู้ใช้ Gmail และสิทธิ์ที่เคยตั้งไว้ยังอยู่ในระบบสิทธิ์ของลิงก์เดิม ต้องเชื่อม Supabase ก่อนจึงจะกลับมาแสดงที่นี่ การเพิ่มหรือแก้ในหน้านี้ตอนนี้ยังไม่ถูกบันทึกถาวร</span></div>';const h=B.querySelector('.hd');h?h.after(n):B.prepend(n);}}catch(e){}},0);
  if(USER.role==='company'){const c=COS.find(x=>x.id===USER.co);
   B.innerHTML='<div class="hd"><div><h1>บัญชีแอดของฉัน</h1><p class="mut">'+esc(c.n)+' · เห็นและจัดการได้เฉพาะบัญชีของบริษัทนี้</p></div><span class="pill ok"><span class="dot"></span>ใช้งานได้</span></div>'+
   '<div class="g3" style="margin-top:14px"><div class="kpi"><div class="xs mut">โควตาบัญชีแอด</div><div class="v">'+c.quota+' บัญชี</div>'+quotaBar(c)+'</div><div class="kpi"><div class="xs mut">เวลาที่ใช้งานได้</div><div class="v">'+(c.hours?c.hours.join('-')+' น.':'ตลอดเวลา')+'</div></div><div class="kpi"><div class="xs mut">สิทธิ์หมดอายุ</div><div class="v">'+new Date(c.exp).toLocaleDateString('th-TH',{day:'numeric',month:'short',year:'numeric'})+'</div></div></div>'+
