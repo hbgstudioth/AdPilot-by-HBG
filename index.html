@@ -5641,6 +5641,11 @@ html[data-theme="dark"] .crf-s,html[data-theme="dark"] .crf-c{background:#17151f
  .crf-s{grid-template-columns:1fr auto;grid-template-areas:"n n" "c a" "m m" "d d"}.crf-sm{text-align:left}.crf-c{padding:12px}.crf-cpall{width:100%;justify-content:center}}
 /* R570 rank badge inside card (no clipping in 1-row view) */
 #v-dashboard .bcr2>.cc2 .cc-rk{top:8px!important;left:8px!important;border:2px solid #fff}
+/* R571 refill account chips */
+.crf-accs{margin:12px 0 2px}
+.crf-accs b.crf-an{color:#c0143c}
+.crf-accs button.on b.crf-an{color:#fff}
+.crf-accl{font-size:11.5px;color:var(--mut,#7a7790);margin-top:2px}
 </style>
 
 <div class="bgfx" aria-hidden="true"><i></i><i></i><i></i></div>
@@ -8569,7 +8574,13 @@ const crfAm=(acc,cid)=>'https://adsmanager.facebook.com/adsmanager/manage/adsets
 const crfTy={msg:'ทัก',tp:'ThruPlay',aware:'Awareness',leads:'Lead'};
 function crfText(D){return 'ชุดโฆษณาที่ต้องเติมครีเอทีฟ (ควรมีอย่างน้อย '+CRF_MIN+' ตัวต่อชุด)\n'+D.C.filter(x=>x.low.length).map(x=>'\nCampaign ID: '+x.c.id+'\n'+x.c.n+'\n'+x.low.map(y=>'- '+y.s.n+' (Ad set ID: '+y.s.id+') มี '+y.n+'/'+CRF_MIN+' เติมอีก '+y.need+' ตัว').join('\n')).join('\n');}
 function crfDots(n){let h='';for(let i=0;i<Math.max(CRF_MIN,n);i++)h+='<i class="'+(i<n?'on':'')+'"></i>';return'<span class="crf-dots">'+h+'</span>';}
-function renderCrf(){const w=$('crfW');if(!w)return;const D=crfData();crfBadge(D);
+/* R571 account filter chips (same as แอดที่เปิดอยู่) */
+let CRF_ACC='';
+function crfSub(D,acc){const C=D.C.filter(x=>!acc||x.c.acc===acc),low=C.flatMap(x=>x.low);return{C,low,need:low.reduce((t,x)=>t+x.need,0),okSets:C.reduce((t,x)=>t+x.S.length,0)-low.length,cBad:C.filter(x=>x.low.length).length};}
+function renderCrf(){const w=$('crfW');if(!w)return;let D=crfData();crfBadge(D);
+ const accs=D?[...new Set(D.C.map(x=>x.c.acc).filter(Boolean))]:[];if(CRF_ACC&&!accs.includes(CRF_ACC))CRF_ACC='';
+ const accBar=accs.length>1?'<div class="ac-accs crf-accs" role="group" aria-label="กรองตามบัญชีโฆษณา"><button type="button" data-crfa="" class="'+(CRF_ACC?'':'on')+'" title="ชุดที่ต้องเติม">'+I('building','s')+'ทุกบัญชี <b>'+D.low.length+'</b></button>'+accs.map(a=>{const n=crfSub(D,a).low.length;return'<button type="button" data-crfa="'+esc(a)+'" class="'+(CRF_ACC===a?'on':'')+'" aria-pressed="'+(CRF_ACC===a)+'" title="ชุดที่ต้องเติม">'+I('building','s')+esc(a)+' <b'+(n?' class="crf-an"':'')+'>'+n+'</b></button>';}).join('')+'</div>':'';
+ if(D&&CRF_ACC)D=crfSub(D,CRF_ACC);
  if(!D||!D.C.length){w.innerHTML='<div class="card crf-empty">'+I('layers')+'<b>ยังไม่มีแคมเปญที่เปิดอยู่</b><small>เปิดแคมเปญ ชุดโฆษณา และโฆษณาใน Meta แล้วกด ดึงข้อมูลใหม่</small></div>';return;}
  const sev=n=>n<=1?'r':'o';
  const setRow=(y,x)=>'<div class="crf-s '+(y.need?sev(y.n):'ok')+'"><div class="crf-sn"><b>'+esc(y.s.n)+'</b><button type="button" class="crf-id" data-crfcp="'+esc(y.s.id)+'" title="คัดลอก Ad set ID">Ad set ID '+esc(y.s.id)+' '+I('copy','s')+'</button></div>'+
@@ -8583,9 +8594,9 @@ function renderCrf(){const w=$('crfW');if(!w)return;const D=crfData();crfBadge(D
   (x.need?'<span class="crf-tot">ต้องเติม <b>'+x.need+'</b> ตัว</span>':'<span class="crf-tot ok">'+I('check','s')+'ครบทุกชุด</span>')+'</div></header>'+
   '<div class="crf-sl">'+x.low.map(y=>setRow(y,x)).join('')+(ok.length?(x.low.length?'<details class="crf-more"><summary>อีก '+ok.length+' ชุดครบแล้ว</summary>'+ok.map(y=>setRow(y,x)).join('')+'</details>':ok.map(y=>setRow(y,x)).join('')):'')+'</div></section>';};
  const bad=D.C.filter(x=>x.low.length),good=D.C.filter(x=>!x.low.length);
- w.innerHTML='<div class="card crf-top"><div class="crf-h"><div><h2>'+I('layers')+'เติมครีเอทีฟ</h2><p>ชุดโฆษณาที่เปิดอยู่ ควรมีครีเอทีฟเปิดอย่างน้อย <select id="crfMin" aria-label="จำนวนขั้นต่ำ">'+[2,3,4,5,6].map(n=>'<option'+(n===CRF_MIN?' selected':'')+'>'+n+'</option>').join('')+'</select> ตัว · นับเฉพาะแคมเปญ ชุดโฆษณา และโฆษณาที่เปิดอยู่</p></div>'+
+ w.innerHTML='<div class="card crf-top"><div class="crf-h"><div><h2>'+I('layers')+'เติมครีเอทีฟ</h2><p>ชุดโฆษณาที่เปิดอยู่ ควรมีครีเอทีฟเปิดอย่างน้อย <select id="crfMin" aria-label="จำนวนขั้นต่ำ">'+[2,3,4,5,6].map(n=>'<option'+(n===CRF_MIN?' selected':'')+'>'+n+'</option>').join('')+'</select> ตัว · นับเฉพาะแคมเปญ ชุดโฆษณา และโฆษณาที่เปิดอยู่</p>'+(accBar?'<p class="crf-accl">ตัวเลขบนปุ่ม = ชุดที่ต้องเติมในบัญชีนั้น</p>':'')+'</div>'+
   (D.low.length?'<button type="button" class="btn crf-cpall" data-crfall>'+I('copy','s')+'คัดลอกรายการส่งให้คนยิงแอด</button>':'')+'</div>'+
-  '<div class="crf-k"><div class="'+(D.low.length?'r':'g')+'"><small>ชุดที่ต้องเติม</small><b>'+D.low.length+'</b><em>ใน '+D.cBad+' แคมเปญ</em></div><div class="'+(D.need?'r':'g')+'"><small>ครีเอทีฟที่ต้องเติมรวม</small><b>'+D.need+'</b><em>ตัว</em></div><div class="g"><small>ชุดที่ครบแล้ว</small><b>'+D.okSets+'</b><em>ชุด</em></div></div>'+
+  accBar+'<div class="crf-k"><div class="'+(D.low.length?'r':'g')+'"><small>ชุดที่ต้องเติม</small><b>'+D.low.length+'</b><em>ใน '+D.cBad+' แคมเปญ</em></div><div class="'+(D.need?'r':'g')+'"><small>ครีเอทีฟที่ต้องเติมรวม</small><b>'+D.need+'</b><em>ตัว</em></div><div class="g"><small>ชุดที่ครบแล้ว</small><b>'+D.okSets+'</b><em>ชุด</em></div></div>'+
   '<div class="crf-lg"><span><i class="r"></i>มี 0–1 ตัว รีบเติม</span><span><i class="o"></i>ยังขาดอีกนิด</span><span><i class="g"></i>ครบแล้ว</span><span>'+crfDots(Math.min(2,CRF_MIN))+'= ครีเอทีฟที่เปิดอยู่ / ช่องว่าง = ที่ขาด</span></div></div>'+
   (bad.length?bad.map(camp).join(''):'<div class="card crf-all">'+I('check')+'<b>ทุกชุดโฆษณามีครีเอทีฟครบ '+CRF_MIN+' ตัวแล้ว</b></div>')+
   (good.length?'<details class="card crf-good"'+(CRF_OK?' open':'')+'><summary>'+I('check','s')+'แคมเปญที่ครบแล้ว '+good.length+' แคมเปญ</summary>'+good.map(camp).join('')+'</details>':'');}
@@ -8595,8 +8606,9 @@ function crfBadge(D){D=D||crfData();const n=D?D.low.length:0;const b=$('dtCrfN')
 {const tb=$('dTabs'),ty=$('dType');if(tb){const b=document.createElement('button');b.type='button';b.setAttribute('role','tab');b.dataset.dt='crf';b.innerHTML=I('layers','s')+'เติมครีเอทีฟ<span class="dt-n crf-n" id="dtCrfN" hidden></span>';ty?tb.insertBefore(b,ty):tb.appendChild(b);}
  const g=document.querySelector('#v-dashboard .dgrid');if(g){const w=document.createElement('div');w.id='crfW';w.className='crf-w';w.dataset.dt='crf';w.hidden=true;g.appendChild(w);}}
 document.addEventListener('click',e=>{const c=e.target.closest('[data-crfcp]');if(c){const v=c.dataset.crfcp;try{navigator.clipboard.writeText(v).then(()=>toast('คัดลอก '+v+' แล้ว',1));}catch(_){}return;}
- if(e.target.closest('[data-crfall]')){const D=crfData();if(D)try{navigator.clipboard.writeText(crfText(D)).then(()=>toast('คัดลอกรายการแล้ว ส่งให้คนยิงแอดได้เลย',1));}catch(_){}return;}
+ if(e.target.closest('[data-crfall]')){let D=crfData();if(D&&CRF_ACC)D=crfSub(D,CRF_ACC);if(D)try{navigator.clipboard.writeText(crfText(D)).then(()=>toast('คัดลอกรายการแล้ว ส่งให้คนยิงแอดได้เลย',1));}catch(_){}return;}
  if(e.target.closest('#crfAlert')){setDT('crf');const w=$('crfW');if(w)scrollTo({top:Math.max(0,w.getBoundingClientRect().top+scrollY-120),behavior:'smooth'});}});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-crfa]');if(b){CRF_ACC=b.dataset.crfa;renderCrf();}});
 document.addEventListener('change',e=>{if(e.target.id==='crfMin'){CRF_MIN=+e.target.value;try{localStorage.setItem('ap-crfmin',CRF_MIN);}catch(_){}renderCrf();}});
 document.addEventListener('toggle',e=>{if(e.target.classList&&e.target.classList.contains('crf-good'))CRF_OK=e.target.open;},true);
 {const _sd=setDT;setDT=function(k){const r=_sd.apply(this,arguments);if(k==='crf')renderCrf();try{crfBadge();}catch(_){}return r;};}
