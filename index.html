@@ -8571,7 +8571,8 @@ let CRF_MIN=3;try{const v=+localStorage.getItem('ap-crfmin');if(v>=1&&v<=10)CRF_
 let CRF_OK=false;
 const crfOn=x=>String(x&&x.st||'').toUpperCase()==='ACTIVE';
 function crfData(){const R=window.__REAL;if(!R||!R.campaigns)return null;const sets=R.adsets||[],ads=R.ads||[];
- const C=R.campaigns.filter(crfOn).map(c=>{const S=sets.filter(s=>s.cid===c.id&&crfOn(s)).map(s=>{const A=ads.filter(a=>a.aid===s.id&&crfOn(a));return{s,A,n:A.length,need:Math.max(0,CRF_MIN-A.length)};});
+ const SB={},AB={};sets.forEach(s=>{if(crfOn(s))(SB[s.cid]=SB[s.cid]||[]).push(s);});ads.forEach(a=>{if(crfOn(a))(AB[a.aid]=AB[a.aid]||[]).push(a);});
+ const C=R.campaigns.filter(crfOn).map(c=>{const S=(SB[c.id]||[]).map(s=>{const A=AB[s.id]||[];return{s,A,n:A.length,need:Math.max(0,CRF_MIN-A.length)};});
   let ty='msg';try{ty=ctyOf(c);}catch(e){}
   return{c,S,ty,acc:c.accId||(R.account&&R.account.id)||'',need:S.reduce((t,x)=>t+x.need,0),low:S.filter(x=>x.need>0)};}).filter(x=>x.S.length);
  C.sort((p,q)=>(q.low.length?1:0)-(p.low.length?1:0)||Math.min(...p.low.map(x=>x.n),9)-Math.min(...q.low.map(x=>x.n),9)||(+q.c.sp||0)-(+p.c.sp||0));
