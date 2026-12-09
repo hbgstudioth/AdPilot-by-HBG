@@ -5787,6 +5787,31 @@ html[data-theme=dark] .age-in .inp{background-color:#111017!important}
 .rad-s .rad-tx{border-top:1px dashed var(--line);border-radius:0 0 10px 10px;margin-top:4px}.rad-s .rad-tx .vi{color:#6c4df6}
 .rad-sh{font-size:11px;color:var(--mut,#6b7280);padding:6px 9px}
 html[data-theme=dark] .rad-s{background:#16151d}html[data-theme=dark] .rad-s button:hover{background:#231f3a}
+/* R596 naming codes: clearer layout (sections with Thai names, code tiles with meaning) */
+#ncEd .nh-g{grid-template-columns:170px minmax(0,1fr)!important;gap:0!important;align-items:stretch!important}
+#ncEd .nh-g>.nh-l,#ncEd .nh-g>.nh-c{padding:12px 0;border-top:1px dashed #ece8fb}
+#ncEd .nh-g>.nh-l:first-child,#ncEd .nh-g>.nh-l:first-child+.nh-c{border-top:0}
+#ncEd .nh-l{flex-direction:column;align-items:flex-start;justify-content:center;gap:2px;font-size:13px;font-weight:700;color:#2a2550;white-space:normal}
+#ncEd .nh-l .nh-ls{font-size:11px;font-weight:400;color:#8a84a8}
+#ncEd .nh-c{gap:8px!important;align-items:stretch!important}
+#ncEd .nc-it{flex-direction:row;align-items:center;gap:8px;border:1px solid #e6e0ff;background:#fff;border-radius:12px;padding:5px 6px 5px 5px;min-width:0;max-width:300px}
+#ncEd .nc-it:hover{border-color:#b9a8ff}
+#ncEd .nh-c .nc-it>button[data-ndel]{border:0!important;background:#f1edff!important;color:#4c3bb5!important;font-weight:700!important;border-radius:8px!important;padding:3px 8px!important;font-size:12.5px!important;white-space:nowrap}
+#ncEd .nh-c .nc-it>.nc-ds{font-size:12px!important;color:#5b5675!important;max-width:220px;padding:0 4px!important}
+#ncEd .nh-c .nc-it>.nc-ds:hover{color:#6c4df6!important;text-decoration:none}
+#ncEd .nh-c>.add,#ncEd .nh-c button.add{align-self:center}
+#ncEd .nh-gg{gap:6px!important}
+#ncEd .nh-go{grid-template-columns:190px minmax(0,1fr);padding:6px 8px;background:#faf8ff;border:1px solid #f0ecff;align-items:center}
+#ncEd .nh-go>.nh-c{padding:0;border:0}
+#ncEd .nh-gl{padding:0 4px;font-size:12.5px}
+html[data-theme=dark] #ncEd .nc-it{background:#16151d;border-color:rgba(255,255,255,.1)}html[data-theme=dark] #ncEd .nh-c .nc-it>button[data-ndel]{background:#231f3a!important;color:#c4b8ff!important}html[data-theme=dark] #ncEd .nh-l{color:#eeedf4}html[data-theme=dark] #ncEd .nh-go{background:#13121a;border-color:rgba(255,255,255,.06)}html[data-theme=dark] #ncEd .nh-g>.nh-l,html[data-theme=dark] #ncEd .nh-g>.nh-c{border-color:rgba(255,255,255,.08)}
+@media(max-width:760px){#ncEd .nh-g{grid-template-columns:1fr!important}#ncEd .nh-g>.nh-c{border-top:0;padding-top:4px}#ncEd .nh-go{grid-template-columns:1fr}#ncEd .nc-it{max-width:100%}}
+/* R597 */
+.nt-tg{display:inline-flex;align-items:center;gap:7px;margin:0 0 12px;border:1px solid #e6e0ff;background:#fff;color:#4c3bb5;border-radius:999px;padding:7px 14px;font:inherit;font-size:13px;font-weight:600;cursor:pointer}
+.nt-tg:hover{border-color:#b9a8ff;background:#f5f2ff}.nt-tg .nt-cv{transition:transform .2s}.nt-tg[aria-expanded=true] .nt-cv{transform:rotate(180deg)}
+#tName.nt-hide #nVars,#tName.nt-hide .nt2:not(.on){display:none!important}
+#tName.nt-hide .nt-g{grid-template-columns:minmax(0,1fr)!important}
+html[data-theme=dark] .nt-tg{background:#16151d;border-color:rgba(255,255,255,.1);color:#c4b8ff}
 </style>
 
 <div class="bgfx" aria-hidden="true"><i></i><i></i><i></i></div>
@@ -8965,6 +8990,12 @@ document.addEventListener('focusin',e=>{if(e.target&&e.target.id==='radQ')radSug
 document.addEventListener('click',e=>{const p=e.target.closest('[data-radp]');if(p){const x=RADP[+p.dataset.radp],st=cs();if(!x||!st)return;let r=Math.round(+(($('radK')||{}).value)||window.__radK||5);r=Math.max(1,Math.min(80,r));window.__radK=r;st.rads=(st.rads||[]).concat([{q:x[0],lat:x[2],lng:x[3],r}]);radDraw();try{renderAll();}catch(_){}toast('เพิ่ม '+x[0]+' รัศมี '+r+' กม.',1);return;}
  if(e.target.closest('[data-radtxt]')){radAdd();return;}const m=$('radS');if(m&&!m.hidden&&!e.target.closest('#radS,#radQ'))m.hidden=true;});
 
+/* R597 naming page: variables and the other templates are hidden behind a show button; only the template in use stays open */
+(function(){const t=$('tName');if(!t||$('ntTg'))return;let sh=false;try{sh=localStorage.getItem('ap-ntshow')==='1';}catch(e){}
+ const b=document.createElement('button');b.type='button';b.id='ntTg';b.className='nt-tg';t.prepend(b);
+ const ap=()=>{t.classList.toggle('nt-hide',!sh);const n=t.querySelectorAll('.nt2:not(.on)').length;b.innerHTML=I(sh?'eye':'layers','s')+'<span>'+(sh?'ซ่อนตัวแปรและเทมเพลตอื่น':'แสดงตัวแปรและเทมเพลตอื่น'+(n?' ('+n+')':''))+'</span>'+I('chev','s nt-cv');b.setAttribute('aria-expanded',sh);};
+ b.addEventListener('click',()=>{sh=!sh;try{localStorage.setItem('ap-ntshow',sh?'1':'0');}catch(e){}ap();});
+ new MutationObserver(ap).observe($('nList'),{childList:true});ap();})();
 async function exportFixPdf(ids){openPdfPreview(ids);}
 document.addEventListener('click',e=>{const g=e.target.closest('[data-pdfgo]');if(g){e.preventDefault();pdfDownload();return;}const pr=e.target.closest('[data-pdfpr]');if(pr){e.preventDefault();const w=pdfWin();try{w.focus();w.print();}catch(x){}return;}const b=e.target.closest('[data-pdf],[data-pdf1]');if(!b)return;e.preventDefault();openPdfPreview(b.dataset.pdf1?[b.dataset.pdf1]:null);});
 /* Top chats (dashboard) */
@@ -9610,6 +9641,7 @@ $('copySel').onchange=()=>{$('copySel').dataset.auto='';renderCopySel();};
  const GOB={MSG:'EGM',R:'AWN',CLICK:'CL',EGM:'EGM',FORM:'LEAD',PUR:'SALE',INST:'APP',TP:'AWN',LPV:'CL'};NC.goalObj=NC.goalObj||{};
  const gObj=v=>NC.goalObj[v]||GOB[v]||'';
  if(!NC.r591){NC.r591=1;['LEAD','SALE','APP'].forEach(c=>{if(!NC.objective.includes(c))NC.objective.push(c);});['EGM','FORM','PUR','INST'].forEach(c=>{if(!NC.goal.includes(c))NC.goal.push(c);});try{localStorage.setItem('ap-ncode',JSON.stringify(NC));}catch(e){}}
+ const GLS={service:'บริการที่ยิงแอด',funnel:'ขั้นของลูกค้า',objective:'วัตถุประสงค์แคมเปญ',goal:'เป้าหมาย แยกตาม Objective',audience:'ประเภทกลุ่มเป้าหมาย',budget:'วิธีตั้งงบ',gender:'เพศ',ctype:'ประเภทครีเอทีฟ',pillar:'แนวคอนเทนต์'};
  const cdOf=(g,v)=>{const u=NC.desc[g]&&NC.desc[g][v];return u!=null?u:((CDS[g]||{})[v]||'');};
  const NS=Object.assign({page:'',service:'',funnel:'',objective:'',goal:'',date:'',pillar:'',aud:{},ad:{}},LS('ap-nsel')||{});NS.aud=NS.aud||{};NS.ad=NS.ad||{};
  const saveC=()=>LS('ap-ncode',NC),saveS=()=>LS('ap-nsel',NS);
@@ -9728,7 +9760,7 @@ $('copySel').onchange=()=>{$('copySel').dataset.auto='';renderCopySel();};
  function renderEd(){syncPages();const pg=Object.entries(NC.pages);
   let h='<header>'+I('tag','s')+'<b>รหัสที่ใช้ใน AdPilot Message Template</b><small>กด × เพื่อลบ กด + เพื่อเพิ่ม ใช้กับตัวช่วยตั้งชื่อตอนสร้างแคมเปญทันที</small></header><div class="nh-g">';
   h+='<span class="nh-l">เพจ</span><div class="nh-c">'+(pg.length?pg.map(([id,x])=>'<span class="nc-pg" title="Page ID '+esc2(id)+'">'+esc2(x.name||('เพจ '+id.slice(-6)))+'<input data-pgid="'+esc2(id)+'" maxlength="4" value="'+esc2(x.code)+'"></span>').join(''):'<span class="nh-sm">ยังไม่พบเพจจากบัญชีที่เชื่อมต่อ</span>')+(NC.pageExtra||[]).map(c=>'<button type="button" data-ndel="pageExtra" data-nv="'+esc2(c)+'">'+esc2(c)+'<span class="x">×</span></button>').join('')+'<button type="button" class="add" data-nadd2="pageExtra">+ เพิ่มรหัสเพจ</button></div>';
-  Object.keys(GL).forEach(g=>{if(g==='goal'){h+='<span class="nh-l">'+GL[g]+'<small class="nh-ls">แยกตาม Objective</small></span><div class="nh-c nh-gg">'+[...NC.objective,''].map(o=>{const L=NC.goal.filter(v=>o?gObj(v)===o:!NC.objective.includes(gObj(v)));if(!o&&!L.length)return'';return'<div class="nh-go"><span class="nh-gl">'+(o?esc2(o):'ยังไม่ระบุ')+'<small>'+(o?esc2(cdOf('objective',o)):'')+'</small></span><div class="nh-c">'+L.map(v=>{const d=cdOf('goal',v);return'<span class="nc-it"><button type="button" data-ndel="goal" data-nv="'+esc2(v)+'">'+esc2(v)+'<span class="x">×</span></button><button type="button" class="nc-ds'+(d?'':' z')+'" data-ndesc="goal" data-nv="'+esc2(v)+'">'+(d?esc2(d):'+ ใส่คำอธิบาย')+'</button></span>';}).join('')+(o?'<button type="button" class="add" data-nadd2="goal" data-nob="'+esc2(o)+'">+ เพิ่ม</button>':'')+'</div></div>';}).join('')+'</div>';return;}h+='<span class="nh-l">'+GL[g]+'</span><div class="nh-c">'+NC[g].map(v=>{const d=g==='service'?'':cdOf(g,v);return g==='service'?'<button type="button" data-ndel="'+g+'" data-nv="'+esc2(v)+'">'+esc2(v)+'<span class="x">×</span></button>':'<span class="nc-it"><button type="button" data-ndel="'+g+'" data-nv="'+esc2(v)+'">'+esc2(v)+'<span class="x">×</span></button><button type="button" class="nc-ds'+(d?'':' z')+'" data-ndesc="'+g+'" data-nv="'+esc2(v)+'" title="แก้คำอธิบาย">'+(d?esc2(d):'+ ใส่คำอธิบาย')+'</button></span>';}).join('')+'<button type="button" class="add" data-nadd2="'+g+'">+ เพิ่ม</button></div>';});
+  Object.keys(GL).forEach(g=>{if(g==='goal'){h+='<span class="nh-l">'+GL[g]+'<small class="nh-ls">'+GLS[g]+'</small></span><div class="nh-c nh-gg">'+[...NC.objective,''].map(o=>{const L=NC.goal.filter(v=>o?gObj(v)===o:!NC.objective.includes(gObj(v)));if(!o&&!L.length)return'';return'<div class="nh-go"><span class="nh-gl">'+(o?esc2(o):'ยังไม่ระบุ')+'<small>'+(o?esc2(cdOf('objective',o)):'')+'</small></span><div class="nh-c">'+L.map(v=>{const d=cdOf('goal',v);return'<span class="nc-it"><button type="button" data-ndel="goal" data-nv="'+esc2(v)+'">'+esc2(v)+'<span class="x">×</span></button><button type="button" class="nc-ds'+(d?'':' z')+'" data-ndesc="goal" data-nv="'+esc2(v)+'">'+(d?esc2(d):'+ ใส่คำอธิบาย')+'</button></span>';}).join('')+(o?'<button type="button" class="add" data-nadd2="goal" data-nob="'+esc2(o)+'">+ เพิ่ม</button>':'')+'</div></div>';}).join('')+'</div>';return;}h+='<span class="nh-l">'+GL[g]+'<small class="nh-ls">'+(GLS[g]||'')+'</small></span><div class="nh-c">'+NC[g].map(v=>{const d=g==='service'?'':cdOf(g,v);return g==='service'?'<button type="button" data-ndel="'+g+'" data-nv="'+esc2(v)+'">'+esc2(v)+'<span class="x">×</span></button>':'<span class="nc-it"><button type="button" data-ndel="'+g+'" data-nv="'+esc2(v)+'">'+esc2(v)+'<span class="x">×</span></button><button type="button" class="nc-ds'+(d?'':' z')+'" data-ndesc="'+g+'" data-nv="'+esc2(v)+'" title="แก้คำอธิบาย">'+(d?esc2(d):'+ ใส่คำอธิบาย')+'</button></span>';}).join('')+'<button type="button" class="add" data-nadd2="'+g+'">+ เพิ่ม</button></div>';});
   h+='</div><p class="xs mut" style="margin:0">รหัสเพจสร้างให้อัตโนมัติจากเพจที่เชื่อมต่อ (ใช้รหัสเดิมในชื่อแอดถ้ามี) แก้เป็น 2-3 ตัวอักษรได้ · Age ใช้ช่วงอายุที่ตั้งในแต่ละชุดโฆษณา · วันที่ใส่ DDMMYY ให้อัตโนมัติ</p>';ed.innerHTML=h;}
  ed.addEventListener('click',e=>{const ds=e.target.closest('[data-ndesc]');if(ds){const g=ds.dataset.ndesc,v=ds.dataset.nv;const n=prompt('คำอธิบายของ '+v+' ('+(GL[g]||g)+')',cdOf(g,v));if(n===null)return;NC.desc[g]=NC.desc[g]||{};NC.desc[g][v]=n.trim();saveC();renderEd();return;}const d=e.target.closest('[data-ndel]');if(d){const g=d.dataset.ndel,v=d.dataset.nv;if(g!=='pageExtra'&&NC[g].length<=1){toast('ต้องมีอย่างน้อย 1 ค่า');return;}NC[g]=(NC[g]||[]).filter(x=>x!==v);if(g==='service'){NC.svcDel=NC.svcDel||[];NC.svcDel.push(v);}saveC();renderEd();render();return;}
   const a=e.target.closest('[data-nadd2]');if(a){const g=a.dataset.nadd2;const v=(prompt('เพิ่มค่าใน '+(GL[g]||'รหัสเพจ'))||'').trim();if(!v)return;const val=g==='pageExtra'?v.toUpperCase().slice(0,4):g==='service'?NOE(v):v;if(!val)return;NC[g]=NC[g]||[];if(!NC[g].includes(val))NC[g].push(val);if(g==='service'&&NC.svcDel)NC.svcDel=NC.svcDel.filter(x=>x!==val);if(g==='goal'&&a.dataset.nob)NC.goalObj[val]=a.dataset.nob;saveC();renderEd();render();}});
