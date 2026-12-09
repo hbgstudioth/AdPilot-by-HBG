@@ -5111,6 +5111,16 @@ html body #dTabs{position:relative;padding-right:56px!important}
 html body #dTabs>#dType.dty{position:absolute!important;right:10px;top:50%;transform:translateY(-50%);margin:0!important;order:0}
 html body #dTabs>#dType .ib-m{left:auto!important;right:0!important}
 
+/* R602 brief fixer */
+.bf{margin-top:10px;display:flex;flex-direction:column;gap:8px;padding:12px 14px;border-radius:16px;background:#f7f5ff;border:1px solid #e6e0ff}.bf[hidden]{display:none}
+.bf-r{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.bf-l{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:600;color:#5a3ee0;margin-right:4px}.bf-l svg{width:13px;height:13px}
+.bf-g{display:inline-flex;gap:5px;align-items:baseline;background:#fff;border:1px solid #e6e0ff;border-radius:999px;padding:3px 10px;font-size:12px;color:var(--ink,#1e1b4b)}.bf-g small{font-size:10.5px;color:var(--mut)}
+html body .bf .bf-a{width:auto;flex:none;margin:0;height:auto;min-height:0;border:1px dashed #f0b45a;background:#fff8ec;color:#9a5b00;border-radius:999px;padding:3px 10px;font:inherit;font-size:12px;cursor:pointer}html body .bf .bf-a:hover{border-style:solid;background:#fff1d6}html body .bf .bf-a.opt{border-color:var(--line);background:transparent;color:var(--mut)}
+.bf-s{display:flex;gap:12px;align-items:center;justify-content:space-between;background:#fff;border:1px solid #e6e0ff;border-radius:12px;padding:10px 12px}.bf-s p{margin:4px 0 0;font-size:13px;line-height:1.6;color:var(--ink,#1e1b4b)}.bf-s mark{background:#fff1d6;color:#9a5b00;border-radius:4px;padding:0 3px}.bf-s .btn{flex:none;white-space:nowrap}
+.bf-p{display:flex;gap:6px;align-items:flex-start;font-size:11.5px;color:var(--mut);line-height:1.5}.bf-p svg{width:13px;height:13px;color:#e0a100;flex:none;margin-top:2px}.bf-p b{color:#5a3ee0;font-weight:600}
+.bf-ok{display:flex;gap:6px;align-items:center;font-size:12.5px;color:#16855a}.bf-ok svg{width:14px;height:14px}
+@media(max-width:760px){.bf-s{flex-direction:column;align-items:stretch}.bf-s .btn{align-self:flex-end}}
+html[data-theme=dark] .bf{background:#16142a;border-color:#2c2750}html[data-theme=dark] .bf-g,html[data-theme=dark] .bf-s{background:#111017;border-color:#2c2750}html[data-theme=dark] .bf-s mark,html[data-theme=dark] .bf .bf-a{background:#2a1f12;color:#f5c27a}
 /* R524 brief guide */
 .br-hint .bh-c{width:auto!important;flex:none!important;margin:0!important;height:auto!important;min-height:0!important}
 .br-hint{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:8px}
@@ -7114,7 +7124,7 @@ function brRender(open){let el=$('brAna');if(!el){el=document.createElement('sec
 document.addEventListener('click',e=>{const t=e.target.closest('[data-bat]');if(t){BR.open=!BR.open;brRender();return;}
  const b=e.target.closest('[data-bab]');if(b){const v=+b.dataset.bab;S.btm='daily';S.bud=v;const n=S.sets.length,ws=S.sets.map(st=>BRW[st.aud]||1),sm=ws.reduce((a,c)=>a+c,0);S.sets.forEach((st,i)=>{st.bud=Math.max(50,Math.round(v*ws[i]/sm/10)*10);});$('bud').value=v;renderAll();brRender();toast('ตั้งงบ '+fm(v)+' บาท/วัน แล้ว',1);return;}
  const m=e.target.closest('[data-bam]');if(m){const ta=$('brief');ta.value=ta.value.trim()+m.dataset.bam;runAI();}});
-function runAI(){const t=$('brief').value.trim();if(!t){toast('พิมพ์สิ่งที่ต้องการก่อน');return;}
+function runAI(){const t=brNorm($('brief').value.trim());if(!t){toast('พิมพ์สิ่งที่ต้องการก่อน');return;}
  $('parsed').innerHTML='<div class="think">AI กำลังวิเคราะห์สินค้า กลุ่มเป้าหมาย และผลงานย้อนหลัง...</div>';
  setTimeout(()=>{const r=parse2(t);const sv=r.svc?SVC.find(v=>v.k===r.svc):null;S.svc=r.svc||'';if(!r.cat)r.cat='gen';if(!r.gen){r.gen=sv?(sv.g[0]>=85?'f':sv.g[1]>=65?'m':'all'):'all';}if(sv&&!r.obj&&S.mode==='new')r.obj=sv.obj;if(sv)Object.assign(VARS,sv.v);if(S.mode!=='new'){delete r.obj;delete r.bud;}Object.assign(S,r);
   if(!r.amin){const ag=CAT[S.cat].age;let bi=ag.indexOf(Math.max(...ag));const lo=[18,25,35,45,55,65][bi];S.amin=Math.max(18,lo-3);S.amax=Math.min(65,lo+15);}
@@ -7234,6 +7244,41 @@ setTimeout(()=>{const ta=$('brief');if(!ta)return;const h=document.createElement
  ta.addEventListener('input',r524Draw);h.addEventListener('click',e=>{const b=e.target.closest('[data-bh]');if(!b)return;const x=R524H.find(z=>z[0]===b.dataset.bh);if(b.classList.contains('ok')){toast(x[2]+': ใส่แล้ว');return;}
   ta.value=(ta.value.trim()+x[4]).trim();ta.focus();ta.setSelectionRange(ta.value.length,ta.value.length);r524Draw();toast('แก้ตัวอย่าง "'+x[4].trim()+'" ให้ตรงกับของคุณได้เลย',1);});
  document.querySelectorAll('[data-ex]').forEach(b=>b.addEventListener('click',()=>setTimeout(r524Draw,0)));r524Draw();},0);
+/* R602 brief helper: reads short/slang text, shows what AI understood, suggests a complete sentence built from what the user typed */
+function brNorm(t){return String(t||'').replace(/ผญ\.?/g,'ผู้หญิง').replace(/ผช\.?/g,'ผู้ชาย').replace(/(\d)\s*บ\.(?=\s|$|\/)/g,'$1 บาท').replace(/\/\s*ว(?![ก-๙])/g,'/วัน').replace(/ทั่วไทย|ทั้งปท\.?/g,'ทั่วประเทศ').replace(/[ \t]{2,}/g,' ').trim();}
+const R602O={msg:'ทักแชท',leads:'กรอกฟอร์ม / เข้าเว็บ',tp:'ยอดวิว',aware:'ให้คนรู้จัก'},R602G={f:'ผู้หญิง',m:'ผู้ชาย',all:'ทุกเพศ'};
+(()=>{const chk0=r524Chk;r524Chk=function(t){t=brNorm(t);const o=chk0(t);let r={};const keep=BR.x;try{r=parse2(t)||{};}catch(e){}BR.x=keep;const l=t.toLowerCase();
+ o.svc=o.svc||!!(r.svc||r.cat)||/(?:ขาย|บริการ|รับทำ|เปิดร้าน|ร้าน|คลินิก|คอร์ส|แพ็กเกจ|แพคเกจ|สินค้า|โปรแกรม)\s*\S{2,}/.test(t);
+ o.obj=o.obj||!!r.obj||/ลีด|เข้าเว็บ|ยอดวิว|ยอดขาย|ยอดซื้อ|จองคิว|ปรึกษา/.test(l);
+ o.aud=o.aud||!!(r.amin||r.gen)||/อายุ|ผู้หญิง|ผู้ชาย|สาว|หนุ่ม|ทุกเพศ|วัย|คุณแม่|นักศึกษา|นักเรียน|ลูกค้าเก่า|เคยทัก|เคยซื้อ/.test(l);
+ o.loc=o.loc||!!(r.locs&&r.locs.length)||/แถว|ใกล้|รอบ|ในเมือง|จังหวัด|อำเภอ|เขต|ทั่วประเทศ|รัศมี/.test(l);
+ o.bud=o.bud||!!r.bud||(/งบ|บาท|฿/.test(t)&&/\d/.test(t));o._r=r;o._t=t;return o;};})();
+function r602Sug(o){const r=o._r||{},sv=r.svc?SVC.find(v=>v.k===r.svc):null,A=[];
+ if(!o.svc)A.push(['svc','ขาย [บริการหรือสินค้า เช่น โบท็อกซ์]']);
+ if(!o.obj){const ob=sv?sv.obj:'msg';A.push(['obj',ob==='leads'?'อยากให้คนกรอกฟอร์ม':ob==='aware'?'อยากให้คนรู้จัก':'อยากให้คนทักแชท'+(sv?'จองคิว'+sv.sh:r.cat==='clinic'?'จองคิว':r.cat==='edu'?'สมัครเรียน':'สั่งซื้อ')]);}
+ if(!o.aud||!r.amin){let g='ผู้หญิง',a='25-45';if(sv){g=sv.g[0]>=85?'ผู้หญิง':sv.g[1]>=65?'ผู้ชาย':'ผู้หญิงและผู้ชาย';const B=[[18,24],[25,34],[35,44],[45,54],[55,64],[65,65]],bi=sv.age.indexOf(Math.max(...sv.age));a=Math.max(18,B[bi][0]-3)+'-'+Math.min(65,B[bi][1]+10);}
+  else if(r.cat==='edu'){g='ผู้หญิงและผู้ชาย';a='18-35';}else if(r.cat&&!/clinic|beauty/.test(r.cat)){g='ผู้หญิงและผู้ชาย';a='20-45';}if(!o.aud)A.push(['aud','ลูกค้า'+g+' อายุ '+a]);else A.push(['age','อายุ '+a]);}
+ if(!o.loc)A.push(['loc','อยู่กรุงเทพและปริมณฑล']);
+ if(!o.bud)A.push(['bud','งบวันละ '+fm(r.obj==='aware'?500:1000)+' บาท']);
+ return A;}
+function r602Draw(o){const ta=$('brief'),h=$('brHint');if(!ta||!h)return;let f=$('brFix');if(!f){f=document.createElement('div');f.id='brFix';f.className='bf';h.after(f);
+  f.addEventListener('click',e=>{const b=e.target.closest('[data-bfa],[data-bfu]');if(!b)return;const oo=r524Chk(ta.value.trim()),A=r602Sug(oo);let v;
+   if(b.dataset.bfu!=null){const pre=A.filter(x=>x[0]==='svc').map(x=>x[1]),post=A.filter(x=>x[0]!=='svc').map(x=>x[1]);v=[...pre,oo._t.replace(/[\s,.]+$/,''),...post].join(' ');}
+   else{const x=A.find(z=>z[0]===b.dataset.bfa)||(b.dataset.bfa==='pro'?['pro','มีโปร [เช่น ลด 20%]']:null);if(!x)return;const cur=brNorm(ta.value).replace(/[\s,.]+$/,'');v=x[0]==='svc'?x[1]+' '+cur:cur+' '+x[1];}
+   ta.value=v.trim();ta.focus();const i=ta.value.indexOf('[');if(i>=0)ta.setSelectionRange(i,ta.value.indexOf(']',i)+1);else ta.setSelectionRange(ta.value.length,ta.value.length);
+   ta.dispatchEvent(new Event('input'));toast(i>=0?'พิมพ์ทับคำในวงเล็บ [ ] ให้ตรงกับของคุณ':'เติมให้แล้ว แก้ตัวเลขหรือคำให้ตรงกับของคุณได้เลย',1);});}
+ const t=ta.value.trim();if(!t){f.hidden=true;return;}f.hidden=false;const r=o._r||{},sv=r.svc?SVC.find(v=>v.k===r.svc):null,A=r602Sug(o);
+ const got=[];if(o.svc)got.push(['บริการ',sv?sv.n:(r.cat&&CAT[r.cat]?CAT[r.cat].n:'ระบุแล้ว')]);if(o.obj)got.push(['เป้าหมาย',R602O[r.obj]||'ระบุแล้ว']);
+ if(o.aud)got.push(['ลูกค้า',[R602G[r.gen]||'',r.amin?r.amin+'-'+r.amax+' ปี':''].filter(Boolean).join(' ')||'ระบุแล้ว']);
+ if(o.loc)got.push(['พื้นที่',r.locs&&r.locs.length?(r.locs.length>=70?'ทั่วประเทศ':r.locs.slice(0,3).join(', ')+(r.locs.length>3?' +'+(r.locs.length-3):'')):'ระบุแล้ว']);
+ if(o.bud)got.push(['งบ',r.bud?fm(r.bud)+' บาท/วัน':'ระบุแล้ว']);if(o.pro)got.push(['โปร','มี']);
+ const pre=A.filter(x=>x[0]==='svc'),post=A.filter(x=>x[0]!=='svc'),mk=x=>'<mark>'+esc(x[1])+'</mark>';
+ f.innerHTML='<div class="bf-r"><span class="bf-l">'+I('eye','s')+'AI อ่านได้ว่า</span>'+(got.length?got.map(g=>'<span class="bf-g"><small>'+g[0]+'</small>'+esc(g[1])+'</span>').join(''):'<span class="xs mut">ยังอ่านไม่ออก ลองเล่าตามรูปแบบด้านล่าง</span>')+'</div>'+
+  (A.length?'<div class="bf-r"><span class="bf-l">'+I('plus','s')+'ควรเพิ่ม</span>'+A.map(x=>'<button type="button" class="bf-a" data-bfa="'+x[0]+'">+ '+esc(x[1])+'</button>').join('')+(o.pro?'':'<button type="button" class="bf-a opt" data-bfa="pro">+ มีโปร (ถ้ามี)</button>')+'</div>'+
+   '<div class="bf-s"><div><span class="bf-l">'+I('spark','s')+'ประโยคแนะนำ (จากที่คุณพิมพ์)</span><p>'+pre.map(mk).join(' ')+(pre.length?' ':'')+esc(o._t.replace(/[\s,.]+$/,''))+' '+post.map(mk).join(' ')+'</p></div><button type="button" class="btn pri sm" data-bfu>'+I('check','s')+'ใช้ประโยคนี้</button></div>'+
+   '<div class="bf-p">'+I('bulb','s')+'<span>รูปแบบที่ AI อ่านง่าย: <b>ขาย</b> [บริการ] · <b>อยากให้</b> [ทักแชท / ซื้อ / รู้จัก] · <b>ลูกค้า</b> [เพศ อายุ] · <b>อยู่</b> [จังหวัด] · <b>งบวันละ</b> [... บาท] · <b>โปร</b> [ถ้ามี]</span></div>'
+  :'<div class="bf-ok">'+I('check','s')+'ครบแล้ว กด "วิเคราะห์และแนะนำการตั้งค่า" ได้เลย</div>');}
+(()=>{const d0=r524Draw;r524Draw=function(){d0();const ta=$('brief');if(!ta)return;try{r602Draw(r524Chk(ta.value.trim()));}catch(e){}};setTimeout(()=>{try{r524Draw();}catch(e){}},0);})();
 function renderOverlap(){const others=(S.mode==='adset'?EXIST[S.ec].sets.map(x=>({n:x.n,aud:x.aud})):[]).concat(S.sets.map((x,i)=>({n:(S.mode==='adset'?'ชุดโฆษณา ใหม่ ':'ชุดโฆษณา ')+(i+1),aud:x.aud,i})).filter(o=>o.i!==S.cur));
  const d=others.filter(o=>o.aud===S.aud);$('whyAud').textContent=d.length?'Audience แบบเดียวกับ '+d.map(o=>o.n).join(', ')+' จะแข่งประมูลกันเอง (audience overlap) ควรเปลี่ยนแบบ หรือแยกอายุ/พื้นที่ไม่ให้ทับกัน':'ไม่ซ้อนกับชุดโฆษณาอื่นในแคมเปญนี้ ทดสอบได้ชัดเจน';}
 function renderAud(){const c=CAT[S.cat];$('pTitle').textContent='Persona: '+c.n;$('pText').textContent=c.p;
