@@ -5702,6 +5702,12 @@ html[data-theme=dark] .an-et.lot,html[data-theme=dark] .an-et.pay,html[data-them
 .fb-tip.in{opacity:1;transform:none}
 .fb-tip b{flex:none;font-size:11px;font-weight:600;color:#6c4df6;background:#efebff;border-radius:999px;padding:2px 9px;margin-top:1px}
 @media (prefers-reduced-motion:reduce){.fb-steps li.on i{animation:none}.fb-tip{transition:none}}
+/* R581 multi-image strip in chat */
+.cx-strip{margin-top:4px;max-width:min(520px,100%)}
+.cx-strk{display:flex;gap:6px;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;padding-bottom:4px;scrollbar-width:thin}
+.cx-bub .cx-strk img{flex:none;width:160px;height:200px;max-width:none;max-height:none;object-fit:cover;margin:0;border-radius:10px;scroll-snap-align:start;cursor:zoom-in}
+.cx-strn{display:block;font-size:10.5px;opacity:.75;margin-top:2px}
+@media(max-width:760px){.cx-bub .cx-strk img{width:130px;height:165px}}
 </style>
 
 <div class="bgfx" aria-hidden="true"><i></i><i></i><i></i></div>
@@ -11066,7 +11072,8 @@ function msgMerge(A,B){const M=new Map(),X=[];A.concat(B).forEach(m=>{if(m&&m.id
 function needOlder(cid){const L=(CH.msgs[cid]||[]).filter(m=>m.id);return!!(CH.mnext[cid]&&L.length&&T(L[0].created_time)>Date.now()-AUTO_BACK);}
 async function autoOlder(cid){if(CH.allBusy===cid||!needOlder(cid))return;CH.allBusy=cid;CH.allMode='auto';if(CH.sel===cid)renderMsgs(true);let n=0;try{while(needOlder(cid)&&CH.sel===cid&&n<20){await loadThread(cid,true,true);n++;}}finally{if(CH.allBusy===cid)CH.allBusy=null;if(CH.sel===cid)renderMsgs(true);}}
 async function moreOlder(cid){if(!cid||CH.allBusy===cid||!CH.mnext[cid])return;CH.allBusy=cid;CH.allMode='tap';renderMsgs(true);try{await loadThread(cid,true,true);}finally{if(CH.allBusy===cid)CH.allBusy=null;if(CH.sel===cid)renderMsgs(true);}}
-function att(a){const L=(a&&a.data)||[];return L.map(x=>{const im=x.image_data&&(x.image_data.preview_url||x.image_data.url);if(im)return'<img src="'+esc(im)+'" alt="รูปภาพในแชท" loading="lazy" data-lb="'+esc(x.image_data.url||im)+'">';
+function att(a){const L=(a&&a.data)||[];/* R581 several pictures = one horizontal strip, swipe left/right */const IM=L.filter(x=>x.image_data&&(x.image_data.preview_url||x.image_data.url)),O=L.filter(x=>!IM.includes(x)),img=x=>{const im=x.image_data.preview_url||x.image_data.url;return'<img src="'+esc(im)+'" alt="รูปภาพในแชท" loading="lazy" data-lb="'+esc(x.image_data.url||im)+'">';};
+ return(IM.length>1?'<div class="cx-strip"><div class="cx-strk">'+IM.map(img).join('')+'</div><span class="cx-strn">'+IM.length+' รูป · เลื่อนซ้ายขวา</span></div>':IM.map(img).join(''))+O.map(x=>{
  const u=x.file_url||(x.video_data&&x.video_data.url);return u?'<a href="'+esc(u)+'" target="_blank" rel="noopener">'+esc(x.name||'ไฟล์แนบ')+'</a>':'[ไฟล์แนบ]';}).join('');}
 function lastCustT(cid){const c=CH.convs[cid],L=CH.msgs[cid]||[];for(let i=L.length-1;i>=0;i--){const m=L[i];if(m.from&&m.from.id!==c.pid)return T(m.created_time);}return c&&!c.last.fromPage?T(c.last.t):null;}
 function renderMsgs(keepTop){const cid=CH.sel,c=CH.convs[cid],box=$('cxMsgs');if(!box||!c)return;const L=CH.msgs[cid]||[],AQ=adsOf(c).slice().reverse(),AT=AQ.length;let aq=0;
