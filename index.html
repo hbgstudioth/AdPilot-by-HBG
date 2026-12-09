@@ -5691,6 +5691,17 @@ html[data-theme=dark] .an-et.lot,html[data-theme=dark] .an-et.pay,html[data-them
 .fbl.grp .fbg-bl{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:6px;overflow-y:auto;align-content:start;padding-right:2px}
 .fbl.grp .fbi{padding:6px 10px}
 @media(max-width:760px){.fbl.grp{grid-template-columns:minmax(0,1fr)!important;grid-template-rows:auto 1fr;height:calc(100vh - 260px)}.fbg-sd{flex-direction:row;overflow-x:auto;overflow-y:hidden;border-right:0;border-bottom:1px solid #eee9fb;padding:0 0 6px}.fbg-sd button{flex:none;max-width:180px}}
+/* R579 loading steps + tips */
+.fb-steps{list-style:none;margin:14px auto 4px;padding:0;display:flex;flex-direction:column;gap:6px;text-align:left;width:max-content;max-width:100%}
+.fb-steps li{display:flex;align-items:center;gap:8px;font-size:12.5px;color:#a19dbb;transition:color .3s}
+.fb-steps li i{width:16px;height:16px;border-radius:50%;border:1.5px solid #d9d3f2;display:grid;place-items:center;flex:none;transition:all .3s}
+.fb-steps li.on{color:#1e1b4b;font-weight:500}.fb-steps li.on i{border-color:#6c4df6;border-top-color:transparent;animation:fbspin .9s linear infinite}
+.fb-steps li.ok{color:#5b5775}.fb-steps li.ok i{background:#1f9e6a;border-color:#1f9e6a;color:#fff}
+@keyframes fbspin{to{transform:rotate(360deg)}}
+.fb-tip{position:relative;z-index:1;width:100%;margin:14px 0 0;padding:11px 14px;border-radius:16px;background:#f6f4fd;border:1px solid #ece7fd;font-size:12.5px;line-height:1.55;color:#4a4668;text-align:left;display:flex;gap:10px;align-items:flex-start;opacity:0;transform:translateY(4px);transition:opacity .35s,transform .35s;min-height:46px}
+.fb-tip.in{opacity:1;transform:none}
+.fb-tip b{flex:none;font-size:11px;font-weight:600;color:#6c4df6;background:#efebff;border-radius:999px;padding:2px 9px;margin-top:1px}
+@media (prefers-reduced-motion:reduce){.fb-steps li.on i{animation:none}.fb-tip{transition:none}}
 </style>
 
 <div class="bgfx" aria-hidden="true"><i></i><i></i><i></i></div>
@@ -6277,8 +6288,14 @@ window.__avPic=function(){const a=document.getElementById('uAv');if(!a)return;le
 const OWNER_SENTINEL='owner.adpilot@gmail.com';/* local-only placeholder: the Facebook login above is the real gate */
 const APP_ID='1185369740732140',CFG='',V='v27.0',GR='https://graph.facebook.com/'+V+'/';
 const $g=id=>document.getElementById(id);let TOK=null,ME='',PROG=()=>{};
-const st=(t,err)=>{const e=$g('fbgSt');e.className='st'+(err?' er':'');const ld=!err&&/^กำลัง/.test(t||'');if(!ld){e.textContent=t;return;}
+const st=(t,err)=>{const e=$g('fbgSt');e.className='st'+(err?' er':'');const ld=!err&&/^กำลัง/.test(t||'');if(!ld){e.textContent=t;const tp=$g('fbTip');if(tp){clearInterval(tp._t);tp.remove();}return;}
  const m=String(t).match(/(\d+)%/),pc=m?Math.min(100,+m[1]):null;
+ /* R579 loading steps + rotating tips so the wait screen is not empty */
+ {const S=[[0,'เชื่อมต่อ Meta'],[8,'แคมเปญ ชุดโฆษณา และโฆษณา'],[35,'ยอดใช้จ่ายและแชทรายวัน'],[60,'ต้นทุนย้อนหลัง 7 / 14 / 30 วัน'],[80,'กลุ่มคน จังหวัด และตำแหน่งโฆษณา'],[96,'จัดหน้าแดชบอร์ด']],p0=pc==null?0:pc;
+  let ul=e.parentNode.querySelector('.fb-steps');if(!ul){ul=document.createElement('ul');ul.className='fb-steps';e.after(ul);}
+  ul.innerHTML=S.map((x,i)=>{const nx=S[i+1]?S[i+1][0]:101,c=p0>=nx?'ok':p0>=x[0]?'on':'';return'<li class="'+c+'"><i>'+(c==='ok'?'<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg>':'')+'</i>'+x[1]+'</li>';}).join('');
+  if(!$g('fbTip')){const bx=e.closest('.bx');if(bx){const T=[['รู้ไหม','แท็บ "เติมครีเอทีฟ" บอกชุดโฆษณาที่ครีเอทีฟเปิดไม่ถึง 3 ตัว พร้อม Campaign ID ให้คนยิงแอดคัดลอกไปเติม'],['เทคนิค','ครีเอทีฟเดียวกันที่ปิดในชุดหนึ่ง ลองย้ายไปชุดอื่นก่อนตัดทิ้ง ดูได้ที่กลุ่ม "ใช้แค่ชุดเดียว"'],['รู้ไหม','วันที่ต้นทุนแพงผิดปกติ ระบบเช็กให้ว่าทุกบัญชีแพงพร้อมกันไหม ถ้าใช่ = เหตุการณ์ข้างนอก ไม่ใช่แอดเรา'],['เทคนิค','หนึ่งแคมเปญควรใช้ Audience แบบเดียว ไม่ผสม Broad, Lookalike และ Retarget'],['รู้ไหม','รายงานแชทมีตัวเลขพร้อมคำตอบ เวลาโดนถามว่า "แอดหาคนไม่มีเงินมาหรือเปล่า"'],['เทคนิค','Hook ต่ำ = 3 วิแรกไม่หยุดคน แก้ภาพเปิด · Hold ต่ำ = เนื้อหากลางคลิปยืด แก้การตัดต่อ'],['รู้ไหม','กด (i) เล็กๆ ข้างป้ายต่างๆ เพื่อดูความหมายและสิ่งที่ควรทำ']];let k=Math.floor(Math.random()*T.length);
+   const d=document.createElement('div');d.id='fbTip';d.className='fb-tip';const show=()=>{const x=T[k++%T.length];d.classList.remove('in');setTimeout(()=>{d.innerHTML='<b>'+x[0]+'</b><span>'+x[1]+'</span>';d.classList.add('in');},250);};show();d._t=setInterval(show,6000);bx.appendChild(d);}}}
  if(!e.querySelector('.ld')){e.innerHTML='<div class="ld"><span class="sp"></span><span class="tx"></span></div><div class="bar"><i></i></div><div class="dots"><b></b><b></b><b></b></div>';}
  e.querySelector('.tx').textContent=t;const bar=e.querySelector('.bar');bar.classList.toggle('ind',pc==null);bar.querySelector('i').style.width=(pc==null?'':Math.max(6,pc)+'%');};
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
