@@ -5712,6 +5712,45 @@ html[data-theme=dark] .an-et.lot,html[data-theme=dark] .an-et.pay,html[data-them
 .fbg-mh .fbg-ba~.fbg-ba{margin-left:6px}
 .fbg-clr{color:#c0143c!important;border-color:#f7c6d0!important;background:#fff5f7!important}
 .fbg-mh>.fbg-clr:nth-child(3){margin-left:auto}
+/* R583 objective -> performance goal */
+.og-row{align-items:start}
+.sp-m .sp-g{font-size:12px;font-weight:700;color:var(--mut,#6b7280);padding:10px 10px 4px;letter-spacing:.2px}
+.sp-m .sp-fit{display:flex;flex-wrap:wrap;gap:4px;margin-top:5px}.sp-m .sp-fit i{font-style:normal;font-size:10.5px;padding:2px 7px;border-radius:99px;background:#efebff;color:#4c3bb5}
+.og-fit{margin-top:12px;border-radius:14px;background:#f5f2ff;padding:10px 12px;display:grid;gap:7px;font-size:12.5px}
+.og-fit .ogf-h{display:flex;align-items:center;gap:7px;flex-wrap:wrap}.og-fit .ogf-h span{color:var(--mut,#6b7280)}
+.og-fit .ogf-c{display:flex;flex-wrap:wrap;gap:5px;align-items:center}.og-fit .ogf-c small{color:var(--mut,#6b7280);margin-right:2px}.og-fit .ogf-c i{font-style:normal;font-size:11.5px;padding:2px 9px;border-radius:99px;background:#fff;border:1px solid #e6e0ff;color:#4c3bb5}
+.og-fit .ogf-g{display:flex;gap:7px;align-items:flex-start}.og-fit .ogf-g small{color:var(--mut,#6b7280)}
+.og-fit .ogf-w{display:flex;gap:6px;align-items:flex-start;color:#b45309;background:#fff7ed;border-radius:10px;padding:6px 9px}
+html[data-theme=dark] .og-fit{background:#16151d}html[data-theme=dark] .og-fit .ogf-c i{background:#111017;border-color:rgba(255,255,255,.08);color:#c4b8ff}html[data-theme=dark] .sp-m .sp-fit i{background:#231f3a;color:#c4b8ff}
+/* R584/R585 switches */
+.adv-sw{margin-top:12px;border:1px solid #e6e0ff;border-radius:14px;padding:10px 12px;display:grid;gap:8px;font-size:12.5px;background:#fff}
+.adv-t{display:flex;align-items:center;gap:7px}.adv-t b{font-size:13px}
+.adv-st{font-size:11px;font-weight:700;padding:2px 8px;border-radius:99px;background:#f1f5f9;color:#475569}.adv-sw.on .adv-st{background:#dcfce7;color:#15803d}.adv-sw.warn .adv-st{background:#fee2e2;color:#b91c1c}
+.adv-b{margin-left:auto;width:40px;height:22px;border-radius:99px;border:0;background:#cbd5e1;position:relative;cursor:pointer;flex:none;transition:background .2s}.adv-b i{position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:#fff;transition:left .2s;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+.adv-sw.on .adv-b{background:#6c4df6}.adv-sw.warn .adv-b{background:#dc2626}.adv-sw.on .adv-b i{left:21px}
+.adv-r{display:grid;grid-template-columns:1fr 1fr;gap:8px}.adv-c{border-radius:10px;padding:7px 9px;background:#f8fafc;color:#64748b;display:grid;gap:3px;opacity:.75}.adv-c b{display:flex;gap:5px;align-items:center;color:#334155}
+.adv-c.cur{background:#f5f2ff;opacity:1;box-shadow:inset 0 0 0 1.5px #6c4df6}
+.adv-ai{display:flex;gap:6px;align-items:flex-start;background:#fffbeb;color:#92400e;border-radius:10px;padding:6px 9px}.adv-ai.bad{background:#fef2f2;color:#b91c1c}
+html[data-theme=dark] .adv-sw{background:#111017;border-color:rgba(255,255,255,.08)}html[data-theme=dark] .adv-c{background:#16151d;color:#9ca3af}html[data-theme=dark] .adv-c b{color:#e5e7eb}html[data-theme=dark] .adv-c.cur{background:#1d1930}html[data-theme=dark] .adv-ai{background:#2a2112;color:#fcd34d}html[data-theme=dark] .adv-ai.bad{background:#2a1414;color:#fca5a5}
+@media(max-width:760px){.og-row{grid-template-columns:1fr!important}.adv-r{grid-template-columns:1fr}}
+/* R586 ad set structure card only on steps 3-5 */
+html body #setupMain.wiz:not(.wsb)>#setbar:has(#cstW),html body #setupMain.wiz:not(.wsb)>#setbar{display:none!important}
+#advA{grid-column:1/-1;min-width:0}
+/* R587 typed age range */
+#ageV{display:none!important}.age-in{display:inline-flex;align-items:center;gap:6px;margin-left:auto;flex-wrap:wrap;justify-content:flex-end}.age-in .inp{width:62px!important;height:34px;padding:4px 8px!important;text-align:center;font-weight:700;font-size:15px;color:#d9657f;border-radius:10px!important}.age-in>span{font-weight:700;color:#d9657f}.age-in small{flex-basis:100%;text-align:right;font-size:10.5px;color:var(--mut,#6b7280)}
+/* R588 postal codes + geo search icon spacing */
+html body .geo-q .inp#geoQ{padding-left:38px!important}
+.zip-w{margin-top:10px;border:1px solid var(--line);border-radius:14px;padding:10px 12px;display:grid;gap:8px;background:var(--bg)}
+.zip-h{display:flex;align-items:center;gap:7px;font-size:13px}.zip-h small{color:var(--mut,#6b7280)}.zip-h .sgi{margin-left:auto}
+.zip-in{display:flex;gap:8px}.zip-in .inp{flex:1;min-width:0;border-radius:999px}
+.zip-ch{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.zip-ch .chip{display:inline-flex;align-items:center;gap:4px;padding:3px 6px 3px 10px;border-radius:99px;background:#fdecef;color:#b4405a;font-weight:600;font-size:12.5px}.zip-ch .chip button{border:0;background:none;padding:0;cursor:pointer;color:inherit;display:flex}
+.zip-clr{border:0;background:none;color:#c0262d;font-size:12px;cursor:pointer}
+.zip-n{margin:0;font-size:12px;color:var(--mut,#6b7280);background:var(--sf);border-radius:10px;padding:7px 10px}
+/* R589 radius */
+.rad-in .rad-km{display:inline-flex;align-items:center;gap:4px}.rad-in .rad-km .inp{width:64px!important;text-align:center;border-radius:999px}.rad-in .rad-km small{color:var(--mut,#6b7280)}
+.rad-pre{display:flex;gap:6px;flex-wrap:wrap}.rad-pre button{border:1px solid var(--line);background:var(--bg);border-radius:99px;padding:2px 10px;font-size:12px;cursor:pointer;color:var(--ink)}.rad-pre button:hover{border-color:#d9657f;color:#d9657f}
+.zip-ch .chip.rad{background:#eef2ff;color:#3f3cbb}
+@media(max-width:760px){.rad-in{flex-wrap:wrap}.rad-in #radQ{flex-basis:100%}}
 </style>
 
 <div class="bgfx" aria-hidden="true"><i></i><i></i><i></i></div>
@@ -5850,7 +5889,7 @@ html[data-theme=dark] .an-et.lot,html[data-theme=dark] .an-et.pay,html[data-them
 
       <section class="card step" id="s2" style="--ac:#e0963a">
         <div class="sec-h"><span class="n"><svg class="vi"><use href="#i-target"/></svg></span><h2>2. วัตถุประสงค์และงบประมาณ</h2><span class="pill ai" id="objAi" style="margin-left:auto"><svg class="vi s"><use href="#i-spark"/></svg>AI แนะนำ</span></div>
-        <div class="g2 odd-r"><div><label class="f" for="objDd">วัตถุประสงค์แคมเปญ</label><select class="inp" id="objDd"></select></div><div><label class="f" for="btmDd">รูปแบบงบประมาณ</label><select class="inp" id="btmDd"><option value="daily">งบต่อวัน</option><option value="life">งบตลอดอายุแคมเปญ</option></select></div></div>
+        <div class="g3 odd-r og-row"><div><label class="f" for="objDd">วัตถุประสงค์แคมเปญ</label><select class="inp" id="objDd"></select></div><div><label class="f" for="ogDd">เป้าหมายประสิทธิภาพ</label><select class="inp" id="ogDd"></select></div><div><label class="f" for="btmDd">รูปแบบงบประมาณ</label><select class="inp" id="btmDd"><option value="daily">งบต่อวัน</option><option value="life">งบตลอดอายุแคมเปญ</option></select></div></div>
         <div class="seg odd-h" id="obj"></div>
         <div class="seg btm odd-h" id="btm"><button data-b="daily" class="on"><svg class="vi s"><use href="#i-clock"/></svg>งบต่อวัน</button><button data-b="life"><svg class="vi s"><use href="#i-wallet"/></svg>งบตลอดอายุแคมเปญ</button></div>
         <div class="life" id="lifeRow" hidden>
@@ -5864,7 +5903,7 @@ html[data-theme=dark] .an-et.lot,html[data-theme=dark] .an-et.pay,html[data-them
           <div><label class="f" for="btype">การจัดสรรงบ</label><select class="inp" id="btype"><option value="CBO">Advantage+ campaign budget (CBO)</option><option value="ABO">กำหนดงบรายชุดโฆษณา (ABO)</option></select></div>
           <div><label class="f" for="bid">กลยุทธ์การประมูล</label><select class="inp" id="bid"><option>ต้นทุนต่ำสุด (Highest volume)</option><option>กำหนดเป้า ต้นทุน/ผลลัพธ์ (Cost per result goal)</option><option>กำหนดเป้า ROAS</option></select></div>
         </div>
-        <div class="why" id="whyObj"></div>
+        <div class="og-fit" id="ogFit"></div><div class="why" id="whyObj"></div>
       </section>
 
       <section class="card setbar" id="setbar">
@@ -5879,7 +5918,7 @@ html[data-theme=dark] .an-et.lot,html[data-theme=dark] .an-et.pay,html[data-them
         <div class="persona"><div class="av"><svg width="26" height="26" viewBox="0 0 24 24" fill="#fff"><circle cx="12" cy="8" r="4.5"/><path d="M3 22c1-5 5-7.5 9-7.5s8 2.5 9 7.5z"/></svg></div><div><h3 id="pTitle"></h3><p class="sm mut" id="pText"></p></div></div>
         <label class="f">ประเภท Audience ของชุดโฆษณา นี้</label>
         <div class="opts" id="aud"></div>
-        <div class="why" id="whyAud"></div>
+        <div class="why" id="whyAud"></div><div id="advA"></div>
         <div class="ca" id="ca">
           <div class="ca-h"><h3><svg class="vi"><use href="#i-users"/></svg> Custom &amp; Lookalike audiences</h3><span class="xs mut" id="caSrc"></span></div>
           <div class="ca-box">
@@ -5966,7 +6005,7 @@ html[data-theme=dark] .an-et.lot,html[data-theme=dark] .an-et.pay,html[data-them
         </div>
         <div class="crtray" id="crTray"></div>
         <div class="crs" id="crs" style="margin-top:14px"></div>
-        <div class="why" id="whyCr"></div>
+        <div class="why" id="whyCr"></div><div id="madW"></div>
         <div class="crsel-h"><h3><svg class="vi"><use href="#i-doc"/></svg>ข้อความโฆษณาของแต่ละครีเอทีฟ <span class="pill" id="crSelN"></span></h3>
           <div class="bulk"><label class="xs mut" for="copySel">ตั้งทุกชิ้นเป็น</label><select class="inp" id="copySel"></select><button class="btn sec sm" id="bulkApply"><svg class="vi s"><use href="#i-check"/></svg>ใช้กับทุกชิ้น</button><button class="btn sec sm" type="button" id="tplOpen"><svg class="vi s"><use href="#i-edit"/></svg>จัดการเทมเพลต</button></div></div>
         <div id="crSel"></div>
@@ -6816,7 +6855,9 @@ const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const I=(n,c)=>'<svg class="vi'+(c?' '+c:'')+'"><use href="#i-'+n+'"/></svg>';
 const fm=n=>Math.round(n).toLocaleString('th-TH');
-const OBJ=[{k:'msg',t:'ข้อความ / ทัก IB',c:'MSG'},{k:'tp',t:'ThruPlay',c:'TP'},{k:'aware',t:'การรับรู้',c:'AWN'},{k:'leads',t:'แลนดิ้งเพจ',c:'LD'}];
+/* R583 Meta's 6 objectives (Ads Manager Thai names), each with the performance goals AdPilot can set up */
+const OBJ=[{k:'msg',t:'ข้อความ / ทัก IB',c:'MSG',m:'การมีส่วนร่วม'},{k:'tp',t:'ThruPlay',c:'TP',m:'การมีส่วนร่วม'},{k:'eng',t:'การมีส่วนร่วมกับโพสต์',c:'EGM',m:'การมีส่วนร่วม'},{k:'aware',t:'การรับรู้',c:'AWN',m:'การรับรู้'},{k:'leads',t:'แลนดิ้งเพจ',c:'LD',m:'จำนวนผู้เข้าชม'},{k:'traffic',t:'คลิกลิงก์',c:'TF',m:'จำนวนผู้เข้าชม'},{k:'lead',t:'ฟอร์มลูกค้า (Instant Form)',c:'LEAD',m:'ข้อมูลลูกค้า'},{k:'sales',t:'ยอดขายบนเว็บไซต์',c:'SALES',m:'ยอดขาย'},{k:'app',t:'การติดตั้งแอป',c:'APP',m:'การโปรโมทแอพ'}];
+const OBJM=['การรับรู้','จำนวนผู้เข้าชม','การมีส่วนร่วม','ข้อมูลลูกค้า','การโปรโมทแอพ','ยอดขาย'];
 const CAT={
  clinic:{n:'คลินิกความงาม',p:'ผู้หญิงวัยทำงาน 25-44 ในเมือง รายได้ปานกลางถึงสูง ดูรีวิวก่อน-หลัง และทักถามราคาก่อนจองคิว',age:[8,36,32,16,6,2],g:[86,14],ints:["Plastic surgery", "Skin care", "Beauty salons", "Anti-aging", "Dermatology", "Spas", "Facial"]},
  beauty:{n:'ความงาม / สกินแคร์',p:'ผู้หญิงวัยทำงานในเมือง ใส่ใจผิว ซื้อของออนไลน์ผ่านมือถือ ตัดสินใจจากรีวิวและก่อน-หลัง',age:[14,31,27,16,8,4],g:[82,18],ints:["Skin care", "Sunscreen", "Cosmetics", "Engaged Shoppers", "Watsons", "Physical fitness", "Online shopping"]},
@@ -7019,9 +7060,9 @@ function uniqN(N){let fixed=[];const E=N.ex;const us=new Set(E?E.sets.map(x=>x.n
 function renderNames(){const N=names();$('pc').innerHTML='ตัวอย่าง: <b>'+esc(N.c)+'</b>';$('pa').innerHTML='ตัวอย่าง: <b>'+esc(N.sets[0]?N.sets[0].n:'-')+'</b>';$('pd').innerHTML='ตัวอย่าง: <b>'+esc(N.sets[0]&&N.sets[0].ads[0]?N.sets[0].ads[0]:'-')+'</b>';const tot=N.sets.length+N.sets.reduce((a,x)=>a+x.ads.length,0);$('nUniq').className='uniq'+(N.fixed.length?' fx':'');$('nUniq').innerHTML=I(N.fixed.length?'spark':'check','s')+'<div><b>'+(N.fixed.length?'ปรับชื่อซ้ำให้แล้ว '+N.fixed.length+' ชื่อ':'ชื่อทั้ง '+tot+' รายการไม่ซ้ำกัน')+'</b><small>'+(N.fixed.length?'ระบบเติมเลขลำดับท้ายชื่อที่ซ้ำ เช่น '+esc(N.fixed[0][1]):'ตรวจทั้งชุดโฆษณา และครีเอทีฟรวมถึงชื่อที่มีอยู่แล้วในแคมเปญ')+'</small></div>';}
 
 /* ---- render: objective ---- */
-const WHY={sales:'สินค้ามีราคาไม่สูงและซื้อจบได้ทันที เป้า "ยอดขาย" จะให้ Meta หาคนที่มีแนวโน้มกดซื้อ ควรมี Pixel/CAPI ส่ง Purchase แล้ว',msg:'สินค้าต้องการคำอธิบายก่อนตัดสินใจ เป้า "ข้อความ" ทำให้ได้แชทราคาถูก แล้วให้แอดมินปิดการขายต่อ',leads:'ต้องการข้อมูลติดต่อ ใช้ Instant Form ลดขั้นตอนบนมือถือ',traffic:'เหมาะเมื่อต้องการคนเข้าเว็บไซต์เพื่อดูสินค้า แต่ยังไม่วัดยอดซื้อ',aware:'ธุรกิจใหม่ในพื้นที่ ต้องสร้างการจดจำก่อน ใช้ การเข้าถึง กับความถี่ 2-3 ครั้ง/สัปดาห์'};
+const WHY={tp:'ให้ Meta หาคนที่ดูวิดีโอจนจบหรืออย่างน้อย 15 วินาที ต้นทุนต่อการดูถูก ใช้สร้างการรู้จักและกลุ่มคนดูวิดีโอไว้รีทาร์เก็ต',eng:'ให้ Meta หาคนที่มีแนวโน้มกดไลก์ คอมเมนต์ แชร์โพสต์ เหมาะกับดันโพสต์ให้คนเห็นและสร้างกลุ่มรีทาร์เก็ต',traffic:'ให้ Meta หาคนที่มีแนวโน้มกดลิงก์ ได้คลิกราคาถูก แต่คนอาจไม่รอหน้าเว็บโหลด ถ้าต้องการคนที่เข้าถึงหน้าเว็บจริงให้เลือก แลนดิ้งเพจ',lead:'ลูกค้ากรอกชื่อ เบอร์ในฟอร์มบน Facebook ได้เลยโดยไม่ต้องออกจากแอป ต้องมี Instant Form และทีมโทรกลับเร็ว',app:'ให้ Meta หาคนที่มีแนวโน้มติดตั้งแอป ต้องผูกแอปกับบัญชีโฆษณาก่อน',sales:'สินค้ามีราคาไม่สูงและซื้อจบได้ทันที เป้า "ยอดขาย" จะให้ Meta หาคนที่มีแนวโน้มกดซื้อ ควรมี Pixel/CAPI ส่ง Purchase แล้ว',msg:'สินค้าต้องการคำอธิบายก่อนตัดสินใจ เป้า "ข้อความ" ทำให้ได้แชทราคาถูก แล้วให้แอดมินปิดการขายต่อ',leads:'ต้องการข้อมูลติดต่อ ใช้ Instant Form ลดขั้นตอนบนมือถือ',traffic:'เหมาะเมื่อต้องการคนเข้าเว็บไซต์เพื่อดูสินค้า แต่ยังไม่วัดยอดซื้อ',aware:'ธุรกิจใหม่ในพื้นที่ ต้องสร้างการจดจำก่อน ใช้ การเข้าถึง กับความถี่ 2-3 ครั้ง/สัปดาห์'};
 function renderObj(){const lock=S.mode!=='new';if(!lock&&S.btype==='ABO'){S.bud=S.sets.reduce((a,x)=>a+x.bud,0);}$('bud').value=S.bud||'';$('bud').disabled=lock||S.btype==='ABO';$('btype').value=S.btype;$('btype').disabled=lock;$('bid').disabled=lock;
- $('obj').innerHTML=OBJ.map(o=>'<button data-k="'+o.k+'" class="'+(S.obj===o.k?'on':'')+'"'+(lock?' disabled':'')+'>'+I({msg:'msg',tp:'play',leads:'doc',aware:'eye'}[o.k]||'target','s')+o.t+'</button>').join('');$('whyObj').textContent=lock?'ใช้ค่าของแคมเปญเดิม '+EXIST[S.ec].n+': '+OBJ.find(o=>o.k===S.obj).t+' · '+(S.btype==='CBO'?'CBO '+fm(S.bud)+' บาท/วัน แบ่งงบให้ชุดโฆษณา ใหม่อัตโนมัติ':'ABO กำหนดงบให้ชุดโฆษณา ใหม่ที่แถบชุดโฆษณา ด้านล่าง')+' · แก้เป้าหมายแคมเปญที่เปิดแล้วไม่ได้ใน Meta':WHY[S.obj]+(S.btype==='ABO'?' · ABO: กำหนดงบแต่ละชุดโฆษณา ที่แถบชุดโฆษณา ด้านล่าง รวม '+fm(S.bud)+' บาท/วัน':' ใช้ CBO เพื่อให้ระบบย้ายงบไปยังชุดโฆษณา ที่ดีกว่าเอง');}
+ $('obj').innerHTML=OBJ.map(o=>'<button data-k="'+o.k+'" class="'+(S.obj===o.k?'on':'')+'"'+(lock?' disabled':'')+'>'+I({msg:'msg',tp:'play',leads:'doc',aware:'eye',traffic:'click',eng:'heart',lead:'users',sales:'cart',app:'bolt'}[o.k]||'target','s')+o.t+'</button>').join('');$('whyObj').textContent=lock?'ใช้ค่าของแคมเปญเดิม '+EXIST[S.ec].n+': '+OBJ.find(o=>o.k===S.obj).t+' · '+(S.btype==='CBO'?'CBO '+fm(S.bud)+' บาท/วัน แบ่งงบให้ชุดโฆษณา ใหม่อัตโนมัติ':'ABO กำหนดงบให้ชุดโฆษณา ใหม่ที่แถบชุดโฆษณา ด้านล่าง')+' · แก้เป้าหมายแคมเปญที่เปิดแล้วไม่ได้ใน Meta':WHY[S.obj]+(S.btype==='ABO'?' · ABO: กำหนดงบแต่ละชุดโฆษณา ที่แถบชุดโฆษณา ด้านล่าง รวม '+fm(S.bud)+' บาท/วัน':' ใช้ CBO เพื่อให้ระบบย้ายงบไปยังชุดโฆษณา ที่ดีกว่าเอง');}
 
 /* ---- render: audience ---- */
 const TAX=[["Plastic surgery", "ศัลยกรรมพลาสติก", "Interests", "Shopping and fashion > Beauty", [2.4, 2.8], "clinic"], ["Beauty salons", "สถานเสริมความงาม", "Interests", "Shopping and fashion > Beauty", [6.8, 8.0], "clinic"], ["Anti-aging", "ชะลอวัย", "Interests", "Shopping and fashion > Beauty", [1.6, 1.9], "clinic"], ["Dermatology", "ผิวหนัง / ตจวิทยา", "Interests", "Fitness and wellness", [1.0, 1.2], "clinic"], ["Spas", "สปา", "Interests", "Fitness and wellness", [5.1, 6.0], "clinic"], ["Facial", "ทรีตเมนต์ผิวหน้า", "Interests", "Shopping and fashion > Beauty", [3.2, 3.8], "clinic"], ["Skin care", "สกินแคร์", "Interests", "Shopping and fashion > Beauty", [9.1, 10.7], "beauty clinic"], ["Sunscreen", "ครีมกันแดด", "Interests", "Shopping and fashion > Beauty > Skin care", [1.2, 1.4], "beauty"], ["Cosmetics", "เครื่องสำอาง", "Interests", "Shopping and fashion > Beauty", [14.2, 16.7], "beauty"], ["Beauty", "ความงาม", "Interests", "Shopping and fashion > Beauty", [21.5, 25.3], "beauty"], ["Fragrances", "น้ำหอม", "Interests", "Shopping and fashion > Beauty", [4.6, 5.4], "beauty"], ["Watsons", "วัตสัน", "Interests", "Shopping and fashion > Beauty", [2.3, 2.7], "beauty"], ["Sephora", "เซโฟร่า", "Interests", "Shopping and fashion > Beauty", [1.0, 1.2], "beauty"], ["Physical fitness", "ฟิตเนส ออกกำลังกาย", "Interests", "Fitness and wellness", [10.2, 12.0], "beauty"], ["Yoga", "โยคะ", "Interests", "Fitness and wellness", [3.4, 4.0], "beauty"], ["Online shopping", "ช้อปออนไลน์", "Interests", "Shopping and fashion > Shopping", [24.8, 29.2], "gen beauty fashion"], ["Shopee", "ช้อปปี้", "Interests", "Shopping and fashion > Shopping", [11.9, 14.0], "gen beauty fashion"], ["Lazada Group", "ลาซาด้า", "Interests", "Shopping and fashion > Shopping", [8.4, 9.9], "gen fashion"], ["Coupons", "คูปอง โปรโมชัน", "Interests", "Shopping and fashion > Shopping", [3.0, 3.6], "gen"], ["Men's clothing", "เสื้อผ้าผู้ชาย", "Interests", "Shopping and fashion > Clothing", [5.1, 6.0], "fashion"], ["Streetwear", "สตรีทแวร์", "Interests", "Shopping and fashion > Clothing", [1.6, 1.9], "fashion"], ["Sneakers", "รองเท้าผ้าใบ", "Interests", "Shopping and fashion > Clothing > Shoes", [3.2, 3.8], "fashion"], ["Fashion accessories", "เครื่องประดับแฟชั่น", "Interests", "Shopping and fashion", [8.0, 9.4], "fashion"], ["Coffeehouses", "ร้านกาแฟ", "Interests", "Food and drink > Restaurants", [6.5, 7.6], "food"], ["Desserts", "ของหวาน", "Interests", "Food and drink > Food", [7.3, 8.6], "food"], ["Baking", "เบเกอรี่ การอบขนม", "Interests", "Food and drink > Cooking", [4.4, 5.2], "food"], ["Tourism", "การท่องเที่ยว", "Interests", "Hobbies and activities > Travel", [15.6, 18.4], "food"], ["Beaches", "ทะเล ชายหาด", "Interests", "Hobbies and activities > Travel", [6.1, 7.2], "food"], ["English language", "ภาษาอังกฤษ", "Interests", "Additional interests", [6.0, 7.1], "edu"], ["IELTS", "สอบ IELTS", "Interests", "Additional interests", [0.9, 1.1], "edu"], ["TOEIC", "สอบ TOEIC", "Interests", "Additional interests", [0.7, 0.8], "edu"], ["Higher education", "การศึกษาต่อ", "Interests", "Additional interests", [5.2, 6.1], "edu"], ["Distance education", "เรียนออนไลน์", "Interests", "Additional interests", [2.0, 2.4], "edu"], ["Engaged Shoppers", "นักช้อปที่กดซื้อจากโฆษณาใน 7 วัน", "Behaviors", "Purchase behavior", [12.4, 14.6], "gen beauty fashion food"], ["Frequent Travelers", "เดินทางบ่อย", "Behaviors", "Travel", [5.8, 6.8], "food"], ["Frequent International Travelers", "เดินทางต่างประเทศบ่อย", "Behaviors", "Travel", [1.5, 1.8], "edu"], ["Small business owners", "เจ้าของธุรกิจขนาดเล็ก", "Behaviors", "Digital activities", [2.9, 3.4], "gen"], ["Parents (All)", "พ่อแม่", "Demographics", "Parents", [7.7, 9.1], "food gen"], ["In college", "กำลังเรียนมหาวิทยาลัย", "Demographics", "Education > Education level", [3.1, 3.6], "edu"], ["College grad", "จบปริญญาตรี", "Demographics", "Education > Education level", [9.0, 10.6], "edu"], ["Newly engaged (6 months)", "เพิ่งหมั้น (6 เดือน)", "Demographics", "Life events", [0.3, 0.4], "beauty"]].map(x=>({n:x[0],th:x[1],ty:x[2],path:x[3],sz:x[4],tg:x[5]}));
@@ -7257,24 +7298,25 @@ function mpDrDel(id){try{localStorage.setItem(MPK,JSON.stringify(mpDrList().filt
 const MPS={open:false,busy:false,acc:'',res:null};
 function mpAccs(){const L=(window.__ACCTS||[]).filter(a=>a&&a.id&&a.id!=='act___all');return L;}
 function mpAcc(){const L=mpAccs();if(MPS.acc&&L.some(a=>a.id===MPS.acc))return MPS.acc;if(typeof ACT==='string'&&ACT&&ACT!=='act___all'&&/^act_\d+$/.test(ACT))return ACT;if(window.__ACCF)return'act_'+window.__ACCF;return L.length===1?L[0].id:'';}
-const MPOB={msg:{o:'OUTCOME_ENGAGEMENT',g:'CONVERSATIONS',d:'MESSENGER',pg:1},tp:{o:'OUTCOME_ENGAGEMENT',g:'THRUPLAY',d:'ON_VIDEO'},aware:{o:'OUTCOME_AWARENESS',g:'REACH'},leads:{o:'OUTCOME_TRAFFIC',g:'LANDING_PAGE_VIEWS',d:'WEBSITE'}};
+const MPOB={msg:{o:'OUTCOME_ENGAGEMENT',g:'CONVERSATIONS',d:'MESSENGER',pg:1},tp:{o:'OUTCOME_ENGAGEMENT',g:'THRUPLAY',d:'ON_VIDEO'},aware:{o:'OUTCOME_AWARENESS',g:'REACH'},leads:{o:'OUTCOME_TRAFFIC',g:'LANDING_PAGE_VIEWS',d:'WEBSITE'},traffic:{o:'OUTCOME_TRAFFIC',g:'LINK_CLICKS',d:'WEBSITE'},eng:{o:'OUTCOME_ENGAGEMENT',g:'POST_ENGAGEMENT',d:'ON_POST'},lead:{o:'OUTCOME_LEADS',g:'LEAD_GENERATION',d:'ON_AD',pg:1,w:'ฟอร์มลูกค้าต้องมี Instant Form ผูกกับโฆษณา ระบบสร้างแคมเปญและชุดโฆษณาให้ แล้วเลือกฟอร์มใน Ads Manager'},sales:{o:'OUTCOME_SALES',g:'OFFSITE_CONVERSIONS',d:'WEBSITE',w:'ยอดขายต้องเลือก Pixel/ชุดข้อมูล และเหตุการณ์ (เช่น Purchase) ใน Ads Manager ก่อนเปิดใช้'},app:{o:'OUTCOME_APP_PROMOTION',g:'APP_INSTALLS',w:'การโปรโมทแอปต้องผูกแอปกับบัญชีก่อน ตั้งค่าแอปต่อใน Ads Manager'}};
 const MPPL={FBF:[['facebook','facebook_positions','feed']],IGF:[['instagram','instagram_positions','stream']],IGR:[['instagram','instagram_positions','reels']],FBR:[['facebook','facebook_positions','facebook_reels']],STR:[['facebook','facebook_positions','story'],['instagram','instagram_positions','story']],MSN:[['messenger','messenger_positions','messenger_home']],AN:[['audience_network','audience_network_positions','classic']]};
 function mpSid(cr){if(!cr)return'';const v=String(cr.sid||cr.ps||'');return/^\d+_\d+$/.test(v)?v:'';}
-function mpPlan(){const N=names(),M=MPOB[S.obj]||MPOB.msg,cbo=S.btype!=='ABO',life=S.btm==='life',W=[],P={camp:null,sets:[]};
+function mpPlan(){const N=names(),M=ogM(),cbo=S.btype!=='ABO',life=S.btm==='life',W=[],P={camp:null,sets:[]};
  const crOf=(st,j)=>CR.find(c=>c.id===st.crs[j]);let page='';N.sets.forEach(x=>x.ads.forEach((d,j)=>{const sd=mpSid(crOf(x.st,j));if(sd&&!page)page=sd.split('_')[0];}));
  const bud=v=>Math.round((+v||0)*100);
  P.camp={name:N.c,objective:M.o,status:'PAUSED',special_ad_categories:[],buying_type:'AUCTION'};
  if(cbo){if(life)P.camp.lifetime_budget=bud(S.life);else P.camp.daily_budget=bud(S.bud);P.camp.bid_strategy='LOWEST_COST_WITHOUT_CAP';}else P.camp.is_adset_budget_sharing_enabled=false;
  if(!/ต้นทุนต่ำสุด/.test(($('bid')||{}).value||'ต้นทุนต่ำสุด'))W.push('กลยุทธ์ประมูลจะส่งเป็น "ต้นทุนต่ำสุด" ก่อน ถ้าต้องการกำหนดเป้าต้นทุนหรือ ROAS ให้แก้ใน Ads Manager');
  if(life&&!S.dE)W.push('งบตลอดอายุต้องมีวันจบ ตั้งวันจบในขั้นวัตถุประสงค์ก่อน');
+ if(M.w)W.push(M.w);
  if(M.pg&&!page)W.push('แคมเปญข้อความต้องรู้เพจ เลือกครีเอทีฟที่เป็นโพสต์จริงของเพจอย่างน้อย 1 ชิ้น');
  N.sets.forEach(x=>{const st=x.st;const tg={age_min:Math.max(18,+st.amin||18),age_max:Math.min(65,+st.amax||65)};if(st.gen==='f')tg.genders=[2];else if(st.gen==='m')tg.genders=[1];
   const ints=(x.a.k==='broad'?[]:(st.ints||[])).map(n=>TAX.find(t=>t.n===n)).filter(Boolean);const ok=ints.filter(t=>t.id&&/^\d+$/.test(String(t.id))),miss=ints.filter(t=>!(t.id&&/^\d+$/.test(String(t.id))));
   if(ok.length)tg.flexible_spec=[{interests:ok.map(t=>({id:String(t.id),name:t.n}))}];if(miss.length)W.push(x.n+': ข้ามความสนใจที่ยังไม่มี ID จาก Meta ('+miss.map(t=>t.n).join(', ')+')');
   const inc=(st.inc||[]).filter(i=>/^\d+$/.test(String(i))),exc=(st.exc||[]).filter(i=>/^\d+$/.test(String(i)));if(inc.length)tg.custom_audiences=inc.map(id=>({id:String(id)}));if(exc.length)tg.excluded_custom_audiences=exc.map(id=>({id:String(id)}));
-  tg.targeting_automation={advantage_audience:x.a.k==='broad'?1:0};
+  const advA=x.a.k==='broad'||!!st.advA;tg.targeting_automation={advantage_audience:advA?1:0};if(advA&&x.a.k!=='broad'){if(tg.age_max<65)W.push(x.n+': เปิด Advantage+ กลุ่มเป้าหมาย อายุสูงสุดจะส่งเป็น 65 (ช่วงที่ตั้งเป็นแค่คำแนะนำ)');tg.age_max=65;}
   if(st.plMode!=='adv'){const pf=new Set(),pos={};(st.pls||[]).forEach(k=>(MPPL[k]||[]).forEach(([p,f,v])=>{pf.add(p);(pos[f]=pos[f]||[]).includes(v)||pos[f].push(v);}));if(pf.size){tg.publisher_platforms=[...pf];Object.assign(tg,pos);}}
-  const o={name:x.n,status:'PAUSED',billing_event:'IMPRESSIONS',optimization_goal:M.g,targeting:tg,locs:st.locs||[]};if(M.d)o.destination_type=M.d;if(M.pg&&page)o.promoted_object={page_id:page};
+  const o={name:x.n,status:'PAUSED',billing_event:'IMPRESSIONS',optimization_goal:M.g,targeting:tg,locs:st.locs||[],zips:st.zips||[],rads:st.rads||[]};if(M.d)o.destination_type=M.d;if(M.pg&&page)o.promoted_object={page_id:page};
   if(!cbo){o.daily_budget=bud(st.bud);o.bid_strategy='LOWEST_COST_WITHOUT_CAP';}
   const today=isoD(new Date());if(S.dS&&S.dS>today)o.start_time=S.dS+'T00:00:00+0700';if(S.dE&&(life||S.dE>=today))o.end_time=S.dE+'T23:59:00+0700';
   o.ads=x.ads.map((d,j)=>{const cr=crOf(st,j),sd=mpSid(cr);if(!sd)W.push('โฆษณา "'+d+'" ยังไม่มีโพสต์จริงบนเพจ ('+((cr&&cr.n)||st.crs[j]||'ครีเอทีฟ')+') จะข้ามตัวนี้');return{name:d,sid:sd,cr:(cr&&cr.n)||''};}).filter(a=>a.sid);
@@ -7299,9 +7341,11 @@ async function mpSend(){if(MPS.busy)return;const AG=window.__apGraph;const go=$(
   mpLog(I('check','s')+'มีสิทธิ์แล้ว · บัญชี '+esc(acc.replace('act_','')),'ok');
   const c=await AG.post(acc+'/campaigns',P.camp);made.c=c.id;mpLog(I('check','s')+'สร้างแคมเปญ <b>'+esc(P.camp.name)+'</b> · ID '+esc(c.id)+' (Paused)','ok');
   for(const st of P.sets){const geo=await mpGeo(st.locs);if(geo.miss.length)mpLog(I('alert','s')+'หาพื้นที่ใน Meta ไม่เจอ: '+esc(geo.miss.join(', '))+(geo.g.countries?' · ใช้ทั้งประเทศไทยแทน':''),'warn');
-   const body=Object.assign({},st,{campaign_id:c.id,targeting:Object.assign({geo_locations:geo.g},st.targeting)});delete body.ads;delete body.locs;
+   let gg=geo.g;if(st.zips&&st.zips.length){const zr=await mpZip(st.zips);if(zr.miss.length)mpLog(I('alert','s')+'หารหัสไปรษณีย์ใน Meta ไม่เจอ: '+esc(zr.miss.join(', ')),'warn');if(zr.R.length){gg=Object.assign({},gg.countries&&!(st.locs||[]).length?{}:gg,{zips:zr.R});if(gg.countries&&gg.zips)delete gg.countries;}}
+   if(st.rads&&st.rads.length){gg=Object.assign({},gg.countries&&!(st.locs||[]).length?{}:gg,{custom_locations:mpRad(st.rads)});if(gg.custom_locations&&gg.countries)delete gg.countries;}
+   const body=Object.assign({},st,{campaign_id:c.id,targeting:Object.assign({geo_locations:gg},st.targeting)});delete body.ads;delete body.locs;delete body.zips;delete body.rads;
    const a=await AG.post(acc+'/adsets',body);made.s.push(a.id);mpLog(I('check','s')+'สร้างชุดโฆษณา <b>'+esc(st.name)+'</b> · ID '+esc(a.id)+' (Paused)','ok');
-   for(const ad of st.ads){const cr=await AG.post(acc+'/adcreatives',{name:ad.name,object_story_id:ad.sid});const d=await AG.post(acc+'/ads',{name:ad.name,adset_id:a.id,creative:{creative_id:cr.id},status:'PAUSED'});made.a.push(d.id);
+   for(const ad of st.ads){const cr=await AG.post(acc+'/adcreatives',{name:ad.name,object_story_id:ad.sid,contextual_multi_ads:{enroll_status:S.mad?'OPT_IN':'OPT_OUT'}});const d=await AG.post(acc+'/ads',{name:ad.name,adset_id:a.id,creative:{creative_id:cr.id},status:'PAUSED'});made.a.push(d.id);
     mpLog(I('check','s')+'สร้างโฆษณา <b>'+esc(ad.name)+'</b> · ID '+esc(d.id)+' (Paused)','ok');}}
   const u='https://adsmanager.facebook.com/adsmanager/manage/campaigns?act='+encodeURIComponent(acc.replace('act_',''))+'&selected_campaign_ids='+encodeURIComponent(made.c);
   mpLog(I('check','s')+'<b>เสร็จแล้ว</b> สร้าง 1 แคมเปญ, '+made.s.length+' ชุดโฆษณา, '+made.a.length+' โฆษณา ทั้งหมดเป็น Paused · <a href="'+u+'" target="_blank" rel="noopener">เปิดใน Ads Manager '+I('ext','s')+'</a>','done');
@@ -8634,8 +8678,9 @@ document.addEventListener('click',e=>{const c=e.target.closest&&e.target.closest
 
 /* R542 objective + budget mode are dropdowns; they drive the hidden segment buttons so every existing handler still runs */
 (function(){const od=$('objDd'),bd=$('btmDd');if(!od||!bd)return;
- const sync=()=>{const lock=S.mode!=='new';if(od.options.length!==OBJ.length)od.innerHTML=OBJ.map(o=>'<option value="'+o.k+'">'+esc(o.t)+'</option>').join('');od.value=S.obj;od.disabled=lock;bd.value=S.btm;bd.disabled=lock;};
- od.onchange=()=>{const b=$('obj').querySelector('[data-k="'+od.value+'"]');if(b)b.click();sync();};
+ const sync=()=>{const lock=S.mode!=='new';ogSync(lock);bd.value=S.btm;bd.disabled=lock;};
+ od.onchange=()=>{const g=ogL().find(x=>x.o===od.value&&x.def)||ogL().find(x=>x.o===od.value);if(g)ogPick(g.id);sync();};
+ const gd=$('ogDd');if(gd)gd.onchange=()=>{ogPick(gd.value);sync();};
  bd.onchange=()=>{const b=$('btm').querySelector('[data-b="'+bd.value+'"]');if(b)b.click();sync();};
  const mo=new MutationObserver(sync);mo.observe($('obj'),{childList:true,subtree:true,attributes:true});mo.observe($('btm'),{subtree:true,attributes:true});sync();})();
 
@@ -8727,6 +8772,125 @@ function sgPop(el){let p=document.getElementById('sgPop');if(p&&p.dataset.k===el
 document.addEventListener('click',e=>{const i=e.target.closest('[data-sgi]');if(i){e.preventDefault();e.stopPropagation();sgPop(i);return;}const p=document.getElementById('sgPop');if(p&&!p.hidden&&!e.target.closest('#sgPop'))p.hidden=true;},true);
 document.addEventListener('keydown',e=>{const i=e.target.closest&&e.target.closest('[data-sgi]');if(i&&(e.key==='Enter'||e.key===' ')){e.preventDefault();sgPop(i);}if(e.key==='Escape'){const p=document.getElementById('sgPop');if(p)p.hidden=true;}});
 addEventListener('scroll',()=>{const p=document.getElementById('sgPop');if(p)p.hidden=true;},{passive:true});
+/* R583 Meta-style objective -> performance goal. 6 objectives like Ads Manager; each goal sets the app type (S.obj) and the real optimization goal sent to Meta */
+var OGL_=null,OGO_=null;
+function ogO(){return OGO_||(OGO_=[
+ {k:'awn',t:'การรับรู้',ic:'eye',d:'แสดงโฆษณาให้กับผู้คนที่มีแนวโน้มที่จะจดจำโฆษณาของคุณได้มากที่สุด',f:['การเข้าถึง','การรับรู้แบรนด์','จำนวนการรับชมวิดีโอ']},
+ {k:'trf',t:'จำนวนผู้เข้าชม',ic:'click',d:'ส่งผู้คนไปยังปลายทาง เช่น เว็บไซต์ แอพ โปรไฟล์ Instagram',f:['การคลิกลิงก์','การดูแลนดิ้งเพจ','การเข้าชมโปรไฟล์ Instagram','Messenger / IG / WhatsApp','การโทร']},
+ {k:'eng',t:'การมีส่วนร่วม',ic:'heart',d:'รับข้อความ การรับชมวิดีโอ การมีส่วนร่วมกับโพสต์ หรือยอดถูกใจเพจเพิ่มขึ้น',f:['ข้อความ','จำนวนการรับชมวิดีโอ','การมีส่วนร่วมกับโพสต์','ยอดถูกใจเพจ']},
+ {k:'ldg',t:'ข้อมูลลูกค้า',ic:'users',d:'เก็บข้อมูลลูกค้าสำหรับธุรกิจหรือแบรนด์ของคุณ',f:['แบบฟอร์มข้อมูลลูกค้า','Messenger / IG / WhatsApp','คอนเวอร์ชั่น','การโทร']},
+ {k:'app',t:'การโปรโมทแอพ',ic:'bolt',d:'ค้นหาคนใหม่ๆ ที่จะติดตั้งและใช้งานแอพของคุณอย่างต่อเนื่อง',f:['จำนวนการติดตั้งแอพ','เหตุการณ์ในแอพ']},
+ {k:'sal',t:'ยอดขาย',ic:'cart',d:'ค้นหาผู้คนที่มีแนวโน้มที่จะซื้อผลิตภัณฑ์หรือบริการของคุณ',f:['คอนเวอร์ชั่น','แคตตาล็อกสินค้า','Messenger / IG / WhatsApp','การโทร']}]);}
+function ogL(){if(OGL_)return OGL_;
+ const PX='ต้องเลือก Pixel/ชุดข้อมูล และเหตุการณ์ใน Ads Manager ก่อนเปิดใช้',FM='ต้องผูก Instant Form กับโฆษณาใน Ads Manager ก่อนเปิดใช้',CL='ต้องใส่เบอร์โทรในโฆษณาใน Ads Manager ก่อนเปิดใช้',AP='ต้องผูกแอพกับบัญชีโฆษณาใน Ads Manager ก่อน';
+ const G=(id,o,l,k,mo,g,d,t,s,x)=>Object.assign({id,o,l,k,mo,g,d,t,s},x||{});
+ return OGL_=[
+ G('awn_reach','awn','','aware','OUTCOME_AWARENESS','REACH','','เพิ่มการเข้าถึงให้ได้มากที่สุด','แสดงโฆษณาให้ผู้คนจำนวนมากที่สุดเห็น',{def:1}),
+ G('awn_imp','awn','','aware','OUTCOME_AWARENESS','IMPRESSIONS','','เพิ่มจำนวนการแสดงผลให้ได้มากที่สุด','แสดงโฆษณาให้ผู้คนเห็นให้ได้มากครั้งที่สุด'),
+ G('awn_recall','awn','','aware','OUTCOME_AWARENESS','AD_RECALL_LIFT','','เพิ่มการจดจำโฆษณาให้ได้มากที่สุด','แสดงโฆษณาให้คนที่มีแนวโน้มจะจดจำโฆษณาได้ภายใน 2 วัน'),
+ G('awn_tp','awn','','tp','OUTCOME_AWARENESS','THRUPLAY','','เพิ่มจำนวนการรับชม ThruPlay ให้ได้มากที่สุด','ดูวิดีโอจนจบ หรืออย่างน้อย 15 วินาที'),
+ G('awn_2s','awn','','tp','OUTCOME_AWARENESS','TWO_SECOND_CONTINUOUS_VIDEO_VIEWS','','เพิ่มการรับชมวิดีโอต่อเนื่อง 2 วินาที','เข้าถึงคนที่มีแนวโน้มดูวิดีโอต่อเนื่องอย่างน้อย 2 วินาที'),
+ G('trf_lpv','trf','เว็บไซต์','leads','OUTCOME_TRAFFIC','LANDING_PAGE_VIEWS','WEBSITE','เพิ่มจำนวนการดูแลนดิ้งเพจให้ได้มากที่สุด','เข้าถึงคนที่มีแนวโน้มคลิกแล้วรอให้หน้าเว็บโหลดเสร็จ',{def:1}),
+ G('trf_lc','trf','เว็บไซต์','traffic','OUTCOME_TRAFFIC','LINK_CLICKS','WEBSITE','เพิ่มจำนวนการคลิกลิงก์ให้ได้มากที่สุด','เข้าถึงคนที่มีแนวโน้มจะคลิกโฆษณามากที่สุด'),
+ G('trf_reach','trf','เว็บไซต์','traffic','OUTCOME_TRAFFIC','REACH','WEBSITE','เพิ่มการเข้าถึงรายวันของผู้คนที่ไม่ซ้ำกัน','แสดงโฆษณาให้คนเห็นได้สูงสุดวันละ 1 ครั้ง'),
+ G('trf_imp','trf','เว็บไซต์','traffic','OUTCOME_TRAFFIC','IMPRESSIONS','WEBSITE','เพิ่มจำนวนการแสดงผลให้ได้มากที่สุด','แสดงโฆษณาให้ผู้คนเห็นให้ได้มากครั้งที่สุด'),
+ G('trf_msg','trf','แอพส่งข้อความ','traffic','OUTCOME_TRAFFIC','LINK_CLICKS','MESSENGER','เพิ่มจำนวนการคลิกลิงก์ให้ได้มากที่สุด','พาคนไปที่ Messenger / Instagram / WhatsApp',{pg:1}),
+ G('trf_ig','trf','โปรไฟล์ Instagram','traffic','OUTCOME_TRAFFIC','PROFILE_VISIT','INSTAGRAM_PROFILE','เพิ่มจำนวนการเข้าชมโปรไฟล์ Instagram','เข้าถึงคนที่มีแนวโน้มจะเข้าไปดูโปรไฟล์ IG ของคุณ',{pg:1,w:'ต้องเลือกบัญชี Instagram ของโฆษณาใน Ads Manager'}),
+ G('trf_call','trf','การโทร','traffic','OUTCOME_TRAFFIC','QUALITY_CALL','PHONE_CALL','เพิ่มจำนวนการโทร','เข้าถึงคนที่มีแนวโน้มจะโทรหาธุรกิจของคุณ',{pg:1,w:CL}),
+ G('eng_conv','eng','แอพส่งข้อความ','msg','OUTCOME_ENGAGEMENT','CONVERSATIONS','MESSENGER','เพิ่มจำนวนการสนทนาให้ได้มากที่สุด','เข้าถึงคนที่มีแนวโน้มจะสนทนากับคุณผ่านข้อความมากที่สุด',{pg:1,def:1}),
+ G('eng_mlead','eng','แอพส่งข้อความ','msg','OUTCOME_ENGAGEMENT','LEAD_GENERATION','MESSENGER','เพิ่มจำนวนลูกค้าเป้าหมายให้ได้มากที่สุดผ่านการส่งข้อความ','เข้าถึงผู้คนที่มีแนวโน้มจะกลายเป็นว่าที่ลูกค้าของคุณมากที่สุดผ่านการส่งข้อความ',{pg:1,w:'ลูกค้าเป้าหมายผ่านข้อความต้องตั้งคำถามอัตโนมัติ (Message template) ใน Ads Manager'}),
+ G('eng_mpur','eng','แอพส่งข้อความ','msg','OUTCOME_ENGAGEMENT','MESSAGING_PURCHASE_CONVERSION','MESSENGER','เพิ่มจำนวนการซื้อผ่านการส่งข้อความ','เข้าถึงผู้คนที่มีแนวโน้มจะซื้อสินค้าผ่านการส่งข้อความมากที่สุด',{pg:1,w:'การซื้อผ่านข้อความต้องส่งเหตุการณ์ Purchase กลับให้ Meta (ชุดข้อมูล/Conversions API)'}),
+ G('eng_mlc','eng','แอพส่งข้อความ · เป้าหมายอื่นๆ','msg','OUTCOME_ENGAGEMENT','LINK_CLICKS','MESSENGER','เพิ่มจำนวนการคลิกลิงก์ให้ได้มากที่สุด','เข้าถึงคนที่มีแนวโน้มจะคลิกโฆษณามากที่สุด',{pg:1}),
+ G('eng_tp','eng','ในโฆษณา (วิดีโอ)','tp','OUTCOME_ENGAGEMENT','THRUPLAY','ON_VIDEO','เพิ่มจำนวนการรับชม ThruPlay ให้ได้มากที่สุด','ดูวิดีโอจนจบ หรืออย่างน้อย 15 วินาที'),
+ G('eng_2s','eng','ในโฆษณา (วิดีโอ)','tp','OUTCOME_ENGAGEMENT','TWO_SECOND_CONTINUOUS_VIDEO_VIEWS','ON_VIDEO','เพิ่มการรับชมวิดีโอต่อเนื่อง 2 วินาที','เข้าถึงคนที่มีแนวโน้มดูวิดีโอต่อเนื่องอย่างน้อย 2 วินาที'),
+ G('eng_post','eng','ในโฆษณา (โพสต์)','eng','OUTCOME_ENGAGEMENT','POST_ENGAGEMENT','ON_POST','เพิ่มการมีส่วนร่วมให้ได้มากที่สุด','เข้าถึงคนที่มีแนวโน้มกดถูกใจ แสดงความคิดเห็น หรือแชร์โพสต์'),
+ G('eng_like','eng','เพจของคุณ','eng','OUTCOME_ENGAGEMENT','PAGE_LIKES','ON_PAGE','เพิ่มยอดถูกใจเพจให้ได้มากที่สุด','เข้าถึงคนที่มีแนวโน้มจะกดถูกใจหรือติดตามเพจ',{pg:1}),
+ G('ldg_form','ldg','แบบฟอร์มข้อมูลลูกค้า','lead','OUTCOME_LEADS','LEAD_GENERATION','ON_AD','เพิ่มจำนวนลูกค้าเป้าหมายให้ได้มากที่สุด','เข้าถึงคนที่มีแนวโน้มจะกรอกฟอร์มมากที่สุด',{pg:1,w:FM,def:1}),
+ G('ldg_qual','ldg','แบบฟอร์มข้อมูลลูกค้า','lead','OUTCOME_LEADS','QUALITY_LEAD','ON_AD','เพิ่มจำนวนลูกค้าเป้าหมายที่ผ่าน Conversion','เข้าถึงคนที่มีแนวโน้มจะเป็นลูกค้าจริง (ต้องส่งผลลัพธ์กลับให้ Meta)',{pg:1,w:FM+' และส่งสถานะลูกค้ากลับผ่าน CRM/Conversions API'}),
+ G('ldg_msg','ldg','แอพส่งข้อความ','msg','OUTCOME_LEADS','LEAD_GENERATION','MESSENGER','เพิ่มจำนวนลูกค้าเป้าหมายผ่านการส่งข้อความ','เข้าถึงคนที่มีแนวโน้มจะให้ข้อมูลผ่านแชทมากที่สุด',{pg:1,w:'ต้องตั้งคำถามอัตโนมัติ (Message template) ใน Ads Manager'}),
+ G('ldg_web','ldg','เว็บไซต์','lead','OUTCOME_LEADS','OFFSITE_CONVERSIONS','WEBSITE','เพิ่มจำนวน Conversion ให้ได้มากที่สุด','เข้าถึงคนที่มีแนวโน้มจะกรอกข้อมูลบนเว็บไซต์',{w:PX}),
+ G('ldg_call','ldg','การโทร','lead','OUTCOME_LEADS','QUALITY_CALL','PHONE_CALL','เพิ่มจำนวนการโทร','เข้าถึงคนที่มีแนวโน้มจะโทรหาธุรกิจของคุณ',{pg:1,w:CL}),
+ G('app_inst','app','แอพ','app','OUTCOME_APP_PROMOTION','APP_INSTALLS','','เพิ่มจำนวนการติดตั้งแอพให้ได้มากที่สุด','เข้าถึงคนที่มีแนวโน้มจะติดตั้งแอพ',{w:AP,def:1}),
+ G('app_ev','app','แอพ','app','OUTCOME_APP_PROMOTION','OFFSITE_CONVERSIONS','','เพิ่มเหตุการณ์ในแอพให้ได้มากที่สุด','เข้าถึงคนที่มีแนวโน้มจะทำเหตุการณ์ในแอพ เช่น ซื้อหรือสมัคร',{w:AP+' และเลือกเหตุการณ์ในแอพ'}),
+ G('sal_conv','sal','เว็บไซต์','sales','OUTCOME_SALES','OFFSITE_CONVERSIONS','WEBSITE','เพิ่มจำนวน Conversion ให้ได้มากที่สุด','เข้าถึงคนที่มีแนวโน้มจะซื้อบนเว็บไซต์',{w:PX,def:1}),
+ G('sal_val','sal','เว็บไซต์','sales','OUTCOME_SALES','VALUE','WEBSITE','เพิ่มมูลค่าของ Conversion ให้ได้มากที่สุด','เข้าถึงคนที่มีแนวโน้มจะซื้อยอดสูง',{w:PX+' (ต้องส่งมูลค่าการซื้อ)'}),
+ G('sal_mpur','sal','แอพส่งข้อความ','msg','OUTCOME_SALES','MESSAGING_PURCHASE_CONVERSION','MESSENGER','เพิ่มจำนวนการซื้อผ่านการส่งข้อความ','เข้าถึงคนที่มีแนวโน้มจะซื้อผ่านแชทมากที่สุด',{pg:1,w:'ต้องส่งเหตุการณ์ Purchase กลับให้ Meta (ชุดข้อมูล/Conversions API)'}),
+ G('sal_conv2','sal','แอพส่งข้อความ','msg','OUTCOME_SALES','CONVERSATIONS','MESSENGER','เพิ่มจำนวนการสนทนาให้ได้มากที่สุด','เข้าถึงคนที่มีแนวโน้มจะทักแชทมากที่สุด',{pg:1}),
+ G('sal_call','sal','การโทร','sales','OUTCOME_SALES','QUALITY_CALL','PHONE_CALL','เพิ่มจำนวนการโทร','เข้าถึงคนที่มีแนวโน้มจะโทรหาธุรกิจของคุณ',{pg:1,w:CL})];}
+function ogCur(){const L=ogL();let g=L.find(x=>x.id===S.og);if(!g||g.k!==S.obj){g=L.find(x=>x.k===S.obj&&x.def)||L.find(x=>x.k===S.obj&&(!g||x.o===g.o))||L.find(x=>x.k===S.obj)||L.find(x=>x.id==='eng_conv');S.og=g.id;}return g;}
+function ogM(){const g=ogCur(),B=(typeof MPOB!=='undefined'&&MPOB[S.obj])||{};return{o:g.mo,g:g.g,d:g.d||'',pg:g.pg||0,w:g.w||''};}
+function ogPick(id){const g=ogL().find(x=>x.id===id);if(!g)return;S.og=id;try{localStorage.setItem('ap-og',id);}catch(e){}
+ if(S.obj!==g.k){const b=$('obj')&&$('obj').querySelector('[data-k="'+g.k+'"]');if(b)b.click();else S.obj=g.k;}S.og=id;ogFit();}
+function ogFit(){const el=$('ogFit');if(!el)return;const g=ogCur(),o=ogO().find(x=>x.k===g.o);
+ el.innerHTML='<div class="ogf-h">'+I(o.ic,'s')+'<b>'+esc(o.t)+'</b><span>'+esc(o.d)+'</span></div><div class="ogf-c"><small>เหมาะสำหรับ</small>'+o.f.map(f=>'<i>'+esc(f)+'</i>').join('')+'</div><div class="ogf-g">'+I('target','s')+'<span><b>'+esc(g.t)+'</b>'+(g.l?' · '+esc(g.l):'')+'<br><small>'+esc(g.s)+'</small></span></div>'+(g.w?'<div class="ogf-w">'+I('alert','s')+esc(g.w)+'</div>':'');}
+function ogSync(lock){const od=$('objDd'),gd=$('ogDd');if(!od)return;const g=ogCur(),O=ogO();
+ if(od.options.length!==O.length)od.innerHTML=O.map(o=>'<option value="'+o.k+'">'+esc(o.t)+'</option>').join('');
+ if(od.value!==g.o)od.value=g.o;od.disabled=lock;
+ if(gd){if(gd.dataset.o!==g.o){gd.dataset.o=g.o;let last=null,h='';ogL().filter(x=>x.o===g.o).forEach(x=>{if(x.l!==last){if(last!==null&&last!=='')h+='</optgroup>';if(x.l)h+='<optgroup label="'+esc(x.l)+'">';last=x.l;}h+='<option value="'+x.id+'">'+esc(x.t)+'</option>';});if(last)h+='</optgroup>';gd.innerHTML=h;}
+  if(gd.value!==g.id)gd.value=g.id;gd.disabled=lock;}
+ ogFit();}
+try{const v=localStorage.getItem('ap-og');if(v)S.og=v;}catch(e){}
+setTimeout(()=>{try{SPD.objDd={};ogO().forEach(o=>{SPD.objDd[o.k]=[o.ic,esc(o.d)+'<span class="sp-fit">'+o.f.map(f=>'<i>'+esc(f)+'</i>').join('')+'</span>'];});
+ SPD.ogDd={};ogL().forEach(g=>{SPD.ogDd[g.id]=[{awn:'eye',trf:'click',eng:'heart',ldg:'users',app:'bolt',sal:'cart'}[g.o]||'target',esc(g.s)];});
+ ['objDd','ogDd'].forEach(i=>{const s=$(i);s&&s.__lab&&s.__lab();});}catch(e){}},0);
+
+/* R584 Advantage+ audience switch per ad set: ON = Meta may go beyond your settings, OFF = stays inside them */
+function advDraw(){const el=$('advA');if(!el)return;const st=typeof cs==='function'?cs():null;if(!st||S.mode==='creative'){el.innerHTML='';return;}
+ const br=st.aud==='broad',on=br||!!st.advA;
+ el.innerHTML='<div class="adv-sw'+(on?' on':'')+(br?' lk':'')+'"><div class="adv-t">'+I('spark','s')+'<b>Advantage+ กลุ่มเป้าหมาย</b><span class="adv-st">'+(on?'เปิด':'ปิด')+'</span>'+(br?'':'<button type="button" class="adv-b" role="switch" aria-checked="'+on+'" data-advt aria-label="เปิดปิด Advantage+ กลุ่มเป้าหมาย"><i></i></button>')+'</div>'
+ +'<div class="adv-r"><div class="adv-c'+(on?' cur':'')+'"><b>'+I('spark','s')+'เปิด: หลุดนอกกลุ่มได้</b><span>อายุสูงสุด เพศ และความสนใจที่ตั้งไว้เป็นแค่ "คำแนะนำ" Meta ขยายไปหาคนนอกกลุ่มได้ถ้าคาดว่าได้ผลถูกกว่า (พื้นที่ อายุขั้นต่ำ และกลุ่มที่ยกเว้น ยังคุมได้)</span></div>'
+ +'<div class="adv-c'+(on?'':' cur')+'"><b>'+I('lock','s')+'ปิด: ไม่หลุดกลุ่ม</b><span>ยิงเฉพาะอายุ เพศ ความสนใจ และกลุ่มที่ตั้งไว้เท่านั้น ผลที่ได้บอกได้ชัดว่ากลุ่มนี้ดีหรือไม่ดี</span></div></div>'
+ +'<div class="adv-ai">'+I('bulb','s')+'<span>'+(br?'Broad ใช้ Advantage+ อยู่แล้ว (ให้ Meta หาคนเองทั้งหมด) เหมาะเมื่อเพจมีแชท/ยอดซื้อสะสมเยอะ':st.aud==='rt'?'<b>แนะนำปิด</b> Retarget ต้องยิงเฉพาะคนที่เคยทักหรือดูวิดีโอ ถ้าเปิด Meta จะไปหาคนใหม่ ทำให้ไม่ใช่การรีทาร์เก็ตจริง':st.aud==='lal'?'<b>แนะนำปิด</b> เพื่อวัดได้ว่า Lookalike กลุ่มนี้ได้ผลจริงไหม ถ้าอยากขยายให้ทำเป็นแคมเปญ Broad แยกต่างหาก':'<b>แนะนำปิด</b> เพื่อทดสอบว่าความสนใจที่เลือกได้ผลจริง และมีตัวเลขยืนยันว่ากลุ่มไหนดี (ตามกฎ 1 แคมเปญ = 1 ประเภทกลุ่มเป้าหมาย) เปิดได้เมื่ออยากให้ Meta ช่วยขยายตอนกลุ่มเล็กเกินหรือต้นทุนเริ่มแพง')+'</span></div></div>';}
+document.addEventListener('click',e=>{if(!e.target.closest('[data-advt]'))return;const st=cs();if(!st)return;st.advA=!st.advA;advDraw();toast(st.advA?'เปิด Advantage+ กลุ่มเป้าหมาย: Meta ขยายนอกกลุ่มได้':'ปิด Advantage+ กลุ่มเป้าหมาย: ยิงเฉพาะกลุ่มที่ตั้งไว้',1);});
+/* R585 multi-advertiser ads: default OFF because results mixed with other advertisers can't be measured cleanly */
+if(S.mad==null){try{S.mad=localStorage.getItem('ap-mad')==='1';}catch(e){S.mad=false;}}
+function madDraw(){const el=$('madW');if(!el)return;if(S.mode==='creative'&&false)return;const on=!!S.mad;
+ el.innerHTML='<div class="adv-sw mad'+(on?' on warn':'')+'"><div class="adv-t">'+I('layers','s')+'<b>โฆษณาจากผู้โฆษณาหลายราย</b><span class="adv-st">'+(on?'เปิด':'ปิด')+'</span><button type="button" class="adv-b" role="switch" aria-checked="'+on+'" data-madt aria-label="เปิดปิดโฆษณาจากผู้โฆษณาหลายราย"><i></i></button></div>'
+ +'<div class="adv-ai'+(on?' bad':'')+'">'+I(on?'alert':'bulb','s')+'<span>'+(on?'<b>ไม่แนะนำให้เปิด</b> โฆษณาจะแสดงรวมกับโฆษณาเจ้าอื่นในหน่วยเดียวกัน อาจถูกย่อหรือครอปชิ้นงาน และผลลัพธ์ปนกัน วัดผลครีเอทีฟไม่ได้ชัด':'<b>ปิดไว้ (แนะนำ)</b> โฆษณาไม่ถูกแสดงรวมกับโฆษณาเจ้าอื่น ชิ้นงานไม่ถูกครอป และวัดผลครีเอทีฟแต่ละชิ้นได้ชัด Meta มักเปิดให้อัตโนมัติ ระบบจะส่งเป็นปิดให้ทุกโฆษณา')+'</span></div></div>';}
+document.addEventListener('click',e=>{if(!e.target.closest('[data-madt]'))return;S.mad=!S.mad;try{localStorage.setItem('ap-mad',S.mad?'1':'0');}catch(x){}madDraw();toast(S.mad?'เปิดโฆษณาจากผู้โฆษณาหลายราย (ไม่แนะนำ วัดผลยาก)':'ปิดโฆษณาจากผู้โฆษณาหลายรายแล้ว',1);});
+setTimeout(()=>{try{advDraw();madDraw();const a=$('aud');if(a)new MutationObserver(()=>advDraw()).observe(a,{childList:true,subtree:true,attributes:true,attributeFilter:['class']});}catch(e){}},0);
+
+/* R587 type the age range: two number boxes beside the age title drive the sliders */
+(function(){const v=$('ageV');if(!v||$('ageIn1'))return;const w=document.createElement('span');w.className='age-in';
+ w.innerHTML='<input class="inp num" id="ageIn1" type="number" min="18" max="65" inputmode="numeric" aria-label="อายุต่ำสุด"><span>-</span><input class="inp num" id="ageIn2" type="number" min="18" max="65" inputmode="numeric" aria-label="อายุสูงสุด (65 = 65 ขึ้นไป)"><span>ปี</span><small id="ageInP"></small>';v.after(w);
+ const put=()=>{const a=$('ageIn1'),b=$('ageIn2');if(document.activeElement!==a)a.value=Math.min(+$('amin').value,+$('amax').value);if(document.activeElement!==b)b.value=Math.max(+$('amin').value,+$('amax').value);$('ageInP').textContent=+b.value>=65?'65 = 65 ขึ้นไป':'';};
+ const _u=ageUI;ageUI=function(){_u.apply(this,arguments);try{put();}catch(e){}};
+ const set=()=>{let a=Math.round(+$('ageIn1').value||18),b=Math.round(+$('ageIn2').value||65);a=Math.max(18,Math.min(65,a));b=Math.max(18,Math.min(65,b));if(a>b)[a,b]=[b,a];$('amin').value=a;$('amax').value=b;$('amin').onchange&&$('amin').onchange();put();ageUI();};
+ ['ageIn1','ageIn2'].forEach(id=>{const e=$(id);e.addEventListener('change',set);e.addEventListener('keydown',k=>{if(k.key==='Enter'){k.preventDefault();e.blur();}});e.addEventListener('focus',()=>e.select());});
+ setTimeout(()=>{try{put();}catch(e){}},0);})();
+
+/* R588 postal codes (รหัสไปรษณีย์) per ad set: typed 5-digit codes, sent to Meta as zip locations */
+function zipDraw(){const el=$('zipW');if(!el)return;const st=typeof cs==='function'?cs():null;if(!st||S.mode==='creative'){el.innerHTML='';return;}const Z=st.zips||[];
+ el.innerHTML='<div class="zip-h">'+I('pin','s')+'<b>รหัสไปรษณีย์</b><small>'+(Z.length?Z.length+' รหัส':'ไม่บังคับ')+'</small><button type="button" class="sgi" data-zipi aria-label="อธิบาย">i</button></div>'
+ +'<div class="zip-in"><input class="inp" id="zipQ" inputmode="numeric" placeholder="พิมพ์รหัส 5 หลัก เช่น 10110, 10330 แล้วกด Enter" autocomplete="off"><button type="button" class="btn sec sm" data-zipadd>เพิ่ม</button></div>'
+ +(Z.length?'<div class="zip-ch">'+Z.map(z=>'<span class="chip">'+z+'<button type="button" data-zipx="'+z+'" aria-label="ลบ '+z+'">'+I('x','s')+'</button></span>').join('')+(Z.length>1?'<button type="button" class="zip-clr" data-zipclr>ล้างทั้งหมด</button>':'')+'</div>':'')
+ +'<p class="zip-n" hidden id="zipN">ใช้ร่วมกับจังหวัดได้: ถ้าใส่รหัสไปรษณีย์ จังหวัดที่เลือกไว้ยังรวมอยู่ด้วย ถ้าอยากยิงเฉพาะรหัสไปรษณีย์ ให้กด "ล้าง" จังหวัดออกก่อน · Meta ต้องการอย่างน้อย 1 รหัสที่มีคนพอ (เขตเล็กมากอาจส่งไม่ผ่าน)</p>';}
+function zipAdd(){const q=$('zipQ');if(!q)return;const st=cs();if(!st)return;const L=(q.value.match(/\d{5}/g)||[]);const bad=q.value.replace(/\d{5}/g,'').replace(/[\s,;]+/g,'');
+ if(!L.length){toast('ใส่รหัสไปรษณีย์ 5 หลัก',1);return;}st.zips=[...new Set([...(st.zips||[]),...L])];zipDraw();try{renderAll();}catch(e){}toast('เพิ่มรหัสไปรษณีย์ '+L.length+' รหัส'+(bad?' (ข้ามตัวที่ไม่ใช่ 5 หลัก)':''),1);setTimeout(()=>{const n=$('zipQ');n&&n.focus();},0);}
+document.addEventListener('click',e=>{const t=e.target;if(t.closest('[data-zipadd]')){zipAdd();return;}const x=t.closest('[data-zipx]');if(x){const st=cs();st.zips=(st.zips||[]).filter(z=>z!==x.dataset.zipx);zipDraw();try{renderAll();}catch(e){}return;}
+ if(t.closest('[data-zipclr]')){const st=cs();st.zips=[];zipDraw();try{renderAll();}catch(e){}return;}if(t.closest('[data-zipi]')){const n=$('zipN');if(n)n.hidden=!n.hidden;}});
+document.addEventListener('keydown',e=>{if(e.target&&e.target.id==='zipQ'&&e.key==='Enter'){e.preventDefault();zipAdd();}});
+async function mpZip(zips){const R=[],miss=[];for(const z of zips||[]){try{const L=await window.__apGraph.get('search',{type:'adgeolocation',location_types:'["zip"]',q:z,country_code:'TH',limit:'3'});const h=(Array.isArray(L)?L:[]).find(x=>x&&x.key&&String(x.name||x.key).includes(z));if(h)R.push({key:String(h.key)});else miss.push(z);}catch(e){miss.push(z);}}return{R,miss};}
+(function(){const g=document.querySelector('.geo-q');if(g&&!$('zipW')){const w=document.createElement('div');w.id='zipW';w.className='zip-w';g.after(w);}
+ const _a=advDraw;advDraw=function(){_a.apply(this,arguments);try{zipDraw();}catch(e){}};setTimeout(()=>{try{zipDraw();}catch(e){}},0);})();
+
+/* R589 radius targeting (pin + km) per ad set: address/place or "lat, lng" with 1-80 km, sent as Meta custom_locations */
+function radDraw(){const el=$('radW');if(!el)return;const st=typeof cs==='function'?cs():null;if(!st||S.mode==='creative'){el.innerHTML='';return;}const R=st.rads||[];
+ el.innerHTML='<div class="zip-h">'+I('target','s')+'<b>รัศมีรอบจุด</b><small>'+(R.length?R.length+' จุด':'ไม่บังคับ')+'</small><button type="button" class="sgi" data-radi aria-label="อธิบาย">i</button></div>'
+ +'<div class="zip-in rad-in"><input class="inp" id="radQ" placeholder="ที่อยู่/สถานที่ หรือพิกัด เช่น 13.7466, 100.5393" autocomplete="off"><span class="rad-km"><input class="inp num" id="radK" type="number" min="1" max="80" value="'+(window.__radK||5)+'" aria-label="รัศมี กม."><small>กม.</small></span><button type="button" class="btn sec sm" data-radadd>เพิ่ม</button></div>'
+ +'<div class="rad-pre">'+[1,3,5,10,20].map(k=>'<button type="button" data-radk="'+k+'">'+k+' กม.</button>').join('')+'</div>'
+ +(R.length?'<div class="zip-ch">'+R.map((r,i)=>'<span class="chip rad">'+I('pin','s')+esc(r.q)+' · '+r.r+' กม.<button type="button" data-radx="'+i+'" aria-label="ลบจุดนี้">'+I('x','s')+'</button></span>').join('')+'</div>':'')
+ +'<p class="zip-n" hidden id="radN">ยิงเฉพาะคนที่อยู่ในวงรัศมีรอบจุด เหมาะกับคลินิก/ร้านสาขา (1-80 กม.) ใส่ได้ทั้งที่อยู่หรือพิกัดจาก Google Maps (กดค้างบนแผนที่แล้วคัดลอกเลขพิกัด) · ถ้ามีจังหวัดเลือกไว้ด้วย Meta จะรวมทั้งจังหวัดและวงรัศมี ถ้าอยากยิงเฉพาะรอบสาขาให้กด "ล้าง" จังหวัดออกก่อน · วงเล็กกว่า 3 กม. ในต่างจังหวัดคนอาจน้อยเกินไป</p>';}
+function radAdd(){const q=$('radQ'),k=$('radK');if(!q)return;const st=cs();if(!st)return;const v=q.value.trim();let r=Math.round(+k.value||5);r=Math.max(1,Math.min(80,r));window.__radK=r;
+ if(!v){toast('ใส่ที่อยู่ สถานที่ หรือพิกัดก่อน',1);return;}const m=v.match(/^\s*(-?\d{1,2}\.\d+)\s*,\s*(-?\d{1,3}\.\d+)\s*$/);
+ st.rads=(st.rads||[]).concat([m?{q:(+m[1]).toFixed(4)+', '+(+m[2]).toFixed(4),lat:+m[1],lng:+m[2],r}:{q:v.slice(0,90),r}]);radDraw();try{renderAll();}catch(e){}toast('เพิ่มรัศมี '+r+' กม. แล้ว',1);}
+document.addEventListener('click',e=>{const t=e.target;if(t.closest('[data-radadd]')){radAdd();return;}const k=t.closest('[data-radk]');if(k){const i=$('radK');if(i)i.value=k.dataset.radk;window.__radK=+k.dataset.radk;return;}
+ const x=t.closest('[data-radx]');if(x){const st=cs();st.rads=(st.rads||[]).filter((_,i)=>i!==+x.dataset.radx);radDraw();try{renderAll();}catch(e){}return;}if(t.closest('[data-radi]')){const n=$('radN');if(n)n.hidden=!n.hidden;}});
+document.addEventListener('keydown',e=>{if(e.target&&(e.target.id==='radQ'||e.target.id==='radK')&&e.key==='Enter'){e.preventDefault();radAdd();}});
+function mpRad(rads){return(rads||[]).map(r=>Object.assign(r.lat!=null?{latitude:r.lat,longitude:r.lng}:{address_string:r.q},{radius:r.r,distance_unit:'kilometer'}));}
+(function(){const z=$('zipW');if(z&&!$('radW')){const w=document.createElement('div');w.id='radW';w.className='zip-w';z.after(w);}
+ const _a=advDraw;advDraw=function(){_a.apply(this,arguments);try{radDraw();}catch(e){}};setTimeout(()=>{try{radDraw();}catch(e){}},0);})();
+
 async function exportFixPdf(ids){openPdfPreview(ids);}
 document.addEventListener('click',e=>{const g=e.target.closest('[data-pdfgo]');if(g){e.preventDefault();pdfDownload();return;}const pr=e.target.closest('[data-pdfpr]');if(pr){e.preventDefault();const w=pdfWin();try{w.focus();w.print();}catch(x){}return;}const b=e.target.closest('[data-pdf],[data-pdf1]');if(!b)return;e.preventDefault();openPdfPreview(b.dataset.pdf1?[b.dataset.pdf1]:null);});
 /* Top chats (dashboard) */
@@ -9300,8 +9464,8 @@ function mkSub(id,groups){const sec=$(id);const bar=document.createElement('div'
  groups.forEach(([k,nodes,cls])=>{const w=document.createElement('div');w.className='sub'+(cls?' '+cls:'');w.dataset.sub=k;nodes.forEach(n=>{if(n)w.appendChild(n);});last.after(w);last=w;});
  bar.addEventListener('click',e=>{const b=e.target.closest('[data-sb]');if(b)setSub(id,b.dataset.sb);});setSub(id,groups[0][0]);}
 {const s3=$('s3');const per=s3.querySelector('.persona');const lab=per.nextElementSibling;const L=document.createElement('div');L.className='sub-l';[per,lab,$('aud'),$('whyAud')].forEach(n=>L.appendChild(n));
- const g=s3.querySelector('.s3g');mkSub('s3',[['aud',[L,$('ca')],'two'],['dt',[s3.querySelector('.dt')]],['demo',[s3.querySelector('.demo')]],['geo',[s3.querySelector('.geo'),$('whyLoc')]]]);g.remove();}
-{const s5=$('s5');const hd=$('crMode').closest('.hd');const ch=s5.querySelector('.crsel-h');mkSub('s5',[['pick',[hd,$('crTray'),$('crs'),$('whyCr')]],['ai',[$('aig')]],['copy',[ch,$('crSel'),$('copyPrev')]]]);}
+ const g=s3.querySelector('.s3g');mkSub('s3',[['aud',[L,$('ca'),$('advA')].filter(Boolean),'two'],['dt',[s3.querySelector('.dt')]],['demo',[s3.querySelector('.demo')]],['geo',[s3.querySelector('.geo'),$('whyLoc')]]]);g.remove();}
+{const s5=$('s5');const hd=$('crMode').closest('.hd');const ch=s5.querySelector('.crsel-h');mkSub('s5',[['pick',[hd,$('crTray'),$('crs'),$('whyCr'),$('madW')].filter(Boolean)],['ai',[$('aig')]],['copy',[ch,$('crSel'),$('copyPrev')]]]);}
 {const s1=$('s1');const L=document.createElement('div');L.className='s1l';const R=document.createElement('div');R.className='s1r';const kids=[...s1.children].filter(n=>!n.classList.contains('sec-h')&&!n.classList.contains('wz-f'));
  kids.forEach(n=>{(['nUniq','tok'].includes(n.id)||n.tagName==='P'?R:L).appendChild(n);});const W=document.createElement('div');W.className='s1g';W.append(L,R);s1.querySelector(':scope>.sec-h').after(W);}
 {const w=document.createElement('div');w.className='br-mode';w.appendChild($('mode'));$('briefCard').querySelector('.br-h').appendChild(w);}
@@ -9378,7 +9542,7 @@ $('copySel').onchange=()=>{$('copySel').dataset.auto='';renderCopySel();};
   if(ch)saveC();}
  const pageCodes=()=>{const L=[...new Set(Object.values(NC.pages).map(x=>x.code).filter(Boolean))];(NC.pageExtra||[]).forEach(c=>{if(!L.includes(c))L.push(c);});return L;};
  /* ---- smart defaults ---- */
- const objMap={msg:'EGM',tp:'EGM',aware:'AWN',leads:'CL'},goalMap={msg:'MSG',tp:'R',aware:'R',leads:'CLICK'},audMap={broad:'B',int:'IN',lal:'LAL',rt:'RTG'};
+ const objMap={msg:'EGM',tp:'EGM',eng:'EGM',aware:'AWN',leads:'CL',traffic:'CL',lead:'LEAD',sales:'SALE',app:'APP'},goalMap={msg:'MSG',tp:'R',eng:'EGM',aware:'R',leads:'CLICK',traffic:'CLICK',lead:'FORM',sales:'PUR',app:'INST'},audMap={broad:'B',int:'IN',lal:'LAL',rt:'RTG'};
  const ddmmyy=()=>{const d=new Date();return String(d.getDate()).padStart(2,'0')+String(d.getMonth()+1).padStart(2,'0')+String(d.getFullYear()).slice(2);};
  const pick=(v,list)=>v&&list.includes(v)?v:'';
  const V={page:()=>NS.page||pageCodes()[0]||($('brand')&&$('brand').value.trim())||'PAGE',service:()=>NS.service||NC.service[0]||'รวม',funnel:()=>NS.funnel||(S.obj==='aware'||S.obj==='tp'?'TOF':'MOF'),objective:()=>NS.objective||objMap[S.obj]||'EGM',goal:()=>NS.goal||goalMap[S.obj]||'MSG',budget:()=>S.btype||'ABO',date:()=>NS.date||ddmmyy(),pillar:()=>NS.pillar||NC.pillar[0]||''};
@@ -10009,7 +10173,7 @@ function spOpen(sel,b){if(sel.disabled)return;let m=$('spM');if(!m){m=document.c
   m.addEventListener('keydown',e=>{const L=[...m.querySelectorAll('[data-v]')],i=L.indexOf(document.activeElement);if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();const n=L[(i+(e.key==='ArrowDown'?1:-1)+L.length)%L.length];n&&n.focus();}else if(e.key==='Escape'||e.key==='Tab'){spClose();m.__btn&&m.__btn.focus();}});
   document.addEventListener('click',e=>{if(!e.target.closest('#spM,.sp-b'))spClose();});addEventListener('resize',spClose);document.addEventListener('scroll',e=>{if(!m.hidden&&!m.contains(e.target))spClose();},true);}
  spClose();const cur=SPV.get.call(sel),M=[...sel.options].some(o=>spDesc(sel,o));
- m.innerHTML=[...sel.options].filter(o=>!o.hidden).map(o=>{const d=spDesc(sel,o),on=o.value===cur;return'<button type="button" role="option" class="sp-o'+(on?' on':'')+(d?' rich':'')+'" data-v="'+esc(o.value)+'" aria-selected="'+on+'"'+(o.disabled?' disabled':'')+'>'+(d?'<span class="sp-ic">'+I(d[0],'s')+'</span><span class="sp-t"><b>'+esc(spTxt(o))+'</b><small>'+d[1]+'</small></span>'+(d[2]?'<em'+(d[3]?' class="ai"':'')+'>'+d[2]+'</em>':''):'<span class="sp-t"><b>'+esc(o.text)+'</b></span>')+'<i class="sp-ck">'+I('check','s')+'</i></button>';}).join('');
+ let spGL='';m.innerHTML=[...sel.options].filter(o=>!o.hidden).map(o=>{const pg=o.parentElement,gl=pg&&pg.tagName==='OPTGROUP'?pg.label:'',gh=gl&&gl!==spGL?'<div class="sp-g">'+esc(gl)+'</div>':'';spGL=gl||spGL;const d=spDesc(sel,o),on=o.value===cur;return gh+'<button type="button" role="option" class="sp-o'+(on?' on':'')+(d?' rich':'')+'" data-v="'+esc(o.value)+'" aria-selected="'+on+'"'+(o.disabled?' disabled':'')+'>'+(d?'<span class="sp-ic">'+I(d[0],'s')+'</span><span class="sp-t"><b>'+esc(spTxt(o))+'</b><small>'+d[1]+'</small></span>'+(d[2]?'<em'+(d[3]?' class="ai"':'')+'>'+d[2]+'</em>':''):'<span class="sp-t"><b>'+esc(o.text)+'</b></span>')+'<i class="sp-ck">'+I('check','s')+'</i></button>';}).join('');
  m.classList.toggle('wide',!!M);m.__sel=sel;m.__btn=b;b.classList.add('open');b.setAttribute('aria-expanded','true');m.hidden=false;
  const r=b.getBoundingClientRect(),w=Math.max(r.width,M?340:180);m.style.minWidth=Math.min(w,innerWidth-24)+'px';const mh=m.offsetHeight,below=innerHeight-r.bottom-12;
  let top=below>=Math.min(mh,220)||r.top<mh?r.bottom+6:r.top-mh-6;top=Math.max(12,Math.min(top,innerHeight-mh-12));let left=Math.min(r.left,innerWidth-m.offsetWidth-12);m.style.top=top+'px';m.style.left=Math.max(12,left)+'px';
