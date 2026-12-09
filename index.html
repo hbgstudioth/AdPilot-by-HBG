@@ -9635,7 +9635,9 @@ $('copySel').onchange=()=>{$('copySel').dataset.auto='';renderCopySel();};
  const ddmmyy=()=>{const d=new Date();return String(d.getDate()).padStart(2,'0')+String(d.getMonth()+1).padStart(2,'0')+String(d.getFullYear()).slice(2);};
  const pick=(v,list)=>v&&list.includes(v)?v:'';
  const V={page:()=>NS.page||pageCodes()[0]||($('brand')&&$('brand').value.trim())||'PAGE',service:()=>NS.service||NC.service[0]||'รวม',funnel:()=>NS.funnel||(S.obj==='aware'||S.obj==='tp'?'TOF':'MOF'),objective:()=>NS.objective||objMap[S.obj]||'EGM',goal:()=>NS.goal||goalMap[S.obj]||'MSG',budget:()=>S.btype||'ABO',date:()=>NS.date||ddmmyy(),pillar:()=>NS.pillar||NC.pillar[0]||''};
- const setAud=st=>{const i=S.sets?S.sets.indexOf(st):-1;return(i>=0&&NS.aud[i])||audMap[st&&st.aud]||'B';};
+ /* R595 a typed audience code only sticks while that ad set keeps the same audience type (old picks made LAL+B appear) */
+ const audOv=i=>{const st=S.sets&&S.sets[i];return i>=0&&st&&NS.aud[i]&&NS.audK&&NS.audK[i]===st.aud?NS.aud[i]:'';};
+ const setAud=st=>{const i=S.sets?S.sets.indexOf(st):-1;return audOv(i)||audMap[st&&st.aud]||'B';};
  const sexOf=g=>g==='f'?'F':g==='m'?'M':'B';
  function crInfo(cr){const full=String(cr&&(cr.full||cr.n)||'');const o=NS.ad[cr&&cr.id]||{};
   const fm=/^(VDO|SM|AP|Carousel|IMG|IMAGE)\s*(?:\(([^)]*)\))?/i;let mt=null;full.split(' - ').some(seg=>{const m=seg.trim().match(fm);if(m){mt=m;return true;}return false;});
@@ -9668,7 +9670,7 @@ $('copySel').onchange=()=>{$('copySel').dataset.auto='';renderCopySel();};
    const lock=k==='sex'||k==='amin'||k==='amax'||(k==='audience'&&scope.k==='c')||(k==='budget'&&false);
    const known=k in TKG;if(!known)return'<span class="tx">'+esc2(v)+'</span>';
    const empty=!v,lab=empty?(k==='case'?'+ เคส':k==='postid'?'+ Post ID':'+'):v;
-   const auto=(AUTOK[k]&&!NS[k==='ddmmyy'?'date':k])||(k==='audience'&&scope.k==='a'&&!NS.aud[scope.i]);
+   const auto=(AUTOK[k]&&!NS[k==='ddmmyy'?'date':k])||(k==='audience'&&scope.k==='a'&&!audOv(scope.i));
    return'<button type="button" class="tk'+(lock?' lk':'')+(empty?' em':'')+(auto?' au':'')+'" data-tk="'+k+'"'+(scope.k==='a'?' data-ni="'+scope.i+'"':'')+(scope.k==='d'?' data-ncr="'+esc2(scope.id)+'"':'')+' title="'+esc2(TKG[k]+(lock?' · มาจากการตั้งค่าชุดโฆษณา':auto?' · เลือกให้อัตโนมัติ กดเพื่อเปลี่ยน':' · กดเพื่อเปลี่ยน'))+'">'+esc2(lab)+'</button>';}).join('');}
  function render(){const ap=isAP();host.hidden=!ap;
   const rows=['nc','na','nd'].map(id=>$(id).closest('div'));const tk=$('tok'),tkp=tk&&tk.previousElementSibling&&tk.previousElementSibling.matches('p.xs')?tk.previousElementSibling:null,brand=$('brand')&&$('brand').closest('div');
@@ -9700,7 +9702,7 @@ $('copySel').onchange=()=>{$('copySel').dataset.auto='';renderCopySel();};
   pop.innerHTML=h;pop.hidden=false;const r=t.getBoundingClientRect(),pw=Math.min(300,innerWidth-16);pop.style.width=pw+'px';let x=r.left;if(x+pw>innerWidth-8)x=innerWidth-8-pw;pop.style.left=Math.max(8,x)+'px';
   const ph=pop.offsetHeight;pop.style.top=(r.bottom+6+ph>innerHeight&&r.top-6-ph>0?r.top-6-ph:r.bottom+6)+'px';const inp=pop.querySelector('input');if(inp&&isIn){inp.focus();inp.select();}}
  function setVal(t,v,isAuto){const k=t.dataset.tk;
-  if(k==='audience'){if(isAuto)delete NS.aud[t.dataset.ni];else NS.aud[t.dataset.ni]=v;}
+  if(k==='audience'){NS.audK=NS.audK||{};if(isAuto){delete NS.aud[t.dataset.ni];delete NS.audK[t.dataset.ni];}else{NS.aud[t.dataset.ni]=v;NS.audK[t.dataset.ni]=(S.sets[t.dataset.ni]||{}).aud;}}
   else if(t.dataset.ncr){const id=t.dataset.ncr;NS.ad[id]=Object.assign(NS.ad[id]||{},{[k]:v});}
   else if(k==='budget'){S.btype=v;const bt=$('btype');if(bt){bt.value=v;bt.dispatchEvent(new Event('change',{bubbles:true}));}}
   else if(k==='ddmmyy')NS.date=isAuto?'':String(v).replace(/\D/g,'').slice(0,6);
