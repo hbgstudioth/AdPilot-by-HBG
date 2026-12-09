@@ -8585,6 +8585,7 @@ function crfDots(n){let h='';for(let i=0;i<Math.max(CRF_MIN,n);i++)h+='<i class=
 /* R571 account filter chips (same as แอดที่เปิดอยู่) */
 let CRF_ACC='';
 function crfSub(D,acc){const C=D.C.filter(x=>!acc||x.c.acc===acc),low=C.flatMap(x=>x.low);return{C,low,need:low.reduce((t,x)=>t+x.need,0),okSets:C.reduce((t,x)=>t+x.S.length,0)-low.length,cBad:C.filter(x=>x.low.length).length};}
+function crfN(v){return Math.round(v||0).toLocaleString('en-US');}
 function renderCrf(){const w=$('crfW');if(!w)return;let D=crfData();crfBadge(D);
  const accs=D?[...new Set(D.C.map(x=>x.c.acc).filter(Boolean))]:[];if(CRF_ACC&&!accs.includes(CRF_ACC))CRF_ACC='';
  const accBar=accs.length>1?'<div class="ac-accs crf-accs" role="group" aria-label="กรองตามบัญชีโฆษณา"><button type="button" data-crfa="" class="'+(CRF_ACC?'':'on')+'" title="ชุดที่ต้องเติม">'+I('building','s')+'ทุกบัญชี <b>'+D.low.length+'</b></button>'+accs.map(a=>{const n=crfSub(D,a).low.length;return'<button type="button" data-crfa="'+esc(a)+'" class="'+(CRF_ACC===a?'on':'')+'" aria-pressed="'+(CRF_ACC===a)+'" title="ชุดที่ต้องเติม">'+I('building','s')+esc(a)+' <b'+(n?' class="crf-an"':'')+'>'+n+'</b></button>';}).join('')+'</div>':'';
@@ -8594,7 +8595,7 @@ function renderCrf(){const w=$('crfW');if(!w)return;let D=crfData();crfBadge(D);
  const setRow=(y,x)=>'<div class="crf-s '+(y.need?sev(y.n):'ok')+'"><div class="crf-sn"><b>'+esc(y.s.n)+'</b><button type="button" class="crf-id" data-crfcp="'+esc(y.s.id)+'" title="คัดลอก Ad set ID">Ad set ID '+esc(y.s.id)+' '+I('copy','s')+'</button></div>'+
   '<div class="crf-sc">'+crfDots(y.n)+'<span class="crf-cnt"><b>'+y.n+'</b>/'+CRF_MIN+' ตัว</span></div>'+
   '<div class="crf-sa">'+(y.need?'<span class="crf-need">เติมอีก <b>'+y.need+'</b> ตัว</span>':'<span class="crf-okt">'+I('check','s')+'ครบแล้ว</span>')+'</div>'+
-  '<div class="crf-sm">ใช้ไป '+fB(+y.s.sp||0)+(x.ty==='msg'?' · แชท '+fN(+y.s.chat||0):'')+'</div>'+
+  '<div class="crf-sm">ใช้ไป '+crfN(+y.s.sp||0)+' ฿'+(x.ty==='msg'?' · แชท '+crfN(+y.s.chat||0):'')+'</div>'+
   (y.A.length?'<div class="crf-ads">'+y.A.map(a=>'<span title="'+esc(a.n)+'">'+esc(a.n)+'</span>').join('')+'</div>':'<div class="crf-ads none">ไม่มีครีเอทีฟเปิดอยู่</div>')+'</div>';
  const camp=x=>{const ok=x.S.filter(y=>!y.need);return'<section class="crf-c'+(x.low.length?' bad':'')+'"><header><div class="crf-ch"><span class="crf-ty">'+(crfTy[x.ty]||x.ty)+'</span><b>'+esc(x.c.n)+'</b></div>'+
   '<div class="crf-ca"><button type="button" class="crf-cid" data-crfcp="'+esc(x.c.id)+'" title="คัดลอก Campaign ID"><small>Campaign ID</small><b>'+esc(x.c.id)+'</b>'+I('copy','s')+'</button>'+
@@ -8619,7 +8620,7 @@ document.addEventListener('click',e=>{const c=e.target.closest('[data-crfcp]');i
 document.addEventListener('click',e=>{const b=e.target.closest('[data-crfa]');if(b){CRF_ACC=b.dataset.crfa;renderCrf();}});
 document.addEventListener('change',e=>{if(e.target.id==='crfMin'){CRF_MIN=+e.target.value;try{localStorage.setItem('ap-crfmin',CRF_MIN);}catch(_){}renderCrf();}});
 document.addEventListener('toggle',e=>{if(e.target.classList&&e.target.classList.contains('crf-good'))CRF_OK=e.target.open;},true);
-{const _sd=setDT;setDT=function(k){const r=_sd.apply(this,arguments);if(k==='crf')renderCrf();try{crfBadge();}catch(_){}return r;};}
+{const _sd=setDT;setDT=function(k){const r=_sd.apply(this,arguments);/* R574: defer so init (saved tab = crf) never touches consts declared later */setTimeout(()=>{try{if(k==='crf'&&DT==='crf')renderCrf();crfBadge();}catch(e){console.warn('crf',e);}},0);return r;};}
 {const _dr=draw;draw=function(){const r=_dr.apply(this,arguments);try{crfBadge();if(DT==='crf')renderCrf();}catch(_){}return r;};}
 
 /* R572 clearer closed-ad group names + small (i) explanation */
