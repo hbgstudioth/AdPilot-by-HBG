@@ -5194,6 +5194,10 @@ html body .i3 .i3one{display:inline-flex;align-items:center;justify-content:cent
 .chp-ms .chp-pg{flex-direction:row-reverse;align-self:flex-end}
 .chp-ms .chp-pg div{background:#6c4df6;color:#fff;border-radius:16px 16px 4px 16px}
 .chp-ms .chp-qr{justify-content:flex-start}
+/* R615 caption expand in the ad preview */
+.pv-p.op{display:block;-webkit-line-clamp:unset;overflow:visible}
+.pv-more{display:block;margin:-4px 10px 8px;padding:0;border:0;background:none;color:#65676b;font:inherit;font-size:12px;font-weight:600;cursor:pointer}
+.pv-more:hover{text-decoration:underline}
 /* R602 brief fixer */
 .bf{margin-top:10px;display:flex;flex-direction:column;gap:8px;padding:12px 14px;border-radius:16px;background:#f7f5ff;border:1px solid #e6e0ff}.bf[hidden]{display:none}
 .bf-r{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.bf-l{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:600;color:#5a3ee0;margin-right:4px}.bf-l svg{width:13px;height:13px}
@@ -7652,7 +7656,7 @@ function renderPv(){const box=$('suPv');if(!box)return;const st=cs();if(!st){box
  const ctaIc=S.obj==='msg'?'<svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M12 2C6.4 2 2 6.1 2 11.3c0 2.9 1.4 5.5 3.7 7.2V22l3.4-1.9c.9.3 1.9.4 2.9.4 5.6 0 10-4.1 10-9.3S17.6 2 12 2zm1 12.5-2.6-2.7-4.9 2.7 5.4-5.7 2.6 2.7 4.8-2.7-5.3 5.7z"/></svg>':'';
  const ini=esc(String(pg).trim().charAt(0).toUpperCase()||'A');let card;
  if(SUPV.m==='feed'){card='<div class="pv-fb"><div class="pv-h"><span class="pv-av">'+ini+'</span><div><b>'+esc(pg)+'</b><small>ได้รับการสนับสนุน · <svg viewBox="0 0 16 16" width="10" height="10" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M1.5 8h13M8 1.5c2 2 2 11 0 13M8 1.5c-2 2-2 11 0 13" fill="none" stroke="currentColor" stroke-width="1.1"/></svg></small></div><span class="pv-dots">•••</span><span class="pv-x">✕</span></div>'
-  +'<p class="pv-p">'+esc(cp.p)+'</p><div class="pv-m'+(vid?' v':'')+'">'+ph+img+play+(vid?'<span class="pv-bar"><i></i></span>':'')+'</div>'
+  +'<p class="pv-p'+(SUPV.op===id?' op':'')+'">'+esc(cp.p)+'</p>'+(String(cp.p||'').length>90||(String(cp.p||'').match(/\n/g)||[]).length>2?'<button type="button" class="pv-more" data-pvmore="'+esc(id)+'">'+(SUPV.op===id?'ย่อ':'ดูเพิ่มเติม')+'</button>':'')+'<div class="pv-m'+(vid?' v':'')+'">'+ph+img+play+(vid?'<span class="pv-bar"><i></i></span>':'')+'</div>'
   +'<div class="pv-ft"><div><b>'+esc(cp.h||cr.n||'')+'</b>'+(cp.d?'<small>'+esc(cp.d)+'</small>':'')+'</div><span class="pv-cta">'+ctaIc+esc(cp.c)+'</span></div>'
   +'<div class="pv-rx"><span class="pv-lk">👍</span> 24</div><div class="pv-ac"><span>ถูกใจ</span><span>แสดงความคิดเห็น</span><span>แชร์</span></div></div>';}
  else{card='<div class="pv-st"><div class="pv-sm">'+ph+img+play+'</div><div class="pv-sbar"><i></i></div><div class="pv-sh"><span class="pv-av">'+ini+'</span><b>'+esc(pg)+'</b><small>ได้รับการสนับสนุน</small></div><div class="pv-sb"><p>'+esc(cp.p)+'</p><span class="pv-scta">'+ctaIc+esc(cp.c)+'</span></div></div>';}
@@ -10615,7 +10619,7 @@ function zmOpen(id){const c=CR.find(x=>x.id===id);if(!c)return;
 document.addEventListener('click',e=>{const z=e.target.closest('[data-cvcr]');if(!z)return;e.preventDefault();e.stopPropagation();zmOpen(z.dataset.cvcr);},true);
 document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches&&e.target.matches('[data-cvcr]')){e.preventDefault();e.stopPropagation();zmOpen(e.target.dataset.cvcr);}},true);
 document.addEventListener('click',e=>{const b=e.target.closest('[data-chm]');if(!b)return;const w=b.closest('.chp-ptw');const o=w.classList.toggle('open');b.textContent=o?'ย่อ':'ดูเพิ่มเติม';if(!o)w.querySelector('.chp-pt').scrollTop=0;});
-function chatPrev(id){const st=cs(),t=tplOf(st,id),cp=COPY[t]||COPY[0],c=(typeof CR!=='undefined'&&CR.find(x=>x.id===id))||{},img=c.img||'';
+function chatPrev(id){const st=cs(),sl=document.querySelector('#crSel select[data-id="'+id+'"]'),t=sl&&sl.value!==''&&COPY[+sl.value]?+sl.value:tplOf(st,id);if(t!==tplOf(st,id)){st.cp=st.cp||{};st.cp[id]=t;}const cp=COPY[t]||COPY[0],c=(typeof CR!=='undefined'&&CR.find(x=>x.id===id))||{},img=c.img||'';
  const pid=String(c.ps||c.sid||'').split('_')[0],PN=window.__PGN=window.__PGN||{};
  if(pid&&!c.pgn&&!PN[pid]&&typeof window.__pageName==='function'){PN[pid]='';window.__pageName(pid).then(n=>{if(n){PN[pid]=n;const m=$('chpM');if(m&&!m.hidden&&m.__id===id)chatPrev(id);}}).catch(()=>{});}
  /* R162 the creative's own page name */
@@ -10632,6 +10636,7 @@ function chatPrev(id){const st=cs(),t=tplOf(st,id),cp=COPY[t]||COPY[0],c=(typeof
  m.innerHTML='<div class="chp-bx" role="dialog" aria-modal="true" aria-label="พรีวิวหน้าแชท"><div class="chp-hd"><div><b>พรีวิว: '+esc(cp.n)+'</b><small>'+esc(c.n||'')+'</small></div><button class="cv-x" data-chx="1" aria-label="ปิด">'+I('x','s')+'</button></div><div class="chp-two">'+feed+chat+'</div><p class="chp-note">'+I('bulb','s')+(isM?'ตัวอย่างโดยประมาณ ข้อความต้อนรับและคำถามสำเร็จรูปตั้งได้ใน Meta Business Suite > กล่องข้อความ > ระบบอัตโนมัติ ควรให้ตรงกับโฆษณานี้':'ปุ่ม "'+esc(cp.c)+'" พาไปหน้าเว็บ ไม่ได้เปิดแชท ถ้าแคมเปญนี้วัดผลที่แชท ควรเปลี่ยนปุ่มเป็น "ส่งข้อความ"')+'</p></div>';
  m.__id=id;m.hidden=false;document.body.style.overflow='hidden';}
 function chClose(){const m=$('chpM');if(!m||m.hidden)return;m.hidden=true;m.innerHTML='';document.body.style.overflow='';}
+document.addEventListener('click',e=>{const m=e.target.closest('[data-pvmore]');if(m){e.preventDefault();SUPV.op=SUPV.op===m.dataset.pvmore?'':m.dataset.pvmore;renderPv();}});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-cpv]');if(!b)return;e.preventDefault();chatPrev(b.dataset.cpv);});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')chClose();});
 
