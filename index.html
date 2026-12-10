@@ -5199,7 +5199,8 @@ html body .i3 .i3one{display:inline-flex;align-items:center;justify-content:cent
 .pv-more{display:block;margin:-4px 10px 8px;padding:0;border:0;background:none;color:#65676b;font:inherit;font-size:12px;font-weight:600;cursor:pointer}
 .pv-more:hover{text-decoration:underline}
 /* R616 colour per code group */
-.nc-ed .nh-l[style]{border-left:4px solid var(--gc);padding-left:10px;color:var(--gc)!important}
+html body #ncEd .nh-l[style]{position:relative;border-left:0!important;padding-left:18px!important;color:var(--gc)!important}
+html body #ncEd .nh-l[style]::before{content:'';position:absolute;left:4px;top:10px;bottom:10px;width:4px;border-radius:4px;background:var(--gc);opacity:.85}
 .nc-ed .nh-l[style] .nh-ls{color:color-mix(in srgb,var(--gc) 60%,#6b6880)}
 html body #ncEd .nh-c[style] button[data-ndel],html body #ncEd .nh-c[style] .nc-pg input{background:color-mix(in srgb,var(--gc) 13%,#fff)!important;color:color-mix(in srgb,var(--gc) 85%,#000)!important;border-color:color-mix(in srgb,var(--gc) 30%,#fff)!important}
 html body #ncEd .nh-c[style] .nc-it,html body #ncEd .nh-c[style] .nc-pg{border-color:color-mix(in srgb,var(--gc) 25%,#fff)!important;background:color-mix(in srgb,var(--gc) 4%,#fff)!important}
