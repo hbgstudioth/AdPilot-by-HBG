@@ -5151,6 +5151,11 @@ html[data-theme=dark] #s5 .sub[data-sub=pick] .crsel-h,html[data-theme=dark] #s5
 /* R606 placement mode: make the other choice look tappable */
 #plMode>button:not(.on){border:1.5px dashed #b9a9ff!important;background:#fff!important;color:#5b3fd6!important;cursor:pointer}#plMode>button:not(.on):hover{border-style:solid!important;background:#f3efff!important}
 #plMode>button{display:inline-flex;align-items:center;justify-content:center;gap:6px}
+/* R607 send-to-Meta info */
+.ip-i{display:inline-grid;place-items:center;width:17px;height:17px;border-radius:50%;border:1.5px solid #8a7cc4;color:#6c4df6;font:700 10.5px/1 Georgia,serif;font-style:italic;margin-left:6px;cursor:pointer;vertical-align:middle}.ip-i:hover{background:#6c4df6;color:#fff;border-color:#6c4df6}
+.apk-x{padding:0 18px;font-size:13px;line-height:1.55;max-height:60vh;overflow:auto}.apk-x p{margin:8px 0;display:flex;gap:6px;align-items:flex-start}.apk-x .vi{width:14px;height:14px;flex:none;margin-top:3px}
+.mi-ok{color:#16855a;font-weight:600}.mi-l{margin:6px 0;padding-left:20px}.mi-l li{margin-bottom:8px}.mi-l b{display:block;font-weight:600}.mi-l span{color:var(--mut);font-size:12px}
+.mi-w{background:#fff8ec;border:1px solid #f6dcb0;border-radius:12px;padding:8px 10px;color:#9a5b00;font-size:12px}.mi-n{color:var(--mut);font-size:12px}
 /* R602 brief fixer */
 .bf{margin-top:10px;display:flex;flex-direction:column;gap:8px;padding:12px 14px;border-radius:16px;background:#f7f5ff;border:1px solid #e6e0ff}.bf[hidden]{display:none}
 .bf-r{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.bf-l{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:600;color:#5a3ee0;margin-right:4px}.bf-l svg{width:13px;height:13px}
@@ -6145,7 +6150,7 @@ html[data-theme=dark] .nc-tr{background:#13121a;border-color:rgba(255,255,255,.1
         <div class="sec-h"><span class="n"><svg class="vi"><use href="#i-send"/></svg></span><h2>6. นำไปตั้งค่าใน Meta Ads</h2></div>
         <div class="opts" id="pub">
           <button class="opt" data-p="man"><div class="t"><span><svg class="vi"><use href="#i-edit"/></svg> ตั้งเองใน Ads Manager</span></div><div class="d">ได้เช็กลิสต์ค่าทั้งหมด คัดลอกไปกรอกเองทีละขั้น</div></button>
-          <button class="opt on" data-p="mcp"><div class="t"><span><svg class="vi"><use href="#i-send"/></svg> ส่งไป Meta ให้เลย</span><span class="pill ok"><span class="dot"></span>Paused ก่อนเสมอ</span></div><div class="d">สร้างแคมเปญ ชุดโฆษณา และโฆษณาในบัญชีของคุณผ่าน Facebook Login ทุกอย่างเป็น Paused ให้ตรวจก่อนเปิด</div></button>
+          <button class="opt on" data-p="mcp"><div class="t"><span><svg class="vi"><use href="#i-send"/></svg> ส่งไป Meta ให้เลย<span class="ip-i" role="button" tabindex="0" data-mcpi title="ต้องเตรียมอะไรบ้าง" aria-label="ต้องเตรียมอะไรบ้าง">i</span></span><span class="pill ok"><span class="dot"></span>Paused ก่อนเสมอ</span></div><div class="d">สร้างแคมเปญ ชุดโฆษณา และโฆษณาในบัญชีของคุณผ่าน Facebook Login ทุกอย่างเป็น Paused ให้ตรวจก่อนเปิด</div></button>
         </div>
         <div id="pubBody" style="margin-top:14px"></div>
       </section>
@@ -9136,6 +9141,16 @@ function cpOpts(t,ai){const g=(L,lb)=>L.length?'<optgroup label="'+lb+'">'+L.map
  const _r=renderCrSel;renderCrSel=function(){acSync();_r.apply(this,arguments);document.querySelectorAll('#crSel select[data-id]').forEach(sel=>{const t=+sel.value;sel.innerHTML=cpOpts(t,aiTpl(sel.dataset.id));sel.value=String(t);});
   const n=COPY.filter(c=>c.src==='acct').length,h=document.querySelector('#s5 .crsel-h h3');if(h){let e=h.querySelector('.ac-n');if(!e){e=document.createElement('span');e.className='ac-n';h.appendChild(e);}e.innerHTML=n?I('check','s')+'ซิงก์ข้อความจากบัญชีแอดแล้ว '+n+' แบบ':I('alert','s')+'ยังไม่มีข้อความจากบัญชีแอด (เชื่อม Facebook เพื่อดึง)';e.classList.toggle('z',!n);}};
  const _c=renderCopySel;renderCopySel=function(){acSync();_c.apply(this,arguments);const sel=$('copySel');if(!sel)return;const v=sel.value;const ai=COPY.findIndex(c=>c.o===S.obj);sel.innerHTML=cpOpts(-1,ai);if(v!=='')sel.value=v;};})();
+/* R607 (i) what users need before "send to Meta" */
+document.addEventListener('click',e=>{const b=e.target.closest('[data-mcpi]');if(!b)return;e.preventDefault();e.stopPropagation();
+ apAsk({t:'ก่อนกด "ส่งไป Meta ให้เลย" ต้องมีอะไรบ้าง',one:1,ok:'เข้าใจแล้ว',html:'<p class="mi-ok">'+I('check','s')+'ไม่ต้องซื้อ Claude หรือโปรแกรมอื่น ระบบส่งตรงจากเบราว์เซอร์ผ่าน Facebook Login</p><ol class="mi-l">'+
+  '<li><b>ล็อกอิน Facebook ใน AdPilot</b><span>ส่งครั้งแรก Facebook จะขอสิทธิ์ "จัดการโฆษณา" ให้กดอนุญาต</span></li>'+
+  '<li><b>สิทธิ์ Admin หรือ Advertiser ในบัญชีโฆษณา</b><span>สิทธิ์ดูอย่างเดียวสร้างแอดไม่ได้</span></li>'+
+  '<li><b>สิทธิ์ในเพจ</b><span>ระบบใช้โพสต์เดิมของเพจเป็นครีเอทีฟ</span></li>'+
+  '<li><b>บัญชีโฆษณาผูกวิธีชำระเงินแล้ว</b><span>ถ้ายังไม่ผูก Meta จะไม่ให้สร้างแคมเปญ</span></li></ol>'+
+  '<p class="mi-w">'+I('alert','s')+'<span>ตอนนี้แอป Meta ยังเป็นโหมดพัฒนา ใช้ได้เฉพาะคนที่เป็น Admin / Developer / Tester ของแอป "AdPilot by HBG" ถ้าจะเปิดให้ทุกคน ต้องผ่าน App Review ของ Meta ก่อน</span></p>'+
+  '<p class="mi-n">ทุกอย่างถูกสร้างเป็น Paused ตรวจใน Ads Manager แล้วค่อยกดเปิดเอง</p>'});},true);
+document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches&&e.target.matches('[data-mcpi]'))e.target.click();});
 /* R594 radius suggestions while typing: well-known places with coordinates (approx.), plus "use what I typed" */
 const RADP=[['สยามพารากอน','ห้าง · กรุงเทพฯ',13.7462,100.5347],['เซ็นทรัลเวิลด์','ห้าง · กรุงเทพฯ',13.7466,100.5393],['ไอคอนสยาม','ห้าง · กรุงเทพฯ',13.7266,100.5106],['เทอร์มินอล 21 อโศก','ห้าง · กรุงเทพฯ',13.7377,100.5604],['เอ็มควอเทียร์ / เอ็มโพเรียม','ห้าง · กรุงเทพฯ',13.7310,100.5697],
  ['เซ็นทรัล ลาดพร้าว','ห้าง · กรุงเทพฯ',13.8166,100.5610],['เซ็นทรัล พระราม 9','ห้าง · กรุงเทพฯ',13.7588,100.5660],['เซ็นทรัล บางนา','ห้าง · กรุงเทพฯ',13.6690,100.6340],['เซ็นทรัล พระราม 2','ห้าง · กรุงเทพฯ',13.6640,100.4380],['เซ็นทรัล ปิ่นเกล้า','ห้าง · กรุงเทพฯ',13.7780,100.4760],['เซ็นทรัล เวสต์เกต','ห้าง · นนทบุรี',13.8770,100.4110],
@@ -9165,10 +9180,10 @@ document.addEventListener('click',e=>{const p=e.target.closest('[data-radp]');if
  b.addEventListener('click',()=>{sh=!sh;try{localStorage.setItem('ap-ntshow',sh?'1':'0');}catch(e){}ap();});
  new MutationObserver(ap).observe($('nList'),{childList:true});ap();})();
 /* R598 in-app input popup instead of the browser prompt(): apAsk({t,s,f:[{k,l,v,ph,req}],ok}) -> Promise<{k:value}|null> */
-function apAsk(o){return new Promise(res=>{const w=document.createElement('div');w.className='apk-w';w.innerHTML='<div class="apk" role="dialog" aria-modal="true"><div class="apk-h"><b>'+esc(o.t||'')+'</b>'+(o.s?'<small>'+esc(o.s)+'</small>':'')+'</div><form class="apk-f">'+(o.f||[]).map((x,i)=>'<label><span>'+esc(x.l||'')+'</span><input class="inp" name="'+esc(x.k)+'" value="'+esc(x.v||'')+'" placeholder="'+esc(x.ph||'')+'" autocomplete="off"'+(i?'':' data-first')+'></label>').join('')+'<div class="apk-b"><button type="button" class="btn sec" data-apkx>ยกเลิก</button><button type="submit" class="btn pri'+(o.danger?' apk-dg':'')+'"'+((o.f||[]).length?'':' data-first')+'>'+esc(o.ok||'ตกลง')+'</button></div></form></div>';
+function apAsk(o){return new Promise(res=>{const w=document.createElement('div');w.className='apk-w';w.innerHTML='<div class="apk" role="dialog" aria-modal="true"><div class="apk-h"><b>'+esc(o.t||'')+'</b>'+(o.s?'<small>'+esc(o.s)+'</small>':'')+'</div>'+(o.html?'<div class="apk-x">'+o.html+'</div>':'')+'<form class="apk-f">'+(o.f||[]).map((x,i)=>'<label><span>'+esc(x.l||'')+'</span><input class="inp" name="'+esc(x.k)+'" value="'+esc(x.v||'')+'" placeholder="'+esc(x.ph||'')+'" autocomplete="off"'+(i?'':' data-first')+'></label>').join('')+'<div class="apk-b">'+(o.one?'':'<button type="button" class="btn sec" data-apkx>ยกเลิก</button>')+'<button type="submit" class="btn pri'+(o.danger?' apk-dg':'')+'"'+((o.f||[]).length?'':' data-first')+'>'+esc(o.ok||'ตกลง')+'</button></div></form></div>';
  document.body.appendChild(w);const f=w.querySelector('form'),done=v=>{w.classList.add('out');setTimeout(()=>w.remove(),150);document.removeEventListener('keydown',kd,true);res(v);};
  const kd=e=>{if(e.key==='Escape'){e.preventDefault();done(null);}};document.addEventListener('keydown',kd,true);
- w.addEventListener('mousedown',e=>{if(e.target===w)done(null);});w.querySelector('[data-apkx]').onclick=()=>done(null);
+ w.addEventListener('mousedown',e=>{if(e.target===w)done(null);});(w.querySelector('[data-apkx]')||{}).onclick=()=>done(null);
  f.onsubmit=e=>{e.preventDefault();const r={};let bad=null;(o.f||[]).forEach(x=>{const i=f.elements[x.k];r[x.k]=i.value;if(x.req&&!i.value.trim()&&!bad)bad=i;});if(bad){bad.classList.add('apk-bad');bad.focus();return;}done(r);};
  setTimeout(()=>{const i=w.querySelector('[data-first]');if(i){i.focus();i.select&&i.select();}},30);});}
 async function exportFixPdf(ids){openPdfPreview(ids);}
