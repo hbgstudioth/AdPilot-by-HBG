@@ -12245,9 +12245,9 @@ const lines=(c,m,from,to,mark,notes)=>m.slice(from,to).map((y,i)=>{const k=from+
 const custRow=(c,extra)=>'<div class="cr-row">'+av(c.name,c.cid,1)+'<span class="cx-m"><b>'+esc(c.name)+'</b><button type="button" class="cp-nm" data-cpn="'+esc(c.name)+'" title="คัดลอกชื่อ" aria-label="คัดลอกชื่อ '+esc(c.name)+'"><svg class="vi"><use href="#i-copy"/></svg></button> '+(extra||'')+'<br><small>'+esc(c.page)+'</small></span>'+openBtn(c)+'</div>';
 
 /* R314 chat report split into sub-tabs by topic */
-const CRT=[['ov','chart','ภาพรวม'],['cust','cart','ลูกค้าและการซื้อ'],['beh','msg','พฤติกรรมการคุย'],['adm','users','แอดมินและการตอบ']];
+const CRT=[['ov','chart','ภาพรวม'],['cq','bolt','คุณภาพแชท'],['cust','cart','ลูกค้าและการซื้อ'],['beh','msg','พฤติกรรมการคุย'],['adm','users','แอดมินและการตอบ']];
 let CRK='ov';try{const v=localStorage.getItem('ap-crtab');if(CRT.some(x=>x[0]===v))CRK=v;}catch(e){}
-function crTabOf(c){if(c.matches('.cr-hint,.cr-note,.cr-load'))return'';const h=[...c.querySelectorAll('h2')].map(x=>x.textContent).join(' ');
+function crTabOf(c){if(c.matches('.cr-hint,.cr-note,.cr-load'))return'';if(c.matches('.cr-cq')||c.querySelector(':scope>.cr-cq'))return'cq';const h=[...c.querySelectorAll('h2')].map(x=>x.textContent).join(' ');
  if(c.matches('.o1,.o2,.o3,.o6'))return'beh';if(c.matches('.o4,.o5'))return'adm';
  if(/ชำระเงิน|รายชื่อลูกค้า|ที่มาและช่องทาง|ตัดสินใจซื้อ|ออร์แกนิก/.test(h))return'cust';if(/ช่วงเวลาที่ลูกค้าทัก|ความเร็วในการตอบ/.test(h))return'adm';return'ov';}
 function crTabsApply(){const el=$('crBody'),tb=$('crTabs');if(!el||!tb)return;const K=[...el.children];K.forEach(c=>{const t=crTabOf(c);c.dataset.crt=t;});
