@@ -5380,6 +5380,20 @@ html body #crTabs [data-crt] .vi{color:var(--tn)}
 html body #crTabs [data-crt].on{color:var(--tn)!important}html body #crTabs [data-crt].on::after{background:var(--tn)!important}
 html:not(#_) body #crTabs [role=tab].on::after{background:var(--tn)!important}html:not(#_) body #crTabs [role=tab] .vi{color:var(--tn)!important}html:not(#_) body #crTabs [role=tab].on{color:var(--tn)!important}
 #crBody .cr-note{opacity:.75;font-size:11px}
+/* R633 LINE report modal */
+.ln-w{position:fixed;inset:0;z-index:120;background:rgba(20,16,50,.45);display:flex;align-items:center;justify-content:center;padding:16px}
+.ln-w[hidden]{display:none}
+.ln-m{background:var(--bg,#fff);border-radius:22px;width:min(1080px,100%);max-height:calc(100vh - 32px);display:flex;flex-direction:column;box-shadow:0 30px 80px -30px rgba(30,27,75,.5)}
+.ln-h{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;padding:16px 18px 10px;border-bottom:1px solid var(--line)}
+.ln-h b{display:flex;align-items:center;gap:6px;font-size:15px}.ln-h small{display:block;color:var(--mut);font-size:12px;margin-top:2px}
+.ln-c{padding:14px 18px;overflow:auto}
+.ln-top{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:12px}
+.ln-g{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--mut)}.ln-g select{font:inherit;font-size:13px;border:1px solid #e6e0ff;border-radius:10px;padding:6px 10px;background:#faf8ff;color:var(--ink);max-width:260px}.ln-g em{font-style:normal}.ln-g .bad{color:#d6455d}
+.ln-pv{display:flex;gap:12px;overflow-x:auto;padding:10px;background:#8cabd9;border-radius:16px}
+.ln-bub{flex:0 0 300px;background:#fff;border-radius:16px;overflow:hidden;color:#111;font-family:inherit;line-height:1.35}
+.ln-f{display:flex;align-items:center;gap:8px;justify-content:flex-end;margin-top:12px;flex-wrap:wrap}.ln-f small{flex:1;min-width:200px}
+.ln-btn .vi{color:#06c755}
+@media(max-width:760px){.ln-bub{flex-basis:260px}}
 /* R602 brief fixer */
 .bf{margin-top:10px;display:flex;flex-direction:column;gap:8px;padding:12px 14px;border-radius:16px;background:#f7f5ff;border:1px solid #e6e0ff}.bf[hidden]{display:none}
 .bf-r{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.bf-l{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:600;color:#5a3ee0;margin-right:4px}.bf-l svg{width:13px;height:13px}
@@ -6396,7 +6410,7 @@ html[data-theme=dark] .nc-tr{background:#13121a;border-color:rgba(255,255,255,.1
 
 <!-- ============ DASHBOARD ============ -->
 <main id="v-dashboard" class="view pad" hidden>
-  <div class="hd"><div><h1 id="dTitle">ภาพรวม 7 วันล่าสุด</h1><p class="mut" id="dSub">ยอดซื้อเพิ่ม 15% ทุนต่อการซื้อลดลง ส่วนทุนต่อข้อความสูงขึ้น ควรดูแคมเปญ MSG</p></div><div class="d-r"><div class="rg" data-rg="all"></div><div class="d-obj"><span class="xs mut">วัตถุประสงค์แคมเปญ</span><div class="seg" id="dObj"></div></div></div></div>
+  <div class="hd"><div><h1 id="dTitle">ภาพรวม 7 วันล่าสุด</h1><p class="mut" id="dSub">ยอดซื้อเพิ่ม 15% ทุนต่อการซื้อลดลง ส่วนทุนต่อข้อความสูงขึ้น ควรดูแคมเปญ MSG</p></div><div class="d-r"><button type="button" class="btn sec sm ln-btn" data-lnopen="1" title="ส่งสรุปแอดเข้ากลุ่มไลน์"><svg class="vi s"><use href="#i-send"/></svg>ส่งเข้าไลน์</button><div class="rg" data-rg="all"></div><div class="d-obj"><span class="xs mut">วัตถุประสงค์แคมเปญ</span><div class="seg" id="dObj"></div></div></div></div>
   <div class="kgs" id="kpis"></div>
   <div class="crst" id="crSt"></div>
   <div class="dtabs" id="dTabs" role="tablist" aria-label="หมวดข้อมูล"><button type="button" role="tab" data-dt="ov"><svg class="vi s"><use href="#i-chart"/></svg>ภาพรวมและ AI แจ้งเตือน</button><button type="button" role="tab" data-dt="act"><svg class="vi s"><use href="#i-bolt"/></svg>แอดที่เปิดอยู่<span class="dt-n" id="dtActN"></span></button><button type="button" role="tab" data-dt="buy"><svg class="vi s"><use href="#i-cart"/></svg>การซื้อ<span class="dt-n" id="dtBuyN"></span></button><button type="button" role="tab" data-dt="chat"><svg class="vi s"><use href="#i-msg"/></svg>แชทสูงสุด<span class="dt-n ch-n" id="dtChatN"></span></button><button type="button" role="tab" data-dt="awn"><svg class="vi s"><use href="#i-star"/></svg>ครีเอทีฟ AWN ดีสุด<span class="dt-n aw-n" id="dtAwnN"></span></button><button type="button" role="tab" data-dt="fix"><svg class="vi s"><use href="#i-wand"/></svg>แก้ครีเอทีฟ MSG<span class="dt-n fx-n" id="dtFixN"></span></button><button type="button" role="tab" data-dt="aud"><svg class="vi s"><use href="#i-users"/></svg>กลุ่มคน เพศและอายุ</button><button type="button" role="tab" data-dt="plc"><svg class="vi s"><use href="#i-layout"/></svg>ตำแหน่งโฆษณา</button><div class="seg typ dty" id="dType" role="group" aria-label="ประเภทแคมเปญ"></div></div>
@@ -6870,6 +6884,9 @@ window.__stgLoad=()=>stgLoad();async function stgLoad(){const box=document.getEl
  box.innerHTML=h;box.onclick=e=>{const b=e.target.closest('[data-stg]');if(!b)return;if(b.dataset.stg!=='re'){try{localStorage.setItem('ap-plan',b.dataset.stg);}catch(x){}}stgLoad();};}
 window.__aiImage=async(prompts,ratio)=>{if(!sb)throw new Error('ต้องล็อกอินแอปผ่าน Google ก่อน');const r=await sb.functions.invoke('ai-image',{body:{prompts,ratio}});
  if(r.error){let m=r.error.message||'';try{const j=await r.error.context.json();if(j&&j.error)m=j.error;}catch(e){}if(/Failed to send|not found|404/i.test(m))m='ยังไม่ได้ติดตั้งตัวสร้างภาพ (ai-image) ใน Supabase';throw new Error(m);}return r.data;};
+/* R633 LINE report: line-send Edge Function (LINE token stays on the server) */
+window.__line={ready:()=>!!sb,call:async body=>{if(!sb)throw new Error(PERM_ON?'ต้องล็อกอินแอปผ่าน Google ก่อน':'ยังไม่ได้เชื่อม Supabase ของ HBG');const r=await sb.functions.invoke('line-send',{body});
+ if(r.error){let j=null,st=r.error.context&&r.error.context.status||0;try{j=await r.error.context.json();}catch(e){}if(!st||st===404||/Failed to send/i.test(r.error.message||''))throw new Error('ยังไม่ได้ติดตั้งตัวส่ง line-send ใน Supabase');throw new Error(j&&j.error||r.error.message);}return r.data;}};
 window.__aiChat=async(q,ctx)=>{if(!sb)throw new Error('ต้องล็อกอินแอปผ่าน Google ก่อน');const r=await sb.functions.invoke('ai-chat',{body:{q,ctx}});
  if(r.error){let m=r.error.message||'';try{const j=await r.error.context.json();if(j&&j.error)m=j.error;}catch(e){}if(/Failed to send|not found|404/i.test(m))m='ยังไม่ได้ติดตั้งผู้ช่วยตอบคำถาม (ai-chat) ใน Supabase';throw new Error(m);}return r.data;};
 async function loadPerm(uid){
@@ -9616,6 +9633,73 @@ document.addEventListener('click',e=>{const t=e.target;if(!t.closest||!t.closest
 document.addEventListener('input',e=>{const el=e.target;if(!el.closest||!el.closest('#roW'))return;const M={roSales:'sales',roOrd:'orders',roSpm:'spm',roMg:'margin'}[el.id];
  if(M){RO[M]=el.value.trim()===''?'':bpN(el.value);roSave();roDraw();return;}});
 document.addEventListener('change',e=>{const el=e.target;if(el.id!=='roS'&&el.id!=='roU')return;RO[el.id==='roS'?'since':'until']=el.value;if(RO.since>RO.until){const x=RO.since;RO.since=RO.until;RO.until=x;}RO.pre='';roSave();roRender();});
+/* R633 LINE report: build the Ads summary from the data AdPilot has loaded and send it to a LINE group as Flex cards */
+const LN={mode:'y',to:'',groups:null,quota:null,used:null,err:'',busy:false};try{LN.mode=localStorage.getItem('ap-lnmode')||'y';LN.to=localStorage.getItem('ap-lnto')||'';}catch(e){}
+const lnIso=d=>{const x=new Date(d);return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0');};
+const lnK=n=>{n=+n||0;const a=Math.abs(n);return a>=1e6?(n/1e6).toFixed(2)+'M':a>=1e4?(n/1e3).toFixed(1)+'K':a>=1e3?(n/1e3).toFixed(2)+'K':String(Math.round(n));};
+const lnB=n=>'฿'+lnK(n);const LNTH=['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'];
+const lnDT=k=>{const x=new Date(k+'T00:00');return x.getDate()+' '+LNTH[x.getMonth()]+' '+(x.getFullYear()+543);};
+function lnData(mode){const R=window.__REAL||{};const D=(R.daily||[]).slice().sort((a,b)=>a.d<b.d?-1:1);if(!D.length)return null;const last=D[D.length-1].d;
+ let s,u;if(mode==='y'){u=last;s=last;}else if(mode==='7'){u=last;const x=new Date(last+'T00:00');x.setDate(x.getDate()-6);s=lnIso(x);}else{s=D[0].d;u=last;}
+ const days=Math.round((new Date(u+'T00:00')-new Date(s+'T00:00'))/864e5)+1;const ps=(()=>{const x=new Date(s+'T00:00');x.setDate(x.getDate()-days);return lnIso(x);})(),pu=(()=>{const x=new Date(s+'T00:00');x.setDate(x.getDate()-1);return lnIso(x);})();
+ const sum=(a,b)=>{const L=D.filter(x=>x.d>=a&&x.d<=b);if(!L.length)return null;const o={sp:0,imp:0,clk:0,chat:0,pur:0,reach:0,n:L.length};L.forEach(x=>{o.sp+=+x.sp||0;o.imp+=+x.imp||0;o.clk+=(+x.imp||0)*(+x.ctr||0)/100;o.chat+=+x.chat||0;o.pur+=+x.pur||0;o.reach+=+x.reach||0;});o.cpc=o.chat?o.sp/o.chat:null;o.ctr=o.imp?o.clk/o.imp*100:null;o.cpm=o.imp?o.sp/o.imp*1000:null;return o;};
+ const cur=sum(s,u),prev=D[0].d<=ps?sum(ps,pu):null;
+ const camps=[];(R.campaigns||[]).forEach(c=>{const rows=((R.cdaily||{})[c.id]||[]).filter(x=>x[0]>=s&&x[0]<=u);const sp=rows.reduce((t,x)=>t+(+x[1]||0),0),ch=rows.reduce((t,x)=>t+(+x[5]||0),0);if(sp>0||c.st==='ACTIVE'&&rows.length)camps.push({n:String(c.n||'').replace(/\s+/g,' ').trim(),sp,chat:ch,on:c.st==='ACTIVE'});});
+ camps.sort((a,b)=>b.sp-a.sp);
+ const ag=R.agegender||{};let F=0,M=0;const ages=[];Object.keys(ag).forEach(k=>{const o=ag[k]||{};const f=(o.F||[])[0]||0,m=(o.M||[])[0]||0,uu=(o.U||[])[0]||0;F+=f;M+=m;ages.push([k,f+m+uu,((o.F||[])[2]||0)+((o.M||[])[2]||0)+((o.U||[])[2]||0)]);});
+ const agT=ages.reduce((t,x)=>t+x[1],0);
+ const ms=u.slice(0,8)+'01',mtd=D[0].d<=ms?sum(ms,u):null;
+ const acc=R.account||{};return{s,u,days,cur,prev,camps,F,M,ages:ages.sort((a,b)=>a[0]<b[0]?-1:1),agT,mtd,ms,acc:acc.name||'บัญชีโฆษณา',agR:R.range};}
+const lnChg=(c,p,lowGood)=>{if(c==null||p==null||!p)return null;const v=(c-p)/p*100;if(!isFinite(v))return null;const good=lowGood?v<=0:v>=0;return{t:(v>=0?'▲':'▼')+Math.abs(v).toFixed(0)+'%',c:Math.abs(v)<1?'#8A85A3':good?'#1A9A5C':'#D6455D'};};
+const LNV='#6C4DF6',LNI='#1E1B4B',LNM='#8A85A3';
+function lnFlex(D){const T=(t,o)=>Object.assign({type:'text',text:String(t==null||t===''?'-':t),wrap:false},o||{});
+ const stat=(l,v,ch,col)=>({type:'box',layout:'vertical',flex:1,backgroundColor:'#F5F2FF',cornerRadius:'10px',paddingAll:'8px',spacing:'2px',contents:[T(l,{size:'xxs',color:LNM}),T(v,{size:'md',weight:'bold',color:col||LNI}),T(ch?ch.t:' ',{size:'xxs',color:ch?ch.c:LNM})]});
+ const row=a=>({type:'box',layout:'horizontal',spacing:'6px',contents:a});
+ const head=(k,t,sub,bg)=>({type:'box',layout:'vertical',backgroundColor:bg||LNV,paddingAll:'14px',spacing:'2px',contents:[T(k,{size:'xxs',color:'#E6E0FF',weight:'bold'}),T(t,{size:'lg',weight:'bold',color:'#FFFFFF',wrap:true}),T(sub,{size:'xs',color:'#E6E0FF',wrap:true})]});
+ const C=D.cur,P=D.prev||{};const per=D.s===D.u?lnDT(D.s):lnDT(D.s)+' – '+lnDT(D.u);
+ const b1={type:'bubble',size:'mega',header:head('ADPILOT · สรุปโฆษณา',D.acc,'ข้อมูล '+per+(D.prev?' · เทียบช่วงก่อนหน้า':'')),
+  body:{type:'box',layout:'vertical',spacing:'6px',paddingAll:'12px',contents:[T('ผลลัพธ์',{size:'xs',weight:'bold',color:LNV}),
+   row([stat('ยอดใช้จ่าย',lnB(C.sp),lnChg(C.sp,P.sp)),stat('แชท',lnK(C.chat),lnChg(C.chat,P.chat),'#1A9A5C'),stat('ต้นทุน/แชท',C.cpc!=null?lnB(C.cpc):'-',lnChg(C.cpc,P.cpc,true),'#E0661A')]),
+   row([stat('อิมเพรสชัน',lnK(C.imp),lnChg(C.imp,P.imp)),stat(D.s===D.u?'การเข้าถึง':'CPM',D.s===D.u?lnK(C.reach):(C.cpm!=null?lnB(C.cpm):'-'),D.s===D.u?lnChg(C.reach,P.reach):lnChg(C.cpm,P.cpm,true)),stat('CTR',C.ctr!=null?C.ctr.toFixed(2)+'%':'-',lnChg(C.ctr,P.ctr))]),
+   ...(C.pur?[row([stat('ยอดซื้อ (Meta)',lnK(C.pur),lnChg(C.pur,P.pur),'#1A9A5C'),stat('ต้นทุน/ซื้อ',lnB(C.sp/C.pur),null),stat('ซื้อ/แชท',C.chat?(C.pur/C.chat*100).toFixed(0)+'%':'-',null)])]:[])]}};
+ const CL=D.camps.slice(0,6);const b2={type:'bubble',size:'mega',header:head('แคมเปญ',(D.camps.filter(c=>c.on).length)+' แคมเปญที่เปิดอยู่','เรียงตามยอดใช้จ่าย · '+per,'#2F6FE0'),
+  body:{type:'box',layout:'vertical',spacing:'6px',paddingAll:'12px',contents:CL.length?CL.map(c=>({type:'box',layout:'vertical',backgroundColor:'#F3F7FF',cornerRadius:'10px',paddingAll:'8px',spacing:'2px',contents:[T(c.n,{size:'xs',weight:'bold',color:LNI}),{type:'box',layout:'horizontal',contents:[T('ใช้ '+lnB(c.sp),{size:'xxs',color:LNM,flex:1}),T('แชท '+lnK(c.chat),{size:'xxs',color:'#1A9A5C',flex:1}),T('ต้นทุน/แชท '+(c.chat?lnB(c.sp/c.chat):'-'),{size:'xxs',color:c.chat?'#E0661A':'#D6455D',flex:2,align:'end'})]}]})).concat(D.camps.length>6?[T('และอีก '+(D.camps.length-6)+' แคมเปญ',{size:'xxs',color:LNM,align:'center'})]:[]):[T('ไม่มีแคมเปญที่ใช้งบในช่วงนี้',{size:'sm',color:LNM})]}};
+ const gt=D.F+D.M||1,ag=D.ages.filter(a=>a[1]>0);
+ const b3={type:'bubble',size:'mega',header:head('กลุ่มเป้าหมาย + สะสมเดือนนี้',D.mtd?'ตั้งแต่ '+lnDT(D.ms):'ภาพรวม','เพศ/อายุ ตามยอดใช้จ่ายของข้อมูลที่ดึงไว้','#D94F8A'),
+  body:{type:'box',layout:'vertical',spacing:'6px',paddingAll:'12px',contents:[
+   row([{type:'box',layout:'vertical',flex:1,backgroundColor:'#FDEFF5',cornerRadius:'10px',paddingAll:'8px',contents:[T('♀ หญิง',{size:'xxs',color:'#D94F8A'}),T(Math.round(D.F/gt*100)+'%',{size:'xl',weight:'bold',color:'#D94F8A'})]},{type:'box',layout:'vertical',flex:1,backgroundColor:'#EEF0FF',cornerRadius:'10px',paddingAll:'8px',contents:[T('♂ ชาย',{size:'xxs',color:LNV}),T(Math.round(D.M/gt*100)+'%',{size:'xl',weight:'bold',color:LNV})]}]),
+   ...(ag.length?[{type:'box',layout:'horizontal',spacing:'4px',contents:ag.slice(0,6).map(a=>({type:'box',layout:'vertical',flex:1,backgroundColor:'#F5F2FF',cornerRadius:'8px',paddingAll:'4px',contents:[T(a[0],{size:'xxs',color:LNM,align:'center'}),T(Math.round(a[1]/(D.agT||1)*100)+'%',{size:'xs',weight:'bold',color:LNI,align:'center'})]}))}]:[]),
+   ...(D.mtd?[{type:'separator',margin:'md'},T('สะสมเดือนนี้',{size:'xs',weight:'bold',color:LNV,margin:'md'}),row([stat('ยอดใช้จ่าย',lnB(D.mtd.sp),null),stat('แชท',lnK(D.mtd.chat),null,'#1A9A5C'),stat('ต้นทุน/แชท',D.mtd.cpc!=null?lnB(D.mtd.cpc):'-',null,'#E0661A')])]:[])]},
+  footer:{type:'box',layout:'vertical',paddingAll:'12px',contents:[{type:'button',style:'primary',color:LNV,height:'sm',action:{type:'uri',label:'เปิด AdPilot',uri:'https://hbgstudioth.github.io/AdPilot-by-HBG/'}}]}};
+ return{type:'flex',altText:'สรุปโฆษณา '+D.acc+' · '+per+' · ใช้ '+lnB(C.sp)+' แชท '+lnK(C.chat),contents:{type:'carousel',contents:[b1,b2,b3]}};}
+/* preview: render the same Flex JSON as HTML so what you see is what LINE gets */
+function lnPv(node){if(!node)return'';const sz={xxs:10,xs:11,sm:12,md:14,lg:17,xl:21};
+ if(node.type==='text')return'<div style="font-size:'+(sz[node.size]||13)+'px;font-weight:'+(node.weight==='bold'?700:400)+';color:'+(node.color||'#111')+';text-align:'+(node.align==='end'?'right':node.align||'left')+';flex:'+(node.flex!=null?node.flex:'0 0 auto')+';'+(node.wrap?'':'white-space:nowrap;overflow:hidden;text-overflow:ellipsis;')+'min-width:0">'+esc(node.text)+'</div>';
+ if(node.type==='separator')return'<hr style="border:0;border-top:1px solid #eee;margin:6px 0">';
+ if(node.type==='button')return'<div style="background:'+(node.color||LNV)+';color:#fff;border-radius:8px;text-align:center;padding:8px;font-weight:700;font-size:13px">'+esc(node.action.label)+'</div>';
+ if(node.type==='box')return'<div style="display:flex;flex-direction:'+(node.layout==='horizontal'?'row':'column')+';gap:'+(parseInt(node.spacing)||0)+'px;background:'+(node.backgroundColor||'transparent')+';border-radius:'+(parseInt(node.cornerRadius)||0)+'px;padding:'+(parseInt(node.paddingAll)||0)+'px;flex:'+(node.flex!=null?node.flex:'0 0 auto')+';min-width:0">'+node.contents.map(lnPv).join('')+'</div>';
+ if(node.type==='bubble')return'<div class="ln-bub">'+['header','body','footer'].map(k=>node[k]?lnPv(node[k]):'').join('')+'</div>';return'';}
+function lnOpen(){let w=$('lnW');if(!w){document.body.insertAdjacentHTML('beforeend','<div class="ln-w" id="lnW" hidden><div class="ln-m" role="dialog" aria-modal="true"><div class="ln-h"><div><b>'+I('send','s')+' ส่งสรุปเข้าไลน์</b><small>ใช้ตัวเลขที่ AdPilot โหลดอยู่ตอนนี้ ส่งเป็นการ์ดเข้ากลุ่มไลน์</small></div><button type="button" class="ibtn" data-lnx="1" aria-label="ปิด">'+I('x','s')+'</button></div><div class="ln-c" id="lnC"></div></div></div>');w=$('lnW');}
+ w.hidden=false;lnDraw();lnLoad();}
+async function lnLoad(force){if(LN.busy||(LN.groups&&!force))return;LN.busy=true;LN.err='';lnDraw();try{const L=window.__line;if(!L||!L.ready())throw new Error('ยังไม่ได้เชื่อม Supabase ของ HBG หรือยังไม่ได้ล็อกอินด้วย Google');const j=await L.call({action:'check'});LN.groups=j.groups||[];LN.quota=j.quota;LN.used=j.used;if(!LN.groups.some(g=>g.id===LN.to))LN.to=LN.groups[0]?LN.groups[0].id:'';}catch(e){LN.err=String(e&&e.message||e);LN.groups=null;}LN.busy=false;lnDraw();}
+function lnDraw(){const C=$('lnC');if(!C)return;const D=lnData(LN.mode);
+ const M=[['y','เมื่อวาน / วันล่าสุด'],['7','7 วันล่าสุด'],['all','ทั้งช่วงที่ดึงไว้']];
+ let h='<div class="ln-top"><div class="bp-seg ln-seg">'+M.map(([k,t])=>'<button type="button" data-lnm="'+k+'" class="'+(LN.mode===k?'bp-on':'')+'">'+t+'</button>').join('')+'</div>';
+ h+='<label class="ln-g"><span>ส่งไปที่กลุ่ม</span>'+(LN.busy?'<em>กำลังโหลดกลุ่ม…</em>':LN.groups?(LN.groups.length?'<select id="lnTo">'+LN.groups.map(g=>'<option value="'+esc(g.id)+'"'+(g.id===LN.to?' selected':'')+'>'+esc(g.name||('กลุ่ม '+g.id.slice(-6)))+'</option>').join('')+'</select>':'<em>ยังไม่มีกลุ่ม เชิญบอทเข้ากลุ่มไลน์ก่อน แล้วกดรีเฟรช</em>'):'<em class="bad">'+esc(LN.err||'-')+'</em>')+'<button type="button" class="ibtn" data-lnre="1" title="รีเฟรชรายชื่อกลุ่ม">'+I('repeat','s')+'</button></label></div>';
+ if(!D)h+='<p class="mut">ยังไม่มีข้อมูลโฆษณา เชื่อมบัญชีโฆษณาก่อน</p>';
+ else{const F=lnFlex(D);LN.F=F;h+='<div class="ln-pv">'+F.contents.contents.map(lnPv).join('')+'</div>';}
+ h+='<div class="ln-f"><small class="mut">'+(LN.quota!=null?'โควตา LINE เดือนนี้ ใช้ไป '+fN(LN.used||0)+' / '+fN(LN.quota)+' ข้อความ · ส่งเข้ากลุ่มนับตามจำนวนสมาชิก':'ส่งเข้ากลุ่มนับโควตาตามจำนวนสมาชิกในกลุ่ม')+'</small><button type="button" class="btn sec sm" data-lnx="1">ยกเลิก</button><button type="button" class="btn pri sm" data-lnsend="1"'+(D&&LN.to?'':' disabled')+'>'+I('send','s')+'ส่งเข้าไลน์</button></div>';
+ C.innerHTML=h;}
+async function lnSend(){if(!LN.F||!LN.to)return;const b=document.querySelector('[data-lnsend]');if(b){b.disabled=true;b.textContent='กำลังส่ง…';}
+ try{await window.__line.call({action:'send',to:LN.to,messages:[LN.F],title:LN.F.altText});toast('ส่งเข้าไลน์แล้ว',1);$('lnW').hidden=true;LN.groups=null;}catch(e){apAsk({t:'ส่งเข้าไลน์ไม่สำเร็จ',one:1,html:'<p class="stg-e">'+esc(String(e&&e.message||e))+'</p>'});lnDraw();}}
+document.addEventListener('click',e=>{const t=e.target;if(!t.closest)return;let b;
+ if(t.closest('[data-lnopen]')){e.preventDefault();lnOpen();return;}
+ if(!t.closest('#lnW'))return;
+ if(t.closest('[data-lnx]')||t.id==='lnW'){$('lnW').hidden=true;return;}
+ if((b=t.closest('[data-lnm]'))){LN.mode=b.dataset.lnm;try{localStorage.setItem('ap-lnmode',LN.mode);}catch(_){}lnDraw();return;}
+ if(t.closest('[data-lnre]')){lnLoad(true);return;}
+ if(t.closest('[data-lnsend]')){lnSend();return;}});
+document.addEventListener('change',e=>{if(e.target.id==='lnTo'){LN.to=e.target.value;try{localStorage.setItem('ap-lnto',LN.to);}catch(_){}lnDraw();}});
 /* R594 radius suggestions while typing: well-known places with coordinates (approx.), plus "use what I typed" */
 const RADP=[['สยามพารากอน','ห้าง · กรุงเทพฯ',13.7462,100.5347],['เซ็นทรัลเวิลด์','ห้าง · กรุงเทพฯ',13.7466,100.5393],['ไอคอนสยาม','ห้าง · กรุงเทพฯ',13.7266,100.5106],['เทอร์มินอล 21 อโศก','ห้าง · กรุงเทพฯ',13.7377,100.5604],['เอ็มควอเทียร์ / เอ็มโพเรียม','ห้าง · กรุงเทพฯ',13.7310,100.5697],
  ['เซ็นทรัล ลาดพร้าว','ห้าง · กรุงเทพฯ',13.8166,100.5610],['เซ็นทรัล พระราม 9','ห้าง · กรุงเทพฯ',13.7588,100.5660],['เซ็นทรัล บางนา','ห้าง · กรุงเทพฯ',13.6690,100.6340],['เซ็นทรัล พระราม 2','ห้าง · กรุงเทพฯ',13.6640,100.4380],['เซ็นทรัล ปิ่นเกล้า','ห้าง · กรุงเทพฯ',13.7780,100.4760],['เซ็นทรัล เวสต์เกต','ห้าง · นนทบุรี',13.8770,100.4110],
