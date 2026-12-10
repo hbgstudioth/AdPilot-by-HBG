@@ -5140,6 +5140,17 @@ html[data-theme=dark] #briefCard:not(.mini){background:linear-gradient(135deg,#1
 #briefCard .br-h h1{white-space:nowrap;display:flex;align-items:center;gap:6px}.br-bd{font-style:normal;display:inline-flex;align-items:center;gap:3px;font-size:11px;font-weight:600;color:#9a5b00;background:#fff1d6;border-radius:99px;padding:2px 9px}.br-bd .vi{width:11px;height:11px}
 html body #briefCard .br-h p.br-st,html body #briefCard .br-h p.br-eg{display:none!important}#briefCard .br-h h1{flex:none}
 @media(max-width:760px){#briefCard .br-h h1{font-size:16px!important}.br-st{display:none}}
+/* R605 creative + ad copy in one place */
+#s5 .sub[data-sub=pick] #crTray{display:none!important}
+#s5 .sub[data-sub=pick] .crsel-h{margin-top:12px;padding:12px 14px 0;border-top:0;background:#fff8f3;border:1px solid #f6dccb;border-bottom:0;border-radius:16px 16px 0 0}
+#s5 .sub[data-sub=pick] #crSel{background:#fff8f3;border:1px solid #f6dccb;border-top:0;border-radius:0 0 16px 16px;padding:4px 14px 10px;max-height:none}
+html[data-theme=dark] #s5 .sub[data-sub=pick] .crsel-h,html[data-theme=dark] #s5 .sub[data-sub=pick] #crSel{background:#1d1614;border-color:#3a2a22}
+/* R606 synced ad copy */
+.ac-n{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:500;color:#16855a;background:#ecf9f2;border-radius:99px;padding:2px 9px;margin-left:6px}.ac-n.z{color:#9a5b00;background:#fff1d6}.ac-n .vi{width:11px;height:11px}
+.sp-m .ac-u{display:block;font-size:10.5px;color:#16855a;margin-top:2px}
+/* R606 placement mode: make the other choice look tappable */
+#plMode>button:not(.on){border:1.5px dashed #b9a9ff!important;background:#fff!important;color:#5b3fd6!important;cursor:pointer}#plMode>button:not(.on):hover{border-style:solid!important;background:#f3efff!important}
+#plMode>button{display:inline-flex;align-items:center;justify-content:center;gap:6px}
 /* R602 brief fixer */
 .bf{margin-top:10px;display:flex;flex-direction:column;gap:8px;padding:12px 14px;border-radius:16px;background:#f7f5ff;border:1px solid #e6e0ff}.bf[hidden]{display:none}
 .bf-r{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.bf-l{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:600;color:#5a3ee0;margin-right:4px}.bf-l svg{width:13px;height:13px}
@@ -6086,7 +6097,7 @@ html[data-theme=dark] .nc-tr{background:#13121a;border-color:rgba(255,255,255,.1
 
       <section class="card step" id="s4" style="--ac:#2f9e9a">
         <div class="sec-h"><span class="n"><svg class="vi"><use href="#i-layout"/></svg></span><h2>4. ตำแหน่งการแสดงผล (ตำแหน่งการจัดวาง)</h2><span class="pill ai" data-curset style="margin-left:auto"></span></div>
-        <div class="seg" id="plMode" style="max-width:460px"><button data-m="adv" class="on">Advantage+ placements</button><button data-m="man">เลือกเอง</button></div>
+        <div class="seg" id="plMode" style="max-width:520px"><button data-m="adv" class="on"><svg class="vi s"><use href="#i-spark"/></svg>Advantage+ (Meta เลือกให้)</button><button data-m="man"><svg class="vi s"><use href="#i-sliders"/></svg>เลือกตำแหน่งเอง</button></div><p class="xs mut pl-hint">แตะเพื่อสลับ: ให้ Meta เลือกตำแหน่งเอง หรือเลือกเองว่าจะลง Feed / Reels / Stories ไหนบ้าง</p>
         <div class="scroll" style="margin-top:14px"><table class="stack" id="pl"></table></div>
         <div class="why" id="whyPl"></div>
       </section>
@@ -6124,7 +6135,7 @@ html[data-theme=dark] .nc-tr{background:#13121a;border-color:rgba(255,255,255,.1
         <div class="crtray" id="crTray"></div>
         <div class="crs" id="crs" style="margin-top:14px"></div>
         <div class="why" id="whyCr"></div><div id="madW"></div>
-        <div class="crsel-h"><h3><svg class="vi"><use href="#i-doc"/></svg>ข้อความโฆษณาของแต่ละครีเอทีฟ <span class="pill" id="crSelN"></span></h3>
+        <div class="crsel-h"><h3><svg class="vi"><use href="#i-doc"/></svg>ครีเอทีฟที่เลือก + ข้อความโฆษณา <span class="pill" id="crSelN"></span></h3>
           <div class="bulk"><label class="xs mut" for="copySel">ตั้งทุกชิ้นเป็น</label><select class="inp" id="copySel"></select><button class="btn sec sm" id="bulkApply"><svg class="vi s"><use href="#i-check"/></svg>ใช้กับทุกชิ้น</button><button class="btn sec sm" type="button" id="tplOpen"><svg class="vi s"><use href="#i-edit"/></svg>จัดการเทมเพลต</button></div></div>
         <div id="crSel"></div>
         <p id="copyPrev" hidden></p>
@@ -9112,6 +9123,19 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-i3],[data-
 (function(){const _n=audNxDraw;audNxDraw=function(){_n.apply(this,arguments);const st=typeof cs==='function'?cs():null,ca=$('ca'),sub=ca&&ca.closest('.sub');if(!sub)return;let w=$('i3W');if(!w){w=document.createElement('div');w.id='i3W';ca.after(w);}
  if(!st||st.aud!=='int'||S.mode!=='new'){w.innerHTML='';w.hidden=true;return;}w.hidden=false;w.innerHTML=i3Html();};})();
 document.addEventListener('click',e=>{const b=e.target.closest('[data-exq]');if(!b)return;const ta=$('brief');if(!ta)return;ta.value=b.dataset.exq;ta.focus();ta.dispatchEvent(new Event('input'));toast('แก้ให้ตรงกับของคุณ แล้วกดวิเคราะห์',1);});
+/* R606 ad copy: sync the texts already used in this ad account into the template list, labelled apart from AdPilot templates */
+const ACTA={MESSAGE_PAGE:'ส่งข้อความ',WHATSAPP_MESSAGE:'ส่งข้อความ WhatsApp',LEARN_MORE:'ดูเพิ่มเติม',SHOP_NOW:'ซื้อเลย',BOOK_TRAVEL:'จองเลย',SIGN_UP:'ลงทะเบียน',CONTACT_US:'ติดต่อเรา',GET_OFFER:'รับข้อเสนอ',CALL_NOW:'โทรเลย'};
+function acSync(){try{if(typeof COPY==='undefined'||!(typeof REALON!=='undefined'&&REALON&&REAL&&REAL.ads))return 0;const m={};
+ REAL.ads.forEach(a=>{const b=String(a.cr&&a.cr.b||'').trim();if(b.length<8)return;const k=b.replace(/\s+/g,' ').slice(0,160);const o=m[k]||(m[k]={k,b,h:String(a.cr.h||''),cta:a.cr.cta||'',n:0,chat:0,sp:0});o.n++;o.chat+=+a.chat||0;o.sp+=+a.sp||0;});
+ const have=new Set(COPY.filter(c=>c.src==='acct').map(c=>c.key));let add=0;
+ Object.values(m).sort((x,y)=>y.chat-x.chat||y.sp-x.sp).slice(0,15).forEach(o=>{if(have.has(o.k))return;const f=o.b.split('\n').map(x=>x.trim()).find(Boolean)||o.b;
+  COPY.push({n:(f.length>34?f.slice(0,33)+'…':f),o:'msg',p:o.b,h:o.h||'',d:'',c:ACTA[o.cta]||'ส่งข้อความ',src:'acct',key:o.k,used:o.n,chat:o.chat});add++;});return add;}catch(e){return 0;}}
+function cpOpts(t,ai){const g=(L,lb)=>L.length?'<optgroup label="'+lb+'">'+L.map(i=>'<option value="'+i+'"'+(i===t?' selected':'')+'>'+esc(COPY[i].n)+(i===ai?' · AI แนะนำ':'')+'</option>').join('')+'</optgroup>':'';
+ const A=COPY.map((c,i)=>i).filter(i=>COPY[i].src==='acct'),P=COPY.map((c,i)=>i).filter(i=>COPY[i].src!=='acct');return g(A,'มีในบัญชีแอดแล้ว ('+A.length+')')+g(P,'มีใน AdPilot ('+P.length+')');}
+(function(){const _d=spDesc;spDesc=function(sel,o){const r=_d(sel,o);if(!r||!sel.closest('.ctpl,#copySel')&&sel.id!=='copySel')return r;const c=COPY[+o.value];if(c&&c.src==='acct')return[r[0],r[1]+'<small class="ac-u">ใช้ใน '+c.used+' โฆษณา'+(c.chat?' · แชท '+fm(c.chat):'')+'</small>',r[2]||'บัญชีแอด',r[3]];return r;};
+ const _r=renderCrSel;renderCrSel=function(){acSync();_r.apply(this,arguments);document.querySelectorAll('#crSel select[data-id]').forEach(sel=>{const t=+sel.value;sel.innerHTML=cpOpts(t,aiTpl(sel.dataset.id));sel.value=String(t);});
+  const n=COPY.filter(c=>c.src==='acct').length,h=document.querySelector('#s5 .crsel-h h3');if(h){let e=h.querySelector('.ac-n');if(!e){e=document.createElement('span');e.className='ac-n';h.appendChild(e);}e.innerHTML=n?I('check','s')+'ซิงก์ข้อความจากบัญชีแอดแล้ว '+n+' แบบ':I('alert','s')+'ยังไม่มีข้อความจากบัญชีแอด (เชื่อม Facebook เพื่อดึง)';e.classList.toggle('z',!n);}};
+ const _c=renderCopySel;renderCopySel=function(){acSync();_c.apply(this,arguments);const sel=$('copySel');if(!sel)return;const v=sel.value;const ai=COPY.findIndex(c=>c.o===S.obj);sel.innerHTML=cpOpts(-1,ai);if(v!=='')sel.value=v;};})();
 /* R594 radius suggestions while typing: well-known places with coordinates (approx.), plus "use what I typed" */
 const RADP=[['สยามพารากอน','ห้าง · กรุงเทพฯ',13.7462,100.5347],['เซ็นทรัลเวิลด์','ห้าง · กรุงเทพฯ',13.7466,100.5393],['ไอคอนสยาม','ห้าง · กรุงเทพฯ',13.7266,100.5106],['เทอร์มินอล 21 อโศก','ห้าง · กรุงเทพฯ',13.7377,100.5604],['เอ็มควอเทียร์ / เอ็มโพเรียม','ห้าง · กรุงเทพฯ',13.7310,100.5697],
  ['เซ็นทรัล ลาดพร้าว','ห้าง · กรุงเทพฯ',13.8166,100.5610],['เซ็นทรัล พระราม 9','ห้าง · กรุงเทพฯ',13.7588,100.5660],['เซ็นทรัล บางนา','ห้าง · กรุงเทพฯ',13.6690,100.6340],['เซ็นทรัล พระราม 2','ห้าง · กรุงเทพฯ',13.6640,100.4380],['เซ็นทรัล ปิ่นเกล้า','ห้าง · กรุงเทพฯ',13.7780,100.4760],['เซ็นทรัล เวสต์เกต','ห้าง · นนทบุรี',13.8770,100.4110],
@@ -9713,7 +9737,7 @@ function stickUp(){const b=$('briefCard');if(b)b.classList.remove('mini','xp');d
 /* ==== R16 fit-to-screen: sub tabs, compact layouts, fit panels ==== */
 const SUBS={},SUBDEF={
  s3:[['aud','กลุ่มเป้าหมาย','users',()=>{const a=AUD.find(x=>x.k===S.aud);return(a?a.c:'')+((S.inc||[]).length?' · +'+S.inc.length:'')+((S.exc||[]).length?' · −'+S.exc.length:'');}],['dt','ความสนใจ','heart',()=>S.ints.length+' รายการ'],['demo','อายุและเพศ','age',()=>S.amin+'-'+S.amax+' · '+({f:'หญิง',m:'ชาย',all:'ทุกเพศ'}[S.gen])],['geo','พื้นที่','pin',()=>S.locs.length?S.locs.length+' จังหวัด':'ทั่วประเทศ']],
- s5:[['pick','เลือกครีเอทีฟ','image',()=>S.crs.length+' ชิ้น'],['ai','สร้างด้วย AI','spark',()=>AIG.out.length?AIG.out.length+' แบบ':'ใหม่'],['copy','ข้อความโฆษณา','doc',()=>S.crs.length+' ข้อความ']]};
+ s5:[['pick','เลือกครีเอทีฟ + ข้อความ','image',()=>S.crs.length+' ชิ้น · '+S.crs.length+' ข้อความ'],['ai','สร้างด้วย AI','spark',()=>AIG.out.length?AIG.out.length+' แบบ':'ใหม่']]};
 function renderSubTabs(id){const sec=$(id);const bar=sec&&sec.querySelector(':scope>.subtabs');if(!bar)return;bar.innerHTML=SUBDEF[id].map((d,i)=>'<button type="button" data-sb="'+d[0]+'" class="'+(SUBS[id]===d[0]?'on':'')+'"><span class="sbi">'+I(d[2],'s')+'</span><span class="sbt"><b>'+d[1]+'</b><small>'+esc(String(d[3]()||''))+'</small></span></button>').join('');}
 function setSub(id,k){SUBS[id]=k;$(id).querySelectorAll(':scope>.sub').forEach(w=>{w.hidden=w.dataset.sub!==k;});renderSubTabs(id);if(id==='s3'&&k==='geo')setTimeout(()=>geoFit(true),30);fitAll();}
 function mkSub(id,groups){const sec=$(id);const bar=document.createElement('div');bar.className='subtabs';sec.querySelector(':scope>.sec-h').after(bar);let last=bar;
@@ -9721,7 +9745,7 @@ function mkSub(id,groups){const sec=$(id);const bar=document.createElement('div'
  bar.addEventListener('click',e=>{const b=e.target.closest('[data-sb]');if(b)setSub(id,b.dataset.sb);});setSub(id,groups[0][0]);}
 {const s3=$('s3');const per=s3.querySelector('.persona');const lab=per.nextElementSibling;const L=document.createElement('div');L.className='sub-l';[per,lab,$('aud'),$('whyAud')].forEach(n=>L.appendChild(n));
  const g=s3.querySelector('.s3g');mkSub('s3',[['aud',[L,$('ca'),$('advA')].filter(Boolean),'two'],['dt',[s3.querySelector('.dt')]],['demo',[s3.querySelector('.demo')]],['geo',[s3.querySelector('.geo'),$('whyLoc')]]]);g.remove();}
-{const s5=$('s5');const hd=$('crMode').closest('.hd');const ch=s5.querySelector('.crsel-h');mkSub('s5',[['pick',[hd,$('crTray'),$('crs'),$('whyCr'),$('madW')].filter(Boolean)],['ai',[$('aig')]],['copy',[ch,$('crSel'),$('copyPrev')]]]);}
+{const s5=$('s5');const hd=$('crMode').closest('.hd');const ch=s5.querySelector('.crsel-h');mkSub('s5',[['pick',[hd,$('crTray'),ch,$('crSel'),$('copyPrev'),$('crs'),$('whyCr'),$('madW')].filter(Boolean)],['ai',[$('aig')]]]);}
 {const s1=$('s1');const L=document.createElement('div');L.className='s1l';const R=document.createElement('div');R.className='s1r';const kids=[...s1.children].filter(n=>!n.classList.contains('sec-h')&&!n.classList.contains('wz-f'));
  kids.forEach(n=>{(['nUniq','tok'].includes(n.id)||n.tagName==='P'?R:L).appendChild(n);});const W=document.createElement('div');W.className='s1g';W.append(L,R);s1.querySelector(':scope>.sec-h').after(W);}
 {const w=document.createElement('div');w.className='br-mode';w.appendChild($('mode'));$('briefCard').querySelector('.br-h').appendChild(w);}
