@@ -5216,13 +5216,21 @@ html body #ncEd .nh-c[style] .nh-go{background:color-mix(in srgb,var(--gc) 5%,#f
 .nt-cd:hover{background:#f5f2ff}
 #nList .nt-r .prev code{font-size:14px}
 /* R620 column groups in Performance */
-#perf thead th.pg-c{padding-top:24px!important;background:color-mix(in srgb,var(--gc) 9%,var(--bg))!important}
+#perf thead th.pg-c{vertical-align:top!important;background:color-mix(in srgb,var(--gc) 9%,var(--bg))!important}
 #perf thead th.pg-s{box-shadow:inset 2px 0 0 color-mix(in srgb,var(--gc) 55%,transparent),inset 0 3px 0 var(--gc),inset 0 -1px 0 var(--line)!important}
 #perf thead th.pg-c:not(.pg-s){box-shadow:inset 0 3px 0 var(--gc),inset 0 -1px 0 var(--line)!important}
 #perf thead th.pg-s{overflow:visible!important;z-index:4!important}
-#perf .pg-lb{position:absolute;z-index:1;top:7px;left:10px;font-size:10.5px;font-weight:700;letter-spacing:.2px;color:color-mix(in srgb,var(--gc) 85%,#000);white-space:nowrap;pointer-events:none}
+#perf .pg-lb{position:relative;z-index:1;display:block;width:0;height:16px;margin:0 0 4px;text-align:left;font-size:10.5px;font-weight:700;letter-spacing:.2px;color:color-mix(in srgb,var(--gc) 85%,#000);white-space:nowrap;pointer-events:none}
 :where(#perf) td.pg-c:not(.fxw){box-shadow:inset 0 0 0 999px color-mix(in srgb,var(--gc) 5%,transparent)}
 :where(#perf) td.pg-s{border-left:2px solid color-mix(in srgb,var(--gc) 40%,transparent)!important}
+/* R621 on/off switch writes to Meta */
+.stg{display:inline-flex;align-items:center;padding:2px;margin:0 2px 0 0;border:0;background:none;border-radius:999px;cursor:pointer;vertical-align:middle}
+.stg:hover{background:color-mix(in srgb,#6c4df6 10%,transparent)}
+.stg:focus-visible{outline:2px solid #6c4df6;outline-offset:1px}
+.stg .stw{margin-right:0}
+.stg.busy{opacity:.5;cursor:progress}
+.stg-n{margin:0;padding-left:18px;font-size:13px;line-height:1.6;color:#4a4560}
+.stg-e{margin:0;color:#b4233c;font-size:13px}
 /* R602 brief fixer */
 .bf{margin-top:10px;display:flex;flex-direction:column;gap:8px;padding:12px 14px;border-radius:16px;background:#f7f5ff;border:1px solid #e6e0ff}.bf[hidden]{display:none}
 .bf-r{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.bf-l{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:600;color:#5a3ee0;margin-right:4px}.bf-l svg{width:13px;height:13px}
@@ -9270,9 +9278,26 @@ document.addEventListener('click',e=>{const a=e.target.closest('[data-sb5]');if(
 const PGS={'ผลลัพธ์และต้นทุน':'ผลลัพธ์','ต้นทุนตามช่วงเวลา':'ตามช่วงเวลา','วิดีโอ':'วิดีโอ','การเข้าถึง':'การเข้าถึง','วันที่และอายุแอด':'วันที่ / อายุแอด'};
 function pgGroup(){const T=$('perf');if(!T)return;const H=[...T.querySelectorAll('thead th[data-k]')];if(!H.length)return;let prev=null;const map=[];
  H.forEach(th=>{const k=th.dataset.k,gi=CGRP.findIndex(g=>g[2].includes(k)),g=CGRP[gi],c=g?g[1]:'#94a3b8',st=gi!==prev;prev=gi;map.push([th.cellIndex,c,st]);th.classList.add('pg-c');th.style.setProperty('--gc',c);
-  if(st){th.classList.add('pg-s');if(g&&!th.querySelector('.pg-lb'))th.insertAdjacentHTML('afterbegin','<span class="pg-lb">'+esc(PGS[g[0]]||g[0])+'</span>');}});
+  if(!th.querySelector('.pg-lb'))th.insertAdjacentHTML('afterbegin','<span class="pg-lb">'+(st&&g?esc(PGS[g[0]]||g[0]):'')+'</span>');if(st)th.classList.add('pg-s');});
  T.querySelectorAll('tbody tr[data-i], tfoot tr').forEach(tr=>map.forEach(([ci,c,st])=>{const td=tr.cells[ci];if(!td)return;td.classList.add('pg-c');if(st)td.classList.add('pg-s');td.style.setProperty('--gc',c);}));}
 (function(){const _p=renderPerf;renderPerf=function(){const r=_p.apply(this,arguments);try{pgGroup();}catch(e){}return r;};})();
+/* R621 turn campaigns / ad sets / ads on or off from Performance, written to Meta (status ACTIVE / PAUSED) */
+const STLV={c:'แคมเปญ',a:'ชุดโฆษณา',d:'โฆษณา'};
+(function(){const _s=stw;stw=function(r,lv){const h=_s(r,lv);if(!REALON||!r||!r.id)return h;lv=lv||lvOf(r);const on=isOnRaw(r);
+ return'<button type="button" class="stg'+(on?' on':' off')+'" data-tgst="'+lv+'" data-tgid="'+esc(r.id)+'" title="'+(on?'กดเพื่อปิด':'กดเพื่อเปิด')+STLV[lv]+'นี้ใน Meta" aria-label="'+(on?'ปิด':'เปิด')+STLV[lv]+'ใน Meta">'+h+'</button>';};})();
+function stLog(o){try{const L=JSON.parse(localStorage.getItem('ap-stlog')||'[]');L.unshift(o);localStorage.setItem('ap-stlog',JSON.stringify(L.slice(0,100)));}catch(e){}}
+async function tgSt(lv,id,btn){const r=(ROWS[lv]||[]).find(x=>String(x.id)===String(id));if(!r)return;const on=isOnRaw(r),want=on?'PAUSED':'ACTIVE',L=STLV[lv];
+ const AG=window.__apGraph;if(!AG||!AG.on()){toast('ต้องเชื่อม Facebook ก่อน จึงจะเปิด/ปิดใน Meta ได้');return;}
+ const kids=lv==='c'?'ชุดโฆษณาและโฆษณาทั้งหมดในแคมเปญนี้จะหยุดไปด้วย':lv==='a'?'โฆษณาทั้งหมดในชุดนี้จะหยุดไปด้วย':'';
+ const ok=await apAsk({t:(on?'ปิด':'เปิด')+L+'นี้ใน Meta?',s:r.n,danger:on,ok:on?'ปิดใน Meta':'เปิดใน Meta',html:'<ul class="stg-n"><li>เปลี่ยนใน Meta Ads Manager จริงทันที</li>'+(on&&kids?'<li>'+kids+'</li>':'')+(!on&&lv!=='c'?'<li>ถ้าระดับบน (แคมเปญ/ชุด) ยังปิดอยู่ ตัวนี้จะยังไม่วิ่ง</li>':'')+'<li>'+(on?'เปิดกลับได้ทุกเมื่อจากปุ่มเดิม':'เริ่มใช้งบตามที่ตั้งไว้')+'</li></ul>'});
+ if(!ok)return;if(btn){btn.classList.add('busy');btn.disabled=true;}
+ try{let pm=await AG.hasPerm('ads_management');if(!pm){toast('ขอสิทธิ์จัดการโฆษณาจาก Facebook');await AG.ask();pm=await AG.hasPerm('ads_management');}
+  if(!pm)throw new Error('ยังไม่ได้รับสิทธิ์ ads_management (ผู้ดูแลแอป/ผู้ทดสอบใช้ได้ก่อน คนอื่นต้องรอ App Review)');
+  await AG.post(String(id),{status:want});
+  r.st=want==='ACTIVE'?'active':'paused';const src=[...(REAL.campaigns||[]),...(REAL.adsets||[]),...(REAL.ads||[])].find(x=>String(x.id)===String(id));if(src)src.st=want;
+  stLog({t:Date.now(),lv,id:String(id),n:r.n,to:want});renderPerf();toast((on?'ปิด':'เปิด')+L+'ใน Meta แล้ว',1);}
+ catch(e){if(btn){btn.classList.remove('busy');btn.disabled=false;}apAsk({t:(on?'ปิด':'เปิด')+L+'ไม่สำเร็จ',s:r.n,one:1,html:'<p class="stg-e">'+esc(String(e&&e.message||e))+'</p>'});}}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-tgst]');if(!b)return;e.preventDefault();e.stopPropagation();if(b.classList.contains('busy'))return;tgSt(b.dataset.tgst,b.dataset.tgid,b);},true);
 /* R594 radius suggestions while typing: well-known places with coordinates (approx.), plus "use what I typed" */
 const RADP=[['สยามพารากอน','ห้าง · กรุงเทพฯ',13.7462,100.5347],['เซ็นทรัลเวิลด์','ห้าง · กรุงเทพฯ',13.7466,100.5393],['ไอคอนสยาม','ห้าง · กรุงเทพฯ',13.7266,100.5106],['เทอร์มินอล 21 อโศก','ห้าง · กรุงเทพฯ',13.7377,100.5604],['เอ็มควอเทียร์ / เอ็มโพเรียม','ห้าง · กรุงเทพฯ',13.7310,100.5697],
  ['เซ็นทรัล ลาดพร้าว','ห้าง · กรุงเทพฯ',13.8166,100.5610],['เซ็นทรัล พระราม 9','ห้าง · กรุงเทพฯ',13.7588,100.5660],['เซ็นทรัล บางนา','ห้าง · กรุงเทพฯ',13.6690,100.6340],['เซ็นทรัล พระราม 2','ห้าง · กรุงเทพฯ',13.6640,100.4380],['เซ็นทรัล ปิ่นเกล้า','ห้าง · กรุงเทพฯ',13.7780,100.4760],['เซ็นทรัล เวสต์เกต','ห้าง · นนทบุรี',13.8770,100.4110],
