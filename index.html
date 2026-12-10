@@ -5114,6 +5114,32 @@ html body #dTabs>#dType .ib-m{left:auto!important;right:0!important}
 
 /* R603 age chart follows chosen gender colour (f pink, m violet, all teal) */
 html body .dm-age .age-in .inp,html body .dm-age .age-in>span,html body .dm-age .age-in small.age-hint{color:var(--ac)}html body .dm-age .age-in .inp{border-color:color-mix(in srgb,var(--ac) 45%,#fff)!important;box-shadow:0 1px 3px color-mix(in srgb,var(--ac) 18%,transparent)}html body .dm-age .age-in .inp:hover,html body .dm-age .age-in .inp:focus{border-color:var(--ac)!important}html body .dm-age .age-in .inp:focus{box-shadow:0 0 0 3px color-mix(in srgb,var(--ac) 22%,transparent)!important}html body .dm-age[data-gen=m] .age-in .inp:not(:focus){background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236c5ce7' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 20h9'/%3E%3Cpath d='M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z'/%3E%3C/svg%3E")!important}html body .dm-age[data-gen=all] .age-in .inp:not(:focus){background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232f9e9a' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 20h9'/%3E%3Cpath d='M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z'/%3E%3C/svg%3E")!important}.dm-age .dm-h h3 .vi{color:var(--ac)}.dm-age .ac .at i,.dm-age .dual-t i{transition:height .5s,background .35s}
+/* R604 three interest sets */
+#i3W{grid-column:1/-1;min-width:0}#i3W[hidden]{display:none}.i3{margin-top:4px;padding:14px;border-radius:18px;background:#f7f5ff;border:1px solid #e6e0ff;display:flex;flex-direction:column;gap:12px}
+.i3-hd{display:flex;flex-direction:column;gap:3px}.i3-hd b{display:flex;gap:6px;align-items:center;font-size:14px;color:#3b2a9a}.i3-hd b .vi{width:15px;height:15px;color:#6c4df6}.i3-hd small{font-size:11.5px;color:var(--mut);line-height:1.5}
+.i3g{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px}
+.i3c{background:#fff;border:1px solid color-mix(in srgb,var(--ic) 25%,#e6e0ff);border-top:3px solid var(--ic);border-radius:14px;padding:10px 12px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.i3h{display:flex;align-items:center;gap:7px}.i3h b{display:flex;gap:5px;align-items:center;font-size:13px;flex:1;min-width:0}.i3h b .vi{width:13px;height:13px;color:var(--ic)}
+.i3n{width:22px;height:22px;border-radius:7px;background:var(--ic);color:#fff;display:grid;place-items:center;font:700 12px Prompt,sans-serif;flex:none}
+.i3k{font-size:11px;padding:1px 8px;border-radius:99px;background:#ecf9f2;color:#16855a;font-weight:600}.i3k.bad{background:#fff1f1;color:#c23b4e}
+html body .i3 .i3sw{width:26px;height:26px;min-height:0;padding:0;margin:0;flex:none;border-radius:8px;border:1px solid var(--line);background:transparent;display:grid;place-items:center;cursor:pointer;color:var(--mut)}html body .i3 .i3sw:hover{color:var(--ic);border-color:var(--ic)}html body .i3 .i3sw .vi{width:13px;height:13px}
+.i3l{display:flex;flex-wrap:wrap;gap:5px}
+html body .i3 .i3i{display:inline-flex;align-items:center;gap:4px;width:auto;flex:none;margin:0;height:auto;min-height:0;padding:3px 9px;border-radius:99px;border:1px dashed color-mix(in srgb,var(--ic) 40%,#ccc);background:transparent;color:var(--ink,#1e1b4b);font:inherit;font-size:12px;cursor:pointer}
+html body .i3 .i3i .vi{width:11px;height:11px;color:var(--ic)}html body .i3 .i3i em{font-style:normal;font-size:10px;color:#16855a;background:#ecf9f2;border-radius:99px;padding:0 6px}
+html body .i3 .i3i.on{border-style:solid;border-color:var(--ic);background:color-mix(in srgb,var(--ic) 10%,#fff);font-weight:500}
+.i3f{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}.i3f>span{display:flex;gap:5px;align-items:center;max-width:620px;line-height:1.5}.i3f .vi{width:13px;height:13px;color:#e0a100;flex:none}
+html[data-theme=dark] .i3{background:#16142a;border-color:#2c2750}html[data-theme=dark] .i3c{background:#111017}
+/* R604 brief hero */
+#briefCard:not(.mini){background:linear-gradient(135deg,#f6f3ff 0%,#fff 55%,#fff6f1 100%)!important;border:1px solid #e6e0ff!important}
+#briefCard .br-h h1{font-size:19px!important;font-weight:700;letter-spacing:-.01em;line-height:1.35}
+#briefCard .br-g{background:linear-gradient(90deg,#5b3fd6,#c2417a);-webkit-background-clip:text;background-clip:text;color:transparent}
+.br-st{display:flex;flex-wrap:wrap;gap:6px 14px;margin:6px 0 0!important}.br-st span{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--mut)}
+.br-st i{font-style:normal;width:18px;height:18px;border-radius:50%;background:#efebff;color:#5b3fd6;display:grid;place-items:center;font-size:10.5px;font-weight:700}
+.br-eg{margin:6px 0 0!important;font-size:12px;color:var(--mut)}html body .br-eg button{all:unset;cursor:pointer;color:#5b3fd6;font-weight:500;border-bottom:1px dashed #b9a9ff}html body .br-eg button:hover{color:#c2417a;border-color:#c2417a}
+html[data-theme=dark] #briefCard:not(.mini){background:linear-gradient(135deg,#1a1730,#111017 60%,#21161a)!important;border-color:#2c2750!important}
+#briefCard .br-h h1{white-space:nowrap;display:flex;align-items:center;gap:6px}.br-bd{font-style:normal;display:inline-flex;align-items:center;gap:3px;font-size:11px;font-weight:600;color:#9a5b00;background:#fff1d6;border-radius:99px;padding:2px 9px}.br-bd .vi{width:11px;height:11px}
+html body #briefCard .br-h p.br-st,html body #briefCard .br-h p.br-eg{display:none!important}#briefCard .br-h h1{flex:none}
+@media(max-width:760px){#briefCard .br-h h1{font-size:16px!important}.br-st{display:none}}
 /* R602 brief fixer */
 .bf{margin-top:10px;display:flex;flex-direction:column;gap:8px;padding:12px 14px;border-radius:16px;background:#f7f5ff;border:1px solid #e6e0ff}.bf[hidden]{display:none}
 .bf-r{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.bf-l{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:600;color:#5a3ee0;margin-right:4px}.bf-l svg{width:13px;height:13px}
@@ -5940,9 +5966,10 @@ html[data-theme=dark] .nc-tr{background:#13121a;border-color:rgba(255,255,255,.1
     <div id="setupMain">
       <div class="br-sent" id="brSent"></div>
       <section class="card brief" id="briefCard">
-        <div class="br-h"><span class="br-av"><svg class="vi"><use href="#i-spark"/></svg></span><div><h1>อยากยิงแอดแบบไหน เล่าให้ฟังได้เลย</h1>
-        <p>บอกบริการ วัตถุประสงค์ งบ และพื้นที่ AI ตั้งค่าให้ครบทุกขั้น</p></div></div>
-        <textarea id="brief" aria-label="รายละเอียดที่ต้องการ" placeholder="บอก AI ว่า ขายอะไร · อยากได้ผลแบบไหน (ทักแชท / ยอดขาย / คนรู้จัก) · ลูกค้าเป็นใคร อายุ เพศ · อยู่ที่ไหน · งบเท่าไหร่ · มีโปรอะไร"></textarea>
+        <div class="br-h"><span class="br-av"><svg class="vi"><use href="#i-spark"/></svg></span><div><h1><span class="br-g">เล่าแค่ประโยคเดียว</span> AI ตั้งแคมเปญให้ครบ พร้อมยิง <em class="br-bd"><svg class="vi"><use href="#i-bolt"/></svg>~1 นาที</em></h1>
+        <p class="br-st"><span><i>1</i>เล่าว่าอยากได้อะไร</span><span><i>2</i>AI เลือกกลุ่ม งบ ครีเอทีฟ</span><span><i>3</i>ส่งเข้า Meta (หยุดไว้ก่อน)</span></p>
+        <p class="br-eg">ลองแบบนี้: <button type="button" data-exq="อยากให้ทักแชท เสริมอก ผู้หญิง 25-45 กรุงเทพ งบวันละ 1,000 บาท โปรลด 20%">“อยากให้ทักแชท เสริมอก ผู้หญิง 25-45 กรุงเทพ งบวันละ 1,000 บาท โปรลด 20%”</button></p></div></div>
+        <textarea id="brief" aria-label="รายละเอียดที่ต้องการ" placeholder="พิมพ์ได้เลย เช่น อยากให้ทักแชท เสริมอก ผู้หญิง 25-45 กรุงเทพ งบวันละ 1,000 บาท โปรลด 20%"></textarea>
         <div class="row">
           <button class="chip" data-ex="อยากให้คนทัก inbox จองคิว HIFU ยกกระชับ ผู้หญิง 30-50 งบ 800 บาทต่อวัน กรุงเทพ นนทบุรี"><svg class="vi s"><use href="#i-msg"/></svg> HIFU · ทักจองคิว</button>
           <button class="chip" data-ex="ขายแพ็กเกจเลเซอร์หน้าใสออนไลน์ อายุ 22-35 งบวันละ 2,000 บาท อยากได้ยอดซื้อ กรุงเทพ ชลบุรี"><svg class="vi s"><use href="#i-cart"/></svg> แพ็กเกจเลเซอร์ · ยอดขาย</button>
@@ -9044,6 +9071,47 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-anx]');if(
  setSub('s3',k);const s=document.querySelector('#s3 .subtabs');s&&s.scrollIntoView({behavior:'smooth',block:'start'});});
 (function(){const _a=advDraw;advDraw=function(){_a.apply(this,arguments);try{audNxDraw();}catch(e){}};setTimeout(()=>{try{audNxDraw();}catch(e){}},0);})();
 
+/* R604 Interest: 3 ad sets with the least overlap, each from a different theme, 3-5 interests that really exist in Meta (checked live with targeting search when Facebook is connected) */
+const I3T={
+ breast:[['บิกินี่ / ปาร์ตี้','sun',['Bikini','Swimwear','Sports bar','Nightlife','Pool party','Lingerie','Beach party']],['สปา / ผ่อนคลาย','heart',['Massage','Spas','Jacuzzi','Hot tub','Day spa','Aromatherapy','Wellness']],['ท่องเที่ยว','pin',['Travel','Beaches','Luxury travel','Resorts','Tourism','Backpacking','Islands']],['ฟิตเนส / หุ่นดี','bolt',['Physical fitness','Yoga','Pilates','Gyms','Bodybuilding','Aerobic exercise']]],
+ face:[['แต่งหน้า / บิวตี้','spark',['Cosmetics','Makeup artist','Eyelash extensions','Beauty salons','Korean beauty','Make-up']],['เกาหลี / บันเทิง','star',['K-pop','Korean drama','Korean wave','BTS','Korean language','Concerts']],['แต่งงาน / ถ่ายรูป','heart',['Weddings','Bridal','Engagement','Wedding dress','Photography','Selfie']],['ศัลยกรรม / ผิว','tag',['Plastic surgery','Cosmetic surgery','Dermatology','Skin care','Botulinum toxin']]],
+ body:[['ลดน้ำหนัก / อาหาร','coin',['Weight loss','Dieting','Healthy diet','Low-carb diet','Intermittent fasting','Nutrition']],['ฟิตเนส','bolt',['Physical fitness','Gyms','Pilates','Running','Yoga','Aerobic exercise']],['แฟชั่น / ชุดว่ายน้ำ','tag',['Swimwear','Bikini','Fashion','Online shopping','Clothing','Lingerie']],['สปา / ท่องเที่ยว','pin',['Spas','Massage','Travel','Beaches','Resorts']]],
+ hairrm:[['ชุดว่ายน้ำ / ทะเล','sun',['Bikini','Swimwear','Beaches','Pool party','Surfing']],['ความงาม','spark',['Beauty salons','Waxing','Cosmetics','Nail art','Skin care']],['ฟิตเนส','bolt',['Yoga','Pilates','Physical fitness','Gyms','Running']],['ท่องเที่ยว','pin',['Travel','Resorts','Luxury travel','Tourism','Backpacking']]],
+ skin:[['สกินแคร์','spark',['Skin care','Sunscreen','Serum','Cosmetics','Korean beauty','Facial']],['สุขภาพ / อาหาร','heart',['Healthy diet','Vitamins','Nutrition','Organic food','Dietary supplement']],['ช้อปปิ้ง / ไลฟ์สไตล์','cart',['Online shopping','Shopping malls','Fashion','Luxury goods','Handbags']],['ท่องเที่ยว / คาเฟ่','pin',['Travel','Beaches','Coffeehouses','Photography','Tourism']]],
+ hair:[['ดูแลผม','tag',['Hair care','Hair loss','Hairdresser','Shampoo','Barber']],['ธุรกิจ / การเงิน','chart',['Business','Entrepreneurship','Investment','Real estate','Small business']],['กีฬา / ผู้ชาย','bolt',['Golf','Football','Physical fitness','Cars','Gyms']],['ท่องเที่ยว','pin',['Travel','Luxury travel','Tourism','Resorts']]],
+ dental:[['ยิ้มสวย','spark',['Teeth whitening','Dentistry','Orthodontics','Oral hygiene','Cosmetic dentistry']],['ความงาม','heart',['Cosmetics','Beauty salons','Makeup artist','Skin care']],['แต่งงาน / ถ่ายรูป','star',['Weddings','Photography','Selfie','Engagement','Bridal']],['เกาหลี / บันเทิง','star',['K-pop','Korean drama','Concerts','Korean wave']]],
+ fashion:[['แฟชั่น','tag',['Fashion','Clothing','Online shopping','Shoes','Handbags']],['คาเฟ่ / ถ่ายรูป','pin',['Coffeehouses','Travel','Photography','Instagram']],['ความงาม','spark',['Cosmetics','Skin care','Beauty salons','Makeup artist']]],
+ food:[['ขนม / คาเฟ่','heart',['Desserts','Bakery','Coffeehouses','Coffee','Ice cream']],['ทำอาหาร','tag',['Cooking','Recipes','Food','Restaurants']],['เที่ยว / ช้อปปิ้ง','pin',['Travel','Shopping malls','Tourism','Online shopping']]],
+ edu:[['ภาษา','doc',['English language','IELTS','TOEIC','Language learning','Korean language']],['การศึกษา','doc',['Higher education','University','Online learning','E-learning']],['อาชีพ / ธุรกิจ','chart',['Business','Entrepreneurship','Marketing','Small business']]]};
+const I3MAP={breast:'breast',nose:'face',eye:'face',inject:'face',lift:'face',lipo:'body',slim:'body',hairrm:'hairrm',skin:'skin',hair:'hair',dental:'dental'};
+const I3V={},I3={k:'',th:[],sel:{},busy:false,off:false};
+function i3Key(){return I3MAP[S.svc]||({clinic:'face',beauty:'skin',fashion:'fashion',food:'food',edu:'edu'}[S.cat])||'face';}
+function i3Items(T,ci){const th=T[I3.th[ci]];if(!th)return[];const used=new Set();I3.th.slice(0,ci).forEach((_,j)=>i3Items0(T,j).forEach(x=>used.add(x.n.toLowerCase())));return i3Items0(T,ci).filter(x=>!used.has(x.n.toLowerCase()));}
+function i3Items0(T,ci){const th=T[I3.th[ci]];const out=[];(th?th[2]:[]).forEach(sd=>{const v=I3V[sd];if(v===null)return;const n=v?v.name:sd;if(!out.some(o=>o.n.toLowerCase()===n.toLowerCase()))out.push({sd,n,v});});return out;}
+function i3Sel(T,ci){const L=i3Items(T,ci),k=ci+'|';const on=L.filter(x=>I3.sel[k+x.n]===true||(I3.sel[k+x.n]===undefined&&L.indexOf(x)<4));return{L,on};}
+async function i3Verify(){if(I3.busy||I3.off)return;const T=I3T[I3.k]||[];const seeds=[...new Set(I3.th.flatMap(i=>(T[i]||[,, []])[2]))].filter(sd=>!(sd in I3V));if(!seeds.length)return;I3.busy=true;
+ for(const sd of seeds){try{const L=await mtSearch(sd,'en_US');const ex=L.find(x=>x.name.toLowerCase()===sd.toLowerCase())||L.find(x=>x.name.toLowerCase().startsWith(sd.toLowerCase()));I3V[sd]=ex?ex:null;}catch(e){if(e.message==='notok'){I3.off=true;break;}}}
+ I3.busy=false;try{audNxDraw();}catch(e){}}
+const fmM=v=>v>=1e6?(v/1e6).toFixed(v>=1e7?0:1)+' ล้าน':v>=1e3?Math.round(v/1e3)+' พัน':'';
+function i3Html(){const k=i3Key(),T=I3T[k];if(I3.k!==k){I3.k=k;I3.th=[0,1,2].filter(i=>i<T.length);I3.sel={};}
+ if(!I3.off&&typeof window.__adInterest==='function')setTimeout(i3Verify,0);else I3.off=true;
+ const cards=I3.th.map((ti,ci)=>{const th=T[ti],{L,on}=i3Sel(T,ci),n=on.length,bad=n<3||n>5;const others=T.map((t,j)=>j).filter(j=>!I3.th.includes(j));
+  return'<div class="i3c" style="--ic:'+['#6c4df6','#d9657f','#2f9e9a'][ci]+'"><div class="i3h"><span class="i3n">'+String.fromCharCode(65+ci)+'</span><b>'+I(th[1],'s')+esc(th[0])+'</b><span class="i3k'+(bad?' bad':'')+'">'+n+'/3-5</span>'+(others.length?'<button type="button" class="i3sw" data-i3sw="'+ci+'" title="เปลี่ยนเป็นธีมอื่น">'+I('repeat','s')+'</button>':'')+'</div>'+
+   '<div class="i3l">'+L.map(x=>{const o=on.includes(x);return'<button type="button" class="i3i'+(o?' on':'')+'" data-i3="'+ci+'" data-n="'+esc(x.n)+'">'+I(o?'check':'plus','s')+'<span>'+esc(x.n)+'</span>'+(x.v?'<em title="มีจริงใน Meta · ID '+esc(x.v.id)+'">Meta'+(x.v.lo?' · '+fmM(x.v.lo):'')+'</em>':'')+'</button>';}).join('')+(I3.busy&&!L.some(x=>x.v)?'<span class="xs mut">กำลังตรวจกับ Meta...</span>':'')+'</div></div>';});
+ const all=I3.th.map((_,ci)=>i3Sel(T,ci).on),ok=all.every(o=>o.length>=3&&o.length<=5);
+ return'<div class="i3"><div class="i3-hd"><b>'+I('layers','s')+'AI เสนอ 3 ชุด Interest ที่ทับซ้อนกันน้อยที่สุด</b><small>แต่ละชุดคนละธีม ไม่มี Interest ซ้ำกัน · เลือกชุดละ 3-5 รายการ · '+(I3.off?'ชื่อตามรายการของ Meta (ตรวจ ID จริงเมื่อเชื่อม Facebook)':'แสดงเฉพาะที่มีจริงใน Meta')+'</small></div><div class="i3g">'+cards.join('')+'</div>'+
+  '<div class="i3f"><span class="xs mut">'+I('alert','s')+'ใช้แล้วจะได้ 3 ชุดโฆษณา Interest ในแคมเปญ CBO (ชื่อกลุ่มเป็น T-IN = ทดสอบ Interest) ให้ Meta เทงบไปชุดที่ดีที่สุด</span><button type="button" class="btn pri sm" data-i3go'+(ok?'':' disabled')+'>'+I('check','s')+'ใช้ 3 ชุดนี้</button></div></div>';}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-i3],[data-i3sw],[data-i3go]');if(!b)return;const T=I3T[I3.k]||[];
+ if(b.dataset.i3sw!=null){const ci=+b.dataset.i3sw,free=T.map((t,j)=>j).filter(j=>!I3.th.includes(j));if(!free.length)return;I3.th[ci]=free[0];Object.keys(I3.sel).forEach(k=>{if(k.startsWith(ci+'|'))delete I3.sel[k];});audNxDraw();return;}
+ if(b.dataset.i3!=null){const ci=+b.dataset.i3,{on}=i3Sel(T,ci),k=ci+'|'+b.dataset.n,isOn=on.some(x=>x.n===b.dataset.n);if(!isOn&&on.length>=5){toast('ชุดละไม่เกิน 5 รายการ เอาอันอื่นออกก่อน');return;}
+  i3Sel(T,ci).L.forEach((x,j)=>{const kk=ci+'|'+x.n;if(I3.sel[kk]===undefined)I3.sel[kk]=j<4;});I3.sel[k]=!isOn;audNxDraw();return;}
+ const sets=I3.th.map((_,ci)=>i3Sel(T,ci).on);if(sets.some(o=>o.length<3||o.length>5)){toast('เลือกชุดละ 3-5 รายการ');return;}
+ CST.aud='int';CST.n=3;try{cstSave();}catch(_){}S.btype='CBO';try{cstApply();}catch(_){}
+ sets.forEach((on,i)=>{const st=S.sets[i];if(!st)return;st.aud='int';st.th=T[I3.th[i]][0];st.ints=on.map(x=>{if(x.v)return mtAdd(x.v).n;if(!TAX.find(t=>t.n===x.n))TAX.push({n:x.n,th:x.n,ty:'Interests',path:T[I3.th[i]][0],sz:[0,0],tg:S.cat||'',meta:0});return x.n;});});
+ S.cur=0;try{renderAll();}catch(_){}try{audNxDraw();}catch(_){}toast('สร้าง 3 ชุดโฆษณา Interest (T-IN) ใน CBO แล้ว',1);});
+(function(){const _n=audNxDraw;audNxDraw=function(){_n.apply(this,arguments);const st=typeof cs==='function'?cs():null,ca=$('ca'),sub=ca&&ca.closest('.sub');if(!sub)return;let w=$('i3W');if(!w){w=document.createElement('div');w.id='i3W';ca.after(w);}
+ if(!st||st.aud!=='int'||S.mode!=='new'){w.innerHTML='';w.hidden=true;return;}w.hidden=false;w.innerHTML=i3Html();};})();
+document.addEventListener('click',e=>{const b=e.target.closest('[data-exq]');if(!b)return;const ta=$('brief');if(!ta)return;ta.value=b.dataset.exq;ta.focus();ta.dispatchEvent(new Event('input'));toast('แก้ให้ตรงกับของคุณ แล้วกดวิเคราะห์',1);});
 /* R594 radius suggestions while typing: well-known places with coordinates (approx.), plus "use what I typed" */
 const RADP=[['สยามพารากอน','ห้าง · กรุงเทพฯ',13.7462,100.5347],['เซ็นทรัลเวิลด์','ห้าง · กรุงเทพฯ',13.7466,100.5393],['ไอคอนสยาม','ห้าง · กรุงเทพฯ',13.7266,100.5106],['เทอร์มินอล 21 อโศก','ห้าง · กรุงเทพฯ',13.7377,100.5604],['เอ็มควอเทียร์ / เอ็มโพเรียม','ห้าง · กรุงเทพฯ',13.7310,100.5697],
  ['เซ็นทรัล ลาดพร้าว','ห้าง · กรุงเทพฯ',13.8166,100.5610],['เซ็นทรัล พระราม 9','ห้าง · กรุงเทพฯ',13.7588,100.5660],['เซ็นทรัล บางนา','ห้าง · กรุงเทพฯ',13.6690,100.6340],['เซ็นทรัล พระราม 2','ห้าง · กรุงเทพฯ',13.6640,100.4380],['เซ็นทรัล ปิ่นเกล้า','ห้าง · กรุงเทพฯ',13.7780,100.4760],['เซ็นทรัล เวสต์เกต','ห้าง · นนทบุรี',13.8770,100.4110],
@@ -9708,7 +9776,7 @@ $('copySel').onchange=()=>{$('copySel').dataset.auto='';renderCopySel();};
 /* R273 AdPilot Message Template: code lists (editable on the naming page), smart defaults from the setup, quick chips in step 1 */
 (function r273(){if(typeof TPL==='undefined'||typeof renderNames!=='function'||typeof NVAR==='undefined'||!document.getElementById('tpl')||!document.getElementById('nc')){r273.n=(r273.n||0)+1;if(r273.n<300)setTimeout(r273,200);return;}if(window.__apR273)return;window.__apR273=1;
  const LS=(k,v)=>{try{if(v===undefined){const x=localStorage.getItem(k);return x?JSON.parse(x):null;}localStorage.setItem(k,JSON.stringify(v));}catch(e){return null;}};
- const DEF={service:[],funnel:['TOF','MOF','BOF'],objective:['AWN','EGM','CL'],goal:['MSG','R','CLICK'],audience:['RTG','LAL','IN','B','DEMO'],budget:['ABO','CBO'],gender:['B','M','F'],ctype:['VDO','SM','AP','Carousel'],pillar:['React','B&A','Educate','Lifestyle'],pages:{}};
+ const DEF={service:[],funnel:['TOF','MOF','BOF'],objective:['AWN','EGM','CL'],goal:['MSG','R','CLICK'],audience:['RTG','LAL','IN','T-IN','B','DEMO'],budget:['ABO','CBO'],gender:['B','M','F'],ctype:['VDO','SM','AP','Carousel'],pillar:['React','B&A','Educate','Lifestyle'],pages:{}};
  const NC=Object.assign({},DEF,LS('ap-ncode')||{});Object.keys(DEF).forEach(k=>{if(!NC[k])NC[k]=JSON.parse(JSON.stringify(DEF[k]));});
  /* R590 services never carry emoji; every code has a short meaning (editable) */
  const NOE=v=>String(v||'').replace(/[\p{Extended_Pictographic}\u{1F1E6}-\u{1F1FF}\uFE0F\u200D\u20E3]/gu,'').replace(/\s{2,}/g,' ').trim();
@@ -9716,7 +9784,7 @@ $('copySel').onchange=()=>{$('copySel').dataset.auto='';renderCopySel();};
  const CDS={funnel:{TOF:'คนยังไม่รู้จัก ดึงให้รู้จักแบรนด์',MOF:'รู้จักแล้ว กำลังสนใจ / เปรียบเทียบ',BOF:'พร้อมซื้อ เน้นปิดการขาย'},
   objective:{AWN:'การรับรู้ (Awareness)',EGM:'การมีส่วนร่วม (Engagement)',CL:'จำนวนผู้เข้าชม / คลิกลิงก์',LEAD:'ข้อมูลลูกค้า (Leads)',SALE:'ยอดขาย (Sales)',APP:'โปรโมทแอพ'},
   goal:{MSG:'ทักแชท / ข้อความ',R:'Reach การเข้าถึง',CLICK:'คลิกลิงก์',EGM:'มีส่วนร่วมกับโพสต์',FORM:'กรอกฟอร์ม',PUR:'การซื้อ',INST:'ติดตั้งแอพ'},
-  audience:{RTG:'Retarget คนที่เคยทัก / ดูวิดีโอ / เข้าเว็บ',LAL:'Lookalike คล้ายลูกค้าเดิม',IN:'Interest ตามความสนใจ',B:'Broad ไม่ล็อกความสนใจ',DEMO:'Demographic ล็อกแค่อายุ เพศ พื้นที่'},
+  audience:{RTG:'Retarget คนที่เคยทัก / ดูวิดีโอ / เข้าเว็บ',LAL:'Lookalike คล้ายลูกค้าเดิม',IN:'Interest ตามความสนใจ','T-IN':'ทดสอบ Interest หลายชุดใน CBO ให้ Meta เทงบไปชุดที่ดีสุด',B:'Broad ไม่ล็อกความสนใจ',DEMO:'Demographic ล็อกแค่อายุ เพศ พื้นที่'},
   budget:{ABO:'ตั้งงบแยกรายชุดโฆษณา',CBO:'ตั้งงบรวมที่แคมเปญ Meta แบ่งให้เอง'},gender:{B:'ทุกเพศ',M:'ชาย',F:'หญิง'},
   ctype:{VDO:'วิดีโอ',SM:'รูปภาพเดี่ยว (Single media)',AP:'อัลบั้มรูป (Album post)',Carousel:'ภาพสไลด์หลายใบ'},
   pillar:{React:'รีวิว / รีแอคชันลูกค้าจริง','B&A':'ก่อน-หลัง (Before & After)',Educate:'ให้ความรู้ / ตอบคำถาม',Lifestyle:'ไลฟ์สไตล์ / ชีวิตประจำวัน'}};
@@ -9725,6 +9793,7 @@ $('copySel').onchange=()=>{$('copySel').dataset.auto='';renderCopySel();};
  const gObj=v=>NC.goalObj[v]||GOB[v]||'';
  /* R600 Audi deleted DEMO by mistake: put it back once; deletes now ask first and go to a restore list */
  if(!NC.r600){NC.r600=1;if(!NC.audience.includes('DEMO'))NC.audience.push('DEMO');try{localStorage.setItem('ap-ncode',JSON.stringify(NC));}catch(e){}}NC.trash=NC.trash||[];
+ if(!NC.r604){NC.r604=1;const ai=NC.audience.indexOf('IN');if(!NC.audience.includes('T-IN'))NC.audience.splice(ai>=0?ai+1:NC.audience.length,0,'T-IN');try{localStorage.setItem('ap-ncode',JSON.stringify(NC));}catch(e){}}
  if(!NC.r591){NC.r591=1;['LEAD','SALE','APP'].forEach(c=>{if(!NC.objective.includes(c))NC.objective.push(c);});['EGM','FORM','PUR','INST'].forEach(c=>{if(!NC.goal.includes(c))NC.goal.push(c);});try{localStorage.setItem('ap-ncode',JSON.stringify(NC));}catch(e){}}
  const GLS={service:'บริการที่ยิงแอด',funnel:'ขั้นของลูกค้า',objective:'วัตถุประสงค์แคมเปญ',goal:'เป้าหมาย แยกตาม Objective',audience:'ประเภทกลุ่มเป้าหมาย',budget:'วิธีตั้งงบ',gender:'เพศ',ctype:'ประเภทครีเอทีฟ',pillar:'แนวคอนเทนต์'};
  const cdOf=(g,v)=>{const u=NC.desc[g]&&NC.desc[g][v];return u!=null?u:((CDS[g]||{})[v]||'');};
@@ -9754,7 +9823,9 @@ $('copySel').onchange=()=>{$('copySel').dataset.auto='';renderCopySel();};
  const V={page:()=>NS.page||pageCodes()[0]||($('brand')&&$('brand').value.trim())||'PAGE',service:()=>NS.service||NC.service[0]||'รวม',funnel:()=>NS.funnel||(S.obj==='aware'||S.obj==='tp'?'TOF':'MOF'),objective:()=>NS.objective||objMap[S.obj]||'EGM',goal:()=>NS.goal||goalMap[S.obj]||'MSG',budget:()=>S.btype||'ABO',date:()=>NS.date||ddmmyy(),pillar:()=>NS.pillar||NC.pillar[0]||''};
  /* R595 a typed audience code only sticks while that ad set keeps the same audience type (old picks made LAL+B appear) */
  const audOv=i=>{const st=S.sets&&S.sets[i];return i>=0&&st&&NS.aud[i]&&NS.audK&&NS.audK[i]===st.aud?NS.aud[i]:'';};
- const setAud=st=>{const i=S.sets?S.sets.indexOf(st):-1;return audOv(i)||audMap[st&&st.aud]||'B';};
+ /* R604 Interest test in CBO: 2+ Interest ad sets under CBO = T-IN */
+ const tIn=()=>S.btype==='CBO'&&(S.sets||[]).length>=2&&S.sets.every(x=>x.aud==='int')&&NC.audience.includes('T-IN');
+ const setAud=st=>{const i=S.sets?S.sets.indexOf(st):-1;return audOv(i)||(st&&st.aud==='int'&&tIn()?'T-IN':audMap[st&&st.aud])||'B';};
  const sexOf=g=>g==='f'?'F':g==='m'?'M':'B';
  function crInfo(cr){const full=String(cr&&(cr.full||cr.n)||'');const o=NS.ad[cr&&cr.id]||{};
   const fm=/^(VDO|SM|AP|Carousel|IMG|IMAGE)\s*(?:\(([^)]*)\))?/i;let mt=null;full.split(' - ').some(seg=>{const m=seg.trim().match(fm);if(m){mt=m;return true;}return false;});
