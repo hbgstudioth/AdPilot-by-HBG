@@ -12134,7 +12134,6 @@ const SLIP_LV={img:'สลิปโอนเงิน',txt:'แจ้งโอ�
 const HOT_A=/นัด|จอง|คิว|วันไหน|สะดวก(วัน|เข้า|มา|ช่วง)|ว่าง(วัน|ช่วง)|ยืนยัน(วัน|นัด|คิว)|มัดจำ|ลิงก์ชำระ|เข้ามา(ปรึกษา|ประเมิน|พบ|ตรวจ|ทำ)/;
 const HOT_C=/พรุ่งนี้|มะรืน|วันนี้|(วัน)?(จันทร์|อังคาร|พุธ|พฤหัส|ศุกร์|เสาร์|อาทิตย์)|\d{1,2}\s*(โมง|น\.|:\d{2})|บ่าย|เช้า|ตอนเย็น|ว่าง|สะดวก|อยากจอง|ขอจอง|จองเลย|จองค่ะ|จองครับ|นัดเลย|ขอนัด|ได้ค่ะ|ได้ครับ|โอเค|ok|ตกลง|เอาค่ะ|เอาครับ|มัดจำ|\d{1,2}\s*(ธ\.?ค|ม\.?ค|ก\.?พ|มี\.?ค|เม\.?ย|พ\.?ค|มิ\.?ย|ก\.?ค|ส\.?ค|ก\.?ย|ต\.?ค|พ\.?ย)|\d{1,2}\/\d{1,2}/i;
 function hotOf(c,a,e){const M=c.msgs;let r=null;for(let i=0;i<M.length;i++){const y=M[i];if(y.c||y.t>=e)continue;
-  if(PAY.test(y.text||'')&&y.t>=a){r={t:y.t,why:'แอดมินส่งลิงก์ชำระเงินแล้ว'};continue;}
   if(!HOT_A.test(y.text||'')||isAutoMsg(y.text,c.name))continue;
   for(let j=i+1;j<M.length;j++){const z=M[j];if(z.t-y.t>3*864e5||z.t>=e)break;if(!z.c)continue;if(z.t>=a&&HOT_C.test(z.text||'')&&!FIX_SYS.test(z.text||'')){r={t:z.t,why:'คุยนัดแล้ว ลูกค้าตอบ "'+String(z.text).replace(/\s+/g,' ').slice(0,40)+'"'};break;}}}
  return r;}
@@ -12294,16 +12293,15 @@ function renderRep(D){const el=$('crBody');RP.D=D;
  const paidAll=[];C.forEach(c=>{const sl=slipOf(c),om=c.msgs.filter(m=>!m.c&&ORDER.test(m.text)),o1=om.find(m=>m.t>=a&&m.t<e);
   const amt=om.length?(om[om.length-1].text.match(/฿\s?([\d,]+(?:\.\d+)?)/)||om[om.length-1].text.match(/มูลค่า\s*฿?\s*([\d,]+(?:\.\d+)?)/)||[])[1]:null;
   if(sl&&sl.t>=a&&sl.t<e){paidAll.push({c,last:{t:sl.t},track:!!om.length,slip:sl,amt,days:dGap(c.first,sl.t)});return;}
-  if(o1&&!sl){paidAll.push({c,last:o1,track:true,amt,days:dGap(c.first,o1.t)});return;}
   if(sl)return;const h=hotOf(c,a,e);if(h)paidAll.push({c,last:{t:h.t},hot:h,days:null});});
  paidAll.sort((x,y)=>y.last.t-x.last.t);
  RP.track=new Set(paidAll.filter(x=>!x.hot).map(x=>x.c.id));const nT=RP.track.size,pf=RP.payF==='track'||RP.payF==='slip'?'buy':RP.payF;
  const paid=paidAll.filter(x=>pf==='all'||(pf==='buy'?!x.hot:!!x.hot));
  const Dd=paidAll.filter(x=>!x.hot&&x.days!=null).map(x=>x.days).sort((p,q)=>p-q);
  const BR=[['วันเดียวกับที่ทัก',0,0],['1–3 วันถัดมา',1,3],['4–7 วันถัดมา',4,7],['8–30 วันถัดมา',8,30],['เกิน 30 วัน',31,1e9]],Bc=BR.map(([,lo,hi])=>Dd.filter(n=>n>=lo&&n<=hi).length);
- h+='<div class="cr-g2"><section class="card"><div class="ch-h"><h2><svg class="vi"><use href="#i-card"/></svg>ลูกค้าที่ซื้อแล้ว และใกล้จอง <small class="pill">'+paidAll.length+'</small></h2><div class="seg sm" id="crPayF">'+[['all','ทั้งหมด',paidAll.length],['buy','ซื้อแล้ว',nT],['wait','ใกล้จอง',paidAll.length-nT]].map(([k,l,n])=>'<button type="button" data-pf="'+k+'" class="'+(pf===k?'on':'')+'">'+l+' <small>'+n+'</small></button>').join('')+'</div></div><p class="xs mut">ซื้อแล้ว = ลูกค้าส่งสลิปโอนเงิน / แจ้งโอนแล้วเพจยืนยันยอด (ดูจากข้อความรอบรูป ไม่ใช้ AI) หรือมีคำสั่งซื้อในห้อง · ใกล้จอง = แอดมินคุยเรื่องนัด/จอง แล้วลูกค้าตอบวันเวลาหรือตกลง (หรือได้ลิงก์ชำระเงินแล้ว) แต่ยังไม่เจอสลิป · กด "ไม่ใช่การซื้อ" ถ้าระบบจับผิด</p>'+
-  '<div class="cr-list" data-noi18n>'+(paid.length?paid.map(x=>custRow(x.c,srcTag(crSrc(x.c).k)+(x.hot?' <span class="cx-tag w" title="'+esc(x.hot.why)+'">'+crI('clock')+' ใกล้จอง</span> <small class="mut">'+esc(x.hot.why)+'</small>':!x.slip?' <span class="cx-tag ok">ซื้อแล้ว · มีคำสั่งซื้อ</span>':'')+(x.slip?' <span class="cx-tag '+(x.slip.lv==='maybe'?'w':'ok')+' sl-tg" title="'+esc(x.slip.why)+'">'+crI('card')+' '+SLIP_LV[x.slip.lv]+'</span> <button type="button" class="sl-x" data-slipx="'+esc(x.c.id)+'" title="กดถ้าไม่ใช่การซื้อ">ไม่ใช่การซื้อ</button>':'')+(x.amt?' <span class="cx-tag">฿'+esc(x.amt.replace(/\.00$/,''))+'</span>':'')+(x.days!=null?' <span class="cx-tag">'+crI('clock')+' '+(x.days?x.days+' วัน':'วันเดียวกัน')+'</span>':''))).join(''):'<p class="mut">'+(paidAll.length?'ไม่มีรายชื่อในกลุ่มนี้':'ยังไม่มีลูกค้าที่ซื้อแล้วหรือใกล้จองในช่วงนี้')+'</p>')+'</div></section>'+
-  '<section class="card"><div class="ch-h"><h2><svg class="vi"><use href="#i-cart"/></svg>ลูกค้าใช้เวลากี่วันถึงตัดสินใจซื้อ</h2></div><p class="xs mut">นับจากทักครั้งแรก → สร้างคำสั่งซื้อหรือส่งสลิป · ทักวันนี้ ซื้อพรุ่งนี้ = 1 วันถัดมา</p>'+
+ h+='<div class="cr-g2"><section class="card"><div class="ch-h"><h2><svg class="vi"><use href="#i-card"/></svg>ลูกค้าที่ซื้อแล้ว และใกล้จอง <small class="pill">'+paidAll.length+'</small></h2><div class="seg sm" id="crPayF">'+[['all','ทั้งหมด',paidAll.length],['buy','ซื้อแล้ว',nT],['wait','ใกล้จอง',paidAll.length-nT]].map(([k,l,n])=>'<button type="button" data-pf="'+k+'" class="'+(pf===k?'on':'')+'">'+l+' <small>'+n+'</small></button>').join('')+'</div></div><p class="xs mut">ซื้อแล้ว = ลูกค้าส่งสลิปโอนเงิน / แจ้งโอนแล้วเพจยืนยันยอด (ดูจากข้อความรอบรูป ไม่ใช้ AI) เท่านั้น · ใกล้จอง = แอดมินคุยเรื่องนัด/จอง แล้วลูกค้าตอบวันเวลาหรือตกลง แต่ยังไม่เจอสลิป · กด "ไม่ใช่การซื้อ" ถ้าระบบจับผิด</p>'+
+  '<div class="cr-list" data-noi18n>'+(paid.length?paid.map(x=>custRow(x.c,srcTag(crSrc(x.c).k)+(x.hot?' <span class="cx-tag w" title="'+esc(x.hot.why)+'">'+crI('clock')+' ใกล้จอง</span> <small class="mut">'+esc(x.hot.why)+'</small>':'')+(x.slip?' <span class="cx-tag '+(x.slip.lv==='maybe'?'w':'ok')+' sl-tg" title="'+esc(x.slip.why)+'">'+crI('card')+' '+SLIP_LV[x.slip.lv]+'</span> <button type="button" class="sl-x" data-slipx="'+esc(x.c.id)+'" title="กดถ้าไม่ใช่การซื้อ">ไม่ใช่การซื้อ</button>':'')+(x.amt?' <span class="cx-tag">฿'+esc(x.amt.replace(/\.00$/,''))+'</span>':'')+(x.days!=null?' <span class="cx-tag">'+crI('clock')+' '+(x.days?x.days+' วัน':'วันเดียวกัน')+'</span>':''))).join(''):'<p class="mut">'+(paidAll.length?'ไม่มีรายชื่อในกลุ่มนี้':'ยังไม่มีลูกค้าที่ซื้อแล้วหรือใกล้จองในช่วงนี้')+'</p>')+'</div></section>'+
+  '<section class="card"><div class="ch-h"><h2><svg class="vi"><use href="#i-cart"/></svg>ลูกค้าใช้เวลากี่วันถึงตัดสินใจซื้อ</h2></div><p class="xs mut">นับจากทักครั้งแรก → ส่งสลิป · ทักวันนี้ ซื้อพรุ่งนี้ = 1 วันถัดมา</p>'+
   (Dd.length?'<div class="ds3"><div><small>เฉลี่ย</small><b>'+(Dd.reduce((t,n)=>t+n,0)/Dd.length).toFixed(1)+'</b><em>วัน</em></div><div><small>ส่วนใหญ่ (ค่ากลาง)</small><b>'+Dd[Dd.length>>1]+'</b><em>วัน</em></div><div><small>ซื้อภายใน 3 วัน</small><b>'+(Dd.filter(n=>n<=3).length/Dd.length*100).toFixed(0)+'%</b><em>'+Dd.filter(n=>n<=3).length+' จาก '+Dd.length+' คน</em></div></div>'+vbars(Bc,BR.map(b=>b[0]),-1,'var(--blue)'):'<p class="mut">ยังไม่มีลูกค้าที่ซื้อแล้วในช่วงนี้</p>')+'</section></div>';
  /* busy hours + reply speed */
  const isH=RP.hm!=='wd',unitMsg=RP.hu==='msg',arr=isH?(unitMsg?S.hours:S.hoursR):(unitMsg?S.wd:S.wdR),tot=arr.reduce((t,v)=>t+v,0)||1;
@@ -12374,7 +12372,7 @@ function renderRep(D){const el=$('crBody');RP.D=D;
  const nSelf=gap.filter(x=>x.by==='self').length,gm=RP.gapM,G=gm?gap.filter(x=>x.by===gm):gap,GD=G.map(x=>x.d).sort((p,q)=>p-q);
  const GB=[['1–2 วัน',1,2],['2–3 วัน',2,3],['3–7 วัน',3,7],['1–2 สัปดาห์',7,14],['2–4 สัปดาห์',14,30],['เกิน 30 วัน',30,1e9]];RP.gapB=GB.map(([l,lo,hi])=>({l,list:G.filter(x=>x.d>lo&&x.d<=hi)}));
  h+='<section class="card cr-h o2"><div class="ch-h"><h2><svg class="vi"><use href="#i-repeat"/></svg>ลูกค้าหายไปแล้วกลับมาคุย</h2><span class="seg sm" id="crGapM">'+[['','ทั้งหมด',gap.length],['self','ลูกค้าทักมาเอง',nSelf],['admin','แอดมินทักก่อน แล้วลูกค้าตอบ',gap.length-nSelf]].map(([k,l,n])=>'<button type="button" data-gm="'+k+'" class="'+(gm===k?'on':'')+'">'+l+' <small>'+n+'</small></button>').join('')+'</span></div><p class="xs mut">ลูกค้าเงียบไปเกิน 1 วัน (24 ชม.) แล้วกลับมาส่งข้อความในช่วงที่เลือก · นับช่วงที่หายไปนานที่สุดของแต่ละคน · กดแท่งเพื่อดูรายชื่อ</p>'+
-  (G.length?'<div class="ds3"><div><small>กลับมาคุยอีกครั้ง</small><b>'+fN(G.length)+'</b><em>คน · '+(S.active?(G.length/S.active*100).toFixed(0):0)+'% ของคนที่ทักในช่วงนี้</em></div><div><small>ส่วนใหญ่หายไป (ค่ากลาง)</small><b>'+GD[GD.length>>1].toFixed(1)+'</b><em>วัน</em></div><div><small>'+crI('card')+' ในนี้ซื้อแล้ว (สลิป/คำสั่งซื้อ)</small><b>'+G.filter(x=>x.paid).length+'</b><em>คน</em></div></div>'+
+  (G.length?'<div class="ds3"><div><small>กลับมาคุยอีกครั้ง</small><b>'+fN(G.length)+'</b><em>คน · '+(S.active?(G.length/S.active*100).toFixed(0):0)+'% ของคนที่ทักในช่วงนี้</em></div><div><small>ส่วนใหญ่หายไป (ค่ากลาง)</small><b>'+GD[GD.length>>1].toFixed(1)+'</b><em>วัน</em></div><div><small>'+crI('card')+' ในนี้ซื้อแล้ว (ส่งสลิป)</small><b>'+G.filter(x=>x.paid).length+'</b><em>คน</em></div></div>'+
    '<div class="vb click" id="crGap">'+(()=>{const mx=Math.max(1,...RP.gapB.map(b=>b.list.length));return RP.gapB.map((b,i)=>'<span data-gb="'+i+'"><b>'+(b.list.length||'')+'</b><i style="height:'+(b.list.length/mx*100).toFixed(1)+'%"></i><small>'+b.l+'</small><em>'+(b.list.filter(x=>x.paid).length?crI('card')+' '+b.list.filter(x=>x.paid).length:'')+'</em></span>').join('');})()+'</div>':'<p class="mut">ยังไม่มีลูกค้าที่หายไปเกิน 1 วันแล้วกลับมาในช่วงนี้</p>')+'</section>';
  /* admin follow-ups */
  const rep=fu.filter(x=>x.reply),buy=rep.filter(x=>x.order&&x.order.t>=x.fu.t),hrs=rep.map(x=>(x.reply.t-x.fu.t)/36e5).sort((p,q)=>p-q);
@@ -12404,10 +12402,10 @@ function renderRep(D){const el=$('crBody');RP.D=D;
 function fuItems(C,a,e){const items=[];C.forEach(c=>{const m=c.msgs.filter(x=>!FIX_SYS.test(x.text));let lastC=null;const eps=[];
   for(let i=0;i<m.length;i++){const y=m[i];if(y.c){if(fuRealC(y))lastC=y;continue;}if(!lastC)continue;const gap=(y.t-lastC.t)/864e5;
    if(gap>1&&y.t>=a&&y.t<e&&y.text.trim().replace(/[^ก-๙A-Za-z0-9]/g,'').length>=5&&!isAutoMsg(y.text,c.name)&&!ORD_ANY.test(y.text)){if(eps.length&&eps[eps.length-1].quiet===lastC)continue;
-    eps.push({c,gap,fu:y,reply:m.slice(i+1).find(fuRealC),order:m.slice(i+1).find(z=>!z.c&&ORDER.test(z.text))||((sl=>sl&&sl.t>y.t?sl:null)(slipOf(c))),admin:adminOf(c),quiet:lastC});}}
+    eps.push({c,gap,fu:y,reply:m.slice(i+1).find(fuRealC),order:((sl=>sl&&sl.t>y.t?sl:null)(slipOf(c))),admin:adminOf(c),quiet:lastC});}}
   if(eps.length)items.push(eps.find(x=>x.reply)||eps[0]);});return items;}
 function fixItems(C,a,e){const dataEnd=Math.max(...C.map(c=>c.last)),items=[];
- C.forEach(c=>{const m=c.msgs.filter(x=>!FIX_SYS.test(x.text)&&(x.text.trim()||!x.c));if(!m.some(x=>x.c&&x.t>=a&&x.t<e)||c.msgs.some(x=>!x.c&&ORDER.test(x.text))||slipOf(c))return;
+ C.forEach(c=>{const m=c.msgs.filter(x=>!FIX_SYS.test(x.text)&&(x.text.trim()||!x.c));if(!m.some(x=>x.c&&x.t>=a&&x.t<e)||slipOf(c))return;
   let turns=0;for(let i=1;i<m.length;i++)if(m[i-1].c&&!m[i].c)turns++;if(turns<1||turns>4)return;
   const why=[],fc=m.find(x=>x.c),human=m.filter(x=>!x.c&&!isAutoMsg(x.text,c.name)),last=m[m.length-1];
   if(last.c&&dataEnd-last.t>2*36e5){let k=m.length-1;while(k>0&&m[k-1].c)k--;const tail=m.slice(k).map(y=>y.text.trim()).join(' '),letters=tail.replace(/[^ก-๙A-Za-z]/g,'');
@@ -12423,7 +12421,7 @@ function fixItems(C,a,e){const dataEnd=Math.max(...C.map(c=>c.last)),items=[];
 function longItems(C,a,e){const dataEnd=Math.max(...C.map(c=>c.last)),out=[];
  C.forEach(c=>{if(!c.msgs.some(x=>x.c&&x.t>=a&&x.t<e))return;const m=c.msgs.filter(x=>!FIX_SYS.test(x.text)&&(x.text.trim()||!x.c));
   let turns=0;for(let i=1;i<m.length;i++)if(m[i-1].c&&!m[i].c&&!isAutoMsg(m[i].text,c.name))turns++;if(turns<=10)return;
-  const order=c.msgs.some(x=>!x.c&&ORDER.test(x.text))||RP.track.has(c.id)||!!slipOf(c),cust=m.filter(x=>x.c),adm=m.filter(x=>!x.c&&!isAutoMsg(x.text,c.name)&&x.text.trim()),why=[];
+  const order=!!slipOf(c),cust=m.filter(x=>x.c),adm=m.filter(x=>!x.c&&!isAutoMsg(x.text,c.name)&&x.text.trim()),why=[];
   if(!order){const last=m[m.length-1];if(last.c&&dataEnd-last.t>2*36e5&&fuRealC(last))why.push({k:'noreply',d:'“'+last.text.slice(0,60)+'” · '+fmtWhen(last.t)});
    LONG_WHY.filter(w=>w.re).forEach(w=>{const hit=cust.find(x=>w.re.test(x.text));if(hit)why.push({k:w.k,d:'ลูกค้า: “'+hit.text.replace(/\s+/g,' ').slice(0,70)+'”'});});
    const la=adm[adm.length-1];if(!adm.slice(-3).some(x=>LONG_CTA.test(x.text)))why.push({k:'nocta',d:la?'ข้อความล่าสุดของแอดมิน: “'+la.text.replace(/\s+/g,' ').slice(0,60)+'”':'ไม่มีข้อความชวนนัด'});}
@@ -12494,7 +12492,7 @@ function cqConv(c,a,e){const inR=t=>t>=a&&t<e;let why=new Set(),cta=false,bookT=
  for(const y of c.msgs){if(y.c&&inR(y.t))tap=true;
   if(cqReal(y)&&inR(y.t)){real++;if(first==null)first=y.t;if(adm1!=null)eng=true;const tx=y.text;if(LONG_WHY[1].re.test(tx))obj=true;LONG_WHY.forEach(w=>{if(w.re&&w.re.test(tx))why.add(w.k);});if(CQ_ASK.test(tx)){ask=true;if(FIX_PRICE.test(tx)&&askP==null)askP=y.t;}
    if(PHONE_RE.test(tx.replace(/[\s\-.()]/g,''))||CQ_LINE.test(tx))lead=true;}
-  if(!y.c){if(y.t>=a&&y.t<e&&ORDER.test(y.text)){book=true;if(bookT==null)bookT=y.t;}if(y.t<e&&CQ_CTA.test(y.text||'')&&!isAutoMsg(y.text,c.name))cta=true;
+  if(!y.c){if(y.t<e&&CQ_CTA.test(y.text||'')&&!isAutoMsg(y.text,c.name))cta=true;
    if(cqAdm(y,c)){if(first!=null&&adm1==null&&y.t>=first)adm1=y.t;if(askP!=null&&y.t>askP&&FIX_HASPRICE.test(y.text))gotP=true;}}
   if(y.c?cqReal(y):cqAdm(y,c))last=y;}
  if(!tap)return null;
@@ -12506,7 +12504,7 @@ function cqStats(C,a,e){const L=C.map(c=>cqConv(c,a,e)).filter(Boolean),n=L.leng
  return{L,n,s2:s2.length,s3:s3.length,s4:k(x=>x.book),ask:k(x=>x.ask),obj:L.filter(x=>x.eng&&x.ask&&x.obj).length,lead:k(x=>x.lead),ghost:k(x=>x.ghost),noAns:k(x=>x.noAns),wait:k(x=>x.waitLast),askP:k(x=>x.askP),noPrice:k(x=>x.noPrice),
   med:rts.length?rts[rts.length>>1]:null,in15:rts.length?rts.filter(v=>v<=9e5).length/rts.length:null,sp,chat:adsMsgs(a,e)};}
 const CQ_BM=[null,[.55,.40],[.60,.40],[.10,.05]];
-const CQ_DEF=['ลูกค้าส่งข้อความเข้ามาในช่วงนี้ (รวมกดปุ่มจากแอด)','ลูกค้าพิมพ์ตอบกลับหลังแอดมินตอบ หรือพิมพ์เองตั้งแต่ 2 ข้อความ (ไม่นับปุ่มอัตโนมัติ/ข้อความระบบ)','คนที่คุยต่อ และพิมพ์ถามเรื่องราคา โปร ผ่อน นัด คิว จอง หรือปรึกษา','ลูกค้าส่งสลิปโอนเงิน หรือแจ้งโอนแล้วเพจยืนยันยอด (หรือมีคำสั่งซื้อในห้อง) ในแชทช่วงนี้'];
+const CQ_DEF=['ลูกค้าส่งข้อความเข้ามาในช่วงนี้ (รวมกดปุ่มจากแอด)','ลูกค้าพิมพ์ตอบกลับหลังแอดมินตอบ หรือพิมพ์เองตั้งแต่ 2 ข้อความ (ไม่นับปุ่มอัตโนมัติ/ข้อความระบบ)','คนที่คุยต่อ และพิมพ์ถามเรื่องราคา โปร ผ่อน นัด คิว จอง หรือปรึกษา','ลูกค้าส่งสลิปโอนเงิน หรือแจ้งโอนแล้วเพจยืนยันยอด ในแชทช่วงนี้'];
 const cqPct=(x,y)=>y?x/y:null,cqF=v=>v==null?'-':(v*100).toFixed(v<.1&&v>0?1:0)+'%';
 const CQ_AUN={lal:'LAL',int:'Interest',broad:'Broad',rtg:'RT',demo:'Demo',oth:'อื่นๆ'},CQ_AUC={lal:'#6c4df6',int:'#1f9e8a',broad:'#3b82f6',rtg:'#e0699a',demo:'#d9822b',oth:'#94a3b8'};
 /* audience continuity from Meta data: message campaigns grouped by the audience in their name */
