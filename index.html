@@ -5365,6 +5365,21 @@ html[data-theme=dark] #roW .ro-k>div,html[data-theme=dark] #roW .ro-sp,html[data
 @media(max-width:900px){#roW .ro-top{grid-template-columns:minmax(0,1fr)}#roW .ro-k{grid-template-columns:1fr 1fr}}
 #roW .ro-big span b{font-size:inherit;line-height:inherit}#v-budget .bp-g3{align-items:end}#v-budget .bp-eq{margin-top:auto}#v-budget .bp-c>.bp-g3+.bp-eq{margin-top:auto}#v-budget .bp-c>.bp-g3{margin-bottom:12px}
 #roW .ro-big>div{flex:none}#roW .ro-big>span{flex:1;min-width:0}@media(max-width:760px){#roW .ro-big{flex-wrap:wrap;gap:8px}#roW .ro-big b{font-size:32px}}
+/* R632 chat report colour per topic */
+html body #crBody section.card.cr-tn{position:relative}html body #crBody section.card.cr-tn::before{content:'';position:absolute;left:22px;right:22px;top:0;height:4px;border-radius:0 0 6px 6px;background:var(--tn);pointer-events:none}
+html body #crBody .cr-tn .ch-h h2{color:color-mix(in srgb,var(--tn) 62%,var(--ink,#1e1b4b))}
+html body #crBody .cr-tn h2 .vi{color:var(--tn)!important;background:color-mix(in srgb,var(--tn) 14%,var(--bg))!important;border-radius:9px}
+html body #crBody .cr-tn .ds3>*{background:color-mix(in srgb,var(--tn) 7%,var(--bg));border:1px solid color-mix(in srgb,var(--tn) 16%,transparent)}
+html body #crBody .cr-tn .ds3>* b{color:color-mix(in srgb,var(--tn) 80%,var(--ink,#1e1b4b))}
+html body #crBody .cr-tn .ch-h .pill{background:color-mix(in srgb,var(--tn) 14%,var(--bg));color:var(--tn)}
+html body #crBody .cr-tn .seg button.on{background:var(--tn)!important;color:#fff!important}
+html body #crBody .kcs .kc.cr-tn{box-shadow:inset 4px 0 0 var(--tn),0 1px 2px rgba(30,27,75,.04);background:linear-gradient(90deg,color-mix(in srgb,var(--tn) 7%,var(--bg)),var(--bg) 60%)}
+html body #crBody .kcs .kc.cr-tn .v{color:color-mix(in srgb,var(--tn) 85%,var(--ink,#1e1b4b))}
+html body #crBody .kcs .kc.cr-tn .l{color:color-mix(in srgb,var(--tn) 70%,var(--mut,#6b6880));font-weight:600}
+html body #crTabs [data-crt] .vi{color:var(--tn)}
+html body #crTabs [data-crt].on{color:var(--tn)!important}html body #crTabs [data-crt].on::after{background:var(--tn)!important}
+html:not(#_) body #crTabs [role=tab].on::after{background:var(--tn)!important}html:not(#_) body #crTabs [role=tab] .vi{color:var(--tn)!important}html:not(#_) body #crTabs [role=tab].on{color:var(--tn)!important}
+#crBody .cr-note{opacity:.75;font-size:11px}
 /* R602 brief fixer */
 .bf{margin-top:10px;display:flex;flex-direction:column;gap:8px;padding:12px 14px;border-radius:16px;background:#f7f5ff;border:1px solid #e6e0ff}.bf[hidden]{display:none}
 .bf-r{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.bf-l{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:600;color:#5a3ee0;margin-right:4px}.bf-l svg{width:13px;height:13px}
@@ -12260,7 +12275,14 @@ function crTabOf(c){if(c.matches('.cr-hint,.cr-note,.cr-load'))return'';if(c.mat
 function crTabsApply(){const el=$('crBody'),tb=$('crTabs');if(!el||!tb)return;const K=[...el.children];K.forEach(c=>{const t=crTabOf(c);c.dataset.crt=t;});
  const has=CRT.filter(x=>K.some(c=>c.dataset.crt===x[0]));tb.hidden=has.length<2;if(!has.some(x=>x[0]===CRK))CRK='ov';
  tb.innerHTML=has.map(([k,ic,t])=>'<button type="button" role="tab" data-crt="'+k+'" class="'+(k===CRK?'on':'')+'" aria-selected="'+(k===CRK)+'"><svg class="vi s"><use href="#i-'+ic+'"/></svg>'+t+'</button>').join('');
- K.forEach(c=>{c.hidden=tb.hidden?false:!!c.dataset.crt&&c.dataset.crt!==CRK;});}
+ K.forEach(c=>{c.hidden=tb.hidden?false:!!c.dataset.crt&&c.dataset.crt!==CRK;});crTone(el,tb);}
+/* R632 colour per topic so each card is easy to tell apart: top bar, icon tile, title and key numbers use the card's tone */
+const CR_TN=[[/ซื้อ|ชำระ|ตัดสินใจ|ใกล้จอง/,'#1a9a5c'],[/รายชื่อลูกค้า|ที่มา|โฆษณา|ออร์แกนิ/,'#6c4df6'],[/พิมพ์มา|ถามอะไร/,'#2f6fe0'],[/หายไป|คุยยาว/,'#d94f8a'],[/ช่วงเวลา|ความเร็ว/,'#e0661a'],[/ทักกลับ/,'#0b8fc6'],[/ควรปรับปรุง/,'#d6455d'],[/รายวัน/,'#6c4df6']];
+const CR_KT=[[/ทั้งหมด/,'#6c4df6'],[/ใหม่/,'#d94f8a'],[/ข้อความ/,'#2f6fe0'],[/อัตราการตอบ/,'#1a9a5c'],[/เวลาตอบ/,'#e0661a'],[/คุย/,'#0b8fc6'],[/เบอร์/,'#1a9a5c']];
+const CR_TT={ov:'#6c4df6',cq:'#e0661a',cust:'#1a9a5c',beh:'#2f6fe0',adm:'#d9822b'};
+function crTone(el,tb){el.querySelectorAll('section.card:not(.cr-cq)').forEach(sc=>{const h=(sc.querySelector('h2')||{}).textContent||'';const t=CR_TN.find(x=>x[0].test(h));if(t){sc.classList.add('cr-tn');sc.style.setProperty('--tn',t[1]);}});
+ el.querySelectorAll('.kcs .kc').forEach(k=>{const l=(k.querySelector('.l')||{}).textContent||'';const t=CR_KT.find(x=>x[0].test(l));k.style.setProperty('--tn',t?t[1]:'#6c4df6');k.classList.add('cr-tn');});
+ tb.querySelectorAll('[data-crt]').forEach(b=>b.style.setProperty('--tn',CR_TT[b.dataset.crt]||'#6c4df6'));}
 $('crTabs').addEventListener('click',e=>{const b=e.target.closest('[data-crt]');if(!b)return;CRK=b.dataset.crt;try{localStorage.setItem('ap-crtab',CRK);}catch(_){}crTabsApply();const tb=$('crTabs');if(tb.classList.contains('stuck'))scrollTo({top:Math.max(0,tb.getBoundingClientRect().top+scrollY-(parseFloat(getComputedStyle(tb).top)||0)),behavior:'smooth'});window.dispatchEvent(new Event('resize'));});
 const crT=()=>{const t=document.querySelector('header.top');let v=8;if(t&&getComputedStyle(t).position==='sticky')v=(parseFloat(getComputedStyle(t).top)||0)+t.offsetHeight+8;document.documentElement.style.setProperty('--crT',v+'px');};crT();addEventListener('resize',crT);addEventListener('hashchange',()=>setTimeout(crT,50));try{new ResizeObserver(crT).observe(document.querySelector('header.top'));}catch(e){}
 addEventListener('scroll',()=>{const tb=$('crTabs');if(!tb||!tb.offsetParent)return;tb.classList.toggle('stuck',scrollY>0&&tb.getBoundingClientRect().top<=(parseFloat(getComputedStyle(tb).top)||0)+.5);},{passive:true});
