@@ -10,7 +10,7 @@
 | ชื่อฟังก์ชัน | โค้ด | Verify JWT |
 |---|---|---|
 | `line-webhook` | `functions/line-webhook/index.ts` | **ปิด** (LINE ส่ง JWT ไม่ได้ · ตรวจลายเซ็น LINE แทน) |
-| `line-send` | `functions/line-send/index.ts` | **เปิด** (ค่าเริ่มต้น · คนที่ล็อกอิน AdPilot เท่านั้นที่ส่งได้) |
+| `line-send` | `functions/line-send/index.ts` | **ปิด** (โค้ดตรวจเองว่าคนส่งล็อกอินและมีสิทธิ์) |
 
 วางโค้ดแทนตัวอย่างทั้งหมด > Deploy · ปิด Verify JWT ได้ที่หน้า Details ของ line-webhook
 

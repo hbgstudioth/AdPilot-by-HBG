@@ -3,7 +3,8 @@
 // Deploy with JWT verification OFF (LINE cannot send a Supabase JWT). Every request is checked with the x-line-signature header.
 import { createClient } from "npm:@supabase/supabase-js@2";
 
-const KEY = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") || (() => { try { const o = JSON.parse(Deno.env.get("SUPABASE_SECRET_KEYS") ?? "{}"); return o.default ?? Object.values(o)[0]; } catch { return ""; } })();
+// New projects: prefer the sb_secret_ key (SUPABASE_SECRET_KEYS); the legacy service_role JWT may be disabled.
+const KEY = (() => { try { const o = JSON.parse(Deno.env.get("SUPABASE_SECRET_KEYS") ?? "{}"); return o.default ?? Object.values(o)[0] ?? ""; } catch { return ""; } })() || Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") || "";
 const sb = createClient(Deno.env.get("SUPABASE_URL")!, KEY as string, { auth: { persistSession: false } });
 const SECRET = Deno.env.get("LINE_CHANNEL_SECRET") ?? "";
 const TOKEN = Deno.env.get("LINE_CHANNEL_TOKEN") ?? "";

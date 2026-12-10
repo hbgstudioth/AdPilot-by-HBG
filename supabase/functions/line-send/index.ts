@@ -1,10 +1,11 @@
 // AdPilot line-send (R633): sends the Ads summary card from AdPilot into a LINE group.
 // Only signed-in, active AdPilot users can send. Groups must have been registered by line-webhook.
-// Secrets: LINE_CHANNEL_TOKEN. Deploy with JWT verification ON (default).
+// Secrets: LINE_CHANNEL_TOKEN. Deploy with "Verify JWT with legacy secret" OFF; the function checks the user itself.
 import { createClient } from "npm:@supabase/supabase-js@2";
 
 const URL_ = Deno.env.get("SUPABASE_URL")!;
-const KEY = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") || (() => { try { const o = JSON.parse(Deno.env.get("SUPABASE_SECRET_KEYS") ?? "{}"); return o.default ?? Object.values(o)[0]; } catch { return ""; } })();
+// New projects: prefer the sb_secret_ key (SUPABASE_SECRET_KEYS); the legacy service_role JWT may be disabled.
+const KEY = (() => { try { const o = JSON.parse(Deno.env.get("SUPABASE_SECRET_KEYS") ?? "{}"); return o.default ?? Object.values(o)[0] ?? ""; } catch { return ""; } })() || Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") || "";
 const sb = createClient(URL_, KEY as string, { auth: { persistSession: false } });
 const TOKEN = Deno.env.get("LINE_CHANNEL_TOKEN") ?? "";
 const CORS = { "Access-Control-Allow-Origin": "*", "Access-Control-Allow-Headers": "authorization,apikey,content-type,x-client-info", "Access-Control-Allow-Methods": "POST,OPTIONS" };
@@ -18,18 +19,19 @@ Deno.serve(async (req) => {
   const { data: u } = await sb.auth.getUser(jwt);
   const uid = u?.user?.id;
   if (!uid) return json({ error: "ต้องล็อกอิน AdPilot ก่อน" }, 401);
-  const [{ data: prof }, { data: adm }] = await Promise.all([
-    sb.from("profiles").select("status").eq("id", uid).maybeSingle(),
-    sb.from("app_admins").select("user_id").eq("user_id", uid).maybeSingle(),
-  ]);
-  if (!adm && prof?.status !== "active") return json({ error: "บัญชีนี้ยังไม่ได้รับสิทธิ์ใช้งาน" }, 403);
+  // rights are checked AS THE USER (their own JWT), so this works even if the server key is misconfigured
+  const ANON = Deno.env.get("SUPABASE_ANON_KEY") || (() => { try { const o = JSON.parse(Deno.env.get("SUPABASE_PUBLISHABLE_KEYS") ?? "{}"); return o.default ?? Object.values(o)[0] ?? ""; } catch { return ""; } })() || KEY;
+  const us = createClient(URL_, ANON as string, { auth: { persistSession: false }, global: { headers: { Authorization: "Bearer " + jwt } } });
+  const [ia, iv] = await Promise.all([us.rpc("is_admin"), us.rpc("is_active")]);
+  if (ia.error && iv.error) return json({ error: "ตรวจสิทธิ์ไม่ได้: " + (ia.error.message || iv.error.message) }, 500);
+  if (!ia.data && !iv.data) return json({ error: "บัญชีนี้ยังไม่ได้รับสิทธิ์ใช้งาน" }, 403);
   let b: Record<string, any> = {};
   try { b = await req.json(); } catch { return json({ error: "bad json" }, 400); }
   if (!TOKEN) return json({ error: "ยังไม่ได้ใส่ LINE_CHANNEL_TOKEN ใน Secrets" }, 500);
 
   if (b.action === "check" || b.action === "groups") {
     const [{ data: groups }, q, c] = await Promise.all([
-      sb.from("line_groups").select("id,kind,name,picture,joined_at").eq("active", true).order("joined_at", { ascending: false }),
+      us.from("line_groups").select("id,kind,name,picture,joined_at").eq("active", true).order("joined_at", { ascending: false }),
       fetch(LINE + "message/quota", { headers: { Authorization: "Bearer " + TOKEN } }).then((r) => r.ok ? r.json() : null).catch(() => null),
       fetch(LINE + "message/quota/consumption", { headers: { Authorization: "Bearer " + TOKEN } }).then((r) => r.ok ? r.json() : null).catch(() => null),
     ]);
@@ -42,7 +44,7 @@ Deno.serve(async (req) => {
     const msgs = Array.isArray(b.messages) ? b.messages.slice(0, 5) : [];
     if (!to || !msgs.length) return json({ error: "ไม่มีกลุ่มหรือข้อความ" }, 400);
     if (JSON.stringify(msgs).length > 60000) return json({ error: "การ์ดใหญ่เกินไป" }, 400);
-    const { data: g } = await sb.from("line_groups").select("id").eq("id", to).eq("active", true).maybeSingle();
+    const { data: g } = await us.from("line_groups").select("id").eq("id", to).eq("active", true).maybeSingle();
     if (!g) return json({ error: "ไม่พบกลุ่มนี้ หรือบอทออกจากกลุ่มแล้ว" }, 404);
     const since = new Date(Date.now() - 36e5).toISOString();
     const { count } = await sb.from("line_log").select("id", { count: "exact", head: true }).eq("user_id", uid).gte("at", since);
