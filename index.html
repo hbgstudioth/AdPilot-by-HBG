@@ -12179,8 +12179,7 @@ async function fetchRep(r){const K=r.since+'|'+r.until;const hit=RP.data[K];if(h
   if(s.url)capHit.push(p.name);s.done=true;};
  /* read messages only for chats that changed since the last report (kept on this device in IndexedDB) */
  const readAll=async(raws,live)=>{const C=await rcGet(raws.map(x=>x[0].id)),convs=[],todo=[];
-  raws.forEach(([raw,p])=>{const c=conv2(Object.assign({},raw,{messages:{data:[]}}),p);c.u=raw.updated_time;c.full=false;c.first=null;let k=C[raw.id];
-   if(k&&k.v!==2)k=null;if(k&&k.u===raw.updated_time){c.msgs=k.msgs;c.full=k.full;}else todo.push([c,k]);convs.push(c);});
+  raws.forEach(([raw,p])=>{const c=conv2(Object.assign({},raw,{messages:{data:[]}}),p);c.u=raw.updated_time;c.full=false;c.first=null;const k=C[raw.id];if(k&&k.u===raw.updated_time){c.msgs=k.msgs;c.full=k.full;}else todo.push([c,k]);convs.push(c);});
   const tot=todo.length;let dn=0;const st=live&&$('crStep');if(st&&tot)st.textContent='กำลังดึงข้อความ '+tot+' แชทที่มีอัปเดต'+(convs.length>tot?' (อีก '+(convs.length-tot)+' แชทใช้ข้อมูลที่จำไว้)':'')+'...';
   let qi=0;const worker=async()=>{while(qi<todo.length){const [c,k]=todo[qi++];try{await rcFetch(c,k,since);}catch(er){}dn++;if(live)setProg(.25+.75*dn/Math.max(1,tot));}};
   await Promise.all(Array.from({length:Math.min(12,tot)},worker));
@@ -12208,7 +12207,7 @@ function rcMsg(m,t,pid){const o={t,c:!(m.from&&m.from.id===pid),text:m.message||
  if(im){const d=im.image_data||{};o.img=d.width&&d.height?Math.round(d.height/d.width*100)/100:1;}return o;}
 /* newest first; stop at messages we already have, or (for long chats) once a page is older than the report window, max 20 pages */
 async function rcFetch(c,k,since){const pid=c.pid,have=k&&k.full&&k.msgs.length?k.msgs[k.msgs.length-1].t:null,got=[];
- let url=GV+c.id+'/messages?'+qs({fields:'from,created_time,message,attachments{mime_type,image_data{width,height}}',limit:100,access_token:c.tok}),n=0,merged=false;
+ let url=GV+c.id+'/messages?'+qs({fields:'from,created_time,message,attachments.limit(1){mime_type,image_data{width,height}}',limit:100,access_token:c.tok}),n=0,merged=false;
  while(url&&n<20){const j=await gj(url);n++;let old=false,inR=false;for(const m of(j.data||[])){const t=T(m.created_time);if(have!=null&&t<=have){old=true;break;}if(t>=since)inR=true;got.push(rcMsg(m,t,pid));}
   url=j.paging&&j.paging.next;if(old){merged=true;break;}if(!inR&&have==null&&n>=1&&url){break;}}
  c.msgs=(merged?k.msgs:[]).concat(got).sort((x,y)=>x.t-y.t);c.full=merged||!url;}
