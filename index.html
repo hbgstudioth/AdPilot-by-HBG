@@ -6846,7 +6846,7 @@ window.__apVlen=async vid=>{if(!TOK||!vid)return null;const K='ap-vlen-'+vid;try
  throw new Error(j.error?j.error.message+' #'+(j.error.code||''):'no source');};
 window.__apPrev=async(adId,fmt)=>{if(!TOK)throw new Error('ไม่ได้ล็อกอิน Facebook');const j=await F(GR+adId+'/previews?'+new URLSearchParams({ad_format:fmt||'MOBILE_FEED_STANDARD',access_token:TOK}));if(j.error)throw new Error(j.error.message);const b=j.data&&j.data[0]&&j.data[0].body||'';const m=b.match(/src="([^"]+)"/);if(!m)throw new Error('Meta ไม่ส่งตัวอย่างโฆษณามา');return m[1].replace(/&amp;/g,'&');};
 /* ---- AdPilot permissions (Supabase). Inserted into fb_gate.html by build_public.py ---- */
-const SBU='',SBK='',PERM_ON=/^https:\/\//.test(SBU);
+const SBU='https://qbujdwwmeuyrpjklhkzj.supabase.co',SBK='sb_publishable_ENtPSjq_dpaR20g330JeXQ_OGoH1qsi',PERM_LIVE=false,PERM_ON=PERM_LIVE&&/^https:\/\//.test(SBU);/* R634: HBG Supabase key set; PERM_LIVE=true after permissions.sql + Google login are set up */
 let sb=null,PTOK=null;
 const loadJs=src=>new Promise((ok,no)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=()=>no(new Error('โหลด '+src.split('/')[2]+' ไม่สำเร็จ'));document.head.appendChild(s);});
 const chk=r=>{if(r&&r.error)throw new Error(r.error.message);return r?r.data:null;};
@@ -6885,7 +6885,7 @@ window.__stgLoad=()=>stgLoad();async function stgLoad(){const box=document.getEl
 window.__aiImage=async(prompts,ratio)=>{if(!sb)throw new Error('ต้องล็อกอินแอปผ่าน Google ก่อน');const r=await sb.functions.invoke('ai-image',{body:{prompts,ratio}});
  if(r.error){let m=r.error.message||'';try{const j=await r.error.context.json();if(j&&j.error)m=j.error;}catch(e){}if(/Failed to send|not found|404/i.test(m))m='ยังไม่ได้ติดตั้งตัวสร้างภาพ (ai-image) ใน Supabase';throw new Error(m);}return r.data;};
 /* R633 LINE report: line-send Edge Function (LINE token stays on the server) */
-window.__line={ready:()=>!!sb,call:async body=>{if(!sb)throw new Error(PERM_ON?'ต้องล็อกอินแอปผ่าน Google ก่อน':'ยังไม่ได้เชื่อม Supabase ของ HBG');const r=await sb.functions.invoke('line-send',{body});
+window.__line={ready:()=>!!sb,call:async body=>{if(!sb)throw new Error(PERM_ON?'ต้องล็อกอินแอปผ่าน Google ก่อน':'ยังไม่ได้เปิดระบบล็อกอิน Google ของ HBG (ต้องตั้งค่าสิทธิ์ใน Supabase ก่อน)');const r=await sb.functions.invoke('line-send',{body});
  if(r.error){let j=null,st=r.error.context&&r.error.context.status||0;try{j=await r.error.context.json();}catch(e){}if(!st||st===404||/Failed to send/i.test(r.error.message||''))throw new Error('ยังไม่ได้ติดตั้งตัวส่ง line-send ใน Supabase');throw new Error(j&&j.error||r.error.message);}return r.data;}};
 window.__aiChat=async(q,ctx)=>{if(!sb)throw new Error('ต้องล็อกอินแอปผ่าน Google ก่อน');const r=await sb.functions.invoke('ai-chat',{body:{q,ctx}});
  if(r.error){let m=r.error.message||'';try{const j=await r.error.context.json();if(j&&j.error)m=j.error;}catch(e){}if(/Failed to send|not found|404/i.test(m))m='ยังไม่ได้ติดตั้งผู้ช่วยตอบคำถาม (ai-chat) ใน Supabase';throw new Error(m);}return r.data;};
