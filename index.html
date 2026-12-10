@@ -6846,7 +6846,7 @@ window.__apVlen=async vid=>{if(!TOK||!vid)return null;const K='ap-vlen-'+vid;try
  throw new Error(j.error?j.error.message+' #'+(j.error.code||''):'no source');};
 window.__apPrev=async(adId,fmt)=>{if(!TOK)throw new Error('ไม่ได้ล็อกอิน Facebook');const j=await F(GR+adId+'/previews?'+new URLSearchParams({ad_format:fmt||'MOBILE_FEED_STANDARD',access_token:TOK}));if(j.error)throw new Error(j.error.message);const b=j.data&&j.data[0]&&j.data[0].body||'';const m=b.match(/src="([^"]+)"/);if(!m)throw new Error('Meta ไม่ส่งตัวอย่างโฆษณามา');return m[1].replace(/&amp;/g,'&');};
 /* ---- AdPilot permissions (Supabase). Inserted into fb_gate.html by build_public.py ---- */
-const SBU='https://qbujdwwmeuyrpjklhkzj.supabase.co',SBK='sb_publishable_ENtPSjq_dpaR20g330JeXQ_OGoH1qsi',PERM_LIVE=false,PERM_ON=PERM_LIVE&&/^https:\/\//.test(SBU);/* R634: HBG Supabase key set; PERM_LIVE=true after permissions.sql + Google login are set up */
+const SBU='https://qbujdwwmeuyrpjklhkzj.supabase.co',SBK='sb_publishable_ENtPSjq_dpaR20g330JeXQ_OGoH1qsi',PERM_LIVE=true,PERM_ON=PERM_LIVE&&/^https:\/\//.test(SBU);/* R634: HBG Supabase key set; PERM_LIVE=true after permissions.sql + Google login are set up */
 let sb=null,PTOK=null;
 const loadJs=src=>new Promise((ok,no)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=()=>no(new Error('โหลด '+src.split('/')[2]+' ไม่สำเร็จ'));document.head.appendChild(s);});
 const chk=r=>{if(r&&r.error)throw new Error(r.error.message);return r?r.data:null;};
@@ -6899,7 +6899,7 @@ async function loadPerm(uid){
  return{uid,admin:chk(a).length>0,noAdmin:chk(n).length===0,status:me.status,me,companies,accs};}
 async function permBoot(){
  st('กำลังตรวจสิทธิ์ผู้ใช้...');
- if(!window.supabase)await Promise.reject(new Error('Supabase ถูกปิดไว้'));
+ if(!window.supabase)await loadJs('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js');
  sb=window.supabase.createClient(SBU,SBK,{auth:{flowType:'pkce',detectSessionInUrl:true,persistSession:true}});
  const q=new URLSearchParams(location.search);if(q.get('invite'))try{sessionStorage.setItem('ap-invite',q.get('invite'));}catch(e){}
  const hq=new URLSearchParams(location.hash.slice(1));const oerr=q.get('error_description')||hq.get('error_description')||q.get('error')||hq.get('error')||'';
