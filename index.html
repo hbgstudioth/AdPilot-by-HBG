@@ -5208,6 +5208,13 @@ html body #ncEd .nh-c[style] .nh-go{background:color-mix(in srgb,var(--gc) 5%,#f
 .nc-ed .nh-c[style] .nh-gl{color:color-mix(in srgb,var(--gc) 85%,#000)}
 .nc-ed .nh-c[style] .add{color:var(--gc)!important;border-color:color-mix(in srgb,var(--gc) 40%,#fff)!important}
 #nHelp .tk[style]:not(.ms):not(.em){background:color-mix(in srgb,var(--gc) 13%,#fff)!important;color:color-mix(in srgb,var(--gc) 85%,#000)!important}
+/* R618 naming pattern hidden behind a toggle */
+#nList .nt-r>input{display:none}
+#nList .nt-r.cd>input{display:block}
+#nList .nt-r>label{display:flex;align-items:center;gap:6px}
+.nt-cd{margin-left:auto;display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border-radius:999px;border:1px solid #e6e0ff;background:#fff;color:#6c4df6;font:inherit;font-size:11.5px;font-weight:600;cursor:pointer}
+.nt-cd:hover{background:#f5f2ff}
+#nList .nt-r .prev code{font-size:14px}
 /* R602 brief fixer */
 .bf{margin-top:10px;display:flex;flex-direction:column;gap:8px;padding:12px 14px;border-radius:16px;background:#f7f5ff;border:1px solid #e6e0ff}.bf[hidden]{display:none}
 .bf-r{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.bf-l{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:600;color:#5a3ee0;margin-right:4px}.bf-l svg{width:13px;height:13px}
@@ -9901,14 +9908,17 @@ function countUp(root){return;if(matchMedia('(prefers-reduced-motion: reduce)').
  const f=n=>(dec?n.toFixed(dec):Math.round(n).toLocaleString('th-TH'));const step=now=>{const k=Math.min(1,(now-st)/D);const e=1-Math.pow(1-k,3);el.textContent=m[1]+f(end*e)+m[3];if(k<1)requestAnimationFrame(step);else el.textContent=t;};requestAnimationFrame(step);});}
 addEventListener('hashchange',()=>setTimeout(()=>{const v=document.querySelector('.view:not([hidden])');if(v)countUp(v);},30));
 const NVAR=[['brand','แบรนด์'],['obj','วัตถุประสงค์'],['date','วันที่'],['aud','กลุ่มเป้าหมาย'],['age','อายุ'],['gender','เพศ'],['geo','พื้นที่'],['place','ตำแหน่ง'],['cr','รหัสครีเอทีฟ'],['format','รูปแบบ'],['hook','Hook'],['ver','เวอร์ชัน']],NDSC=['สั้น อ่านง่าย ใช้ทั่วไป','ครบทุกรายละเอียด เหมาะกับทีมใหญ่','สั้นที่สุด สำหรับทดสอบเร็ว'];let NFOC=null;
-function renderNList(){const ex=t=>fill(t,{sex:'F',amin:25,amax:45,ctype:'VDO',case:'',pillar:'Educate',postid:'122190417050828544',...baseCtx(),aud:'BRD',cr:'CR01',format:'REELS',hook:'รีวิว',ver:1});
+/* R618 examples never show empty codes; the raw pattern is hidden behind a toggle */
+const NCODE=new Set();
+function exCtx(){const b=baseCtx(),N=window.__apNC||{};if(!b.service)b.service=(N.service||[])[0]||'บริการ';if(!b.page)b.page='PAGE';return b;}
+function renderNList(){const ex=t=>fill(t,{sex:'F',amin:25,amax:45,ctype:'VDO',case:'',pillar:'Educate',postid:'122190417050828544',...exCtx(),aud:'BRD',cr:'CR01',format:'REELS',hook:'รีวิว',ver:1});
  $('nVars').innerHTML='<div class="nv-t">'+I('tag','s')+'<b>ตัวแปร</b><span>คลิกช่องที่จะแก้ แล้วกดตัวแปรเพื่อแทรก</span></div><div class="nv-c">'+NVAR.map(v=>'<button type="button" data-v="'+v[0]+'"><code>{'+v[0]+'}</code><small>'+v[1]+'</small></button>').join('')+'</div>';
  $('nList').innerHTML='<div class="nt-g">'+TPL.map((t,i)=>{const on=S.tpl===String(i);return'<section class="nt2'+(on?' on':'')+'"><header><div><b>'+TNM[i]+'</b><small>'+(NDSC[i]||'')+'</small></div>'+(on?'<span class="nt-def">'+I('check','s')+'ใช้อยู่</span>':'<button class="nt-set" data-def="'+i+'">ตั้งเป็นค่าเริ่มต้น</button>')+'</header>'+
- ['แคมเปญ','ชุดโฆษณา','โฆษณา'].map((l,j)=>'<div class="nt-r"><label>'+I(['target','users','image'][j],'s')+l+'</label><input class="inp" spellcheck="false" data-i="'+i+'" data-j="'+j+'" value="'+esc(t[j])+'"><div class="prev"><span>ตัวอย่าง</span><code>'+esc(ex(t[j]))+'</code></div></div>').join('')+'</section>';}).join('')+'</div>';}
+ ['แคมเปญ','ชุดโฆษณา','โฆษณา'].map((l,j)=>{const op=NCODE.has(i+'-'+j);return'<div class="nt-r'+(op?' cd':'')+'"><label>'+I(['target','users','image'][j],'s')+l+'<button type="button" class="nt-cd" data-ncd="'+i+'-'+j+'" aria-expanded="'+op+'">'+I('edit','s')+(op?'ซ่อนรูปแบบ':'ดู / แก้รูปแบบ')+'</button></label><input class="inp" spellcheck="false" data-i="'+i+'" data-j="'+j+'" value="'+esc(t[j])+'"><div class="prev"><span>ตัวอย่าง</span><code>'+esc(ex(t[j]))+'</code></div></div>';}).join('')+'</section>';}).join('')+'</div>';}
 $('nList').addEventListener('focusin',e=>{if(e.target.matches('input[data-i]'))NFOC=e.target;});
 $('nVars').onclick=e=>{const b=e.target.closest('[data-v]');if(!b)return;const el=NFOC&&document.body.contains(NFOC)?NFOC:$('nList').querySelector('.nt2.on input')||$('nList').querySelector('input');if(!el)return;const tk='{'+b.dataset.v+'}',a=el.selectionStart??el.value.length,z=el.selectionEnd??a;el.value=el.value.slice(0,a)+tk+el.value.slice(z);el.focus();el.setSelectionRange(a+tk.length,a+tk.length);el.dispatchEvent(new Event('input',{bubbles:true}));};
-$('nList').oninput=e=>{const el=e.target;if(el.dataset.i===undefined)return;TPL[+el.dataset.i][+el.dataset.j]=el.value;el.nextElementSibling.querySelector('code').textContent=fill(el.value,{...baseCtx(),aud:'BRD',cr:'CR01',format:'REELS',hook:'รีวิว',ver:1});if(S.tpl===el.dataset.i){setTpl();renderNames();renderSum();}};
-$('nList').onclick=e=>{const b=e.target.closest('[data-def]');if(!b)return;S.tpl=b.dataset.def;$('tpl').value=S.tpl;setTpl();renderNames();renderSum();renderPub();renderNList();toast('ตั้งค่าเริ่มต้นแล้ว',1);};
+$('nList').oninput=e=>{const el=e.target;if(el.dataset.i===undefined)return;TPL[+el.dataset.i][+el.dataset.j]=el.value;el.nextElementSibling.querySelector('code').textContent=fill(el.value,{sex:'F',amin:25,amax:45,ctype:'VDO',case:'',pillar:'Educate',postid:'122190417050828544',...exCtx(),aud:'BRD',cr:'CR01',format:'REELS',hook:'รีวิว',ver:1});if(S.tpl===el.dataset.i){setTpl();renderNames();renderSum();}};
+$('nList').onclick=e=>{const cd=e.target.closest('[data-ncd]');if(cd){const k=cd.dataset.ncd;NCODE.has(k)?NCODE.delete(k):NCODE.add(k);renderNList();if(NCODE.has(k)){const el=$('nList').querySelector('input[data-i="'+k.split('-')[0]+'"][data-j="'+k.split('-')[1]+'"]');if(el)el.focus();}return;}const b=e.target.closest('[data-def]');if(!b)return;S.tpl=b.dataset.def;$('tpl').value=S.tpl;setTpl();renderNames();renderSum();renderPub();renderNList();toast('ตั้งค่าเริ่มต้นแล้ว',1);};
 function renderCopySel(){if($('crSel').childElementCount)setTimeout(renderCrSel,0);const sel=$('copySel');const v=sel.value;sel.innerHTML=COPY.map((c,i)=>'<option value="'+i+'">'+esc(c.n)+(c.o===S.obj?' (AI แนะนำ)':'')+'</option>').join('');
  const rec=COPY.findIndex(c=>c.o===S.obj);sel.value=v!==''&&COPY[+v]&&!sel.dataset.auto?v:String(rec<0?0:rec);const c=COPY[+sel.value];$('copyPrev').textContent=c?fillV(c.p):'';}
 $('copySel').onchange=()=>{$('copySel').dataset.auto='';renderCopySel();};
