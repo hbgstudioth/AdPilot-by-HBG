@@ -5315,6 +5315,56 @@ html[data-theme=dark] #v-budget .bp-r1{background:#1d1a2e;border-color:rgba(255,
 @media(max-width:760px){#v-budget .bp-top{grid-template-columns:1fr}#v-budget .bp-g3{grid-template-columns:1fr 1fr}#v-budget .bp-g3>:first-child{grid-column:1/-1}#v-budget .bp-g2{grid-template-columns:1fr}#v-budget .bp-k{grid-template-columns:1fr 1fr 1fr}#v-budget .bp-kv b{font-size:20px}#v-budget .bp-c>header h2{white-space:normal}#v-budget .bp-c{padding:14px}}
 #v-budget .bp-est>.bp-seg button{white-space:normal;line-height:1.3}@media(max-width:760px){#v-budget .bp-c>header{flex-wrap:wrap}#v-budget .bp-c>header h2{white-space:nowrap}}
 html[data-theme=dark] .bp-seg,html.dark .bp-seg{background:#1b1a24}
+.sl-x{border:0;background:transparent;color:var(--mut);font:inherit;font-size:11px;text-decoration:underline;cursor:pointer;padding:0 2px}.sl-x:hover{color:var(--bad)}
+/* R626 budget page: fixed card sizes + balanced estimate card + ROAS tab */
+#v-budget .bp-top{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr) minmax(0,1fr)!important;align-items:stretch}
+@media(max-width:1280px){#v-budget .bp-top{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important}}
+@media(max-width:760px){#v-budget .bp-top{grid-template-columns:minmax(0,1fr)!important}}
+#v-budget .bp-c{display:flex;flex-direction:column}
+#v-budget .bp-est .bp-g2{align-items:end}
+#v-budget .bp-est .bp-l{min-height:22px;flex-wrap:nowrap;white-space:nowrap;overflow:hidden}
+#v-budget .bp-in input,#v-budget .bp-ro{height:44px;box-sizing:border-box}
+#v-budget .bp-ro{display:flex;flex-direction:column;justify-content:center;padding:4px 12px;overflow:hidden}
+#v-budget .bp-ro small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#v-budget .bp-gl{display:flex;gap:6px;align-items:center}#v-budget .bp-gl .bp-in{flex:1;min-width:0}#v-budget .bp-gl .bp-seg{flex:none;flex-wrap:nowrap}#v-budget .bp-gl .bp-seg button{padding:5px 8px;font-size:11.5px}
+#v-budget .bp-src{min-height:22px;flex-wrap:nowrap;white-space:nowrap;overflow:hidden}
+#v-budget .bp-res{flex:1;display:flex}
+#v-budget .bp-res>div{flex:1}
+#v-budget .bp-r1{min-height:150px;gap:6px;justify-content:space-between}
+#v-budget .bp-r1h{display:flex;align-items:center;justify-content:space-between}
+#v-budget .bp-rg{font-style:normal;font-size:11px;font-weight:700;color:#b5651d;background:#fff1e3;border-radius:999px;padding:2px 8px}
+#v-budget .bp-r1g{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#v-budget .bp-r1g span{background:rgba(255,255,255,.7);border-radius:10px;padding:6px 10px;font-weight:700;font-size:13px;color:#1e1b4b;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#v-budget .bp-r1g small{display:block;font-weight:500;font-size:11px;color:#8a85a3}
+#v-budget .bp-r1f{min-height:28px;display:flex;align-items:center;font-size:12px;color:#6b6880}
+#v-budget .bp-use{display:inline-flex;align-items:center;gap:6px;border:0;background:#6c4df6;color:#fff;font:inherit;font-size:12.5px;font-weight:600;border-radius:999px;padding:5px 14px;cursor:pointer}
+#v-budget .bp-same{display:inline-flex;align-items:center;gap:5px}
+#v-budget .bp-r0{min-height:150px;justify-content:center;flex:1}
+#v-budget .bp-tabs{margin:0 0 14px}
+html[data-theme=dark] #v-budget .bp-r1g span{background:#1a1922;color:#e8e6f3}
+/* ROAS */
+#roW .ro-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:14px;align-items:stretch}
+#roW .ro-pre{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+#roW .ro-pre button{border:1px solid #e6e0ff;background:#fff;color:#4a4560;font:inherit;font-size:12.5px;font-weight:600;border-radius:999px;padding:5px 12px;cursor:pointer}
+#roW .ro-pre button.bp-on{background:#6c4df6;border-color:#6c4df6;color:#fff}
+#roW .ro-dt{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
+#roW .ro-dt input{width:100%;font:inherit;font-size:14px;font-weight:600;background:#faf8ff;border:1px solid #e6e0ff;border-radius:12px;padding:9px 12px;height:44px;box-sizing:border-box;color:var(--ink,#1e1b4b)}
+#roW .ro-sp{display:flex;align-items:center;gap:10px;justify-content:space-between;background:#f5f2ff;border-radius:14px;padding:10px 14px;margin:10px 0;min-height:64px}
+#roW .ro-sp small{display:block;font-size:11.5px;color:#6b6880}#roW .ro-sp b{font-size:20px;color:#1e1b4b;font-variant-numeric:tabular-nums}#roW .ro-sp em{font-style:normal;font-size:11px;color:#8a85a3;display:block}
+#roW .ro-k{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+#roW .ro-k>div{background:#faf8ff;border-radius:14px;padding:10px 12px;min-width:0}
+#roW .ro-k small{display:block;font-size:11px;color:#8a85a3}#roW .ro-k b{font-size:17px;font-variant-numeric:tabular-nums;color:#1e1b4b}
+#roW .ro-big{border-radius:18px;padding:14px 16px;color:#fff;background:linear-gradient(135deg,#6c4df6,#8b6cff);margin-bottom:10px;display:flex;align-items:center;gap:16px;min-height:96px}
+#roW .ro-big b{font-size:40px;line-height:1;font-variant-numeric:tabular-nums}#roW .ro-big small{display:block;font-size:12px;opacity:.9}#roW .ro-big span{font-size:13px;line-height:1.5}
+#roW .ro-big.bad{background:linear-gradient(135deg,#e0699a,#f08a6a)}#roW .ro-big.ok{background:linear-gradient(135deg,#1f9e6e,#33b88a)}#roW .ro-big.no{background:#efebff;color:#6b6880}
+#roW .ro-v{margin-top:10px;font-size:12.5px;border-radius:12px;padding:8px 12px;background:#faf8ff;color:#4a4560;min-height:38px}
+#roW .ro-h{margin-top:14px}
+#roW .ro-ht{width:100%;border-collapse:collapse;font-size:13px}#roW .ro-ht th{text-align:right;font-size:11.5px;color:#6b6880;font-weight:600;padding:8px;border-bottom:1px solid #efebff;background:#faf8ff}#roW .ro-ht td{text-align:right;padding:8px;border-bottom:1px solid #f4f1ff;font-variant-numeric:tabular-nums}#roW .ro-ht .l{text-align:left}
+#roW .ro-tw{overflow-x:auto;border:1px solid #efebff;border-radius:14px}
+html[data-theme=dark] #roW .ro-k>div,html[data-theme=dark] #roW .ro-sp,html[data-theme=dark] #roW .ro-v,html[data-theme=dark] #roW .ro-dt input,html[data-theme=dark] #roW .ro-ht th{background:#1a1922;color:#e8e6f3}html[data-theme=dark] #roW .ro-k b,html[data-theme=dark] #roW .ro-sp b{color:#e8e6f3}
+@media(max-width:900px){#roW .ro-top{grid-template-columns:minmax(0,1fr)}#roW .ro-k{grid-template-columns:1fr 1fr}}
+#roW .ro-big span b{font-size:inherit;line-height:inherit}#v-budget .bp-g3{align-items:end}#v-budget .bp-eq{margin-top:auto}#v-budget .bp-c>.bp-g3+.bp-eq{margin-top:auto}#v-budget .bp-c>.bp-g3{margin-bottom:12px}
+#roW .ro-big>div{flex:none}#roW .ro-big>span{flex:1;min-width:0}@media(max-width:760px){#roW .ro-big{flex-wrap:wrap;gap:8px}#roW .ro-big b{font-size:32px}}
 /* R602 brief fixer */
 .bf{margin-top:10px;display:flex;flex-direction:column;gap:8px;padding:12px 14px;border-radius:16px;background:#f7f5ff;border:1px solid #e6e0ff}.bf[hidden]{display:none}
 .bf-r{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.bf-l{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:600;color:#5a3ee0;margin-right:4px}.bf-l svg{width:13px;height:13px}
@@ -6504,7 +6554,9 @@ html[data-theme=dark] .nc-tr{background:#13121a;border-color:rgba(255,255,255,.1
 <main id="v-budget" class="view pad" hidden>
   <div class="hd"><div><h1>คำนวณงบโฆษณา</h1><p class="mut">วางงบรวม แบ่งงบตามบริการ / Funnel / วัตถุประสงค์ ระบบบอกจำนวนชุดโฆษณา ครีเอทีฟ และแชทโดยประมาณ</p></div>
     <div class="bp-seg" id="bpView"><button type="button" data-v="month" class="bp-on">ดูรายเดือน</button><button type="button" data-v="day">ดูรายวัน</button></div></div>
+  <div class="dtabs bp-tabs" id="bpTabs" role="tablist"><button type="button" role="tab" data-bpt="plan" class="on"><svg class="vi s"><use href="#i-wallet"/></svg>วางงบและประมาณการแชท</button><button type="button" role="tab" data-bpt="roas"><svg class="vi s"><use href="#i-chart"/></svg>คำนวณ ROAS</button></div>
   <div id="bpW"></div>
+  <div id="roW" hidden></div>
 </main>
 
 <!-- ============ NAMING ============ -->
@@ -9428,7 +9480,7 @@ function bpRender(){bpLoad();const W=$('bpW');if(!W)return;const acc=bpAcc();
   '<div class="bp-eq"><span id="bpEqK"></span><b id="bpEqV"></b></div></section>';
  h+='<section class="bp-c bp-est"><header><span class="bp-st">2</span><h2>ประมาณการแชทและต้นทุน</h2></header>'+
   seg('est',[['b2c','มีงบ อยากรู้ว่าจะได้กี่แชท'],['c2b','อยากได้แชท ต้องใช้งบเท่าไหร่']],BP.est)+
-  '<div class="bp-g2">'+fld('bpCpc','ต้นทุน / แชท ที่ใช้คำนวณ',BP.cpc,'บาท')+(BP.est==='c2b'?'<label class="bp-f"><span class="bp-l">จำนวนแชทที่อยากได้ '+seg('goalUnit',[['month','/เดือน'],['day','/วัน']],BP.goalUnit)+'</span><span class="bp-in"><input id="bpGoal" inputmode="numeric" value="'+esc(bpF(BP.goal,0))+'"><em>แชท</em></span></label>':'<div class="bp-f"><span class="bp-l">งบที่ใช้คำนวณ</span><div class="bp-ro" id="bpBudRo"></div></div>')+'</div>'+
+  '<div class="bp-g2">'+fld('bpCpc','ต้นทุน / แชท ที่ใช้คำนวณ',BP.cpc,'บาท')+(BP.est==='c2b'?'<div class="bp-f"><span class="bp-l">จำนวนแชทที่อยากได้</span><div class="bp-gl"><span class="bp-in"><input id="bpGoal" inputmode="numeric" value="'+esc(bpF(BP.goal,0))+'"><em>แชท</em></span>'+seg('goalUnit',[['month','/เดือน'],['day','/วัน']],BP.goalUnit)+'</div></div>':'<div class="bp-f"><span class="bp-l">งบที่ใช้คำนวณ</span><div class="bp-ro" id="bpBudRo"></div></div>')+'</div>'+
   '<p class="bp-src">'+(acc?I('chart','s')+'ค่าเฉลี่ยบัญชีช่วงที่ดึงข้อมูล: <b>'+bpF(acc.v,0)+' ฿/แชท</b> ('+bpF(acc.ch,0)+' แชท) '+(bpN(BP.cpc)?'<button type="button" class="bp-chip" data-bpacc="1">ใช้ค่าเฉลี่ยบัญชี</button>':'· ช่องว่างไว้ = ใช้ค่านี้'):I('alert','s')+'ยังไม่มีข้อมูลแชทจากบัญชี ใส่ต้นทุน/แชท เองได้')+'</p>'+
   '<div class="bp-res" id="bpRes"></div>'+
   '<p class="bp-warn">'+I('bulb','s')+'<span><b>เป็นการประมาณการเท่านั้น</b> คำนวณจากต้นทุน/แชทที่ใส่ไว้ ผลจริงอาจมากหรือน้อยกว่านี้ ขึ้นกับครีเอทีฟ กลุ่มเป้าหมาย ช่วงเวลา และการแข่งขันในระบบโฆษณา จึงแสดงเป็นช่วง ±20% ให้ด้วย</span></p></section>';
@@ -9468,8 +9520,8 @@ function bpUpd(){const R=bpCalc(),V=BP.view,u=V==='month'?'/เดือน':'/�
  /* estimate card */
  const G=R.G;set('bpBudRo',bpF(R.M)+' ฿/เดือน <small>('+bpF(R.D)+' ฿/วัน · จากงบรวมด้านซ้าย)</small>');
  let rs='';if(!G)rs='<div class="bp-r0">'+I('alert','s')+'ใส่ต้นทุน/แชท เพื่อเริ่มประมาณการ</div>';
- else if(BP.est==='b2c'){const cm=R.M/G,cd=R.D/G;rs='<div class="bp-r1"><small>แชทโดยประมาณ</small><b>~'+bpF(cm,0)+' <em>แชท/เดือน</em></b><span>ช่วงที่น่าจะเป็น '+bpF(cm*.8,0)+' – '+bpF(cm*1.2,0)+' แชท · เฉลี่ยวันละ ~'+bpF(cd,1)+' แชท</span></div>';}
- else{const gm=BP.goalUnit==='month'?bpN(BP.goal):bpN(BP.goal)*R.days,bm=gm*G,bd=bm/R.days;rs='<div class="bp-r1"><small>งบที่ต้องใช้โดยประมาณ</small><b>~'+bpF(bm,0)+' <em>บาท/เดือน</em></b><span>วันละ ~'+bpF(bd,0)+' บาท · ช่วงที่น่าจะเป็น '+bpF(bm*.8,0)+' – '+bpF(bm*1.2,0)+' บาท/เดือน</span>'+(Math.abs(bm-R.M)>1?'<button type="button" class="btn pri sm" data-bpuse="'+Math.round(bm)+'">'+I('check','s')+'ใช้ตัวเลขนี้เป็นงบรวม</button>':'<em class="bp-same">ตรงกับงบรวมแล้ว</em>')+'</div>';}
+ else if(BP.est==='b2c'){const cm=R.M/G,cd=R.D/G;rs='<div class="bp-r1"><div class="bp-r1h"><small>แชทโดยประมาณ</small><i class="bp-rg">±20%</i></div><b>~'+bpF(cm,0)+' <em>แชท/เดือน</em></b><div class="bp-r1g"><span><small>ช่วงที่น่าจะเป็น</small>'+bpF(cm*.8,0)+' – '+bpF(cm*1.2,0)+' แชท</span><span><small>เฉลี่ยต่อวัน</small>~'+bpF(cd,1)+' แชท</span></div><div class="bp-r1f">คิดจาก '+bpF(G,0)+' ฿/แชท</div></div>';}
+ else{const gm=BP.goalUnit==='month'?bpN(BP.goal):bpN(BP.goal)*R.days,bm=gm*G,bd=bm/R.days;rs='<div class="bp-r1"><div class="bp-r1h"><small>งบที่ต้องใช้โดยประมาณ</small><i class="bp-rg">±20%</i></div><b>~'+bpF(bm,0)+' <em>บาท/เดือน</em></b><div class="bp-r1g"><span><small>ช่วงที่น่าจะเป็น</small>'+bpF(bm*.8,0)+' – '+bpF(bm*1.2,0)+' บาท</span><span><small>เฉลี่ยต่อวัน</small>~'+bpF(bd,0)+' บาท</span></div><div class="bp-r1f">'+(Math.abs(bm-R.M)>1?'<button type="button" class="bp-use" data-bpuse="'+Math.round(bm)+'">'+I('check','s')+'ใช้ตัวเลขนี้เป็นงบรวม</button>':'<em class="bp-same">'+I('check','s')+'ตรงกับงบรวมแล้ว</em>')+'</div></div>';}
  set('bpRes',rs);
  /* formula */
  const rn={floor:'ปัดจำนวนชุดโฆษณาลง',round:'ปัดจำนวนชุดโฆษณาไปค่าที่ใกล้ที่สุด',ceil:'ปัดจำนวนชุดโฆษณาขึ้น'}[BP.round];
@@ -9499,7 +9551,56 @@ document.addEventListener('input',e=>{const el=e.target;if(!el.closest||!el.clos
  if(tr){const r=bpRows()[+tr.dataset.i],k=el.dataset.k;if(!r||!k)return;r[k]=k==='name'?el.value:(el.value.trim()===''?'':bpN(el.value));if(k==='name'&&BP.dim==='svc'){const c=tr.querySelector('[data-k=cpc]'),a=bpAcc(el.value);if(c)c.placeholder=a?bpF(a.v,0):(bpCpc()?bpF(bpCpc(),0):'-');}bpUpd();return;}
  const M={bpTotal:'total',bpDays:'days',bpPs:'ps',bpCps:'cps',bpCpc:'cpc',bpGoal:'goal'}[el.id];if(!M)return;BP[M]=M==='cpc'&&el.value.trim()===''?'':(M==='days'||M==='cps'?Math.round(bpN(el.value)):bpN(el.value));
  if(M==='ps'||M==='cps'||M==='cpc'){const tb=$('bpRows');const keep=document.activeElement;bpRowsDraw();if(keep&&keep.id)keep.focus();}bpUpd();});
-document.addEventListener('focusout',e=>{const el=e.target;if(!el.closest||!el.closest('#v-budget')||el.tagName!=='INPUT'||el.dataset.k==='name'||el.dataset.k==='cps'||el.id==='bpCps'||el.value.trim()==='')return;const n=bpN(el.value);el.value=el.id==='bpGoal'||el.id==='bpDays'?bpF(n,0):bpF(n);});
+document.addEventListener('focusout',e=>{const el=e.target;if(!el.closest||!el.closest('#v-budget')||el.tagName!=='INPUT'||el.type==='date'||el.dataset.k==='name'||el.dataset.k==='cps'||el.id==='bpCps'||el.value.trim()==='')return;const n=bpN(el.value);el.value=el.id==='bpGoal'||el.id==='bpDays'?bpF(n,0):bpF(n);});
+/* R626 ROAS: user types sales for a date range, spend comes from Meta (live) or the pulled data */
+let RO=null;const roIso=d=>{const x=new Date(d);return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0');};
+function roLoad(){if(RO)return RO;let v=null;try{v=JSON.parse(localStorage.getItem('ap-roas')||'null');}catch(e){}RO=Object.assign({pre:'30',since:'',until:'',sales:'',orders:'',margin:'',spm:'',hist:[]},v||{});if(!RO.since)roPre(RO.pre);return RO;}
+function roSave(){try{localStorage.setItem('ap-roas',JSON.stringify(RO));}catch(e){}}
+function roPre(k){if(k==='data'){const L=roLocal();if(L){RO.pre=k;RO.since=L.from;RO.until=L.to;return;}k='30';}const t=new Date();t.setHours(0,0,0,0);let a,b=new Date(t);b.setDate(b.getDate()-1);
+ if(k==='m0'){a=new Date(t.getFullYear(),t.getMonth(),1);b=new Date(t);}else if(k==='m1'){a=new Date(t.getFullYear(),t.getMonth()-1,1);b=new Date(t.getFullYear(),t.getMonth(),0);}else{a=new Date(b);a.setDate(a.getDate()-(+k-1));}
+ RO.pre=k;RO.since=roIso(a);RO.until=roIso(b);}
+const ROSP={k:'',v:null,src:'',busy:false,err:''};
+function roAccs(){const S=window.__ACCSEL||[];if(S.length)return S.map(String);if(window.__ACCF)return[String(window.__ACCF)];const a=window.__REAL&&window.__REAL.account;if(a&&a.id&&a.id!=='__all')return[String(a.id).replace(/^act_/,'')];return(window.__ACCTS||[]).map(x=>String(x.id).replace(/^act_/,'')).filter(x=>x&&x!=='__all');}
+function roLocal(){const D=(window.__REAL&&window.__REAL.daily)||[];if(!D.length)return null;const ds=D.map(x=>x.d).sort();const L=D.filter(x=>x.d>=RO.since&&x.d<=RO.until);
+ const full=ds[0]<=RO.since&&ds[ds.length-1]>=RO.until;return{v:L.reduce((t,x)=>t+(+x.sp||0),0),full,from:ds[0],to:ds[ds.length-1]};}
+async function roSpend(){const k=RO.since+'|'+RO.until+'|'+roAccs().join(',');if(ROSP.k===k&&(ROSP.v!=null||ROSP.busy))return;ROSP.k=k;ROSP.v=null;ROSP.err='';
+ const loc=roLocal();const AG=window.__apGraph;
+ if(AG&&AG.on&&AG.on()&&roAccs().length){ROSP.busy=true;roDraw();try{let tot=0;for(const id of roAccs()){const r=await AG.get('act_'+id+'/insights',{fields:'spend',level:'account',time_range:JSON.stringify({since:RO.since,until:RO.until})});const L=Array.isArray(r)?r:(r&&r.data)||[];L.forEach(x=>tot+=+x.spend||0);}
+   if(ROSP.k!==k)return;ROSP.v=tot;ROSP.src='ดึงจาก Meta · '+roAccs().length+' บัญชี';}catch(e){if(ROSP.k!==k)return;if(loc&&loc.full){ROSP.v=loc.v;ROSP.src='จากข้อมูลที่ดึงไว้';}else ROSP.err='ดึงค่าแอดจาก Meta ไม่สำเร็จ ใส่ค่าแอดเองได้ด้านล่าง';}
+  ROSP.busy=false;roDraw();return;}
+ if(loc&&loc.full){ROSP.v=loc.v;ROSP.src='จากข้อมูลที่ดึงไว้';}else ROSP.err=loc?'ข้อมูลแอดที่ดึงไว้มีช่วง '+loc.from+' ถึง '+loc.to+' กด "ช่วงข้อมูลที่ดึงไว้" หรือใส่ค่าแอดเอง':'ยังไม่มีข้อมูลค่าแอด เชื่อมบัญชีโฆษณาหรือใส่ค่าแอดเอง';roDraw();}
+function roCalc(){const sp=RO.spm!==''?bpN(RO.spm):ROSP.v,sa=bpN(RO.sales),od=bpN(RO.orders),mg=bpN(RO.margin);
+ const ok=sp!=null&&sp>0&&sa>0;return{sp,sa,od,mg,ok,roas:ok?sa/sp:null,acos:ok?sp/sa*100:null,net:sp!=null&&sa>0?sa-sp:null,cpo:sp&&od?sp/od:null,aov:sa&&od?sa/od:null,be:mg>0&&mg<100?100/mg:null};}
+function roRender(){roLoad();const W=$('roW');if(!W)return;const P=[['7','7 วัน'],['14','14 วัน'],['30','30 วัน'],['m0','เดือนนี้'],['m1','เดือนที่แล้ว']];if(roLocal())P.push(['data','ช่วงข้อมูลที่ดึงไว้']);
+ const f=(id,lab,val,u,ph)=>'<label class="bp-f"><span class="bp-l">'+lab+'</span><span class="bp-in"><input id="'+id+'" inputmode="decimal" placeholder="'+(ph||'')+'" value="'+esc(val===''?'':bpF(val))+'"><em>'+u+'</em></span></label>';
+ W.innerHTML='<div class="ro-top"><section class="bp-c"><header><span class="bp-st">1</span><h2>ช่วงเวลาและยอดขาย</h2></header>'+
+  '<div class="ro-pre">'+P.map(([k,t])=>'<button type="button" data-rop="'+k+'" class="'+(RO.pre===k?'bp-on':'')+'">'+t+'</button>').join('')+'</div>'+
+  '<div class="ro-dt"><label class="bp-f"><span class="bp-l">ตั้งแต่</span><input type="date" id="roS" value="'+RO.since+'"></label><label class="bp-f"><span class="bp-l">ถึง</span><input type="date" id="roU" value="'+RO.until+'"></label></div>'+
+  '<div class="ro-sp" id="roSp"></div>'+
+  '<div class="bp-g2">'+f('roSales','ยอดขายในช่วงนี้',RO.sales,'บาท','เช่น 250,000')+f('roOrd','จำนวนออเดอร์ (ไม่บังคับ)',RO.orders,'ออเดอร์')+'</div>'+
+  '<div class="bp-g2" style="margin-top:10px">'+f('roSpm','ค่าแอด (แก้เองได้)',RO.spm,'บาท','ใช้ค่าจาก Meta')+f('roMg','กำไรขั้นต้น % (ไม่บังคับ)',RO.margin,'%','เช่น 40')+'</div></section>'+
+  '<section class="bp-c"><header><span class="bp-st">2</span><h2>ผลลัพธ์</h2><button type="button" class="btn sec sm" data-rosave="1">'+I('plus','s')+'บันทึกผลนี้</button></header><div id="roRes"></div></section></div>'+
+  '<section class="bp-c ro-h"><header><span class="bp-st">3</span><h2>ประวัติที่บันทึกไว้</h2></header><div id="roHist"></div></section>';
+ roDraw();roSpend();}
+function roDraw(){const sp=$('roSp');if(!sp)return;const R=roCalc();
+ sp.innerHTML='<div><small>ค่าแอดช่วง '+RO.since+' ถึง '+RO.until+'</small>'+(RO.spm!==''?'<b>'+bpF(bpN(RO.spm),2)+' ฿</b><em>ใช้ค่าที่ใส่เอง</em>':ROSP.busy?'<b>กำลังดึง…</b>':ROSP.v!=null?'<b>'+bpF(ROSP.v,2)+' ฿</b><em>'+esc(ROSP.src)+'</em>':'<em>'+esc(ROSP.err||'-')+'</em>')+'</div>'+(RO.spm!==''?'<button type="button" class="bp-chip" data-rospm="1">ใช้ค่าจาก Meta</button>':'');
+ const big=!R.ok?'<div class="ro-big no"><span>ใส่ยอดขาย'+(R.sp?'':' และค่าแอด')+' เพื่อคำนวณ ROAS</span></div>':
+  '<div class="ro-big '+(R.be?(R.roas>=R.be?'ok':'bad'):'')+'"><div><small>ROAS</small><b>'+bpF(R.roas,2)+'x</b></div><span>ค่าแอดทุก 1 บาท ได้ยอดขายกลับมา <b>'+bpF(R.roas,2)+' บาท</b>'+(R.be?'<br>'+(R.roas>=R.be?'คุ้มทุนแล้ว (ROAS คุ้มทุน '+bpF(R.be,2)+'x)':'ยังไม่คุ้มทุน ต้องได้อย่างน้อย '+bpF(R.be,2)+'x'):'')+'</span></div>';
+ const k=(t,v,u)=>'<div><small>'+t+'</small><b>'+(v==null?'-':v)+'</b>'+(u&&v!=null?' <small style="display:inline">'+u+'</small>':'')+'</div>';
+ $('roRes').innerHTML=big+'<div class="ro-k">'+k('ค่าแอด',R.sp!=null?bpF(R.sp,0):null,'฿')+k('ยอดขาย',R.sa?bpF(R.sa,0):null,'฿')+k('ยอดขายหลังหักค่าแอด',R.net!=null?bpF(R.net,0):null,'฿')+k('ค่าแอดต่อยอดขาย',R.acos!=null?bpF(R.acos,1):null,'%')+k('ค่าแอดต่อออเดอร์',R.cpo!=null?bpF(R.cpo,0):null,'฿')+k('ยอดขายเฉลี่ยต่อออเดอร์',R.aov!=null?bpF(R.aov,0):null,'฿')+'</div>'+
+  '<p class="ro-v">'+I('bulb','s')+' ROAS = ยอดขาย ÷ ค่าแอด · ยอดขายที่ใส่อาจมาจากหลายช่องทาง (หน้าร้าน ลูกค้าเก่า) ไม่ใช่จากแอดทั้งหมด ใช้ดูภาพรวมความคุ้มค่า'+(R.be?'':' · ใส่กำไรขั้นต้น % เพื่อดูว่าคุ้มทุนหรือยัง')+'</p>';
+ const H=RO.hist||[];$('roHist').innerHTML=H.length?'<div class="ro-tw"><table class="ro-ht"><thead><tr><th class="l">ช่วงเวลา</th><th>ค่าแอด</th><th>ยอดขาย</th><th>ออเดอร์</th><th>ROAS</th><th>ค่าแอด/ยอดขาย</th><th></th></tr></thead><tbody>'+H.map((h,i)=>'<tr><td class="l">'+esc(h.s+' – '+h.u)+'</td><td>'+bpF(h.sp,0)+'</td><td>'+bpF(h.sa,0)+'</td><td>'+(h.od?bpF(h.od,0):'-')+'</td><td><b>'+bpF(h.sa/h.sp,2)+'x</b></td><td>'+bpF(h.sp/h.sa*100,1)+'%</td><td><button type="button" class="bp-del" data-rodel="'+i+'" aria-label="ลบ">'+I('x','s')+'</button></td></tr>').join('')+'</tbody></table></div>':'<p class="mut xs">ยังไม่มีผลที่บันทึก กด "บันทึกผลนี้" เพื่อเก็บไว้เทียบแต่ละช่วง (เก็บในเครื่องนี้)</p>';}
+function bpTab(t){const pl=t!=='roas';$('bpW').hidden=!pl;$('roW').hidden=pl;const v=$('bpView');if(v)v.style.display=pl?'':'none';document.querySelectorAll('#bpTabs [data-bpt]').forEach(b=>b.classList.toggle('on',b.dataset.bpt===t));try{localStorage.setItem('ap-bptab',t);}catch(e){}if(!pl)roRender();}
+document.addEventListener('click',e=>{const t=e.target;if(!t.closest||!t.closest('#v-budget'))return;let b;
+ if((b=t.closest('#bpTabs [data-bpt]'))){bpTab(b.dataset.bpt);return;}
+ if(!t.closest('#roW'))return;
+ if((b=t.closest('[data-rop]'))){roPre(b.dataset.rop);roSave();roRender();return;}
+ if(t.closest('[data-rospm]')){RO.spm='';roSave();roRender();return;}
+ if((b=t.closest('[data-rodel]'))){RO.hist.splice(+b.dataset.rodel,1);roSave();roDraw();return;}
+ if(t.closest('[data-rosave]')){const R=roCalc();if(!R.ok){toast('ใส่ยอดขายและค่าแอดก่อนบันทึก');return;}RO.hist.unshift({s:RO.since,u:RO.until,sp:R.sp,sa:R.sa,od:R.od||0});RO.hist=RO.hist.slice(0,30);roSave();roDraw();toast('บันทึกแล้ว',1);}});
+document.addEventListener('input',e=>{const el=e.target;if(!el.closest||!el.closest('#roW'))return;const M={roSales:'sales',roOrd:'orders',roSpm:'spm',roMg:'margin'}[el.id];
+ if(M){RO[M]=el.value.trim()===''?'':bpN(el.value);roSave();roDraw();return;}});
+document.addEventListener('change',e=>{const el=e.target;if(el.id!=='roS'&&el.id!=='roU')return;RO[el.id==='roS'?'since':'until']=el.value;if(RO.since>RO.until){const x=RO.since;RO.since=RO.until;RO.until=x;}RO.pre='';roSave();roRender();});
 /* R594 radius suggestions while typing: well-known places with coordinates (approx.), plus "use what I typed" */
 const RADP=[['สยามพารากอน','ห้าง · กรุงเทพฯ',13.7462,100.5347],['เซ็นทรัลเวิลด์','ห้าง · กรุงเทพฯ',13.7466,100.5393],['ไอคอนสยาม','ห้าง · กรุงเทพฯ',13.7266,100.5106],['เทอร์มินอล 21 อโศก','ห้าง · กรุงเทพฯ',13.7377,100.5604],['เอ็มควอเทียร์ / เอ็มโพเรียม','ห้าง · กรุงเทพฯ',13.7310,100.5697],
  ['เซ็นทรัล ลาดพร้าว','ห้าง · กรุงเทพฯ',13.8166,100.5610],['เซ็นทรัล พระราม 9','ห้าง · กรุงเทพฯ',13.7588,100.5660],['เซ็นทรัล บางนา','ห้าง · กรุงเทพฯ',13.6690,100.6340],['เซ็นทรัล พระราม 2','ห้าง · กรุงเทพฯ',13.6640,100.4380],['เซ็นทรัล ปิ่นเกล้า','ห้าง · กรุงเทพฯ',13.7780,100.4760],['เซ็นทรัล เวสต์เกต','ห้าง · นนทบุรี',13.8770,100.4110],
@@ -10578,7 +10679,7 @@ document.addEventListener('mousemove',e=>{const h=e.target.closest&&e.target.clo
  tip.innerHTML='<b>'+wkL(i,D.W)+'</b><small>'+wkS(a)+' – '+wkS(b)+(r.run?' · กำลังวิ่ง '+r.n+' วัน':'')+'</small><dl><dt>ยอดใช้จ่าย</dt><dd>'+fB(r.sp)+'</dd><dt>แชท</dt><dd>'+fN(r.chat)+'</dd><dt>ต้นทุน/แชท</dt><dd>'+(r.cpchat!=null?fB(r.cpchat):'-')+'</dd><dt>ซื้อ</dt><dd>'+fN(r.pur)+'</dd><dt>ต้นทุน/การซื้อ</dt><dd>'+(r.cpa!=null?fB(r.cpa):'-')+'</dd><dt>CPM</dt><dd>'+(r.cpm!=null?fB(r.cpm):'-')+'</dd><dt>ครีเอทีฟ</dt><dd>+'+cr.nw+' / −'+cr.off+'</dd></dl>';
  tip.hidden=false;const R=w.getBoundingClientRect(),x=e.clientX-R.left,tw=tip.offsetWidth;tip.style.left=Math.max(6,Math.min(R.width-tw-6,x+14))+'px';tip.style.top=Math.max(6,e.clientY-R.top-20)+'px';});
 function route(){{const h=document.documentElement;h.classList.remove('settled');clearTimeout(window.__stT);window.__stT=setTimeout(()=>h.classList.add('settled'),900);}const v=(location.hash||'#setup').slice(1);const ok=VIEWS[v]?v:'setup';
- Object.keys(VIEWS).forEach(n=>{$('v-'+n).hidden=n!==ok;});$('ttl').textContent=VIEWS[ok];if(ok==='naming')renderNList();if(ok==='budget')try{bpRender();}catch(e){console.warn(e);}if(ok==='access')renderAccess();document.querySelectorAll('[data-v]').forEach(a=>a.classList.toggle('on',a.dataset.v===ok));$('mbar').hidden=ok!=='setup';scrollTo(0,0);if(ok==='dashboard')draw();if(ok==='compare')renderCmp();if(ok==='weekly')try{renderWk();}catch(e){console.warn(e);}try{window.__chatRoute&&window.__chatRoute(ok);}catch(e){console.warn(e);}try{ok==='spy'&&window.__spyRoute&&window.__spyRoute();}catch(e){console.warn(e);}try{ok==='postid'&&renderPq();}catch(e){console.warn(e);}try{ok==='report'&&window.__repRoute&&window.__repRoute();}catch(e){console.warn(e);}}
+ Object.keys(VIEWS).forEach(n=>{$('v-'+n).hidden=n!==ok;});$('ttl').textContent=VIEWS[ok];if(ok==='naming')renderNList();if(ok==='budget')try{bpRender();let bt='plan';try{bt=localStorage.getItem('ap-bptab')||'plan';}catch(_){}bpTab(bt);}catch(e){console.warn(e);}if(ok==='access')renderAccess();document.querySelectorAll('[data-v]').forEach(a=>a.classList.toggle('on',a.dataset.v===ok));$('mbar').hidden=ok!=='setup';scrollTo(0,0);if(ok==='dashboard')draw();if(ok==='compare')renderCmp();if(ok==='weekly')try{renderWk();}catch(e){console.warn(e);}try{window.__chatRoute&&window.__chatRoute(ok);}catch(e){console.warn(e);}try{ok==='spy'&&window.__spyRoute&&window.__spyRoute();}catch(e){console.warn(e);}try{ok==='postid'&&renderPq();}catch(e){console.warn(e);}try{ok==='report'&&window.__repRoute&&window.__repRoute();}catch(e){console.warn(e);}}
 /* R69 compare ad accounts (needs 2+ linked accounts pulled together) */
 const CPAL=['#6c4df6','#e0699a','#1f9e8a','#d9822b','#3b82f6','#a855f7','#c23b4e','#64748b'];
 let CMK='cpchat';
@@ -12011,6 +12112,24 @@ const isAutoMsg=(t,cname)=>{t=String(t||'').trim();if(FIX_AUTO.test(t))return tr
  const f=String(cname||'').trim().split(/\s+/)[0];return!!(f&&f.length>=2&&/^สวัสดี/.test(t)&&t.includes(f)&&t.length<140);};
 const FIX_PRICE=/ราคา|เท่า(ไร|ไหร่|หร่)|กี่บาท|ค่าใช้จ่าย/i,FIX_HASPRICE=/\d{1,3}(,\d{3})+|\d{4,}|\d+\s*(บาท|k\b)|฿/i,FIX_ASK=/เบอร์|โทร|ไลน์|line|ส่งรูป|ขอรูป|ภาพถ่าย/i;
 const PAY=/linksplus\.omise\.co/i,ORDER=/you created an order|คุณร้องขอไป|คุณสร้างคำสั่งซื้อ/i,ORD_ANY=/you created an order|คุณร้องขอไป|คุณสร้างคำสั่งซื้อ|linksplus/i;
+/* R625 buyers from transfer slips, no AI: a customer image counts as a slip when the customer says they paid near it, or the page confirms the money after it.
+   Text-only: customer says paid + page confirms. Tall image (h/w >= 1.6, like bank slips) right after the page sent payment details = likely slip. Admins can mark wrong ones (ap-slipx). */
+const SLIP_C=/โอน(ให้|ไป)?(แล้ว|เรียบร้อย|ละ|เสร็จ)|ส่งสลิป|แนบสลิป|สลิป(ค่ะ|คะ|ครับ|นะ|โอน|มัดจำ|ชำระ)|ชำระ(แล้ว|เรียบร้อย)|จ่าย(แล้ว|เรียบร้อย)|มัดจำ(แล้ว|เรียบร้อย)|โอนมัดจำ|transferred|paid already/i;
+const SLIP_A=/ได้รับ(ยอด|สลิป|เงิน|การชำระ|การโอน|มัดจำ)|ยอด(เงิน|โอน|มัดจำ)?\s*เข้า(แล้ว|เรียบร้อย)|ตรวจสอบ(ยอด|สลิป)(แล้ว|เรียบร้อย)|ขอบคุณ(สำหรับ|ที่)(การ)?(โอน|ชำระ|มัดจำ)|ยืนยันการ(จอง|ชำระ|นัด)(เรียบร้อย|แล้ว|สำเร็จ)|(จอง|ชำระ|มัดจำ)(คิว)?(เรียบร้อย|สำเร็จ)/i;
+const SLIP_ASK=/เลขบัญชี|เลขที่บัญชี|บัญชี\s*(ธนาคาร|ชื่อ)|ธนาคาร(กสิกร|ไทยพาณิชย์|กรุงเทพ|กรุงไทย|กรุงศรี)|พร้อมเพย์|promptpay|โอน(มัดจำ|ได้ที่|เข้า)|ชำระ(ได้ที่|ผ่าน)|qr\s*code|สแกน\s*qr/i;
+const SLIPX=(()=>{try{return JSON.parse(localStorage.getItem('ap-slipx')||'{}')||{};}catch(e){return{};}})();
+const slipSave=()=>{try{localStorage.setItem('ap-slipx',JSON.stringify(SLIPX));}catch(e){}};
+function slipOf(c){if(SLIPX[c.id]===0)return null;if(c._slip!==undefined&&c._slipN===c.msgs.length)return c._slip;const M=c.msgs;let r=null;
+ const near=(i,dir,ms,f)=>{const t0=M[i].t;for(let j=i+dir;j>=0&&j<M.length;j+=dir){if(Math.abs(M[j].t-t0)>ms)break;if(f(M[j]))return M[j];}return null;};
+ for(let i=0;i<M.length&&!r;i++){const y=M[i];if(!y.c)continue;
+  if(y.img){const cs=SLIP_C.test(y.text||'')||near(i,-1,30*6e4,z=>z.c&&SLIP_C.test(z.text||''))||near(i,1,30*6e4,z=>z.c&&SLIP_C.test(z.text||''));
+   const ac=near(i,1,864e5,z=>!z.c&&SLIP_A.test(z.text||''));
+   if(cs||ac){r={t:y.t,lv:'img',why:ac?'ส่งรูปสลิป + เพจยืนยันได้รับยอด':'ส่งรูปพร้อมบอกว่าโอนแล้ว'};break;}
+   const ask=near(i,-1,3*864e5,z=>!z.c&&SLIP_ASK.test(z.text||''));if(ask&&y.img>=1.6){r={t:y.t,lv:'maybe',why:'ส่งรูปทรงสลิปหลังเพจส่งเลขบัญชี/ช่องทางโอน'};break;}}
+  else if(SLIP_C.test(y.text||'')){const ac=near(i,1,864e5,z=>!z.c&&SLIP_A.test(z.text||''));if(ac)r={t:y.t,lv:'txt',why:'ลูกค้าบอกว่าโอนแล้ว + เพจยืนยันได้รับยอด'};}}
+ if(!r&&SLIPX[c.id]===1){const L=M.filter(m=>m.c);r={t:(L[L.length-1]||M[M.length-1]||{t:c.last}).t,lv:'man',why:'แอดมินยืนยันเองว่าซื้อแล้ว'};}
+ c._slip=r;c._slipN=M.length;return r;}
+const SLIP_LV={img:'สลิปโอนเงิน',txt:'แจ้งโอน + เพจยืนยัน',maybe:'น่าจะเป็นสลิป',man:'ยืนยันเอง'};
 const FU_BTN=/^\s*(รับข้อเสนอ|get offer|claim offer)\s*$/i;
 const fuRealC=y=>y.c&&String(y.text||'').trim()&&!FU_BTN.test(y.text)&&!FIX_SYS.test(y.text||'');
 const FIX_CATS=[
@@ -12061,7 +12180,7 @@ async function fetchRep(r){const K=r.since+'|'+r.until;const hit=RP.data[K];if(h
  /* read messages only for chats that changed since the last report (kept on this device in IndexedDB) */
  const readAll=async(raws,live)=>{const C=await rcGet(raws.map(x=>x[0].id)),convs=[],todo=[];
   raws.forEach(([raw,p])=>{const c=conv2(Object.assign({},raw,{messages:{data:[]}}),p);c.u=raw.updated_time;c.full=false;c.first=null;const k=C[raw.id];
-   if(k&&k.u===raw.updated_time){c.msgs=k.msgs;c.full=k.full;}else todo.push([c,k]);convs.push(c);});
+   if(k&&k.v!==2)k=null;if(k&&k.u===raw.updated_time){c.msgs=k.msgs;c.full=k.full;}else todo.push([c,k]);convs.push(c);});
   const tot=todo.length;let dn=0;const st=live&&$('crStep');if(st&&tot)st.textContent='กำลังดึงข้อความ '+tot+' แชทที่มีอัปเดต'+(convs.length>tot?' (อีก '+(convs.length-tot)+' แชทใช้ข้อมูลที่จำไว้)':'')+'...';
   let qi=0;const worker=async()=>{while(qi<todo.length){const [c,k]=todo[qi++];try{await rcFetch(c,k,since);}catch(er){}dn++;if(live)setProg(.25+.75*dn/Math.max(1,tot));}};
   await Promise.all(Array.from({length:Math.min(12,tot)},worker));
@@ -12083,15 +12202,18 @@ function conv2(c,p){const cu=((c.participants&&c.participants.data)||[]).find(x=
 /* R326 report cache: messages per chat on this device (IndexedDB), refreshed only when the chat's updated_time changes */
 const RPDB=(()=>{let p;return()=>p=p||new Promise((res,rej)=>{const q=indexedDB.open('adpilot-rep',1);q.onupgradeneeded=()=>q.result.createObjectStore('c');q.onsuccess=()=>res(q.result);q.onerror=()=>rej(q.error);});})();
 async function rcGet(ids){try{const db=await RPDB();return await new Promise(res=>{const st=db.transaction('c').objectStore('c'),o={};let n=ids.length;if(!n)return res(o);ids.forEach(id=>{const r=st.get(id);r.onsuccess=()=>{if(r.result)o[id]=r.result;if(!--n)res(o);};r.onerror=()=>{if(!--n)res(o);};});});}catch(e){return{};}}
-async function rcPut(L){try{const db=await RPDB();const st=db.transaction('c','readwrite').objectStore('c');L.forEach(c=>{if(c.u)st.put({u:c.u,full:c.full,msgs:c.msgs.map(m=>({t:m.t,c:m.c,text:String(m.text||'').slice(0,500)}))},c.id);});}catch(e){}}
+async function rcPut(L){try{const db=await RPDB();const st=db.transaction('c','readwrite').objectStore('c');L.forEach(c=>{if(c.u)st.put({v:2,u:c.u,full:c.full,msgs:c.msgs.map(m=>{const o={t:m.t,c:m.c,text:String(m.text||'').slice(0,500)};if(m.img)o.img=m.img;return o;})},c.id);});}catch(e){}}
+/* R625 keep image info (ratio h/w) so slips can be spotted without AI */
+function rcMsg(m,t,pid){const o={t,c:!(m.from&&m.from.id===pid),text:m.message||''};const A=(m.attachments&&m.attachments.data)||[];const im=A.find(x=>/^image\//.test(x.mime_type||'')||x.image_data);
+ if(im){const d=im.image_data||{};o.img=d.width&&d.height?Math.round(d.height/d.width*100)/100:1;}return o;}
 /* newest first; stop at messages we already have, or (for long chats) once a page is older than the report window, max 20 pages */
 async function rcFetch(c,k,since){const pid=c.pid,have=k&&k.full&&k.msgs.length?k.msgs[k.msgs.length-1].t:null,got=[];
- let url=GV+c.id+'/messages?'+qs({fields:'from,created_time,message',limit:100,access_token:c.tok}),n=0,merged=false;
- while(url&&n<20){const j=await gj(url);n++;let old=false,inR=false;for(const m of(j.data||[])){const t=T(m.created_time);if(have!=null&&t<=have){old=true;break;}if(t>=since)inR=true;got.push({t,c:!(m.from&&m.from.id===pid),text:m.message||''});}
+ let url=GV+c.id+'/messages?'+qs({fields:'from,created_time,message,attachments{mime_type,image_data{width,height}}',limit:100,access_token:c.tok}),n=0,merged=false;
+ while(url&&n<20){const j=await gj(url);n++;let old=false,inR=false;for(const m of(j.data||[])){const t=T(m.created_time);if(have!=null&&t<=have){old=true;break;}if(t>=since)inR=true;got.push(rcMsg(m,t,pid));}
   url=j.paging&&j.paging.next;if(old){merged=true;break;}if(!inR&&have==null&&n>=1&&url){break;}}
  c.msgs=(merged?k.msgs:[]).concat(got).sort((x,y)=>x.t-y.t);c.full=merged||!url;}
 /* R304 conversations longer than the first 100 messages: read the rest back to the first message (max 2,000 per chat) */
-async function completeConv(c){let url=c.more,k=0;const pid=c.pid;while(url&&k<20){const j=await gj(url);(j.data||[]).forEach(m=>c.msgs.push({t:T(m.created_time),c:!(m.from&&m.from.id===pid),text:m.message||''}));url=j.paging&&j.paging.next;k++;}
+async function completeConv(c){let url=c.more,k=0;const pid=c.pid;while(url&&k<20){const j=await gj(url);(j.data||[]).forEach(m=>c.msgs.push(rcMsg(m,T(m.created_time),pid)));url=j.paging&&j.paging.next;k++;}
  c.msgs.sort((x,y)=>x.t-y.t);c.full=!url;c.more=url||null;const fc=c.msgs.find(m=>m.c);c.first=c.full&&fc?fc.t:null;c._adm=null;}
 
 /* everything the page shows for one period [a, e) — same rules as ONE's chatStats */
@@ -12163,14 +12285,18 @@ function renderRep(D){const el=$('crBody');RP.D=D;
  const paidAll=C.map(c=>{const pm=c.msgs.filter(m=>!m.c&&PAY.test(m.text)&&m.t>=a&&m.t<e);if(!pm.length)return null;const om=c.msgs.filter(m=>ORDER.test(m.text));
   const amt=om.length?(om[om.length-1].text.match(/฿\s?([\d,]+(?:\.\d+)?)/)||om[om.length-1].text.match(/มูลค่า\s*฿?\s*([\d,]+(?:\.\d+)?)/)||[])[1]:null;
   let days=null;if(om.length&&c.first&&om[0].t>=c.first){const f=new Date(c.first),o=new Date(om[0].t);days=Math.round((new Date(o.getFullYear(),o.getMonth(),o.getDate())-new Date(f.getFullYear(),f.getMonth(),f.getDate()))/864e5);}
-  return{c,last:pm[pm.length-1],track:om.length>0,amt,days};}).filter(Boolean).sort((x,y)=>y.last.t-x.last.t);
- RP.track=new Set(paidAll.filter(x=>x.track).map(x=>x.c.id));const nT=RP.track.size,pf=RP.payF;
- const paid=paidAll.filter(x=>pf==='all'||(pf==='track'?x.track:!x.track));
- const Dd=paidAll.filter(x=>x.track&&x.days!=null).map(x=>x.days).sort((p,q)=>p-q);
+  return{c,last:pm[pm.length-1],track:om.length>0,amt,days};}).filter(Boolean);
+ {const has=new Set(paidAll.map(x=>x.c.id));C.forEach(c=>{const sl=slipOf(c);if(!sl||sl.t<a||sl.t>=e)return;const o=paidAll.find(x=>x.c.id===c.id);if(o){o.slip=sl;return;}
+   let days=null;if(c.first&&sl.t>=c.first){const f=new Date(c.first),o2=new Date(sl.t);days=Math.round((new Date(o2.getFullYear(),o2.getMonth(),o2.getDate())-new Date(f.getFullYear(),f.getMonth(),f.getDate()))/864e5);}
+   paidAll.push({c,last:{t:sl.t},track:false,slip:sl,amt:null,days});});}
+ paidAll.sort((x,y)=>y.last.t-x.last.t);
+ RP.track=new Set(paidAll.filter(x=>x.track||x.slip).map(x=>x.c.id));const nT=paidAll.filter(x=>x.track).length,nS=paidAll.filter(x=>x.slip).length,pf=RP.payF;
+ const paid=paidAll.filter(x=>pf==='all'||(pf==='track'?x.track:pf==='slip'?!!x.slip:!x.track&&!x.slip));
+ const Dd=paidAll.filter(x=>(x.track||x.slip)&&x.days!=null).map(x=>x.days).sort((p,q)=>p-q);
  const BR=[['วันเดียวกับที่ทัก',0,0],['1–3 วันถัดมา',1,3],['4–7 วันถัดมา',4,7],['8–30 วันถัดมา',8,30],['เกิน 30 วัน',31,1e9]],Bc=BR.map(([,lo,hi])=>Dd.filter(n=>n>=lo&&n<=hi).length);
- h+='<div class="cr-g2"><section class="card"><div class="ch-h"><h2><svg class="vi"><use href="#i-card"/></svg>รายชื่อลูกค้าที่ชำระเงินแล้ว <small class="pill">'+paidAll.length+'</small></h2><div class="seg sm" id="crPayF">'+[['all','ทั้งหมด',paidAll.length],['track','Tracking',nT],['wait','รอติดTag/รอโอน',paidAll.length-nT]].map(([k,l,n])=>'<button type="button" data-pf="'+k+'" class="'+(pf===k?'on':'')+'">'+l+' <small>'+n+'</small></button>').join('')+'</div></div><p class="xs mut">ตรวจจากลิงก์ชำระเงิน Omise ที่เพจส่งในแชท · Tracking = มีข้อความสร้างคำสั่งซื้อในห้อง</p>'+
-  '<div class="cr-list" data-noi18n>'+(paid.length?paid.map(x=>custRow(x.c,srcTag(crSrc(x.c).k)+' <span class="cx-tag '+(x.track?'ok':'w')+'">'+(x.track?'Tracking':'รอติดTag/รอโอน')+'</span>'+(x.amt?' <span class="cx-tag">฿'+esc(x.amt.replace(/\.00$/,''))+'</span>':'')+(x.days!=null?' <span class="cx-tag">'+crI('clock')+' '+(x.days?x.days+' วัน':'วันเดียวกัน')+'</span>':''))).join(''):'<p class="mut">'+(paidAll.length?'ไม่มีรายชื่อในกลุ่มนี้':'ยังไม่มีลิงก์ชำระเงินในช่วงนี้')+'</p>')+'</div></section>'+
-  '<section class="card"><div class="ch-h"><h2><svg class="vi"><use href="#i-cart"/></svg>ลูกค้าใช้เวลากี่วันถึงตัดสินใจซื้อ</h2></div><p class="xs mut">นับจากทักครั้งแรก → สร้างคำสั่งซื้อ (ลูกค้า Tracking) · ทักวันนี้ ซื้อพรุ่งนี้ = 1 วันถัดมา</p>'+
+ h+='<div class="cr-g2"><section class="card"><div class="ch-h"><h2><svg class="vi"><use href="#i-card"/></svg>รายชื่อลูกค้าที่ชำระเงินแล้ว <small class="pill">'+paidAll.length+'</small></h2><div class="seg sm" id="crPayF">'+[['all','ทั้งหมด',paidAll.length],['track','Tracking',nT],['slip','สลิป',nS],['wait','รอติดTag/รอโอน',paidAll.filter(x=>!x.track&&!x.slip).length]].map(([k,l,n])=>'<button type="button" data-pf="'+k+'" class="'+(pf===k?'on':'')+'">'+l+' <small>'+n+'</small></button>').join('')+'</div></div><p class="xs mut">ตรวจจากลิงก์ชำระเงิน Omise ที่เพจส่งในแชท และสลิปโอนเงินที่ลูกค้าส่งมา (ดูจากข้อความรอบรูป ไม่ใช้ AI) · Tracking = มีข้อความสร้างคำสั่งซื้อในห้อง · กด "ไม่ใช่การซื้อ" ถ้าระบบจับผิด</p>'+
+  '<div class="cr-list" data-noi18n>'+(paid.length?paid.map(x=>custRow(x.c,srcTag(crSrc(x.c).k)+(x.track||!x.slip?' <span class="cx-tag '+(x.track?'ok':'w')+'">'+(x.track?'Tracking':'รอติดTag/รอโอน')+'</span>':'')+(x.slip?' <span class="cx-tag '+(x.slip.lv==='maybe'?'w':'ok')+' sl-tg" title="'+esc(x.slip.why)+'">'+crI('card')+' '+SLIP_LV[x.slip.lv]+'</span> <button type="button" class="sl-x" data-slipx="'+esc(x.c.id)+'" title="กดถ้าไม่ใช่การซื้อ">ไม่ใช่การซื้อ</button>':'')+(x.amt?' <span class="cx-tag">฿'+esc(x.amt.replace(/\.00$/,''))+'</span>':'')+(x.days!=null?' <span class="cx-tag">'+crI('clock')+' '+(x.days?x.days+' วัน':'วันเดียวกัน')+'</span>':''))).join(''):'<p class="mut">'+(paidAll.length?'ไม่มีรายชื่อในกลุ่มนี้':'ยังไม่มีลิงก์ชำระเงินหรือสลิปในช่วงนี้')+'</p>')+'</div></section>'+
+  '<section class="card"><div class="ch-h"><h2><svg class="vi"><use href="#i-cart"/></svg>ลูกค้าใช้เวลากี่วันถึงตัดสินใจซื้อ</h2></div><p class="xs mut">นับจากทักครั้งแรก → สร้างคำสั่งซื้อหรือส่งสลิป · ทักวันนี้ ซื้อพรุ่งนี้ = 1 วันถัดมา</p>'+
   (Dd.length?'<div class="ds3"><div><small>เฉลี่ย</small><b>'+(Dd.reduce((t,n)=>t+n,0)/Dd.length).toFixed(1)+'</b><em>วัน</em></div><div><small>ส่วนใหญ่ (ค่ากลาง)</small><b>'+Dd[Dd.length>>1]+'</b><em>วัน</em></div><div><small>ซื้อภายใน 3 วัน</small><b>'+(Dd.filter(n=>n<=3).length/Dd.length*100).toFixed(0)+'%</b><em>'+Dd.filter(n=>n<=3).length+' จาก '+Dd.length+' คน</em></div></div>'+vbars(Bc,BR.map(b=>b[0]),-1,'var(--blue)'):'<p class="mut">ยังไม่มีลูกค้า Tracking ในช่วงนี้</p>')+'</section></div>';
  /* busy hours + reply speed */
  const isH=RP.hm!=='wd',unitMsg=RP.hu==='msg',arr=isH?(unitMsg?S.hours:S.hoursR):(unitMsg?S.wd:S.wdR),tot=arr.reduce((t,v)=>t+v,0)||1;
@@ -12271,10 +12397,10 @@ function renderRep(D){const el=$('crBody');RP.D=D;
 function fuItems(C,a,e){const items=[];C.forEach(c=>{const m=c.msgs.filter(x=>!FIX_SYS.test(x.text));let lastC=null;const eps=[];
   for(let i=0;i<m.length;i++){const y=m[i];if(y.c){if(fuRealC(y))lastC=y;continue;}if(!lastC)continue;const gap=(y.t-lastC.t)/864e5;
    if(gap>1&&y.t>=a&&y.t<e&&y.text.trim().replace(/[^ก-๙A-Za-z0-9]/g,'').length>=5&&!isAutoMsg(y.text,c.name)&&!ORD_ANY.test(y.text)){if(eps.length&&eps[eps.length-1].quiet===lastC)continue;
-    eps.push({c,gap,fu:y,reply:m.slice(i+1).find(fuRealC),order:m.slice(i+1).find(z=>!z.c&&ORD_ANY.test(z.text)),admin:adminOf(c),quiet:lastC});}}
+    eps.push({c,gap,fu:y,reply:m.slice(i+1).find(fuRealC),order:m.slice(i+1).find(z=>!z.c&&ORD_ANY.test(z.text))||((sl=>sl&&sl.t>y.t?sl:null)(slipOf(c))),admin:adminOf(c),quiet:lastC});}}
   if(eps.length)items.push(eps.find(x=>x.reply)||eps[0]);});return items;}
 function fixItems(C,a,e){const dataEnd=Math.max(...C.map(c=>c.last)),items=[];
- C.forEach(c=>{const m=c.msgs.filter(x=>!FIX_SYS.test(x.text)&&(x.text.trim()||!x.c));if(!m.some(x=>x.c&&x.t>=a&&x.t<e)||c.msgs.some(x=>!x.c&&ORD_ANY.test(x.text)))return;
+ C.forEach(c=>{const m=c.msgs.filter(x=>!FIX_SYS.test(x.text)&&(x.text.trim()||!x.c));if(!m.some(x=>x.c&&x.t>=a&&x.t<e)||c.msgs.some(x=>!x.c&&ORD_ANY.test(x.text))||slipOf(c))return;
   let turns=0;for(let i=1;i<m.length;i++)if(m[i-1].c&&!m[i].c)turns++;if(turns<1||turns>4)return;
   const why=[],fc=m.find(x=>x.c),human=m.filter(x=>!x.c&&!isAutoMsg(x.text,c.name)),last=m[m.length-1];
   if(last.c&&dataEnd-last.t>2*36e5){let k=m.length-1;while(k>0&&m[k-1].c)k--;const tail=m.slice(k).map(y=>y.text.trim()).join(' '),letters=tail.replace(/[^ก-๙A-Za-z]/g,'');
@@ -12290,7 +12416,7 @@ function fixItems(C,a,e){const dataEnd=Math.max(...C.map(c=>c.last)),items=[];
 function longItems(C,a,e){const dataEnd=Math.max(...C.map(c=>c.last)),out=[];
  C.forEach(c=>{if(!c.msgs.some(x=>x.c&&x.t>=a&&x.t<e))return;const m=c.msgs.filter(x=>!FIX_SYS.test(x.text)&&(x.text.trim()||!x.c));
   let turns=0;for(let i=1;i<m.length;i++)if(m[i-1].c&&!m[i].c&&!isAutoMsg(m[i].text,c.name))turns++;if(turns<=10)return;
-  const order=c.msgs.some(x=>!x.c&&ORDER.test(x.text))||RP.track.has(c.id),cust=m.filter(x=>x.c),adm=m.filter(x=>!x.c&&!isAutoMsg(x.text,c.name)&&x.text.trim()),why=[];
+  const order=c.msgs.some(x=>!x.c&&ORDER.test(x.text))||RP.track.has(c.id)||!!slipOf(c),cust=m.filter(x=>x.c),adm=m.filter(x=>!x.c&&!isAutoMsg(x.text,c.name)&&x.text.trim()),why=[];
   if(!order){const last=m[m.length-1];if(last.c&&dataEnd-last.t>2*36e5&&fuRealC(last))why.push({k:'noreply',d:'“'+last.text.slice(0,60)+'” · '+fmtWhen(last.t)});
    LONG_WHY.filter(w=>w.re).forEach(w=>{const hit=cust.find(x=>w.re.test(x.text));if(hit)why.push({k:w.k,d:'ลูกค้า: “'+hit.text.replace(/\s+/g,' ').slice(0,70)+'”'});});
    const la=adm[adm.length-1];if(!adm.slice(-3).some(x=>LONG_CTA.test(x.text)))why.push({k:'nocta',d:la?'ข้อความล่าสุดของแอดมิน: “'+la.text.replace(/\s+/g,' ').slice(0,60)+'”':'ไม่มีข้อความชวนนัด'});}
@@ -12365,6 +12491,7 @@ function cqConv(c,a,e){const inR=t=>t>=a&&t<e;let why=new Set(),cta=false,bookT=
    if(cqAdm(y,c)){if(first!=null&&adm1==null&&y.t>=first)adm1=y.t;if(askP!=null&&y.t>askP&&FIX_HASPRICE.test(y.text))gotP=true;}}
   if(y.c?cqReal(y):cqAdm(y,c))last=y;}
  if(!tap)return null;
+ {const sl=slipOf(c);if(sl&&sl.t>=a&&sl.t<e){book=true;if(bookT==null||sl.t<bookT)bookT=sl.t;}}
  return{c,why,cta,lag:bookT!=null&&c.first&&bookT>=c.first?(bookT-c.first)/864e5:null,obj,real,eng:eng||real>=2,ask,lead,book,rt:first!=null&&adm1!=null?adm1-first:null,noAns:first!=null&&adm1==null,waitLast:!!(last&&last.c&&inR(last.t)),ghost:adm1!=null&&!eng&&real<=1,askP:askP!=null,noPrice:askP!=null&&!gotP};}
 function cqStats(C,a,e){const L=C.map(c=>cqConv(c,a,e)).filter(Boolean),n=L.length,k=f=>L.filter(f).length;
  const s2=L.filter(x=>x.eng),s3=s2.filter(x=>x.ask),rts=L.map(x=>x.rt).filter(v=>v!=null).sort((p,q)=>p-q);
@@ -12372,7 +12499,7 @@ function cqStats(C,a,e){const L=C.map(c=>cqConv(c,a,e)).filter(Boolean),n=L.leng
  return{L,n,s2:s2.length,s3:s3.length,s4:k(x=>x.book),ask:k(x=>x.ask),obj:L.filter(x=>x.eng&&x.ask&&x.obj).length,lead:k(x=>x.lead),ghost:k(x=>x.ghost),noAns:k(x=>x.noAns),wait:k(x=>x.waitLast),askP:k(x=>x.askP),noPrice:k(x=>x.noPrice),
   med:rts.length?rts[rts.length>>1]:null,in15:rts.length?rts.filter(v=>v<=9e5).length/rts.length:null,sp,chat:adsMsgs(a,e)};}
 const CQ_BM=[null,[.55,.40],[.60,.40],[.10,.05]];
-const CQ_DEF=['ลูกค้าส่งข้อความเข้ามาในช่วงนี้ (รวมกดปุ่มจากแอด)','ลูกค้าพิมพ์ตอบกลับหลังแอดมินตอบ หรือพิมพ์เองตั้งแต่ 2 ข้อความ (ไม่นับปุ่มอัตโนมัติ/ข้อความระบบ)','คนที่คุยต่อ และพิมพ์ถามเรื่องราคา โปร ผ่อน นัด คิว จอง หรือปรึกษา','แอดมินส่งลิงก์ชำระเงิน (Omise) หรือสร้างคำสั่งซื้อในแชทช่วงนี้'];
+const CQ_DEF=['ลูกค้าส่งข้อความเข้ามาในช่วงนี้ (รวมกดปุ่มจากแอด)','ลูกค้าพิมพ์ตอบกลับหลังแอดมินตอบ หรือพิมพ์เองตั้งแต่ 2 ข้อความ (ไม่นับปุ่มอัตโนมัติ/ข้อความระบบ)','คนที่คุยต่อ และพิมพ์ถามเรื่องราคา โปร ผ่อน นัด คิว จอง หรือปรึกษา','แอดมินส่งลิงก์ชำระเงิน (Omise) หรือสร้างคำสั่งซื้อ หรือลูกค้าส่งสลิปโอนเงิน / แจ้งโอนแล้วเพจยืนยันยอด ในแชทช่วงนี้'];
 const cqPct=(x,y)=>y?x/y:null,cqF=v=>v==null?'-':(v*100).toFixed(v<.1&&v>0?1:0)+'%';
 const CQ_AUN={lal:'LAL',int:'Interest',broad:'Broad',rtg:'RT',demo:'Demo',oth:'อื่นๆ'},CQ_AUC={lal:'#6c4df6',int:'#1f9e8a',broad:'#3b82f6',rtg:'#e0699a',demo:'#d9822b',oth:'#94a3b8'};
 /* audience continuity from Meta data: message campaigns grouped by the audience in their name */
@@ -12860,6 +12987,7 @@ document.addEventListener('click',async e=>{const t=e.target;let b;
  if((b=t.closest('#crPages [data-pg]'))){RP.pg=b.dataset.pg;return RP.D&&renderRep(RP.D);}
  const rr=()=>RP.D&&renderRep(RP.D);
  if((b=t.closest('#crPayF [data-pf]'))){RP.payF=b.dataset.pf;return rr();}
+ if((b=t.closest('[data-slipx]'))){e.preventDefault();e.stopPropagation();const id=b.dataset.slipx;apAsk({t:'ไม่นับห้องนี้เป็นการซื้อ?',s:'ระบบจะไม่นับรูป/ข้อความในห้องนี้เป็นสลิปอีก (บันทึกในเครื่องนี้)',ok:'ไม่นับเป็นการซื้อ'}).then(ok=>{if(!ok)return;SLIPX[id]=0;slipSave();rr();});return;}
  if((b=t.closest('#crHm [data-hm]'))){RP.hm=b.dataset.hm;return rr();}
  if((b=t.closest('#crHu [data-hu]'))){RP.hu=b.dataset.hu;return rr();}
  if((b=t.closest('#crBody [data-sa]'))){RP.spAdm=b.dataset.sa;return rr();}
