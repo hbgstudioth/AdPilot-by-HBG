@@ -5156,6 +5156,20 @@ html[data-theme=dark] #s5 .sub[data-sub=pick] .crsel-h,html[data-theme=dark] #s5
 .apk-x{padding:0 18px;font-size:13px;line-height:1.55;max-height:60vh;overflow:auto}.apk-x p{margin:8px 0;display:flex;gap:6px;align-items:flex-start}.apk-x .vi{width:14px;height:14px;flex:none;margin-top:3px}
 .mi-ok{color:#16855a;font-weight:600}.mi-l{margin:6px 0;padding-left:20px}.mi-l li{margin-bottom:8px}.mi-l b{display:block;font-weight:600}.mi-l span{color:var(--mut);font-size:12px}
 .mi-w{background:#fff8ec;border:1px solid #f6dcb0;border-radius:12px;padding:8px 10px;color:#9a5b00;font-size:12px}.mi-n{color:var(--mut);font-size:12px}
+/* R609 simpler step 5 */
+.c5-st{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:14px 0 6px;font-size:14px}.c5-st b{font-weight:600}
+.c5-n{font-style:normal;width:22px;height:22px;border-radius:50%;background:#e07a4f;color:#fff;display:inline-grid;place-items:center;font:700 12px Prompt,sans-serif;flex:none;margin-right:2px}
+.c5-c{font-size:12px;color:#9a5b00;background:#fff1d6;border-radius:99px;padding:2px 10px}.c5-c.ok{color:#16855a;background:#ecf9f2}
+.c5-st .lnk{margin-left:auto;font-size:12px}
+#s5 .sub[data-sub=pick] .cr-src{font-size:11.5px;padding:6px 10px;margin:0 0 8px;border-radius:10px}
+#s5 .sub[data-sub=pick] #whyCr{font-size:12px;padding:8px 12px}
+#s5 .sub[data-sub=pick] .crsel-h{margin-top:16px!important;align-items:center}
+#s5 .sub[data-sub=pick] .crsel-h h3{display:flex;align-items:center;gap:6px;font-size:14px}
+#s5 .sub[data-sub=pick] .crsel-h .bulk{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+#s5 .sub[data-sub=pick] .crsel-h .bulk>label,#s5 .sub[data-sub=pick] .crsel-h .bulk .btn{white-space:nowrap}#s5 .sub[data-sub=pick] .crsel-h .bulk[hidden]{display:none!important}
+#s5 .sub[data-sub=pick] .crsel-h .bulk .sp-b,#s5 .sub[data-sub=pick] .crsel-h .bulk select{min-width:200px;max-width:260px;height:36px}
+@media(max-width:760px){#crSel .ctpl .sp-b em{display:none}#crSel .ctpl .sp-b span{display:block!important;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0;flex:1}#crSel .ctpl-a .cpv-b{font-size:0;gap:0;padding:0 10px}#crSel .ctpl-a .cpv-b .vi{width:16px;height:16px}#s5 .sub[data-sub=pick] .crsel-h h3{font-size:13.5px}.ac-n{display:none}}
+.c5-e{display:flex;align-items:center;gap:6px;padding:12px 0!important;margin:0}.c5-e .vi{width:15px;height:15px;color:#e07a4f}
 /* R602 brief fixer */
 .bf{margin-top:10px;display:flex;flex-direction:column;gap:8px;padding:12px 14px;border-radius:16px;background:#f7f5ff;border:1px solid #e6e0ff}.bf[hidden]{display:none}
 .bf-r{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.bf-l{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:600;color:#5a3ee0;margin-right:4px}.bf-l svg{width:13px;height:13px}
@@ -6140,7 +6154,7 @@ html[data-theme=dark] .nc-tr{background:#13121a;border-color:rgba(255,255,255,.1
         <div class="crtray" id="crTray"></div>
         <div class="crs" id="crs" style="margin-top:14px"></div>
         <div class="why" id="whyCr"></div><div id="madW"></div>
-        <div class="crsel-h"><h3><svg class="vi"><use href="#i-doc"/></svg>ครีเอทีฟที่เลือก + ข้อความโฆษณา <span class="pill" id="crSelN"></span></h3>
+        <div class="crsel-h"><h3><i class="c5-n">2</i>ตั้งข้อความโฆษณาให้แต่ละชิ้น <span class="pill" id="crSelN"></span></h3>
           <div class="bulk"><label class="xs mut" for="copySel">ตั้งทุกชิ้นเป็น</label><select class="inp" id="copySel"></select><button class="btn sec sm" id="bulkApply"><svg class="vi s"><use href="#i-check"/></svg>ใช้กับทุกชิ้น</button><button class="btn sec sm" type="button" id="tplOpen"><svg class="vi s"><use href="#i-edit"/></svg>จัดการเทมเพลต</button></div></div>
         <div id="crSel"></div>
         <p id="copyPrev" hidden></p>
@@ -7050,7 +7064,8 @@ function syncCR(){const ads=REALON&&REAL&&REAL.ads&&REAL.ads.length?REAL.ads:nul
   .sort((a,b)=>(b.ib-a.ib)||(b.sp-a.sp));
  CR.length=0;L.forEach((c,i)=>{c.id='CR'+String(i+1).padStart(2,'0');CR.push(c);});PPL.forEach(c=>CR.push(c));
  try{S.sets.forEach(st=>{st.crs=topCr(st.aud,3);});if(S.crHold)S.crHold.crs=[];}catch(e){}return true;}
-function topCr(a,n,skip){const k=S.obj==='msg'?'ib':SORTBY[a]||'score';return CR.filter(c=>!(skip||[]).includes(c.id)&&(!c.real||c.sp>0)&&crRel(c)>=0).sort((x,y)=>(crRel(y)-crRel(x))||(k==='score'?score(y)-score(x):y[k]-x[k])).slice(0,n).map(c=>c.id);}
+let BRDONE=false;
+function topCr(a,n,skip){if(!BRDONE)return[];const k=S.obj==='msg'?'ib':SORTBY[a]||'score';return CR.filter(c=>!(skip||[]).includes(c.id)&&(!c.real||c.sp>0)&&crRel(c)>=0).sort((x,y)=>(crRel(y)-crRel(x))||(k==='score'?score(y)-score(x):y[k]-x[k])).slice(0,n).map(c=>c.id);}
 if(REALON){const ga=n=>/RTG|RT\b|retarget/i.test(n)?'rt':/LAL|lookalike/i.test(n)?'lal':/INT|interest/i.test(n)?'int':'broad';
  const RX=REAL.campaigns.filter(c=>c.sp>0||c.st==='ACTIVE').map(c=>{const sets=REAL.adsets.filter(a=>a.cid===c.id);return{n:c.n,obj:c.rt==='tp'?'tp':'msg',btype:c.bud>0?'CBO':'ABO',bud:c.bud||sets.reduce((t,a)=>t+(a.bud||0),0)||500,
   sets:(sets.length?sets:[{id:'',n:'ชุดโฆษณา 1'}]).map(a=>({n:a.n,aud:ga(a.n),crs:[],ads:REAL.ads.filter(d=>d.aid===a.id).map(d=>d.n)}))};});
@@ -7170,7 +7185,7 @@ function brRender(open){let el=$('brAna');if(!el){el=document.createElement('sec
 document.addEventListener('click',e=>{const t=e.target.closest('[data-bat]');if(t){BR.open=!BR.open;brRender();return;}
  const b=e.target.closest('[data-bab]');if(b){const v=+b.dataset.bab;S.btm='daily';S.bud=v;const n=S.sets.length,ws=S.sets.map(st=>BRW[st.aud]||1),sm=ws.reduce((a,c)=>a+c,0);S.sets.forEach((st,i)=>{st.bud=Math.max(50,Math.round(v*ws[i]/sm/10)*10);});$('bud').value=v;renderAll();brRender();toast('ตั้งงบ '+fm(v)+' บาท/วัน แล้ว',1);return;}
  const m=e.target.closest('[data-bam]');if(m){const ta=$('brief');ta.value=ta.value.trim()+m.dataset.bam;runAI();}});
-function runAI(){const t=brNorm($('brief').value.trim());if(!t){toast('พิมพ์สิ่งที่ต้องการก่อน');return;}
+function runAI(){const t=brNorm($('brief').value.trim());if(!t){toast('พิมพ์สิ่งที่ต้องการก่อน');return;}BRDONE=true;
  $('parsed').innerHTML='<div class="think">AI กำลังวิเคราะห์สินค้า กลุ่มเป้าหมาย และผลงานย้อนหลัง...</div>';
  setTimeout(()=>{const r=parse2(t);const sv=r.svc?SVC.find(v=>v.k===r.svc):null;S.svc=r.svc||'';if(!r.cat)r.cat='gen';if(!r.gen){r.gen=sv?(sv.g[0]>=85?'f':sv.g[1]>=65?'m':'all'):'all';}if(sv&&!r.obj&&S.mode==='new')r.obj=sv.obj;if(sv)Object.assign(VARS,sv.v);if(S.mode!=='new'){delete r.obj;delete r.bud;}Object.assign(S,r);
   if(!r.amin){const ag=CAT[S.cat].age;let bi=ag.indexOf(Math.max(...ag));const lo=[18,25,35,45,55,65][bi];S.amin=Math.max(18,lo-3);S.amax=Math.min(65,lo+15);}
@@ -7392,7 +7407,7 @@ function renderTray(){const t=$('crTray');if(!t)return;
  t.innerHTML='<div class="ct-h">'+I('check','s')+'<b>เลือกแล้ว '+S.crs.length+' ชิ้น</b><span class="xs mut">'+(S.crs.length?'แตะ × เพื่อเอาออกได้ทันที':'แตะการ์ดด้านล่างเพื่อเลือก (แนะนำ 3-5 ชิ้น)')+'</span>'+(S.crs.length>1?'<button type="button" class="lnk" data-trx="all">เอาออกทั้งหมด</button>':'')+'</div>'+(S.crs.length?'<div class="ct-l">'+S.crs.map(id=>{const c=CR.find(x=>x.id===id);if(!c)return'';return'<span class="ct-i"><span class="ct-th" style="background:'+(c.img?'center/cover no-repeat url('+esc(JSON.stringify(c.img))+')':c.ai?c.ai.bg:'linear-gradient(135deg,'+HUE[c.f]+')')+'">'+I(c.f==='Image'||c.f==='Carousel'?'image':'eye','s')+'</span><span class="ct-n"><b>'+esc(c.n)+'</b><small>'+c.id+' · '+c.f+'</small></span><button type="button" class="ct-x" data-trx="'+id+'" aria-label="เอาออก '+esc(c.n)+'" title="เอาออก">'+I('x','s')+'</button></span>';}).join('')+'</div>':'');}
 document.addEventListener('click',e=>{const x=e.target.closest('[data-trx]');if(!x)return;S.crs=x.dataset.trx==='all'?[]:S.crs.filter(i=>i!==x.dataset.trx);renderSets();renderCr();renderNames();renderSum();renderPub();toast(x.dataset.trx==='all'?'เอาครีเอทีฟออกทั้งหมดแล้ว':'เอาออกแล้ว',1);});
 function renderCrSel(){const st=cs();$('crSelN').textContent=S.crs.length+' ชิ้น';
- if(!S.crs.length){$('crSel').innerHTML='<p class="sm mut" style="padding:10px 0">ยังไม่ได้เลือกครีเอทีฟแตะการ์ดด้านบนเพื่อเลือก</p>';return;}
+ if(!S.crs.length){$('crSel').innerHTML='<p class="sm mut c5-e">'+I('image','s')+(BRDONE?'ยังไม่ได้เลือกครีเอทีฟ แตะการ์ดด้านบนเพื่อเลือก แล้วตั้งข้อความที่นี่':'ยังไม่ได้เลือก พิมพ์บรีฟแล้วกด "วิเคราะห์" AI จะเลือกให้ หรือแตะการ์ดด้านบนเพื่อเลือกเอง')+'</p>';return;}
  $('crSel').innerHTML=S.crs.map(id=>{const c=CR.find(x=>x.id===id);const t=tplOf(st,id),ai=aiTpl(id),cp=COPY[t];
   return'<div class="csr"><div class="cth" style="background:'+(c.img?'center/cover no-repeat url('+esc(JSON.stringify(c.img))+')':'linear-gradient(135deg,'+HUE[c.f]+')')+'"><span>'+c.f+'</span></div><div class="cinfo"><b>'+esc(c.n)+'</b><small>'+c.id+' · '+(()=>{const[hk,hd]=crHH(c);return hk==null?'':'Hook '+hk.toFixed(0)+'% · Hold '+hd.toFixed(0)+'% · ';})()+(c.real?'ใช้ไป '+fm(c.sp)+' ฿ · ต้นทุน/แชท '+(c.cpc?fm(c.cpc)+' ฿':'-'):'ROAS '+c.roas.toFixed(1))+' · ทัก IB '+fm(c.ib)+'</small></div>'+
   '<div class="ctpl"><select class="inp" data-id="'+id+'" aria-label="เทมเพลตข้อความของ '+esc(c.n)+'">'+COPY.map((x,i)=>'<option value="'+i+'"'+(i===t?' selected':'')+'>'+esc(x.n)+(i===ai?' · AI แนะนำ':'')+'</option>').join('')+'</select><span class="ctpl-a"><button type="button" class="ibtn sm" data-et="'+t+'" title="แก้เทมเพลตนี้" aria-label="แก้เทมเพลตนี้"><svg class="vi s"><use href="#i-edit"/></svg></button><button type="button" class="cpv-b" data-cpv="'+id+'" title="ดูว่าลูกค้าจะเห็นโฆษณาและหน้าแชทอย่างไร">'+I('msg','s')+'พรีวิวหน้าแชท</button></span><div class="cprev"><b>'+esc(fillV(cp.h)||'-')+'</b><span>'+esc(fillV(cp.p).split('\n')[0])+'</span></div></div>'+
@@ -9151,6 +9166,9 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-mcpi]');if
   '<p class="mi-w">'+I('alert','s')+'<span>ตอนนี้แอป Meta ยังเป็นโหมดพัฒนา ใช้ได้เฉพาะคนที่เป็น Admin / Developer / Tester ของแอป "AdPilot by HBG" ถ้าจะเปิดให้ทุกคน ต้องผ่าน App Review ของ Meta ก่อน</span></p>'+
   '<p class="mi-n">ทุกอย่างถูกสร้างเป็น Paused ตรวจใน Ads Manager แล้วค่อยกดเปิดเอง</p>'});},true);
 document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches&&e.target.matches('[data-mcpi]'))e.target.click();});
+/* R609 step 5 guide line above the creative cards */
+function c5Draw(){const e=$('c5St');if(!e)return;const n=S.crs.length;const ch=document.querySelector('#s5 .crsel-h .bulk');if(ch)ch.hidden=!n;e.innerHTML='<i class="c5-n">1</i><b>แตะการ์ดเพื่อเลือกครีเอทีฟ</b><span class="c5-c'+(n>=3&&n<=5?' ok':'')+'">เลือกแล้ว '+n+' ชิ้น · แนะนำ 3-5</span>'+(n?'<button type="button" class="lnk" data-trx="all">ล้างที่เลือก</button>':'');}
+(function(){const _r=renderCrSel;renderCrSel=function(){_r.apply(this,arguments);try{c5Draw();}catch(e){}};setTimeout(()=>{try{c5Draw();}catch(e){}},0);})();
 /* R594 radius suggestions while typing: well-known places with coordinates (approx.), plus "use what I typed" */
 const RADP=[['สยามพารากอน','ห้าง · กรุงเทพฯ',13.7462,100.5347],['เซ็นทรัลเวิลด์','ห้าง · กรุงเทพฯ',13.7466,100.5393],['ไอคอนสยาม','ห้าง · กรุงเทพฯ',13.7266,100.5106],['เทอร์มินอล 21 อโศก','ห้าง · กรุงเทพฯ',13.7377,100.5604],['เอ็มควอเทียร์ / เอ็มโพเรียม','ห้าง · กรุงเทพฯ',13.7310,100.5697],
  ['เซ็นทรัล ลาดพร้าว','ห้าง · กรุงเทพฯ',13.8166,100.5610],['เซ็นทรัล พระราม 9','ห้าง · กรุงเทพฯ',13.7588,100.5660],['เซ็นทรัล บางนา','ห้าง · กรุงเทพฯ',13.6690,100.6340],['เซ็นทรัล พระราม 2','ห้าง · กรุงเทพฯ',13.6640,100.4380],['เซ็นทรัล ปิ่นเกล้า','ห้าง · กรุงเทพฯ',13.7780,100.4760],['เซ็นทรัล เวสต์เกต','ห้าง · นนทบุรี',13.8770,100.4110],
@@ -9760,7 +9778,7 @@ function mkSub(id,groups){const sec=$(id);const bar=document.createElement('div'
  bar.addEventListener('click',e=>{const b=e.target.closest('[data-sb]');if(b)setSub(id,b.dataset.sb);});setSub(id,groups[0][0]);}
 {const s3=$('s3');const per=s3.querySelector('.persona');const lab=per.nextElementSibling;const L=document.createElement('div');L.className='sub-l';[per,lab,$('aud'),$('whyAud')].forEach(n=>L.appendChild(n));
  const g=s3.querySelector('.s3g');mkSub('s3',[['aud',[L,$('ca'),$('advA')].filter(Boolean),'two'],['dt',[s3.querySelector('.dt')]],['demo',[s3.querySelector('.demo')]],['geo',[s3.querySelector('.geo'),$('whyLoc')]]]);g.remove();}
-{const s5=$('s5');const hd=$('crMode').closest('.hd');const ch=s5.querySelector('.crsel-h');mkSub('s5',[['pick',[hd,$('crTray'),ch,$('crSel'),$('copyPrev'),$('crs'),$('whyCr'),$('madW')].filter(Boolean)],['ai',[$('aig')]]]);}
+{const s5=$('s5');const hd=$('crMode').closest('.hd');const ch=s5.querySelector('.crsel-h');const c5=document.createElement('div');c5.className='c5-st';c5.id='c5St';mkSub('s5',[['pick',[hd,$('crTray'),c5,$('crs'),$('whyCr'),ch,$('crSel'),$('copyPrev'),$('madW')].filter(Boolean)],['ai',[$('aig')]]]);}
 {const s1=$('s1');const L=document.createElement('div');L.className='s1l';const R=document.createElement('div');R.className='s1r';const kids=[...s1.children].filter(n=>!n.classList.contains('sec-h')&&!n.classList.contains('wz-f'));
  kids.forEach(n=>{(['nUniq','tok'].includes(n.id)||n.tagName==='P'?R:L).appendChild(n);});const W=document.createElement('div');W.className='s1g';W.append(L,R);s1.querySelector(':scope>.sec-h').after(W);}
 {const w=document.createElement('div');w.className='br-mode';w.appendChild($('mode'));$('briefCard').querySelector('.br-h').appendChild(w);}
