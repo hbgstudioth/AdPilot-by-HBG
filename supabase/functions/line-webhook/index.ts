@@ -38,7 +38,7 @@ Deno.serve(async (req) => {
     const src = ev.source ?? {};
     const kind = src.type === "room" ? "room" : src.type === "group" ? "group" : "";
     const id = src.groupId ?? src.roomId;
-    if (!kind || !id) continue;
+    if (!kind || !id) { console.log("skip event", ev.type, "from", src.type); continue; }
     if (ev.type === "leave") {
       await sb.from("line_groups").update({ active: false, left_at: new Date().toISOString() }).eq("id", id);
       continue;
@@ -46,7 +46,9 @@ Deno.serve(async (req) => {
     // join, or any message in a group the bot is already in (so older groups get registered too)
     if (ev.type === "join" || ev.type === "message" || ev.type === "memberJoined") {
       const s = await summary(kind, id);
-      await sb.from("line_groups").upsert({ id, kind, active: true, left_at: null, ...s }, { onConflict: "id" });
+      const { error } = await sb.from("line_groups").upsert({ id, kind, active: true, left_at: null, ...s }, { onConflict: "id" });
+      if (error) console.error("line_groups upsert failed:", error.message, "key set:", !!KEY);
+      else console.log("group saved", kind, s.name ?? id);
     }
   }
   return new Response("ok");
