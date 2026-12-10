@@ -5183,6 +5183,11 @@ html body .i3 .i3one{display:inline-flex;align-items:center;justify-content:cent
 .cr-ns{display:inline-flex;align-items:center;gap:4px;font-size:11px;color:#c23b4e;background:#fff1f1;border-radius:99px;padding:1px 8px;margin-bottom:4px}.cr-ns .vi{width:11px;height:11px}
 .cr-none{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:14px 16px;border-radius:16px;background:#fff1f1;border:1px solid #f5c6cc;margin:6px 0 10px}.cr-none>.vi{width:20px;height:20px;color:#c23b4e;flex:none}.cr-none>div{flex:1;min-width:220px;display:flex;flex-direction:column;gap:2px}.cr-none b{color:#a3263a}.cr-none span{font-size:12px;color:var(--mut)}.cr-nb{display:flex;gap:6px}
 .c5-c.bad{color:#c23b4e;background:#fff1f1}
+/* R612 missing naming codes */
+#nHelp .tk.ms{background:#fff1f2!important;color:#d6455d!important;border:1px dashed #f2a5b3!important;font-weight:600}
+.nh-ms{display:flex;gap:10px;align-items:flex-start;margin:6px 0 8px;padding:9px 12px;border-radius:14px;background:#fff5f6;border:1px solid #fbd3da;color:#b4233c;font-size:12.5px}
+.nh-ms p{margin:0 0 2px}.nh-ms>div{flex:1}.nh-ms a{flex:none;align-self:center;padding:5px 12px;border-radius:999px;background:#d6455d;color:#fff!important;text-decoration:none;font-weight:600;font-size:12px}
+.nh-ms svg{flex:none;margin-top:2px}
 /* R602 brief fixer */
 .bf{margin-top:10px;display:flex;flex-direction:column;gap:8px;padding:12px 14px;border-radius:16px;background:#f7f5ff;border:1px solid #e6e0ff}.bf[hidden]{display:none}
 .bf-r{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.bf-l{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:600;color:#5a3ee0;margin-right:4px}.bf-l svg{width:13px;height:13px}
@@ -9916,19 +9921,28 @@ $('copySel').onchange=()=>{$('copySel').dataset.auto='';renderCopySel();};
  const objMap={msg:'EGM',tp:'EGM',eng:'EGM',aware:'AWN',leads:'CL',traffic:'CL',lead:'LEAD',sales:'SALE',app:'APP'},goalMap={msg:'MSG',tp:'R',eng:'EGM',aware:'R',leads:'CLICK',traffic:'CLICK',lead:'FORM',sales:'PUR',app:'INST'},audMap={broad:'B',int:'IN',lal:'LAL',rt:'RTG'};
  const ddmmyy=()=>{const d=new Date();return String(d.getDate()).padStart(2,'0')+String(d.getMonth()+1).padStart(2,'0')+String(d.getFullYear()).slice(2);};
  const pick=(v,list)=>v&&list.includes(v)?v:'';
- const V={page:()=>NS.page||pageCodes()[0]||($('brand')&&$('brand').value.trim())||'PAGE',service:()=>NS.service||NC.service[0]||'รวม',funnel:()=>NS.funnel||(S.obj==='aware'||S.obj==='tp'?'TOF':'MOF'),objective:()=>NS.objective||objMap[S.obj]||'EGM',goal:()=>NS.goal||goalMap[S.obj]||'MSG',budget:()=>S.btype||'ABO',date:()=>NS.date||ddmmyy(),pillar:()=>NS.pillar||NC.pillar[0]||''};
+ /* R612 page = page of the picked creatives (else the page the account runs most now); service = code that means the briefed service; never a random first item */
+ const crPid=c=>{const s=String(c&&(c.sid||c.ps)||'');return s.includes('_')?s.split('_')[0]:'';};
+ function curPid(){const cnt={};(S.sets||[]).forEach(st=>(st.crs||[]).forEach(id=>{const p=crPid(CR.find(x=>x.id===id));if(p)cnt[p]=(cnt[p]||0)+1;}));
+  if(!Object.keys(cnt).length){const R=typeof REAL!=='undefined'&&REAL?REAL:null;(R&&R.ads||[]).forEach(d=>{const s=d.cr&&d.cr.s||'';const p=s.includes('_')?s.split('_')[0]:'';if(p)cnt[p]=(cnt[p]||0)+(d.st==='ACTIVE'?10:0)+(+d.sp>0?1:0);});}
+  const b=Object.entries(cnt).sort((a,b)=>b[1]-a[1])[0];return b?b[0]:'';}
+ const autoPage=()=>{const p=curPid();if(p&&NC.pages[p]&&NC.pages[p].code)return NC.pages[p].code;const L=pageCodes();return!p&&L.length===1?L[0]:'';};
+ const pageName=()=>{const p=curPid();return p&&NC.pages[p]?NC.pages[p].name||'':'';};
+ const svcCode=k=>{if(!k)return'';return NC.service.find(c=>crSvc('['+c+'] '+((NC.desc.service||{})[c]||''))===k)||'';};
+ const V={page:()=>(NS.page&&NS.pgK===curPid()?NS.page:'')||autoPage(),service:()=>(NS.service&&NS.svcK===(S.svc||'')?NS.service:'')||svcCode(S.svc),funnel:()=>NS.funnel||(S.obj==='aware'||S.obj==='tp'?'TOF':'MOF'),objective:()=>NS.objective||objMap[S.obj]||'EGM',goal:()=>NS.goal||goalMap[S.obj]||'MSG',budget:()=>S.btype||'ABO',date:()=>NS.date||ddmmyy(),pillar:()=>''};
  /* R595 a typed audience code only sticks while that ad set keeps the same audience type (old picks made LAL+B appear) */
  const audOv=i=>{const st=S.sets&&S.sets[i];return i>=0&&st&&NS.aud[i]&&NS.audK&&NS.audK[i]===st.aud?NS.aud[i]:'';};
  /* R604 Interest test in CBO: 2+ Interest ad sets under CBO = T-IN */
  const tIn=()=>S.btype==='CBO'&&(S.sets||[]).length>=2&&S.sets.every(x=>x.aud==='int')&&NC.audience.includes('T-IN');
  const setAud=st=>{const i=S.sets?S.sets.indexOf(st):-1;return audOv(i)||(st&&st.aud==='int'&&tIn()?'T-IN':audMap[st&&st.aud])||'B';};
  const sexOf=g=>g==='f'?'F':g==='m'?'M':'B';
- function crInfo(cr){const full=String(cr&&(cr.full||cr.n)||'');const o=NS.ad[cr&&cr.id]||{};
+ const adK=cr=>cr&&cr.sid?'s:'+cr.sid:cr&&cr.id;
+ function crInfo(cr){const full=String(cr&&(cr.full||cr.n)||'');const o=NS.ad[adK(cr)]||{};
   const fm=/^(VDO|SM|AP|Carousel|IMG|IMAGE)\s*(?:\(([^)]*)\))?/i;let mt=null;full.split(' - ').some(seg=>{const m=seg.trim().match(fm);if(m){mt=m;return true;}return false;});
   const autoT=cr?(/video|reel/i.test(cr.f)?'VDO':/carousel/i.test(cr.f)?'Carousel':'SM'):'SM';
   let pil='';full.split(' - ').forEach(seg=>{const t=seg.trim();NC.pillar.forEach(p=>{if(t.toLowerCase()===p.toLowerCase())pil=p;});});
   const sid=String(cr&&(cr.sid||cr.ps)||'');const pid=sid.includes('_')?sid.split('_')[1]:sid;const im=full.match(/id\.?\s*(\d{10,})/i);
-  return{ctype:o.ctype||(mt&&NC.ctype.find(x=>x.toLowerCase()===mt[1].toLowerCase()))||autoT,case:o.case!==undefined?o.case:(mt&&mt[2]||''),pillar:o.pillar||pil||V.pillar(),postid:o.postid!==undefined?o.postid:(pid||(im&&im[1])||'')};}
+  return{ctype:o.ctype||(mt&&NC.ctype.find(x=>x.toLowerCase()===mt[1].toLowerCase()))||autoT,case:o.case!==undefined?o.case:(mt&&mt[2]||''),pillar:o.pillar||pil||'',postid:o.postid!==undefined?o.postid:(pid||(im&&im[1])||'')};}
  const isAP=()=>S.tpl===String(APX);
  /* ---- template + context hooks ---- */
  const APX=TPL.length;TPL.push(['[{page}][{service}] - {funnel} - {objective}.{goal}({audience}) - {budget} - {ddmmyy}','[{page}][{service}] - {audience} - {sex}{amin} - {amax} - {ddmmyy}','[{page}][{service}] - {ctype}({case}) - {pillar} - id.{postid} - {ddmmyy}']);
@@ -9953,16 +9967,22 @@ $('copySel').onchange=()=>{$('copySel').dataset.auto='';renderCopySel();};
   return tpl.split(/(\{\w+\})/).map(part=>{const m=part.match(/^\{(\w+)\}$/);if(!m)return part?'<span class="tx">'+esc2(part)+'</span>':'';const k=m[1];let v=ctx[k];v=v==null?'':String(v);
    const lock=k==='sex'||k==='amin'||k==='amax'||(k==='audience'&&scope.k==='c')||(k==='budget'&&false);
    const known=k in TKG;if(!known)return'<span class="tx">'+esc2(v)+'</span>';
-   const empty=!v,lab=empty?(k==='case'?'+ เคส':k==='postid'?'+ Post ID':'+'):v;
+   const empty=!v,MS={page:'ยังไม่มีรหัสเพจ',service:S.svc?'ยังไม่ได้ตั้งค่าบริการ':'ยังไม่รู้บริการ',pillar:NC.pillar.length?'เลือก Pillar':'ยังไม่ได้ตั้งค่า Pillar'},miss=empty&&MS[k],lab=empty?(miss||(k==='case'?'+ เคส':k==='postid'?'+ Post ID':'+')):v;
    const auto=(AUTOK[k]&&!NS[k==='ddmmyy'?'date':k])||(k==='audience'&&scope.k==='a'&&!audOv(scope.i));
-   return'<button type="button" class="tk'+(lock?' lk':'')+(empty?' em':'')+(auto?' au':'')+'" data-tk="'+k+'"'+(scope.k==='a'?' data-ni="'+scope.i+'"':'')+(scope.k==='d'?' data-ncr="'+esc2(scope.id)+'"':'')+' title="'+esc2(TKG[k]+(lock?' · มาจากการตั้งค่าชุดโฆษณา':auto?' · เลือกให้อัตโนมัติ กดเพื่อเปลี่ยน':' · กดเพื่อเปลี่ยน'))+'">'+esc2(lab)+'</button>';}).join('');}
+   return'<button type="button" class="tk'+(lock?' lk':'')+(empty?' em':'')+(miss?' ms':'')+(auto?' au':'')+'" data-tk="'+k+'"'+(scope.k==='a'?' data-ni="'+scope.i+'"':'')+(scope.k==='d'?' data-ncr="'+esc2(scope.id)+'"':'')+' title="'+esc2(TKG[k]+(k==='page'&&pageName()?' ('+pageName()+')':'')+(lock?' · มาจากการตั้งค่าชุดโฆษณา':auto?' · เลือกให้อัตโนมัติ กดเพื่อเปลี่ยน':' · กดเพื่อเปลี่ยน'))+'">'+esc2(lab)+'</button>';}).join('');}
+ function r612Miss(){const M=[];const sn=S.svc?crSvcName():'';
+  if(!V.page())M.push(curPid()?'เพจที่ใช้อยู่'+(pageName()?' "'+pageName()+'"':'')+' ยังไม่มีรหัสเพจ':'ยังไม่รู้ว่าใช้เพจไหน เลือกครีเอทีฟก่อน หรือกดรหัสเพจเพื่อเลือก');
+  if(!V.service())M.push(S.svc?'บริการ "'+sn+'" ยังไม่มีรหัสในรายการ':'ยังไม่รู้ว่ายิงบริการอะไร พิมพ์บริการใน Brief หรือกดรหัสบริการเพื่อเลือก');
+  if(!NC.pillar.length)M.push('ยังไม่ได้ตั้งค่า Pillar (แนวคอนเทนต์)');
+  else{let n=0;(S.sets||[]).forEach(st=>(st.crs||[]).forEach(id=>{if(!crInfo(CR.find(x=>x.id===id)).pillar)n++;}));if(n)M.push('ครีเอทีฟ '+n+' ชิ้นยังไม่ได้เลือก Pillar กดปุ่มสีแดงที่ชื่อโฆษณา');}
+  if(!M.length)return'';return'<div class="nh-ms">'+I('alert','s')+'<div>'+M.map(x=>'<p>'+esc2(x)+'</p>').join('')+'</div><a href="#naming">ไปตั้งค่า</a></div>';}
  function render(){const ap=isAP();host.hidden=!ap;
   const rows=['nc','na','nd'].map(id=>$(id).closest('div'));const tk=$('tok'),tkp=tk&&tk.previousElementSibling&&tk.previousElementSibling.matches('p.xs')?tk.previousElementSibling:null,brand=$('brand')&&$('brand').closest('div');
   if(ap){if(!rawWrap.isConnected)rows[0].parentNode.insertBefore(rawWrap,rows[0]);rows.forEach(r=>{if(r.parentNode!==rawWrap)rawWrap.appendChild(r);});if(tk)tk.hidden=true;if(tkp)tkp.hidden=true;if(brand)brand.hidden=true;}
   else{if(rawWrap.isConnected){rows.forEach(r=>rawWrap.parentNode.insertBefore(r,rawWrap));rawWrap.remove();}if(tk)tk.hidden=false;if(tkp)tkp.hidden=false;if(brand)brand.hidden=false;}
   if(!ap)return;syncPages();
   let N=null;try{N=names();}catch(e){}
-  const b=baseCtx();let h='<div class="nh-h">'+I('tag','s')+'<b>ชื่อที่จะใช้</b><small>กดรหัสสีม่วงเพื่อเปลี่ยน</small><a href="#naming">'+I('edit','s')+'แก้รายการรหัส</a></div>';
+  const b=baseCtx();let h='<div class="nh-h">'+I('tag','s')+'<b>ชื่อที่จะใช้</b><small>กดรหัสสีม่วงเพื่อเปลี่ยน</small><a href="#naming">'+I('edit','s')+'แก้รายการรหัส</a></div>'+r612Miss();
   h+='<div class="nl"><span class="nl-t">'+I('target','s')+'แคมเปญ</span><div class="nl-n">'+(S.mode==='new'?line($('nc').value,b,{k:'c'}):'<span class="tx">'+esc2(N?N.c:'')+'</span><small class="nh-sm">ใช้แคมเปญเดิม</small>')+'</div></div>';
   if(S.mode!=='creative'&&S.sets&&S.sets.length)S.sets.forEach((st,i)=>{h+='<div class="nl"><span class="nl-t">'+I('users','s')+'ชุด '+(i+1)+'</span><div class="nl-n">'+line($('na').value,{...b,...sctx(st)},{k:'a',i})+'</div></div>';});
   if(N){const st0=N.sets[0]&&N.sets[0].st;const seen=new Set();const crs=[];N.sets.forEach(x=>(x.st&&x.st.crs||[]).forEach(id=>{if(!seen.has(id)){seen.add(id);crs.push([id,x.st]);}}));
@@ -9987,10 +10007,10 @@ $('copySel').onchange=()=>{$('copySel').dataset.auto='';renderCopySel();};
   const ph=pop.offsetHeight;pop.style.top=(r.bottom+6+ph>innerHeight&&r.top-6-ph>0?r.top-6-ph:r.bottom+6)+'px';const inp=pop.querySelector('input');if(inp&&isIn){inp.focus();inp.select();}}
  function setVal(t,v,isAuto){const k=t.dataset.tk;
   if(k==='audience'){NS.audK=NS.audK||{};if(isAuto){delete NS.aud[t.dataset.ni];delete NS.audK[t.dataset.ni];}else{NS.aud[t.dataset.ni]=v;NS.audK[t.dataset.ni]=(S.sets[t.dataset.ni]||{}).aud;}}
-  else if(t.dataset.ncr){const id=t.dataset.ncr;NS.ad[id]=Object.assign(NS.ad[id]||{},{[k]:v});}
+  else if(t.dataset.ncr){const id=adK(CR.find(x=>x.id===t.dataset.ncr))||t.dataset.ncr;NS.ad[id]=Object.assign(NS.ad[id]||{},{[k]:v});}
   else if(k==='budget'){S.btype=v;const bt=$('btype');if(bt){bt.value=v;bt.dispatchEvent(new Event('change',{bubbles:true}));}}
   else if(k==='ddmmyy')NS.date=isAuto?'':String(v).replace(/\D/g,'').slice(0,6);
-  else NS[k]=isAuto?'':v;saveS();closePop();refresh();}
+  else{NS[k]=isAuto?'':v;if(k==='service')NS.svcK=S.svc||'';if(k==='page')NS.pgK=curPid();}saveS();closePop();refresh();}
  function addVal(t,v){const k=t.dataset.tk;v=v.trim();if(!v)return;if(k==='page'){v=v.toUpperCase().slice(0,4);NC.pageExtra=NC.pageExtra||[];if(!NC.pageExtra.includes(v))NC.pageExtra.push(v);}else{const L=k==='service'?NC.service:NC[k];if(!L.includes(v))L.push(v);}saveC();setVal(t,v);}
  pop.addEventListener('click',e=>{if(!popT)return;const t=popT;const o=e.target.closest('[data-tpv]');if(o){setVal(t,o.dataset.tpv);return;}
   if(e.target.closest('[data-tpau]')){setVal(t,'',true);return;}if(e.target.closest('[data-tpclr]')){setVal(t,'');return;}
