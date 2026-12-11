@@ -5390,7 +5390,7 @@ html:not(#_) body #crTabs [role=tab].on::after{background:var(--tn)!important}ht
 .ln-top{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:12px}
 .ln-g{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--mut)}.ln-g select{font:inherit;font-size:13px;border:1px solid #e6e0ff;border-radius:10px;padding:6px 10px;background:#faf8ff;color:var(--ink);max-width:260px}.ln-g em{font-style:normal}.ln-g .bad{color:#d6455d}
 .ln-pv{display:flex;gap:12px;overflow-x:auto;padding:12px;background:#8cabd9;border-radius:16px}
-.ln-bub{flex:0 0 300px;background:#0E0D14;border-radius:18px;overflow:hidden;color:#F4F3FA;font-family:inherit;line-height:1.35;align-self:flex-start}
+.ln-bub{flex:0 0 300px;background:#0E0D14;border-radius:18px;overflow:hidden;color:#F4F3FA;font-family:inherit;line-height:1.35;display:flex;flex-direction:column}.ln-bub>div:last-child{flex:1 1 auto!important}
 .ln-f{display:flex;align-items:center;gap:8px;justify-content:flex-end;margin-top:12px;flex-wrap:wrap}.ln-f small{flex:1;min-width:200px}
 .ln-btn .vi{color:#06c755}
 .ln-acc{display:flex;flex-direction:column;gap:8px;margin:0 0 12px;padding:10px 12px;border:1px solid var(--line);border-radius:14px;background:color-mix(in srgb,#6c4df6 4%,transparent)}.ln-ar{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.ln-al{font-size:12.5px;font-weight:600;color:var(--ink)}.ln-all{margin-left:auto;border:0;background:none;color:#6c4df6;font:inherit;font-size:12px;cursor:pointer;text-decoration:underline}
@@ -9692,12 +9692,12 @@ function lnFlex(D){const T=(t,o)=>Object.assign({type:'text',text:String(t==null
   ...(D.mtd&&D.s!==D.ms?[hr(),{type:'box',layout:'horizontal',contents:[T('สะสมเดือนนี้',{size:'xxs',color:LX.ac,weight:'bold',flex:1}),T('ตั้งแต่ '+lnDT(D.ms),{size:'xxs',color:LX.mu,align:'end',flex:0})]},
    grid([cell('ยอดใช้จ่าย',lnB(D.mtd.sp),null),cell('แชท',lnK(D.mtd.chat),null,LX.ok),cell('ต้นทุน/แชท',D.mtd.cpc!=null?lnB(D.mtd.cpc):'-',null,LX.wa)])]:[])])};
  /* 2. campaigns */
- const CL=D.camps.slice(0,6),top=CL.length?CL[0].sp||1:1,multi=D.names.length>1;
+ const CL=D.camps.slice(0,5),top=CL.length?CL[0].sp||1:1,multi=D.names.length>1;
  const b2={type:'bubble',size:'mega',styles:sty,header:head('CAMPAIGNS · '+D.camps.filter(c=>c.on).length+' ที่เปิดอยู่',LX.ac2),body:body(CL.length?CL.map((c,i)=>({type:'box',layout:'vertical',spacing:'4px',contents:[
    {type:'box',layout:'horizontal',spacing:'8px',contents:[T(String(i+1).padStart(2,'0'),{size:'xxs',color:LX.mu,flex:0}),T(c.n,{size:'xs',weight:'bold',flex:1})]},
    ...(multi&&c.acc?[T(c.acc,{size:'xxs',color:LX.mu,margin:'none'})]:[]),
    bar(c.sp/top*100,LX.ac2),
-   {type:'box',layout:'horizontal',contents:[T(lnB(c.sp),{size:'xxs',color:LX.tx,flex:1}),T('แชท '+lnK(c.chat),{size:'xxs',color:LX.ok,flex:1,align:'center'}),T(c.chat?lnB(c.sp/c.chat)+'/แชท':'ยังไม่มีแชท',{size:'xxs',color:c.chat?LX.wa:LX.bad,flex:1,align:'end'})]}]})).concat(D.camps.length>6?[T('+ อีก '+(D.camps.length-6)+' แคมเปญ',{size:'xxs',color:LX.mu,align:'center'})]:[]):[T('ไม่มีแคมเปญที่ใช้งบในช่วงนี้',{size:'sm',color:LX.mu})])};
+   {type:'box',layout:'horizontal',contents:[T(lnB(c.sp),{size:'xxs',color:LX.tx,flex:1}),T('แชท '+lnK(c.chat),{size:'xxs',color:LX.ok,flex:1,align:'center'}),T(c.chat?lnB(c.sp/c.chat)+'/แชท':'ยังไม่มีแชท',{size:'xxs',color:c.chat?LX.wa:LX.bad,flex:1,align:'end'})]}]})).concat(D.camps.length>5?[T('+ อีก '+(D.camps.length-5)+' แคมเปญ',{size:'xxs',color:LX.mu,align:'center'})]:[]):[T('ไม่มีแคมเปญที่ใช้งบในช่วงนี้',{size:'sm',color:LX.mu})])};
  /* 3. audience */
  const gt=D.F+D.M||1,fp=Math.round(D.F/gt*100),ag=D.ages.filter(a=>a[1]>0).slice(0,7),amax=Math.max(1,...ag.map(a=>a[1]));
  const b3={type:'bubble',size:'mega',styles:sty,header:head('AUDIENCE · ตามยอดใช้จ่าย',LX.f),body:body([
