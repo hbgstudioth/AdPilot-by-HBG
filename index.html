@@ -9674,6 +9674,9 @@ function lnData(mode,R,names){R=R||window.__REAL||{};const D=(R.daily||[]).slice
 const lnChg=(c,p,lowGood)=>{if(c==null||p==null||!p)return null;const v=(c-p)/p*100;if(!isFinite(v))return null;const good=lowGood?v<=0:v>=0;return{t:(v>=0?'▲ ':'▼ ')+Math.abs(v).toFixed(0)+'%',c:Math.abs(v)<1?'#8A86A3':good?'#12A46B':'#E5484D'};};
 /* R644 Meta logo on every card header (served from the Pages site; LINE needs a public https PNG) */
 const LNLOGO='https://hbgstudioth.github.io/AdPilot-by-HBG/icons/meta-logo.png';
+/* R645 small icons per metric (white on colour tiles, violet on white) */
+const LNIC={'แชท':'chat','ต้นทุน/แชท':'coin','ซื้อ':'cart','ต้นทุน/ซื้อ':'tag','อิมเพรสชัน':'eye','CPM':'gauge','การเข้าถึง':'users','ยอดใช้จ่าย':'wallet','วัน':'cal'};
+const lnIc=(l,c)=>LNIC[l]?'https://hbgstudioth.github.io/AdPilot-by-HBG/icons/line/'+LNIC[l]+'-'+(c||'w')+'.png':'';
 /* R641 light, calm palette (Audi: dark felt heavy) */
 const LX={bg:'#FFFFFF',hd:'#F1EDFF',ln:'#ECE9F5',tx:'#1E1B4B',mu:'#8A86A3',ac:'#6C4DF6',ac2:'#2F80ED',ok:'#12A46B',bad:'#E5484D',wa:'#D97706',f:'#E5568D',m:'#4C6FFF'};
 function lnFlex(D,one){const T=(t,o)=>Object.assign({type:'text',text:String(t==null||t===''?'-':t),wrap:false,color:LX.tx},o||{});
@@ -9683,7 +9686,7 @@ function lnFlex(D,one){const T=(t,o)=>Object.assign({type:'text',text:String(t==
   {type:'box',layout:'horizontal',alignItems:'center',contents:[T(k,{size:'xxs',color:col||LX.ac,weight:'bold',flex:1}),{type:'image',url:LNLOGO,size:'64px',aspectRatio:'640:129',aspectMode:'fit',flex:0}]},
   T(D.acc,{size:'md',weight:'bold',wrap:true,maxLines:2}),T(per,{size:'xxs',color:LX.mu,wrap:true}),...(accLine?[T(accLine,{size:'xxs',color:LX.mu,wrap:true,maxLines:2})]:[])]});
  /* R642 each value sits on its own colour tile with white text; the change chip is a small white pill */
- const cell=(l,v,ch,col)=>({type:'box',layout:'vertical',flex:1,spacing:'3px',backgroundColor:col||'#64748B',cornerRadius:'12px',paddingAll:'10px',contents:[T(l,{size:'xxs',color:'#FFFFFF'}),T(v,{size:'md',weight:'bold',color:'#FFFFFF'}),...(ch?[{type:'box',layout:'horizontal',contents:[{type:'box',layout:'vertical',flex:0,backgroundColor:'#FFFFFF',cornerRadius:'8px',paddingStart:'6px',paddingEnd:'6px',paddingTop:'1px',paddingBottom:'1px',contents:[T(ch.t,{size:'xxs',weight:'bold',color:ch.c})]}]}]:[])]});
+ const cell=(l,v,ch,col)=>({type:'box',layout:'vertical',flex:1,spacing:'3px',backgroundColor:col||'#64748B',cornerRadius:'12px',paddingAll:'10px',contents:[lnIc(l)?{type:'box',layout:'baseline',spacing:'4px',contents:[{type:'icon',url:lnIc(l),size:'xs'},T(l,{size:'xxs',color:'#FFFFFF'})]}:T(l,{size:'xxs',color:'#FFFFFF'}),T(v,{size:'md',weight:'bold',color:'#FFFFFF'}),...(ch?[{type:'box',layout:'horizontal',contents:[{type:'box',layout:'vertical',flex:0,backgroundColor:'#FFFFFF',cornerRadius:'8px',paddingStart:'6px',paddingEnd:'6px',paddingTop:'1px',paddingBottom:'1px',contents:[T(ch.t,{size:'xxs',weight:'bold',color:ch.c})]}]}]:[])]});
  const grid=a=>({type:'box',layout:'horizontal',spacing:'8px',contents:a});
  /* R641 purchases matter most: chats, cost/chat, purchases, cost/purchase (no CTR) */
  const cChat=X=>cell('แชท',lnK(X.chat),X===C?lnChg(C.chat,P.chat):null,LX.ok),cCpc=X=>cell('ต้นทุน/แชท',X.cpc!=null?lnB(X.cpc):'-',X===C?lnChg(C.cpc,P.cpc,true):null,LX.wa),cPur=X=>cell('ซื้อ',lnK(X.pur),X===C?lnChg(X.pur,P.pur):null,LX.ac2),cCpp=X=>cell('ต้นทุน/ซื้อ',X.cpp!=null?lnB(X.cpp):'-',X===C?lnChg(C.cpp,P.cpp,true):null,LX.f);
@@ -9694,7 +9697,7 @@ function lnFlex(D,one){const T=(t,o)=>Object.assign({type:'text',text:String(t==
  /* R640 one compact card per account (all accounts in one carousel) */
  if(one){const c3=D.camps.slice(0,3),tp=Math.max(1,...c3.map(c=>c.sp)),gt0=D.F+D.M||1,fp0=Math.round(D.F/gt0*100),sc=lnChg(C.sp,P.sp);
   return{type:'bubble',size:'mega',styles:sty,header:head('ADS REPORT · บัญชี'),body:body([
-   {type:'box',layout:'vertical',spacing:'2px',contents:[T('ยอดใช้จ่าย',{size:'xxs',color:LX.mu}),{type:'box',layout:'baseline',spacing:'8px',contents:[T(lnB(C.sp),{size:'xxl',weight:'bold',flex:0}),T(sc?sc.t+(D.mode==='m'?' vs เดือนก่อน':' vs ช่วงก่อน'):'',{size:'xxs',color:sc?sc.c:LX.mu,flex:0})]}]},
+   {type:'box',layout:'vertical',spacing:'2px',contents:[{type:'box',layout:'baseline',spacing:'4px',contents:[{type:'icon',url:lnIc('ยอดใช้จ่าย','v'),size:'xs'},T('ยอดใช้จ่าย',{size:'xxs',color:LX.mu})]},{type:'box',layout:'baseline',spacing:'8px',contents:[T(lnB(C.sp),{size:'xxl',weight:'bold',flex:0}),T(sc?sc.t+(D.mode==='m'?' vs เดือนก่อน':' vs ช่วงก่อน'):'',{size:'xxs',color:sc?sc.c:LX.mu,flex:0})]}]},
    grid([cChat(C),cCpc(C)]),grid([cPur(C),cCpp(C)]),
    hr(),T('แคมเปญเด่น (ซื้อ > แชท) · '+D.camps.filter(c=>c.on).length+' ที่เปิดอยู่',{size:'xxs',color:LX.ac2,weight:'bold'}),
    ...(c3.length?c3.map(c=>({type:'box',layout:'vertical',spacing:'3px',contents:[T(c.n,{size:'xxs',weight:'bold'}),bar(c.sp/tp*100,LX.ac2,'3px'),{type:'box',layout:'horizontal',contents:[T(lnB(c.sp),{size:'xxs',flex:1}),T('แชท '+lnK(c.chat)+' · ซื้อ '+lnK(c.pur||0),{size:'xxs',color:LX.ok,flex:2,align:'center'}),T(c.chat?lnB(c.sp/c.chat)+'/แชท':'ยังไม่มีแชท',{size:'xxs',color:c.chat?LX.wa:LX.bad,flex:1,align:'end'})]}]})):[T('ไม่มีแคมเปญที่ใช้งบในช่วงนี้',{size:'xxs',color:LX.mu})]),
@@ -9704,7 +9707,7 @@ function lnFlex(D,one){const T=(t,o)=>Object.assign({type:'text',text:String(t==
  /* 1. overview */
  const spC=lnChg(C.sp,P.sp);
  const b1={type:'bubble',size:'mega',styles:sty,header:head('ADS REPORT'),body:body([
-  {type:'box',layout:'vertical',spacing:'2px',contents:[T('ยอดใช้จ่าย',{size:'xxs',color:LX.mu}),{type:'box',layout:'baseline',spacing:'8px',contents:[T(lnB(C.sp),{size:'3xl',weight:'bold',flex:0}),T(spC?spC.t+(D.mode==='m'?' vs เดือนก่อน':' vs ช่วงก่อน'):'',{size:'xxs',color:spC?spC.c:LX.mu,flex:0})]}]},
+  {type:'box',layout:'vertical',spacing:'2px',contents:[{type:'box',layout:'baseline',spacing:'4px',contents:[{type:'icon',url:lnIc('ยอดใช้จ่าย','v'),size:'xs'},T('ยอดใช้จ่าย',{size:'xxs',color:LX.mu})]},{type:'box',layout:'baseline',spacing:'8px',contents:[T(lnB(C.sp),{size:'3xl',weight:'bold',flex:0}),T(spC?spC.t+(D.mode==='m'?' vs เดือนก่อน':' vs ช่วงก่อน'):'',{size:'xxs',color:spC?spC.c:LX.mu,flex:0})]}]},
   hr(),
   grid([cChat(C),cCpc(C)]),grid([cPur(C),cCpp(C)]),
   grid([cell('อิมเพรสชัน',lnK(C.imp),lnChg(C.imp,P.imp)),D.s===D.u?cell('การเข้าถึง',lnK(C.reach),lnChg(C.reach,P.reach)):cell('CPM',C.cpm!=null?lnB(C.cpm):'-',lnChg(C.cpm,P.cpm,true))]),
@@ -9730,6 +9733,7 @@ const lnCards=DS=>{const out=[];for(let i=0;i<DS.length;i+=12){const part=DS.sli
 function lnPv(node){if(!node)return'';const sz={xxs:11,xs:12,sm:13,md:15,lg:17,xl:19,xxl:23,'3xl':27};
  const fl=n=>'flex:'+(n.flex!=null?(n.flex===0?'0 0 auto':n.flex+' 1 0'):'0 0 auto')+';';
  if(node.type==='text')return'<div style="font-size:'+(sz[node.size]||13)+'px;font-weight:'+(node.weight==='bold'?700:400)+';color:'+(node.color||'#111')+';text-align:'+(node.align==='end'?'right':node.align||'left')+';'+fl(node)+(node.wrap?'':'white-space:nowrap;overflow:hidden;text-overflow:ellipsis;')+'min-width:0;line-height:1.3">'+esc(node.text)+'</div>';
+ if(node.type==='icon')return'<img src="'+esc(node.url)+'" alt="" style="width:13px;height:13px;flex:0 0 auto;align-self:center" onerror="this.src=\''+esc(node.url.replace(/^.*AdPilot-by-HBG\//,''))+'\'">';
  if(node.type==='image')return'<img src="'+esc(node.url)+'" alt="" style="width:'+(parseInt(node.size)||60)+'px;height:auto;flex:0 0 auto;display:block" onerror="this.src=\'icons/meta-logo.png\'">';
  if(node.type==='separator')return'<div style="border-top:1px solid '+(node.color||'#eee')+';margin:2px 0"></div>';
  if(node.type==='box'){const bg=node.background?'linear-gradient('+node.background.angle+','+node.background.startColor+','+node.background.endColor+')':node.backgroundColor||'transparent';const pa=parseInt(node.paddingAll)||0;
