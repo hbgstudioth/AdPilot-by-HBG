@@ -9664,7 +9664,8 @@ function lnData(mode,R,names){R=R||window.__REAL||{};const D=(R.daily||[]).slice
  const cur=sum(s,u)||{sp:0,imp:0,clk:0,chat:0,pur:0,reach:0,cpc:null,ctr:null,cpm:null},prev=D[0].d<=ps?sum(ps,pu):null;
  const AL=lnAccs(),an=id=>(AL.find(a=>a.id===String(id||''))||{}).n||'';
  const camps=[];(R.campaigns||[]).forEach(c=>{const rows=((R.cdaily||{})[c.id]||[]).filter(x=>x[0]>=s&&x[0]<=u);const sp=rows.reduce((t,x)=>t+(+x[1]||0),0),ch=rows.reduce((t,x)=>t+(+x[5]||0),0),pu=rows.reduce((t,x)=>t+(+x[6]||0),0);if(sp>0||c.st==='ACTIVE'&&rows.length)camps.push({n:String(c.n||'').replace(/\s+/g,' ').trim(),sp,chat:ch,pur:pu,on:c.st==='ACTIVE',acc:an(c.accId)});});
- camps.sort((a,b)=>b.sp-a.sp);
+ /* R643 Audi: campaigns with purchases first, then most chats, then spend */
+ camps.sort((a,b)=>(b.pur||0)-(a.pur||0)||(b.chat||0)-(a.chat||0)||b.sp-a.sp);
  const ag=R.agegender||{};let F=0,M=0;const ages=[];Object.keys(ag).forEach(k=>{const o=ag[k]||{};const f=(o.F||[])[0]||0,m=(o.M||[])[0]||0,uu=(o.U||[])[0]||0;F+=f;M+=m;ages.push([k,f+m+uu]);});
  const agT=ages.reduce((t,x)=>t+x[1],0);
  const ms=u.slice(0,8)+'01',mtd=D[0].d<=ms?sum(ms,u):null;
@@ -9689,11 +9690,11 @@ function lnFlex(D,one){const T=(t,o)=>Object.assign({type:'text',text:String(t==
  const body=(c)=>({type:'box',layout:'vertical',paddingAll:'16px',paddingTop:'12px',spacing:'10px',backgroundColor:LX.bg,contents:c});
  const sty={header:{backgroundColor:LX.bg},body:{backgroundColor:LX.bg}};
  /* R640 one compact card per account (all accounts in one carousel) */
- if(one){const c3=D.camps.slice(0,3),tp=c3.length?c3[0].sp||1:1,gt0=D.F+D.M||1,fp0=Math.round(D.F/gt0*100),sc=lnChg(C.sp,P.sp);
+ if(one){const c3=D.camps.slice(0,3),tp=Math.max(1,...c3.map(c=>c.sp)),gt0=D.F+D.M||1,fp0=Math.round(D.F/gt0*100),sc=lnChg(C.sp,P.sp);
   return{type:'bubble',size:'mega',styles:sty,header:head('ADS REPORT · บัญชี'),body:body([
    {type:'box',layout:'vertical',spacing:'2px',contents:[T('ยอดใช้จ่าย',{size:'xxs',color:LX.mu}),{type:'box',layout:'baseline',spacing:'8px',contents:[T(lnB(C.sp),{size:'xxl',weight:'bold',flex:0}),T(sc?sc.t+(D.mode==='m'?' vs เดือนก่อน':' vs ช่วงก่อน'):'',{size:'xxs',color:sc?sc.c:LX.mu,flex:0})]}]},
    grid([cChat(C),cCpc(C)]),grid([cPur(C),cCpp(C)]),
-   hr(),T('แคมเปญเด่น · '+D.camps.filter(c=>c.on).length+' ที่เปิดอยู่',{size:'xxs',color:LX.ac2,weight:'bold'}),
+   hr(),T('แคมเปญเด่น (ซื้อ > แชท) · '+D.camps.filter(c=>c.on).length+' ที่เปิดอยู่',{size:'xxs',color:LX.ac2,weight:'bold'}),
    ...(c3.length?c3.map(c=>({type:'box',layout:'vertical',spacing:'3px',contents:[T(c.n,{size:'xxs',weight:'bold'}),bar(c.sp/tp*100,LX.ac2,'3px'),{type:'box',layout:'horizontal',contents:[T(lnB(c.sp),{size:'xxs',flex:1}),T('แชท '+lnK(c.chat)+' · ซื้อ '+lnK(c.pur||0),{size:'xxs',color:LX.ok,flex:2,align:'center'}),T(c.chat?lnB(c.sp/c.chat)+'/แชท':'ยังไม่มีแชท',{size:'xxs',color:c.chat?LX.wa:LX.bad,flex:1,align:'end'})]}]})):[T('ไม่มีแคมเปญที่ใช้งบในช่วงนี้',{size:'xxs',color:LX.mu})]),
    hr(),{type:'box',layout:'horizontal',contents:[T('หญิง '+fp0+'%',{size:'xxs',color:LX.f,weight:'bold',flex:1}),T('ชาย '+(100-fp0)+'%',{size:'xxs',color:LX.m,weight:'bold',flex:1,align:'end'})]},
    {type:'box',layout:'horizontal',height:'5px',cornerRadius:'3px',contents:[{type:'box',layout:'vertical',flex:Math.max(1,fp0),backgroundColor:LX.f,contents:[]},{type:'box',layout:'vertical',flex:Math.max(1,100-fp0),backgroundColor:LX.m,contents:[]}]},
@@ -9708,7 +9709,7 @@ function lnFlex(D,one){const T=(t,o)=>Object.assign({type:'text',text:String(t==
   ...(D.mtd&&D.s!==D.ms?[hr(),{type:'box',layout:'horizontal',contents:[T('สะสมเดือนนี้',{size:'xxs',color:LX.ac,weight:'bold',flex:1}),T('ตั้งแต่ '+lnDT(D.ms),{size:'xxs',color:LX.mu,align:'end',flex:0})]},
    grid([cell('ยอดใช้จ่าย',lnB(D.mtd.sp),null),cChat(D.mtd),cPur(D.mtd)]),grid([cCpc(D.mtd),cCpp(D.mtd)])]:[])])};
  /* 2. campaigns */
- const CL=D.camps.slice(0,5),top=CL.length?CL[0].sp||1:1,multi=D.names.length>1;
+ const CL=D.camps.slice(0,5),top=Math.max(1,...CL.map(c=>c.sp)),multi=D.names.length>1;
  const b2={type:'bubble',size:'mega',styles:sty,header:head('CAMPAIGNS · '+D.camps.filter(c=>c.on).length+' ที่เปิดอยู่',LX.ac2),body:body(CL.length?CL.map((c,i)=>({type:'box',layout:'vertical',spacing:'4px',contents:[
    {type:'box',layout:'horizontal',spacing:'8px',contents:[T(String(i+1).padStart(2,'0'),{size:'xxs',color:LX.mu,flex:0}),T(c.n,{size:'xs',weight:'bold',flex:1})]},
    ...(multi&&c.acc?[T(c.acc,{size:'xxs',color:LX.mu,margin:'none'})]:[]),
