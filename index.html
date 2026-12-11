@@ -9652,7 +9652,7 @@ const lnSel=()=>{const L=lnAccs(),ids=L.map(a=>a.id);const s=(LN.acc||ids).filte
 /* the data sets to send: one combined view, or one per account */
 function lnViews(){const L=lnAccs();if(!L.length){const R=window.__REAL;return R?[{R,names:[String((R.account||{}).name||'บัญชีโฆษณา')]}]:[];}
  const ids=lnSel(),nm=id=>(L.find(a=>a.id===id)||{}).n||id,pick=x=>x.length>=L.length?window.__REALALL:window.__accPick(x);
- if(LN.sp==='each')return ids.map(id=>({R:pick([id]),names:[nm(id)]})).filter(v=>v.R);
+ if(LN.sp==='each'||LN.sp==='card')return ids.map(id=>({R:pick([id]),names:[nm(id)]})).filter(v=>v.R);
  const R=pick(ids);return R?[{R,names:ids.map(nm)}]:[];}
 function lnData(mode,R,names){R=R||window.__REAL||{};const D=(R.daily||[]).slice().sort((a,b)=>a.d<b.d?-1:1);if(!D.length)return null;const last=D[D.length-1].d;
  let s,u;if(mode==='y'){u=last;s=last;}else if(mode==='7'){u=last;const x=new Date(last+'T00:00');x.setDate(x.getDate()-6);s=lnIso(x);}else{s=D[0].d;u=last;}
@@ -9670,7 +9670,7 @@ function lnData(mode,R,names){R=R||window.__REAL||{};const D=(R.daily||[]).slice
 const lnChg=(c,p,lowGood)=>{if(c==null||p==null||!p)return null;const v=(c-p)/p*100;if(!isFinite(v))return null;const good=lowGood?v<=0:v>=0;return{t:(v>=0?'▲ ':'▼ ')+Math.abs(v).toFixed(0)+'%',c:Math.abs(v)<1?'#8C8AA3':good?'#3DDC97':'#FF6B81'};};
 /* dark "terminal" palette */
 const LX={bg:'#0E0D14',pn:'#17151F',ln:'#26232F',tx:'#F4F3FA',mu:'#8C8AA3',ac:'#8B6CFF',ac2:'#4FD1FF',ok:'#3DDC97',bad:'#FF6B81',wa:'#FFB547',f:'#FF7EB3',m:'#7AA2FF'};
-function lnFlex(D){const T=(t,o)=>Object.assign({type:'text',text:String(t==null||t===''?'-':t),wrap:false,color:LX.tx},o||{});
+function lnFlex(D,one){const T=(t,o)=>Object.assign({type:'text',text:String(t==null||t===''?'-':t),wrap:false,color:LX.tx},o||{});
  const per=D.s===D.u?lnDT(D.s):lnDT(D.s)+' – '+lnDT(D.u),C=D.cur,P=D.prev||{};
  const accLine=D.names.length>1?D.names.slice(0,4).join(' · ')+(D.names.length>4?' +'+(D.names.length-4):''):'';
  const head=(k,col)=>({type:'box',layout:'vertical',paddingAll:'16px',paddingBottom:'12px',spacing:'4px',background:{type:'linearGradient',angle:'135deg',startColor:'#1E1A33',endColor:LX.bg},contents:[
@@ -9682,6 +9682,16 @@ function lnFlex(D){const T=(t,o)=>Object.assign({type:'text',text:String(t==null
  const bar=(pct,col,h)=>({type:'box',layout:'vertical',height:h||'4px',backgroundColor:LX.ln,cornerRadius:'2px',contents:[{type:'box',layout:'vertical',width:Math.max(2,Math.min(100,Math.round(pct)))+'%',height:h||'4px',backgroundColor:col,cornerRadius:'2px',contents:[]}]});
  const body=(c)=>({type:'box',layout:'vertical',paddingAll:'16px',paddingTop:'12px',spacing:'10px',backgroundColor:LX.bg,contents:c});
  const sty={header:{backgroundColor:LX.bg},body:{backgroundColor:LX.bg}};
+ /* R640 one compact card per account (all accounts in one carousel) */
+ if(one){const c3=D.camps.slice(0,3),tp=c3.length?c3[0].sp||1:1,gt0=D.F+D.M||1,fp0=Math.round(D.F/gt0*100),sc=lnChg(C.sp,P.sp);
+  return{type:'bubble',size:'mega',styles:sty,header:head('ADS REPORT · บัญชี'),body:body([
+   {type:'box',layout:'vertical',spacing:'2px',contents:[T('ยอดใช้จ่าย',{size:'xxs',color:LX.mu}),{type:'box',layout:'baseline',spacing:'8px',contents:[T(lnB(C.sp),{size:'xxl',weight:'bold',flex:0}),T(sc?sc.t+' vs ช่วงก่อน':'',{size:'xxs',color:sc?sc.c:LX.mu,flex:0})]}]},
+   grid([cell('แชท',lnK(C.chat),lnChg(C.chat,P.chat),LX.ok),cell('ต้นทุน/แชท',C.cpc!=null?lnB(C.cpc):'-',lnChg(C.cpc,P.cpc,true),LX.wa),cell('CTR',C.ctr!=null?C.ctr.toFixed(2)+'%':'-',lnChg(C.ctr,P.ctr))]),
+   hr(),T('แคมเปญเด่น · '+D.camps.filter(c=>c.on).length+' ที่เปิดอยู่',{size:'xxs',color:LX.ac2,weight:'bold'}),
+   ...(c3.length?c3.map(c=>({type:'box',layout:'vertical',spacing:'3px',contents:[T(c.n,{size:'xxs',weight:'bold'}),bar(c.sp/tp*100,LX.ac2,'3px'),{type:'box',layout:'horizontal',contents:[T(lnB(c.sp),{size:'xxs',flex:1}),T('แชท '+lnK(c.chat),{size:'xxs',color:LX.ok,flex:1,align:'center'}),T(c.chat?lnB(c.sp/c.chat)+'/แชท':'ยังไม่มีแชท',{size:'xxs',color:c.chat?LX.wa:LX.bad,flex:1,align:'end'})]}]})):[T('ไม่มีแคมเปญที่ใช้งบในช่วงนี้',{size:'xxs',color:LX.mu})]),
+   hr(),{type:'box',layout:'horizontal',contents:[T('หญิง '+fp0+'%',{size:'xxs',color:LX.f,weight:'bold',flex:1}),T('ชาย '+(100-fp0)+'%',{size:'xxs',color:LX.m,weight:'bold',flex:1,align:'end'})]},
+   {type:'box',layout:'horizontal',height:'5px',cornerRadius:'3px',contents:[{type:'box',layout:'vertical',flex:Math.max(1,fp0),backgroundColor:LX.f,contents:[]},{type:'box',layout:'vertical',flex:Math.max(1,100-fp0),backgroundColor:LX.m,contents:[]}]},
+   ...(D.mtd&&D.s!==D.ms?[{type:'box',layout:'horizontal',margin:'md',contents:[T('สะสมเดือนนี้',{size:'xxs',color:LX.mu,flex:1}),T(lnB(D.mtd.sp)+' · แชท '+lnK(D.mtd.chat)+(D.mtd.cpc!=null?' · '+lnB(D.mtd.cpc)+'/แชท':''),{size:'xxs',flex:0,align:'end'})]}]:[])])};}
  /* 1. overview */
  const spC=lnChg(C.sp,P.sp);
  const b1={type:'bubble',size:'mega',styles:sty,header:head('ADS REPORT'),body:body([
@@ -9705,6 +9715,8 @@ function lnFlex(D){const T=(t,o)=>Object.assign({type:'text',text:String(t==null
   {type:'box',layout:'horizontal',height:'6px',cornerRadius:'3px',contents:[{type:'box',layout:'vertical',flex:Math.max(1,fp),backgroundColor:LX.f,contents:[]},{type:'box',layout:'vertical',flex:Math.max(1,100-fp),backgroundColor:LX.m,contents:[]}]},
   ...(ag.length?[hr(),T('ช่วงอายุ',{size:'xxs',color:LX.mu})].concat(ag.map(a=>({type:'box',layout:'horizontal',spacing:'8px',alignItems:'center',contents:[T(a[0],{size:'xxs',color:LX.mu,flex:0}),{type:'box',layout:'vertical',flex:1,contents:[bar(a[1]/amax*100,LX.ac,'6px')]},T(Math.round(a[1]/(D.agT||1)*100)+'%',{size:'xxs',weight:'bold',flex:0,align:'end'})]}))):[])])};
  return{type:'flex',altText:'สรุปโฆษณา '+D.acc+' · '+per+' · ใช้ '+lnB(C.sp)+' แชท '+lnK(C.chat),contents:{type:'carousel',contents:[b1,b2,b3]}};}
+const lnCards=DS=>{const out=[];for(let i=0;i<DS.length;i+=12){const part=DS.slice(i,i+12);const per=part[0].s===part[0].u?lnDT(part[0].s):lnDT(part[0].s)+' – '+lnDT(part[0].u);
+ out.push({type:'flex',altText:'สรุปโฆษณาแยกบัญชี '+part.length+' บัญชี · '+per+' · '+part.map(d=>d.acc+' ใช้ '+lnB(d.cur.sp)+' แชท '+lnK(d.cur.chat)).join(' | ').slice(0,300),contents:{type:'carousel',contents:part.map(d=>lnFlex(d,1))}});}return out;};
 /* preview: render the same Flex JSON as HTML so what you see is what LINE gets */
 function lnPv(node){if(!node)return'';const sz={xxs:11,xs:12,sm:13,md:15,lg:17,xl:19,xxl:23,'3xl':27};
  const fl=n=>'flex:'+(n.flex!=null?(n.flex===0?'0 0 auto':n.flex+' 1 0'):'0 0 auto')+';';
@@ -9720,10 +9732,10 @@ function lnDraw(){const C=$('lnC');if(!C)return;
  const M=[['y','วันล่าสุด'],['7','7 วันล่าสุด'],['all','ทั้งช่วงที่ดึงไว้']],AL=lnAccs(),sel=lnSel();
  let h='<div class="ln-top"><div class="bp-seg ln-seg">'+M.map(([k,t])=>'<button type="button" data-lnm="'+k+'" class="'+(LN.mode===k?'bp-on':'')+'">'+t+'</button>').join('')+'</div>';
  h+='<label class="ln-g"><span>ส่งไปที่กลุ่ม</span>'+(LN.busy?'<em>กำลังโหลดกลุ่ม…</em>':LN.groups?(LN.groups.length?'<select id="lnTo">'+LN.groups.map(g=>'<option value="'+esc(g.id)+'"'+(g.id===LN.to?' selected':'')+'>'+esc(g.name||('กลุ่ม '+g.id.slice(-6)))+'</option>').join('')+'</select>':'<em>ยังไม่มีกลุ่ม เชิญบอทเข้ากลุ่มไลน์ก่อน แล้วกดรีเฟรช</em>'):'<em class="bad">'+esc(LN.err||'-')+'</em>')+'<button type="button" class="ibtn" data-lnre="1" title="รีเฟรชรายชื่อกลุ่ม">'+I('repeat','s')+'</button></label></div>';
- if(AL.length>1){h+='<div class="ln-acc"><div class="ln-ar"><span class="ln-al">บัญชีโฆษณา</span><div class="bp-seg ln-seg">'+[['sum','รวมเป็นสรุปเดียว'],['each','แยกสรุปทีละบัญชี']].map(([k,t])=>'<button type="button" data-lnsp="'+k+'" class="'+(LN.sp===k?'bp-on':'')+'">'+t+'</button>').join('')+'</div><button type="button" class="ln-all" data-lnall="1">'+(sel.length===AL.length?'ล้างที่เลือก':'เลือกทั้งหมด')+'</button></div><div class="ln-chips">'+AL.map(a=>'<button type="button" data-lnacc="'+esc(a.id)+'" class="ln-chip'+(sel.includes(a.id)?' on':'')+'" aria-pressed="'+(sel.includes(a.id)?'true':'false')+'"><i></i>'+esc(a.n)+'</button>').join('')+'</div></div>';}
- const V=lnViews(),DS=V.map(v=>lnData(LN.mode,v.R,v.names)).filter(Boolean);LN.FS=DS.map(lnFlex);if(LN.pv>=LN.FS.length)LN.pv=0;
+ if(AL.length>1){h+='<div class="ln-acc"><div class="ln-ar"><span class="ln-al">บัญชีโฆษณา</span><div class="bp-seg ln-seg">'+[['sum','รวมเป็นสรุปเดียว'],['card','แยกบัญชี 1 การ์ด/บัญชี'],['each','แยกบัญชี 3 การ์ด/บัญชี']].map(([k,t])=>'<button type="button" data-lnsp="'+k+'" class="'+(LN.sp===k?'bp-on':'')+'">'+t+'</button>').join('')+'</div><button type="button" class="ln-all" data-lnall="1">'+(sel.length===AL.length?'ล้างที่เลือก':'เลือกทั้งหมด')+'</button></div><div class="ln-chips">'+AL.map(a=>'<button type="button" data-lnacc="'+esc(a.id)+'" class="ln-chip'+(sel.includes(a.id)?' on':'')+'" aria-pressed="'+(sel.includes(a.id)?'true':'false')+'"><i></i>'+esc(a.n)+'</button>').join('')+'</div></div>';}
+ const V=lnViews(),DS=V.map(v=>lnData(LN.mode,v.R,v.names)).filter(Boolean);LN.FS=LN.sp==='card'&&AL.length>1?lnCards(DS):DS.map(D=>lnFlex(D));if(LN.pv>=LN.FS.length)LN.pv=0;
  if(!DS.length)h+='<p class="mut">ยังไม่มีข้อมูลโฆษณา เชื่อมบัญชีโฆษณาก่อน</p>';
- else{if(LN.FS.length>1)h+='<div class="ln-pt"><span class="mut">ตัวอย่าง '+LN.FS.length+' ข้อความ:</span>'+DS.map((d,i)=>'<button type="button" data-lnpv="'+i+'" class="'+(i===LN.pv?'on':'')+'">'+esc(d.acc)+'</button>').join('')+'</div>';
+ else{if(LN.FS.length>1)h+='<div class="ln-pt"><span class="mut">ตัวอย่าง '+LN.FS.length+' ข้อความ:</span>'+(LN.sp==='card'?LN.FS.map((f,i)=>({acc:'ชุดที่ '+(i+1)})):DS).map((d,i)=>'<button type="button" data-lnpv="'+i+'" class="'+(i===LN.pv?'on':'')+'">'+esc(d.acc)+'</button>').join('')+'</div>';
   h+='<div class="ln-pv">'+LN.FS[LN.pv].contents.contents.map(lnPv).join('')+'</div>';}
  const n=LN.FS.length;
  h+='<div class="ln-f"><small class="mut">'+(LN.quota!=null?'โควตา LINE เดือนนี้ ใช้ไป '+fN(LN.used||0)+' / '+fN(LN.quota)+' ข้อความ · ':'')+'ส่งเข้ากลุ่มนับโควตาตามจำนวนสมาชิก'+(n>1?' × '+n+' ข้อความ':'')+'</small><button type="button" class="btn sec sm" data-lnx="1">ยกเลิก</button><button type="button" class="btn pri sm" data-lnsend="1"'+(n&&LN.to?'':' disabled')+'>'+I('send','s')+'ส่งเข้าไลน์'+(n>1?' ('+n+')':'')+'</button></div>';
