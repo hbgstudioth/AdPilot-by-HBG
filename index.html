@@ -6144,6 +6144,15 @@ html[data-theme=dark] .nc-tr{background:#13121a;border-color:rgba(255,255,255,.1
 .chf-b:hover{color:var(--ink,#1e1b4b)}.chf-b.sel{background:#fff;color:var(--ink,#1e1b4b);box-shadow:0 2px 8px -3px rgba(30,27,75,.25)}
 .chf-on.sel{color:#15803d}.chf-off.sel{color:#c0283a}
 .dcc>.ch-h{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+/* R655 upsell card */
+.cr-up .up-ks{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:4px 0 14px}
+.up-k{background:color-mix(in srgb,#c2410c 6%,var(--card,#fff));border:1px solid color-mix(in srgb,#c2410c 18%,var(--line,#ece9f7));border-radius:14px;padding:10px 12px;display:flex;flex-direction:column;gap:2px;min-width:0}
+.up-k small{font-size:11.5px;color:var(--mut);display:flex;align-items:center;gap:5px}.up-k b{font-size:20px;color:#9a3412;line-height:1.3}.up-k em{font-style:normal;font-size:11px;color:var(--mut)}
+.up-tw{overflow-x:auto}.up-t{width:100%;border-collapse:collapse;font-size:13px}.up-t th{font-size:11.5px;font-weight:600;color:var(--mut);text-align:left;padding:8px 10px;border-bottom:1px solid var(--line)}
+.up-t td{padding:8px 10px;border-bottom:1px solid color-mix(in srgb,var(--line) 70%,transparent);vertical-align:middle}.up-t .n{text-align:right;white-space:nowrap}
+.up-t td:first-child{min-width:200px}.up-bar{display:block;height:4px;border-radius:4px;background:color-mix(in srgb,#c2410c 10%,transparent);margin-top:5px}.up-bar i{display:block;height:100%;border-radius:4px;background:#ea580c}
+.up-n{margin-top:10px}
+@media(max-width:760px){.cr-up .up-ks{grid-template-columns:1fr 1fr}}
 </style>
 
 <div class="bgfx" aria-hidden="true"><i></i><i></i><i></i></div>
@@ -12443,9 +12452,9 @@ const lines=(c,m,from,to,mark,notes)=>m.slice(from,to).map((y,i)=>{const k=from+
 const custRow=(c,extra)=>'<div class="cr-row">'+av(c.name,c.cid,1)+'<span class="cx-m"><b>'+esc(c.name)+'</b><button type="button" class="cp-nm" data-cpn="'+esc(c.name)+'" title="คัดลอกชื่อ" aria-label="คัดลอกชื่อ '+esc(c.name)+'"><svg class="vi"><use href="#i-copy"/></svg></button> '+(extra||'')+'<br><small>'+esc(c.page)+'</small></span>'+openBtn(c)+'</div>';
 
 /* R314 chat report split into sub-tabs by topic */
-const CRT=[['ov','chart','ภาพรวม'],['cq','bolt','คุณภาพแชท'],['cust','cart','ลูกค้าและการซื้อ'],['beh','msg','พฤติกรรมการคุย'],['adm','users','แอดมินและการตอบ']];
+const CRT=[['ov','chart','ภาพรวม'],['cq','bolt','คุณภาพแชท'],['cust','cart','ลูกค้าและการซื้อ'],['up','tag','อัพเซล / ค่าเพิ่ม'],['beh','msg','พฤติกรรมการคุย'],['adm','users','แอดมินและการตอบ']];
 let CRK='ov';try{const v=localStorage.getItem('ap-crtab');if(CRT.some(x=>x[0]===v))CRK=v;}catch(e){}
-function crTabOf(c){if(c.matches('.cr-hint,.cr-note,.cr-load'))return'';if(c.matches('.cr-cq')||c.querySelector(':scope>.cr-cq'))return'cq';const h=[...c.querySelectorAll('h2')].map(x=>x.textContent).join(' ');
+function crTabOf(c){if(c.matches('.cr-hint,.cr-note,.cr-load'))return'';if(c.matches('.cr-cq')||c.querySelector(':scope>.cr-cq'))return'cq';if(c.matches('.cr-up'))return'up';const h=[...c.querySelectorAll('h2')].map(x=>x.textContent).join(' ');
  if(c.matches('.o1,.o2,.o3,.o6'))return'beh';if(c.matches('.o4,.o5'))return'adm';
  if(/ชำระเงิน|รายชื่อลูกค้า|ที่มาและช่องทาง|ตัดสินใจซื้อ|ออร์แกนิก/.test(h))return'cust';if(/ช่วงเวลาที่ลูกค้าทัก|ความเร็วในการตอบ/.test(h))return'adm';return'ov';}
 function crTabsApply(){const el=$('crBody'),tb=$('crTabs');if(!el||!tb)return;const K=[...el.children];K.forEach(c=>{const t=crTabOf(c);c.dataset.crt=t;});
@@ -12455,7 +12464,7 @@ function crTabsApply(){const el=$('crBody'),tb=$('crTabs');if(!el||!tb)return;co
 /* R632 colour per topic so each card is easy to tell apart: top bar, icon tile, title and key numbers use the card's tone */
 const CR_TN=[[/ซื้อ|ชำระ|ตัดสินใจ|ใกล้จอง/,'#1a9a5c'],[/รายชื่อลูกค้า|ที่มา|โฆษณา|ออร์แกนิ/,'#6c4df6'],[/พิมพ์มา|ถามอะไร/,'#2f6fe0'],[/หายไป|คุยยาว/,'#d94f8a'],[/ช่วงเวลา|ความเร็ว/,'#e0661a'],[/ทักกลับ/,'#0b8fc6'],[/ควรปรับปรุง/,'#d6455d'],[/รายวัน/,'#6c4df6']];
 const CR_KT=[[/ทั้งหมด/,'#6c4df6'],[/ใหม่/,'#d94f8a'],[/ข้อความ/,'#2f6fe0'],[/อัตราการตอบ/,'#1a9a5c'],[/เวลาตอบ/,'#e0661a'],[/คุย/,'#0b8fc6'],[/เบอร์/,'#1a9a5c']];
-const CR_TT={ov:'#6c4df6',cq:'#e0661a',cust:'#1a9a5c',beh:'#2f6fe0',adm:'#d9822b'};
+const CR_TT={ov:'#6c4df6',cq:'#e0661a',up:'#c2410c',cust:'#1a9a5c',beh:'#2f6fe0',adm:'#d9822b'};
 function crTone(el,tb){el.querySelectorAll('section.card:not(.cr-cq)').forEach(sc=>{const h=(sc.querySelector('h2')||{}).textContent||'';const t=CR_TN.find(x=>x[0].test(h));if(t){sc.classList.add('cr-tn');sc.style.setProperty('--tn',t[1]);}});
  el.querySelectorAll('.kcs .kc').forEach(k=>{const l=(k.querySelector('.l')||{}).textContent||'';const t=CR_KT.find(x=>x[0].test(l));k.style.setProperty('--tn',t?t[1]:'#6c4df6');k.classList.add('cr-tn');});
  tb.querySelectorAll('[data-crt]').forEach(b=>b.style.setProperty('--tn',CR_TT[b.dataset.crt]||'#6c4df6'));}
@@ -12863,6 +12872,38 @@ window.__crRender=D=>renderRep(D);
 {const _r0=renderRep;renderRep=function(D){const r=_r0.apply(this,arguments);try{const el=$('crBody'),C=RP.C;if(el&&D.pend){const hn=el.querySelector('.cr-hint');if(hn)hn.insertAdjacentHTML('beforeend','<span class="cr-pend"> · กำลังโหลดช่วงก่อนหน้าเพื่อเทียบ % (ตัวเลขช่วงที่เลือกครบแล้ว)</span>');}
  if(el&&D.capHit&&D.capHit.length){const hn=el.querySelector('.cr-hint');if(hn&&!hn.querySelector('.cr-cap'))hn.insertAdjacentHTML('beforeend','<b class="cr-cap"> · ดึงไม่ครบ: '+D.capHit.map(esc).join(', ')+' มีแชทเกิน 50,000 ห้อง</b>');}
  if(el&&C&&C.length&&!el.querySelector('.cr-cq')){const x=cqHTML(C,D.a,D.e,D.pa);if(x){const hn=el.querySelector('.cr-hint');hn?hn.insertAdjacentHTML('afterend',x):el.insertAdjacentHTML('afterbegin',x);}}}catch(err){console.warn('cq',err);}return r;};}
+
+/* R655 upsell / add-on fees the admins offered in chat: item, price, how often, average (text rules only, no AI) */
+const UP_KEY=/เพิ่ม|อัพ|อัป|upgrade|บวก|เสริม|ค่า[ก-๙a-zA-Z]|\+\s*\d|ราคารวม|รวมเป็น|ท็อป|top\s?up|option|ออปชั่น/i,UP_NO=/มัดจำ|โอน|ผ่อน|ส่วนลด|ลดเหลือ|ลดราคา|ลด\s*\d|เหลือ|จาก\s*\d|ปกติ|โปร(?!แกรม)|สลิป|เลขบัญชี|บัญชี|ยอดรวม|ยอดชำระ/i;
+const UP_PR=/(?:\+\s*)?(?:฿\s*)?(\d{1,3}(?:,\d{3})+|\d{3,6})(?:\.\d+)?\s*(บาท|฿|\.-|-|บ\b|THB)?/gi;
+function upName(t){let x=String(t).replace(UP_PR,' ').replace(/https?:\S+/g,' ').replace(/[\d+*=:•·\-–_()\[\]{}!?.,"'“”/\\|]+/g,' ').replace(/\b(บาท|THB)\b|บาท/g,' ').replace(/^(\s*(เพิ่ม(เติม)?|บวก(เพิ่ม)?|และ|กับ|ถ้า|หาก|อัพ(เกรด)?|อัป(เกรด)?|เสริม|ราคา|รวม|ท่าน|คุณ|ลูกค้า|นะคะ|นะครับ|ค่ะ|คะ|ครับ)\s*)+/,'').replace(/(\s*(ค่ะ|คะ|ครับ|นะคะ|นะครับ|จ้า|จ้ะ|เพิ่ม(เติม)?|บวก|อีก|ราคา))+\s*$/,'').replace(/\s+/g,' ').trim();
+ if(x.length>28)x=x.slice(0,28).trim()+'…';return x;}
+function upScan(C,a,e){const I={},rooms=new Set(),pr=new Set();let N=0;
+ (C||[]).forEach(c=>{let any=false,talk=false;(c.msgs||[]).forEach(y=>{if(y.t<a||y.t>=e||!cqAdm(y,c))return;const tx=String(y.text||'');if(/\d{3}/.test(tx)&&/บาท|฿|\.-|ราคา/.test(tx))talk=true;
+   tx.split(/\n+/).forEach(ln=>{if(!UP_KEY.test(ln)||UP_NO.test(ln))return;UP_PR.lastIndex=0;let m,vals=[];while((m=UP_PR.exec(ln))){const raw=m[0],v=+m[1].replace(/,/g,'');const okFmt=/,/.test(m[1])||m[2]||/^\+/.test(raw.trim())||/฿/.test(raw);if(!okFmt||v<100||v>500000)continue;if(!m[2]&&v>=2560&&v<=2580)continue;vals.push(v);}
+    if(!vals.length)return;const nm=upName(ln);if(nm.length<2)return;const k=nm.toLowerCase().replace(/\s+/g,'');
+    const o=I[k]=I[k]||{n:nm,rooms:new Map(),P:[]};const v=vals[0];o.P.push(v);if(!o.rooms.has(c))o.rooms.set(c,{v,t:ln.trim().slice(0,160)});any=true;});});
+  if(any)rooms.add(c);if(talk)pr.add(c);if((c.msgs||[]).some(y=>y.t>=a&&y.t<e))N++;});
+ const L=Object.values(I).map(o=>{const P=o.P.slice().sort((p,q)=>p-q);return{n:o.n,rooms:o.rooms,cnt:o.rooms.size,min:P[0],max:P[P.length-1],med:P[P.length>>1],avg:P.reduce((t,v)=>t+v,0)/P.length,times:P.length};}).filter(o=>o.cnt>=1).sort((p,q)=>q.cnt-p.cnt||q.avg-p.avg);
+ const per=[...rooms].map(c=>L.reduce((t,o)=>t+(o.rooms.has(c)?o.rooms.get(c).v:0),0)),avgRoom=per.length?per.reduce((t,v)=>t+v,0)/per.length:null;
+ const paid=[...rooms].filter(c=>{try{const sl=slipOf(c);return sl&&sl.t>=a&&sl.t<e;}catch(_){return false;}});
+ return{L,rooms,N,talk:pr.size,avgRoom,paid};}
+let UPX=null;
+function upHTML(C,a,e){const U=upScan(C,a,e);UPX=U;const b=v=>v==null?'-':'฿'+fN(Math.round(v)),pc=(x,y)=>y?Math.round(x/y*100)+'%':'-';
+ const kp=(ic,l,v,s)=>'<div class="up-k"><small>'+crI(ic)+' '+l+'</small><b>'+v+'</b>'+(s?'<em>'+s+'</em>':'')+'</div>';
+ let h='<section class="card cr-up"><div class="ch-h"><h2><svg class="vi"><use href="#i-tag"/></svg>อัพเซล / ค่าใช้จ่ายเพิ่ม ที่แอดมินเสนอ <small class="xs mut">อ่านจากข้อความแอดมินในช่วงนี้ · ไม่ใช้ AI</small></h2></div>';
+ if(!U.L.length)return h+'<p class="bem">'+crI('tag')+'ช่วงนี้ยังไม่พบข้อความแอดมินที่เสนอรายการเพิ่มพร้อมราคา (เช่น "เพิ่ม...", "ค่า...", "+ ... บาท")</p></section>';
+ const all=U.L.flatMap(o=>[...o.rooms.values()].map(x=>x.v)),avgItem=all.reduce((t,v)=>t+v,0)/all.length;
+ h+='<div class="up-ks">'+kp('users','ห้องที่แอดมินเสนอขายเพิ่ม',fN(U.rooms.size)+' ห้อง',pc(U.rooms.size,U.talk)+' ของห้องที่คุยเรื่องราคา ('+fN(U.talk)+')')+kp('tag','รายการที่เสนอ',fN(U.L.length)+' รายการ','เสนอรวม '+fN(all.length)+' ครั้ง')+kp('wallet','ราคาเฉลี่ยต่อรายการ',b(avgItem),'ทุกรายการรวมกัน')+kp('cart','ยอดเพิ่มเฉลี่ยต่อห้อง',b(U.avgRoom),'รวมทุกรายการที่เสนอในห้องเดียวกัน')+kp('card','ห้องที่เสนอแล้วส่งสลิป',fN(U.paid.length)+' ห้อง',pc(U.paid.length,U.rooms.size)+' ของห้องที่เสนอ')+'</div>';
+ const mx=Math.max(...U.L.map(o=>o.cnt));
+ h+='<div class="up-tw"><table class="up-t"><thead><tr><th>รายการที่เสนอเพิ่ม</th><th class="n">ห้องที่เสนอ</th><th>ราคาที่บอก</th><th class="n">ราคาเฉลี่ย</th><th class="n">ราคากลาง</th><th></th></tr></thead><tbody>'+
+  U.L.slice(0,20).map((o,i)=>'<tr><td><b>'+esc(o.n)+'</b><span class="up-bar"><i style="width:'+(o.cnt/mx*100).toFixed(0)+'%"></i></span></td><td class="n"><b>'+fN(o.cnt)+'</b></td><td>'+(o.min===o.max?b(o.min):b(o.min)+' – '+b(o.max))+'</td><td class="n"><b>'+b(o.avg)+'</b></td><td class="n">'+b(o.med)+'</td><td><button type="button" class="btn sec xs-b" data-upi="'+i+'">ดูแชท</button></td></tr>').join('')+'</tbody></table></div>'+
+  (U.L.length>20?'<p class="xs mut">แสดง 20 รายการที่เสนอบ่อยสุด จากทั้งหมด '+U.L.length+' รายการ</p>':'')+
+  '<p class="xs mut up-n">นับจากบรรทัดข้อความแอดมินที่มีคำว่า เพิ่ม / ค่า... / บวก / อัพ / เสริม / + พร้อมราคา (มี บาท, ฿, .- หรือตัวเลขมีคอมมา) ไม่นับมัดจำ โอน ผ่อน ส่วนลด และราคาโปร · ชื่อรายการตัดจากข้อความจริง ถ้าแอดมินพิมพ์ชื่อต่างกันจะแยกเป็นคนละแถว · ราคาเฉลี่ย = เฉลี่ยราคาที่แอดมินบอกในแต่ละห้อง</p></section>';
+ return h;}
+document.addEventListener('click',ev=>{const b=ev.target.closest('[data-upi]');if(!b||!UPX)return;const o=UPX.L[+b.dataset.upi];if(!o)return;
+ modal('@tag|'+o.n+' · '+o.cnt+' ห้อง','ข้อความที่แอดมินเสนอ · กดเปิดแชทเพื่อดูบทสนทนาจริง',[...o.rooms.entries()].sort((p,q)=>q[1].v-p[1].v).map(([c,x])=>custRow(c,'<small class="mut">฿'+fN(x.v)+' · “'+esc(x.t)+'”</small>')).join(''));});
+{const _ru=renderRep;renderRep=function(D){const r=_ru.apply(this,arguments);try{const el=$('crBody'),C=RP.C;if(el&&C&&C.length&&!el.querySelector('.cr-up')){el.insertAdjacentHTML('beforeend',upHTML(C,D.a,D.e));}}catch(err){console.warn('up',err);}return r;};}
 
 {const _rr=renderRep;renderRep=function(D){const r=_rr.apply(this,arguments);try{crTabsApply();}catch(e){console.warn(e);}return r;};}
 async function report(force){if(RP.busy)return;if(!RP.d)RP.d=crInit();crRG();RP.busy=true;const el=$('crBody');const K=RP.d.since+'|'+RP.d.until;if(force)delete RP.data[K];
