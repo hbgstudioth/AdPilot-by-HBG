@@ -6169,6 +6169,28 @@ html[data-theme=dark] .nc-tr{background:#13121a;border-color:rgba(255,255,255,.1
 #bpW.bp-gon .bp-out{position:relative;outline:2.5px solid #16a34a;outline-offset:5px;border-radius:14px}
 #bpW.bp-gon .bp-out::before{content:attr(data-step);position:absolute;z-index:2;top:-12px;right:10px;padding:2px 10px;border-radius:999px;background:#16a34a;color:#fff;font-size:11px;font-weight:700}
 #bpW.bp-gon .bp-f:not(.bp-need) .bp-in,#bpW.bp-gon .bp-seg:not(:has(.bp-on)){opacity:.7}
+
+/* R660 menu rights */
+.pm-mn .mn-lg{display:flex;flex-wrap:wrap;gap:6px 16px;margin:4px 0 10px}.pm-mn .mn-lg span{display:inline-flex;align-items:center;gap:5px}.pm-mn .mn-lg i{width:9px;height:9px;border-radius:50%;display:inline-block}
+.mn-lg i.u,.mn-sm i.u::before{background:#16a34a}.mn-lg i.v,.mn-sm i.v::before{background:#d97706}.mn-lg i.o,.mn-sm i.o::before{background:#9aa1b2}
+.mn-p{border-radius:14px}.mn-p.open{background:#f7f5ff;box-shadow:inset 0 0 0 1px #e6e0ff;padding-bottom:10px}
+.pm-r.mn-r{grid-template-columns:auto minmax(0,1fr) auto auto!important;display:grid;align-items:center;gap:10px}
+.mn-sm{display:inline-flex;gap:6px;flex-wrap:wrap;font-size:11.5px}.mn-sm i{font-style:normal;display:inline-flex;align-items:center;gap:4px;background:#f4f4f7;border-radius:999px;padding:2px 8px;color:#4b5163}.mn-sm i::before{content:'';width:7px;height:7px;border-radius:50%}
+.mn-sm.all{color:#15803d;background:#e8f7ee;border-radius:999px;padding:2px 9px}
+.mn-ed{margin:4px 10px 0;display:flex;flex-direction:column;gap:10px}
+.mn-pre{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.mn-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:8px}
+.mn-it{display:flex;align-items:center;justify-content:space-between;gap:8px;background:#fff;border:1px solid #ece8fb;border-left:4px solid #16a34a;border-radius:12px;padding:7px 8px 7px 10px;transition:border-color .15s}
+.mn-it.mn-view{border-left-color:#d97706}.mn-it.mn-off{border-left-color:#c4c8d4;background:#fafafb}.mn-it.mn-off .mn-t{opacity:.55}
+.mn-t{display:inline-flex;align-items:center;gap:7px;min-width:0;font-size:12.5px}.mn-t b{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mn-t svg{width:15px;height:15px;flex:none;color:#6c4df6}
+.mn-seg{display:inline-flex;background:#f1eefc;border-radius:999px;padding:2px;flex:none}.mn-seg button{border:0;background:transparent;font:inherit;font-size:11.5px;padding:4px 9px;border-radius:999px;cursor:pointer;color:#5b5f72}
+.mn-seg button.on[data-m=use]{background:#16a34a;color:#fff}.mn-seg button.on[data-m=view]{background:#d97706;color:#fff}.mn-seg button.on[data-m=off]{background:#6b7280;color:#fff}
+.mn-ft{display:flex;justify-content:flex-end;gap:8px}
+@media(max-width:760px){.pm-r.mn-r{grid-template-columns:auto minmax(0,1fr)!important}.pm-r.mn-r .mn-sm,.pm-r.mn-r>.btn{grid-column:2}.mn-grid{grid-template-columns:1fr}}
+.ap-ro-b{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 12px;padding:9px 14px;border-radius:14px;background:#fff7e6;border:1px solid #fde1a8;color:#92400e;font-size:12.5px}.ap-ro-b b{font-weight:700}
+.ap-ro-t{position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);opacity:0;pointer-events:none;z-index:9999;display:flex;align-items:center;gap:8px;background:#1e1b4b;color:#fff;border-radius:999px;padding:9px 16px;font-size:13px;transition:.2s}.ap-ro-t.on{opacity:1;transform:translate(-50%,0)}
+.ap-nomenu{position:fixed;inset:0;z-index:9000;display:grid;place-items:center;background:rgba(245,242,255,.92)}.ap-nomenu>div{background:#fff;border-radius:20px;padding:26px 30px;text-align:center;max-width:380px;box-shadow:0 20px 50px rgba(30,27,75,.15);display:flex;flex-direction:column;align-items:center;gap:6px}.ap-nomenu p{margin:0;color:#6b7080;font-size:13px}
+html[data-theme=dark] .mn-it{background:#15131f;border-color:#2a2540}html[data-theme=dark] .mn-p.open{background:#121019}html[data-theme=dark] .mn-seg{background:#211e3a}html[data-theme=dark] .mn-sm i{background:#211e3a;color:#c9c6d8}
 </style>
 
 <div class="bgfx" aria-hidden="true"><i></i><i></i><i></i></div>
@@ -6942,6 +6964,25 @@ window.__line={ready:()=>!!sb,call:async body=>{if(!sb)throw new Error(PERM_ON?'
  if(r.error){let j=null,st=r.error.context&&r.error.context.status||0;try{j=await r.error.context.json();}catch(e){}if(!st||st===404||/Failed to send/i.test(r.error.message||''))throw new Error('ยังไม่ได้ติดตั้งตัวส่ง line-send ใน Supabase');throw new Error(j&&j.error||r.error.message);}return r.data;}};
 window.__aiChat=async(q,ctx)=>{if(!sb)throw new Error('ต้องล็อกอินแอปผ่าน Google ก่อน');const r=await sb.functions.invoke('ai-chat',{body:{q,ctx}});
  if(r.error){let m=r.error.message||'';try{const j=await r.error.context.json();if(j&&j.error)m=j.error;}catch(e){}if(/Failed to send|not found|404/i.test(m))m='ยังไม่ได้ติดตั้งผู้ช่วยตอบคำถาม (ai-chat) ใน Supabase';throw new Error(m);}return r.data;};
+/* R660 menu rights: off = menu hidden, view = open the page but saving / sending / ad on-off are blocked, use = full. Only the system owner sets them (access page). */
+window.__menuMode=v=>{const P=window.__PERM;if(!P||P.admin||!P.menus)return'use';const m=P.menus[v];return m==='off'||m==='view'?m:'use';};
+function menuGuard(){const P=window.__PERM;if(!P||P.admin||!P.menus||window.__menuG)return;window.__menuG=1;const M=window.__menuMode;
+ const navs=[...document.querySelectorAll('nav a[data-v]')],offs=navs.filter(a=>M(a.dataset.v)==='off').map(a=>a.dataset.v);
+ const css=document.createElement('style');css.textContent=(offs.length?offs.map(v=>'a[data-v="'+v+'"]').join(',')+'{display:none!important}':'')+(M('line')==='off'?'.ln-btn{display:none!important}':'');document.head.appendChild(css);
+ /* a menu group whose items are all off is hidden too */const grp=()=>{const nv=document.querySelector('nav');if(!nv)return;nv.querySelectorAll('*').forEach(el=>{const L=[...el.querySelectorAll('a[data-v]')];if(L.length&&!el.matches('a')&&L.every(x=>offs.includes(x.dataset.v)))el.style.display='none';});nv.querySelectorAll('.grp').forEach(g=>{let n=g.nextElementSibling;const L=[];while(n&&!n.classList.contains('grp')){if(n.matches('a[data-v]'))L.push(n);n=n.nextElementSibling;}if(L.length&&L.every(x=>offs.includes(x.dataset.v)))g.style.display='none';});};if(offs.length){grp();setTimeout(grp,600);setTimeout(grp,2000);}
+ const LK='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>';
+ const first=()=>{const a=navs.find(a=>M(a.dataset.v)!=='off');return a?a.dataset.v:null;};
+ let tt=null;const tip=t=>{let b=document.getElementById('apRoT');if(!b){b=document.createElement('div');b.id='apRoT';b.className='ap-ro-t';document.body.appendChild(b);}b.innerHTML=LK+'<span>'+t+'</span>';b.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>b.classList.remove('on'),2600);};
+ const chk=()=>{const v=(location.hash||'#setup').slice(1),mode=M(v);
+  if(mode==='off'){const f=first();if(f&&f!==v){location.replace('#'+f);return;}if(!f&&!document.getElementById('apNoMenu'))document.body.insertAdjacentHTML('beforeend','<div class="ap-nomenu" id="apNoMenu"><div>'+LK+'<b>ยังไม่มีเมนูที่ใช้ได้</b><p>เจ้าของระบบยังไม่ได้เปิดเมนูให้บัญชีนี้ ติดต่อเจ้าของระบบเพื่อขอสิทธิ์</p></div></div>');return;}
+  document.querySelectorAll('main.view').forEach(m=>m.classList.toggle('ap-ro',m.id==='v-'+v&&mode==='view'));
+  const m=document.getElementById('v-'+v);if(m&&mode==='view'&&!m.querySelector(':scope>.ap-ro-b'))m.insertAdjacentHTML('afterbegin','<div class="ap-ro-b">'+LK+'<b>ดูได้อย่างเดียว</b><span>เมนูนี้ดูข้อมูลได้ แต่บันทึก ส่ง หรือเปิด/ปิดแอดไม่ได้ (เจ้าของระบบเป็นผู้กำหนดสิทธิ์)</span></div>');};
+ addEventListener('hashchange',chk);chk();
+ const W='.pri,.stg,[data-tgst],[type=submit],.danger,[data-sv],[data-x],.ln-send',FREE='.dtabs,[role=tablist],.seg,.sdd,.ap-ro-b,.modal-x,[data-close]';
+ document.addEventListener('click',e=>{const m=e.target.closest&&e.target.closest('main.view.ap-ro');if(!m)return;const b=e.target.closest(W);if(!b||!m.contains(b)||b.closest(FREE))return;e.preventDefault();e.stopImmediatePropagation();tip('เมนูนี้ดูได้อย่างเดียว');},true);
+ document.addEventListener('focusin',e=>{const t=e.target,m=t.closest&&t.closest('main.view.ap-ro');if(!m)return;const ty=(t.type||'').toLowerCase();if(t.matches('textarea,[contenteditable="true"]')||(t.tagName==='INPUT'&&!/search|date|checkbox|radio|range/.test(ty)&&!/ค้นหา|search/i.test(t.placeholder||''))){t.blur();tip('เมนูนี้ดูได้อย่างเดียว แก้ไขไม่ได้');}},true);
+ const g=window.__apGraph;if(g&&g.post){const po=g.post;g.post=async(a,b)=>{const v=(location.hash||'#setup').slice(1);if(M(v)!=='use')throw new Error('คุณมีสิทธิ์ดูอย่างเดียวในเมนูนี้');return po(a,b);};}
+ const ln=window.__line;if(ln&&ln.call){const lc=ln.call;ln.call=async b=>{if(M('line')==='off')throw new Error('บัญชีนี้ไม่มีสิทธิ์ส่งรายงานเข้าไลน์');return lc(b);};}}
 async function loadPerm(uid){
  const [a,n,p,m,c]=await Promise.all([sb.from('app_admins').select('user_id').eq('user_id',uid),sb.from('app_admins').select('user_id'),
   sb.from('profiles').select('*').eq('id',uid),sb.from('company_members').select('*').eq('user_id',uid),sb.from('companies').select('*')]);
@@ -6949,7 +6990,9 @@ async function loadPerm(uid){
  const companies=chk(c).filter(x=>M.some(y=>y.company_id===x.id)&&x.active&&(!x.expires||x.expires>=today)).map(x=>({...x,role:M.find(y=>y.company_id===x.id).role}));
  const accs=companies.length?chk(await sb.from('company_accounts').select('*').in('company_id',companies.map(x=>x.id))):[];
  const me=chk(p)[0]||{status:'pending'};
- return{uid,admin:chk(a).length>0,noAdmin:chk(n).length===0,status:me.status,me,companies,accs};}
+ /* R660 menu rights set by the system owner (table menu_access); no row or no table = every menu */
+ let menus=null,menuErr='';try{const em=String(me.email||window.__ME_EMAIL||'').toLowerCase();if(em){const r=await sb.from('menu_access').select('menus').eq('email',em);if(r.error)menuErr=r.error.message;else menus=((r.data||[])[0]||{}).menus||null;}}catch(e){menuErr=e.message;}
+ return{uid,admin:chk(a).length>0,noAdmin:chk(n).length===0,status:me.status,me,companies,accs,menus,menuErr};}
 async function permBoot(){
  st('กำลังตรวจสิทธิ์ผู้ใช้...');
  if(!window.supabase)await loadJs('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js');
@@ -6981,12 +7024,16 @@ function permRole(){const P=window.__PERM;if(!P)return'';if(P.admin)return'เ�
 const fmtT=t=>{try{return new Date(t).toLocaleString('th-TH',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});}catch(e){return'';}};
 const ini=n=>esc(((n||'?').trim()[0]||'?').toUpperCase());
 async function logA(company_id,text){try{await sb.from('audit_log').insert({actor:window.__PERM.uid,company_id:company_id||null,text});}catch(e){}}
-let ACC_OPEN=null;
+let ACC_OPEN=null,MN_OPEN='',MN_DR=null;
+const mnList=()=>{const o=[...document.querySelectorAll('nav a[data-v]')].map(a=>{const u=a.querySelector('use');return{k:a.dataset.v,t:a.getAttribute('title')||a.textContent.trim(),ic:u&&(u.getAttribute('href')||u.getAttribute('xlink:href'))};});o.push({k:'line',t:'ส่งรายงานเข้าไลน์',ic:'#i-send'});return o;};
+const mnV=(m,k)=>{const v=m&&m[k];return v==='off'||v==='view'?v:'use';};
+const MN_REP=['dashboard','performance','weekly','compare','chatrep','report'];
 async function renderPerm(B,h){const P=window.__PERM;if(!P||!sb){B.innerHTML='';return;}
  if(!B.innerHTML.trim())B.innerHTML='<div class="card"><p class="mut">กำลังโหลดสิทธิ์...</p></div>';
  let D;try{const r=await Promise.all([sb.from('profiles').select('*').order('created_at'),sb.from('companies').select('*').order('created_at'),sb.from('company_members').select('*'),
   sb.from('company_accounts').select('*').order('created_at'),sb.from('invites').select('*').is('used_at',null).order('created_at',{ascending:false}),sb.from('audit_log').select('*').order('created_at',{ascending:false}).limit(30),sb.from('app_admins').select('user_id'),sb.from('email_grants').select('*').order('created_at')]);
   const [pr,co,me,ac,iv,lg,ad,gr]=r.map(chk);D={pr,co,me,ac,iv,lg,ad,gr};}catch(e){B.innerHTML='<div class="card"><p class="er">โหลดสิทธิ์ไม่สำเร็จ: '+esc(e.message)+'</p></div>';return;}
+ let MN=[],MNE='';if(P.admin){try{const r=await sb.from('menu_access').select('*');if(r.error)MNE=r.error.message;else MN=r.data||[];}catch(e){MNE=e.message;}}D.mn=MN;
  const {I}=h,pn=id=>(D.pr.find(p=>p.id===id)||{}).name||'ผู้ใช้',pe=id=>(D.pr.find(p=>p.id===id)||{}).email||'',isAd=id=>D.ad.some(a=>a.user_id===id);
  const myRole=cid=>P.admin?'admin':((D.me.find(m=>m.company_id===cid&&m.user_id===P.uid)||{}).role||'');
  const canEdit=cid=>P.admin||myRole(cid)==='owner';
@@ -7035,6 +7082,16 @@ async function renderPerm(B,h){const P=window.__PERM;if(!P||!sb){B.innerHTML='';
    D.gr.filter(g=>g.role==='admin').map(g=>'<div class="pm-r pm-l"><span class="pm-n">'+esc(g.email)+'<small class="mut">รอเข้าสู่ระบบครั้งแรก · เจ้าของสูงสุด</small></span><span></span><button class="ibtn" data-x="g-rm" data-g="'+g.id+'" title="ยกเลิก">'+I('x','s')+'</button></div>').join('')+'</div>'+
    '<form class="pm-em" data-admin="1"><div class="pm-row"><input class="inp" type="email" name="em" placeholder="เพิ่มเมลเจ้าของสูงสุด" required><button class="btn pri sm">'+I('plus','s')+'เพิ่ม</button></div></form></section>':'')+
   (myCos.length?myCos.map(coCard).join(''):'<section class="card"><p class="mut">ยังไม่มีบริษัท'+(P.admin?' กด "เพิ่มบริษัท" เพื่อเริ่ม':'')+'</p></section>')+
+  (P.admin?(()=>{/* R660 menu rights per person, system owner only */const L=mnList(),ppl=[],seen=new Set();D.pr.filter(p=>!isAd(p.id)&&p.email).forEach(p=>{const em=p.email.toLowerCase();if(seen.has(em))return;seen.add(em);ppl.push({em,n:p.name||'ผู้ใช้',cs:D.me.filter(m=>m.user_id===p.id).map(m=>(D.co.find(c=>c.id===m.company_id)||{}).name).filter(Boolean)});});
+   D.gr.filter(g=>g.role!=='admin').forEach(g=>{const em=g.email.toLowerCase();if(seen.has(em))return;seen.add(em);ppl.push({em,n:'รอเข้าสู่ระบบครั้งแรก',wait:1,cs:[(D.co.find(c=>c.id===g.company_id)||{}).name].filter(Boolean)});});
+   const sum=em=>{const r=D.mn.find(x=>x.email===em);if(!r)return'<span class="mn-sm all">ใช้ได้ทุกเมนู (ยังไม่ได้ตั้ง)</span>';const c={use:0,view:0,off:0};L.forEach(x=>c[mnV(r.menus,x.k)]++);return'<span class="mn-sm"><i class="u">ใช้งาน '+c.use+'</i><i class="v">ดูอย่างเดียว '+c.view+'</i><i class="o">ปิด '+c.off+'</i></span>';};
+   const ed=em=>{const d=MN_DR&&MN_DR.em===em?MN_DR.m:Object.assign({},(D.mn.find(x=>x.email===em)||{}).menus||{});MN_DR={em,m:d};
+    return'<div class="mn-ed" data-e="'+esc(em)+'"><div class="mn-pre"><span class="xs mut">ตั้งเร็ว:</span><button type="button" class="btn sec sm" data-x="mn-pre" data-p="all">ใช้ได้ทุกเมนู</button><button type="button" class="btn sec sm" data-x="mn-pre" data-p="view">ดูได้อย่างเดียวทุกเมนู</button><button type="button" class="btn sec sm" data-x="mn-pre" data-p="rep">ดูรายงานอย่างเดียว</button><button type="button" class="btn sec sm" data-x="mn-pre" data-p="off">ปิดทุกเมนู</button></div>'+
+     '<div class="mn-grid">'+L.map(x=>{const v=mnV(d,x.k);return'<div class="mn-it mn-'+v+'" data-k="'+x.k+'"><span class="mn-t">'+(x.ic?'<svg class="vi"><use href="'+esc(x.ic)+'"/></svg>':I('send','s'))+'<b>'+esc(x.t)+'</b></span><span class="mn-seg">'+[['use','ใช้งาน'],['view','ดูอย่างเดียว'],['off','ปิด']].map(([m,t])=>'<button type="button" data-x="mn-set" data-k="'+x.k+'" data-m="'+m+'" class="'+(v===m?'on':'')+'">'+t+'</button>').join('')+'</span></div>';}).join('')+'</div>'+
+     '<div class="mn-ft"><button type="button" class="btn sec sm" data-x="mn-x">ยกเลิก</button>'+(D.mn.some(x=>x.email===em)?'<button type="button" class="btn sec sm" data-x="mn-del" title="ลบการตั้งค่า กลับไปใช้ได้ทุกเมนู">ล้างการตั้งค่า</button>':'')+'<button type="button" class="btn pri sm" data-x="mn-save">'+I('check','s')+'บันทึกสิทธิ์</button></div></div>';};
+   return'<section class="card pm-mn" id="pmMn"><h2>'+I('lock')+'สิทธิ์เมนูรายคน<span class="pill">เฉพาะเจ้าของระบบ</span></h2><p class="xs mut mn-lg"><span><i class="u"></i><b>ใช้งาน</b> ดูและกดทำงานได้</span><span><i class="v"></i><b>ดูอย่างเดียว</b> เปิดดูได้ แต่บันทึก ส่ง หรือเปิด/ปิดแอดไม่ได้</span><span><i class="o"></i><b>ปิด</b> ไม่เห็นเมนูนี้</span></p>'+
+    (MNE?'<p class="stg-tip warn">ยังใช้สิทธิ์เมนูไม่ได้: ต้องรันไฟล์ <b>supabase/menu_access.sql</b> ใน Supabase › SQL Editor ก่อน ('+esc(MNE)+')</p>':'')+
+    '<div class="pm-list">'+(ppl.length?ppl.map(x=>'<div class="mn-p'+(MN_OPEN===x.em?' open':'')+'"><div class="pm-r mn-r"><b class="pm-av'+(x.wait?' pm-wait':'')+'">'+(x.wait?I('clock','s'):ini(x.n))+'</b><span class="pm-n">'+esc(x.n)+'<small class="mut">'+esc(x.em)+(x.cs.length?' · '+esc(x.cs.join(', ')):'')+'</small></span>'+sum(x.em)+'<button type="button" class="btn sec sm" data-x="mn-open" data-e="'+esc(x.em)+'"'+(MNE?' disabled':'')+'>'+I('edit','s')+(MN_OPEN===x.em?'ปิด':'ตั้งสิทธิ์')+'</button></div>'+(MN_OPEN===x.em?ed(x.em):'')+'</div>').join(''):'<p class="xs mut">ยังไม่มีผู้ใช้ที่มีเมล</p>')+'</div><p class="xs mut pm-note">'+I('shield','s')+'<span>เจ้าของระบบใช้ได้ทุกเมนูเสมอ · คนที่ยังไม่ได้ตั้งจะใช้ได้ทุกเมนู · มีผลเมื่อเขาโหลดหน้าใหม่</span></p></section>';})():'')+
   (P.admin?'<section class="card"><h2>'+I('users')+'ผู้ใช้ทั้งหมด</h2><div class="pm-list">'+users.map(p=>{const cs=D.me.filter(m=>m.user_id===p.id).map(m=>(D.co.find(c=>c.id===m.company_id)||{}).name+' ('+RN[m.role]+')');
    return'<div class="pm-r pm-u"><b class="pm-av">'+ini(p.name)+'</b><span class="pm-n">'+esc(p.name||'ผู้ใช้')+(isAd(p.id)?' <em class="pill ok">เจ้าของสูงสุด</em>':'')+'<small class="mut">'+(p.email?esc(p.email)+' · ':'')+(cs.length?esc(cs.join(', ')):'ยังไม่อยู่บริษัทใด')+' · ใช้ล่าสุด '+fmtT(p.last_seen)+'</small></span>'+
    (p.status==='blocked'?'<em class="pill warn">ถูกระงับ</em>':'<span></span>')+(isAd(p.id)?'<span></span>':'<button class="btn sec sm" data-x="'+(p.status==='blocked'?'u-unblock':'u-block')+'" data-u="'+p.id+'">'+(p.status==='blocked'?'เปิดใช้':'ระงับ')+'</button>')+'</div>';}).join('')+'</div></section>':'')+
@@ -7044,6 +7101,15 @@ async function renderPerm(B,h){const P=window.__PERM;if(!P||!sb){B.innerHTML='';
  const re=()=>renderPerm(B,h),cid=el=>{const s=el.closest('[data-c]');return s&&s.dataset.c;},coN=id=>(D.co.find(c=>c.id===id)||{}).name||'';
  const run=async(fn,msg)=>{try{await fn();if(msg)h.toast(msg,1);}catch(e){h.toast('ทำไม่สำเร็จ: '+e.message);}re();};
  B.onclick=async e=>{const b=e.target.closest('[data-x]');if(!b||b.tagName==='SELECT')return;const x=b.dataset.x,c=cid(b);
+  if(x.startsWith('mn-')){e.preventDefault();if(!P.admin)return;const L=mnList();
+   if(x==='mn-open'){const em=b.dataset.e;MN_OPEN=MN_OPEN===em?'':em;MN_DR=null;return re();}
+   if(x==='mn-x'){MN_OPEN='';MN_DR=null;return re();}
+   if(!MN_DR)return;
+   if(x==='mn-set'||x==='mn-pre'){const set=(k,m)=>{MN_DR.m[k]=m;const it=B.querySelector('.mn-ed .mn-it[data-k="'+k+'"]');if(it){it.className='mn-it mn-'+m;it.querySelectorAll('[data-m]').forEach(y=>y.classList.toggle('on',y.dataset.m===m));}};
+    if(x==='mn-set')set(b.dataset.k,b.dataset.m);else{const pr=b.dataset.p;L.forEach(y=>set(y.k,pr==='all'?'use':pr==='view'?(y.k==='line'?'off':'view'):pr==='off'?'off':MN_REP.includes(y.k)?'view':'off'));}return;}
+   if(x==='mn-save'){const em=MN_DR.em,m={};L.forEach(y=>{m[y.k]=mnV(MN_DR.m,y.k);});return run(async()=>{chk(await sb.from('menu_access').upsert({email:em,menus:m,updated_by:P.uid,updated_at:new Date().toISOString()}));const c2={use:0,view:0,off:0};Object.values(m).forEach(v=>c2[v]++);await logA(null,'ตั้งสิทธิ์เมนูของ '+em+' (ใช้งาน '+c2.use+' · ดูอย่างเดียว '+c2.view+' · ปิด '+c2.off+')');MN_OPEN='';MN_DR=null;},'บันทึกสิทธิ์เมนูแล้ว');}
+   if(x==='mn-del'){const em=MN_DR.em;return run(async()=>{chk(await sb.from('menu_access').delete().eq('email',em));await logA(null,'ล้างสิทธิ์เมนูของ '+em+' (ใช้ได้ทุกเมนู)');MN_OPEN='';MN_DR=null;},'ล้างแล้ว ใช้ได้ทุกเมนู');}
+   return;}
   if(x==='open'){ACC_OPEN=ACC_OPEN===c?'':c;b.closest('.pm-co').classList.toggle('open');return;}
   if(x==='co-new'){$g('pmNew').hidden=false;$g('pmNew').elements.cn.focus();return;}
   if(x==='co-x'){$g('pmNew').hidden=true;return;}
@@ -7183,7 +7249,7 @@ const ACP=Promise.race([G(id+'/ads',{fields:'id,name,adset_id,effective_status,c
  /* R658 anything skipped or failed = incomplete: not kept as a finished pull, and the page fills it in again */if(FSK||MISS.length||Object.keys(PERR).length)d.fast=1;else try{sessionStorage.setItem(ck,JSON.stringify({t:Date.now(),d}));}catch(e){}
  return d;}
 function start(d){window.__REALALL=d&&d.byAcc?d:null;d=accView(d);window.__REAL=d;const lr=liveRange();window.__RANGE={k:lr.k,since:d.range.since,until:d.range.until};window.__onRange=r=>{if(window.__apRangeChange)return window.__apRangeChange(r);try{localStorage.setItem('ap-range',JSON.stringify(r));}catch(e){}location.reload();return true;};try{sessionStorage.setItem('ap-user',OWNER_SENTINEL);}catch(e){}
- window.__apWelName=ME;const sc=document.createElement('script');sc.textContent=$g('appMain').textContent;document.body.appendChild(sc);
+ window.__apWelName=ME;const sc=document.createElement('script');sc.textContent=$g('appMain').textContent;document.body.appendChild(sc);try{menuGuard();}catch(e){console.warn('menu guard',e);}
  $g('fbg').hidden=true;try{window.__apWelcome&&window.__apWelcome(ME);}catch(_){}
  const sw=document.querySelector('.actsw');if(sw&&!$g('swAcct')){sw.insertAdjacentHTML('afterend','<button class="ibtn sw-acct" id="swAcct" title="เปลี่ยนหรือเพิ่มบัญชีโฆษณา"><svg class="vi"><use href="#i-repeat"/></svg><span>เปลี่ยนบัญชี</span></button>');$g('swAcct').onclick=()=>window.__onAcct&&window.__onAcct('__manage');}
  /* R68 in-page account filter (merged pull only): pick which account to view without fetching again */
