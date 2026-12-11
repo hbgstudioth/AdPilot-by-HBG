@@ -1,18 +1,23 @@
 <!doctype html><html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AdPilot นโยบายความเป็นส่วนตัว</title>
 <style>body{margin:0;background:#eef1f6;font:15px/1.7 Prompt,system-ui,sans-serif;color:#0f2142}main{max-width:720px;margin:32px auto;background:#fff;border-radius:22px;padding:28px 24px}h1{font-size:22px;margin:0 0 8px}h2{font-size:16px;margin:20px 0 4px}p,li{color:#3b4a63}.en{border-top:1px solid #e3e8f0;margin-top:28px;padding-top:8px}@media(max-width:760px){main{margin:16px}}</style></head><body><main>
 <h1>นโยบายความเป็นส่วนตัว AdPilot</h1>
-<p>ปรับปรุงล่าสุด 4 ธันวาคม 2026</p>
-<h2>AdPilot คืออะไร</h2><p>AdPilot เป็นเครื่องมือภายในสำหรับดูผลโฆษณา Meta และตอบแชท Messenger ของเพจที่ผู้ใช้มีสิทธิ์ดูแลอยู่แล้ว ใช้งานได้เฉพาะผู้ที่ได้รับเชิญเท่านั้น</p>
+<p>ปรับปรุงล่าสุด 11 ธันวาคม 2026</p>
+<h2>AdPilot คืออะไร</h2><p>AdPilot เป็นเครื่องมือภายในสำหรับดูผลโฆษณา Meta สร้างและเปิด/ปิดโฆษณา และตอบแชท Messenger ของเพจ เฉพาะบัญชีโฆษณาและเพจที่ผู้ใช้มีสิทธิ์ดูแลอยู่แล้ว ใช้งานได้เฉพาะผู้ที่ได้รับเชิญเท่านั้น</p>
 <h2>ข้อมูลที่ใช้</h2><ul>
 <li>ชื่อและรูปโปรไฟล์ Facebook ของผู้ใช้ เพื่อแสดงว่าใครกำลังใช้งาน</li>
-<li>ข้อมูลบัญชีโฆษณา แคมเปญ และผลลัพธ์โฆษณา แบบอ่านอย่างเดียว</li>
+<li>ข้อมูลบัญชีโฆษณา แคมเปญ และผลลัพธ์โฆษณา</li>
+<li>การเขียนข้อมูลไปยัง Meta ทำเมื่อผู้ใช้กดเองเท่านั้น ได้แก่ เปิด/ปิดโฆษณา และสร้างแคมเปญ ชุดโฆษณา และโฆษณาใหม่ ซึ่งจะสร้างเป็นสถานะ Paused เสมอ</li>
+<li>โพสต์ของเพจที่ผู้ใช้ดูแล เพื่อเลือกใช้เป็นครีเอทีฟของโฆษณา</li>
+<li>อีเมล Google ของผู้ใช้ เพื่อตรวจสิทธิ์การเข้าใช้งาน</li>
 <li>ข้อความ Messenger ของเพจ ชื่อและรูปโปรไฟล์ของลูกค้าที่ทักเพจ เพื่อแสดงและตอบแชทในกล่องข้อความ</li>
 <li>ข้อมูลที่มาของแชทที่ Meta ส่งมาเมื่อลูกค้าทักจากโฆษณา (รหัสโฆษณา หัวข้อโฆษณา ลิงก์รูปหรือวิดีโอของโฆษณา และเวลาที่ทัก)</li>
 </ul>
 <h2>การจัดเก็บ</h2><p>ข้อมูลโฆษณาและข้อความแชทถูกดึงจาก Meta มาแสดงในเบราว์เซอร์ของผู้ใช้เท่านั้น แท็ก โน้ต และการตั้งค่าที่ผู้ใช้บันทึกเองจะเก็บไว้ในเบราว์เซอร์ของผู้ใช้ (localStorage)</p>
 <p>ข้อมูลเดียวที่เก็บบนเซิร์ฟเวอร์คือข้อมูลที่มาของแชทจากโฆษณาตามรายการข้างบน ซึ่งเก็บในฐานข้อมูล Supabase ของ AdPilot โดยผูกกับรหัสเพจและรหัสผู้ทักเฉพาะเพจ (Page-scoped ID) ไม่มีเนื้อหาข้อความแชท ข้อมูลนี้อ่านได้เฉพาะผู้ที่มีโทเค็นของเพจนั้นเท่านั้น</p>
+<p>ข้อมูลบัญชีผู้ใช้และสิทธิ์ (ชื่อ อีเมล บริษัท และบัญชีโฆษณาที่ได้รับสิทธิ์) เก็บในฐานข้อมูล Supabase ของ AdPilot</p>
+<p>เมื่อผู้ใช้กดส่งรายงานเข้าไลน์ ตัวเลขสรุปผลโฆษณาจะถูกส่งไปยังกลุ่ม LINE ที่ผู้ใช้เลือก และเมื่อผู้ใช้ถามผู้ช่วย AI ในแอป ตัวเลขสรุปที่เกี่ยวข้องจะถูกส่งไปให้ Google Gemini ประมวลผลคำตอบ โดยไม่มีข้อมูลส่วนตัวของลูกค้า</p>
 <p>เราไม่ขาย ไม่แบ่งปัน และไม่ใช้ข้อมูลเพื่อการโฆษณาหรือวัตถุประสงค์อื่นนอกเหนือจากการแสดงผลใน AdPilot</p>
 <h2>การลบข้อมูล</h2><p>ดูวิธีขอลบข้อมูลได้ที่ <a href="data-deletion.html">หน้าคำแนะนำการลบข้อมูล</a></p>
 <h2>ติดต่อ</h2><p>ติดต่อผ่านอีเมลที่ระบุไว้ในหน้าข้อมูลแอพบน Facebook</p>
-<div class="en"><h2>English summary</h2><p>AdPilot is an invite-only internal tool for viewing Meta ad results and replying to Messenger chats of Pages the user already manages. Ad data and chat messages are fetched from Meta and shown only in the user's browser. The only server-side data is the ad referral info Meta sends when someone messages a Page from an ad (ad ID, ad title, ad media URL, time), stored in AdPilot's Supabase database against the Page ID and page-scoped user ID, with no message content. We never sell or share data. See <a href="data-deletion.html">data deletion instructions</a>.</p></div>
+<div class="en"><h2>English summary</h2><p>AdPilot is an invite-only internal tool for viewing Meta ad results, creating and pausing/resuming ads, and replying to Messenger chats, only for ad accounts and Pages the user already manages. Writes to Meta (ad on/off, creating a campaign, ad sets and ads, always as PAUSED) happen only when the user clicks to do so. Page posts are read so the user can pick one as an ad creative. Ad data and chat messages are fetched from Meta and shown only in the user's browser. User accounts and access rights (name, email, company, granted ad accounts) are stored in AdPilot's Supabase database. When a user sends a report to LINE, summary ad figures go to the LINE group they chose; when a user asks the in-app AI assistant, the related summary figures are sent to Google Gemini to produce the answer, without customer personal data. The only server-side data is the ad referral info Meta sends when someone messages a Page from an ad (ad ID, ad title, ad media URL, time), stored in AdPilot's Supabase database against the Page ID and page-scoped user ID, with no message content. We never sell or share data. See <a href="data-deletion.html">data deletion instructions</a>.</p></div>
 </main></body></html>
