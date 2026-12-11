@@ -9672,13 +9672,15 @@ function lnData(mode,R,names){R=R||window.__REAL||{};const D=(R.daily||[]).slice
  const nm=names&&names.length?names:[String((R.account||{}).name||'บัญชีโฆษณา')];
  return{mode,mpart:mode==='m'&&s!==u.slice(0,8)+'01',s,u,days,cur,prev,camps,F,M,ages:ages.sort((a,b)=>a[0]<b[0]?-1:1),agT,mtd,ms,names:nm,acc:nm.length>1?'รวม '+nm.length+' บัญชีโฆษณา':nm[0]};}
 const lnChg=(c,p,lowGood)=>{if(c==null||p==null||!p)return null;const v=(c-p)/p*100;if(!isFinite(v))return null;const good=lowGood?v<=0:v>=0;return{t:(v>=0?'▲ ':'▼ ')+Math.abs(v).toFixed(0)+'%',c:Math.abs(v)<1?'#8A86A3':good?'#12A46B':'#E5484D'};};
+/* R644 Meta logo on every card header (served from the Pages site; LINE needs a public https PNG) */
+const LNLOGO='https://hbgstudioth.github.io/AdPilot-by-HBG/icons/meta-logo.png';
 /* R641 light, calm palette (Audi: dark felt heavy) */
 const LX={bg:'#FFFFFF',hd:'#F1EDFF',ln:'#ECE9F5',tx:'#1E1B4B',mu:'#8A86A3',ac:'#6C4DF6',ac2:'#2F80ED',ok:'#12A46B',bad:'#E5484D',wa:'#D97706',f:'#E5568D',m:'#4C6FFF'};
 function lnFlex(D,one){const T=(t,o)=>Object.assign({type:'text',text:String(t==null||t===''?'-':t),wrap:false,color:LX.tx},o||{});
  const per=(D.mode==='m'?'เดือนนี้ · ':'')+(D.s===D.u?lnDT(D.s):lnDT(D.s)+' – '+lnDT(D.u)),C=D.cur,P=D.prev||{};
  const accLine=D.names.length>1?D.names.slice(0,4).join(' · ')+(D.names.length>4?' +'+(D.names.length-4):''):'';
  const head=(k,col)=>({type:'box',layout:'vertical',paddingAll:'16px',paddingBottom:'12px',spacing:'4px',background:{type:'linearGradient',angle:'135deg',startColor:LX.hd,endColor:LX.bg},contents:[
-  T(k,{size:'xxs',color:col||LX.ac,weight:'bold'}),
+  {type:'box',layout:'horizontal',alignItems:'center',contents:[T(k,{size:'xxs',color:col||LX.ac,weight:'bold',flex:1}),{type:'image',url:LNLOGO,size:'64px',aspectRatio:'640:129',aspectMode:'fit',flex:0}]},
   T(D.acc,{size:'md',weight:'bold',wrap:true,maxLines:2}),T(per,{size:'xxs',color:LX.mu,wrap:true}),...(accLine?[T(accLine,{size:'xxs',color:LX.mu,wrap:true,maxLines:2})]:[])]});
  /* R642 each value sits on its own colour tile with white text; the change chip is a small white pill */
  const cell=(l,v,ch,col)=>({type:'box',layout:'vertical',flex:1,spacing:'3px',backgroundColor:col||'#64748B',cornerRadius:'12px',paddingAll:'10px',contents:[T(l,{size:'xxs',color:'#FFFFFF'}),T(v,{size:'md',weight:'bold',color:'#FFFFFF'}),...(ch?[{type:'box',layout:'horizontal',contents:[{type:'box',layout:'vertical',flex:0,backgroundColor:'#FFFFFF',cornerRadius:'8px',paddingStart:'6px',paddingEnd:'6px',paddingTop:'1px',paddingBottom:'1px',contents:[T(ch.t,{size:'xxs',weight:'bold',color:ch.c})]}]}]:[])]});
@@ -9728,6 +9730,7 @@ const lnCards=DS=>{const out=[];for(let i=0;i<DS.length;i+=12){const part=DS.sli
 function lnPv(node){if(!node)return'';const sz={xxs:11,xs:12,sm:13,md:15,lg:17,xl:19,xxl:23,'3xl':27};
  const fl=n=>'flex:'+(n.flex!=null?(n.flex===0?'0 0 auto':n.flex+' 1 0'):'0 0 auto')+';';
  if(node.type==='text')return'<div style="font-size:'+(sz[node.size]||13)+'px;font-weight:'+(node.weight==='bold'?700:400)+';color:'+(node.color||'#111')+';text-align:'+(node.align==='end'?'right':node.align||'left')+';'+fl(node)+(node.wrap?'':'white-space:nowrap;overflow:hidden;text-overflow:ellipsis;')+'min-width:0;line-height:1.3">'+esc(node.text)+'</div>';
+ if(node.type==='image')return'<img src="'+esc(node.url)+'" alt="" style="width:'+(parseInt(node.size)||60)+'px;height:auto;flex:0 0 auto;display:block" onerror="this.src=\'icons/meta-logo.png\'">';
  if(node.type==='separator')return'<div style="border-top:1px solid '+(node.color||'#eee')+';margin:2px 0"></div>';
  if(node.type==='box'){const bg=node.background?'linear-gradient('+node.background.angle+','+node.background.startColor+','+node.background.endColor+')':node.backgroundColor||'transparent';const pa=parseInt(node.paddingAll)||0;
   return'<div style="display:flex;flex-direction:'+(node.layout==='vertical'?'column':'row')+';'+(node.layout==='baseline'?'align-items:baseline;':node.alignItems==='center'?'align-items:center;':'')+'gap:'+(parseInt(node.spacing)||0)+'px;background:'+bg+';border-radius:'+(parseInt(node.cornerRadius)||0)+'px;padding:'+(node.paddingTop?parseInt(node.paddingTop):pa)+'px '+(node.paddingEnd?parseInt(node.paddingEnd):pa)+'px '+(node.paddingBottom?parseInt(node.paddingBottom):pa)+'px '+(node.paddingStart?parseInt(node.paddingStart):pa)+'px;'+fl(node)+(node.width?'width:'+node.width+';':'')+(node.height?'height:'+node.height+';overflow:hidden;':'')+'min-width:0">'+node.contents.map(lnPv).join('')+'</div>';}
