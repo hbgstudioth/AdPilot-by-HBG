@@ -12816,8 +12816,26 @@ RP.cqL={};const LS=(k,t,L)=>{RP.cqL[k]={t,L:L.slice().sort((p,q)=>q.real-p.real)
    :'คุณภาพแชทช่วงนี้ต่ำกว่าเกณฑ์จริงในบางจุด: ลูกค้าพิมพ์เอง '+pct(ty,S.n)+' คุยต่อ '+cqF(r2)+' (เกณฑ์ดี '+Math.round(CQ_BM[1][0]*100)+'%) ถามราคา/คิว '+cqF(r3)+' ควรดูครีเอทีฟ/ข้อความแรกของแอดร่วมกับการตอบแชท';
   RP.cqQq=qAns;const k4='คุณภาพแชทดีอยู่แล้ว ต้องแก้ที่การปิดการขาย';
   h+='<div class="cq-rb"><h3>'+crI('alert')+' ถ้ามีคนถามว่า "คุณภาพแชทไม่ดี?"<span class="cq-tg o">ใช้ตอบ</span></h3><ul>'+qr.join('')+'</ul><div class="cq-rba"><div class="cq-rbl">'+crI('msg')+' คำตอบพร้อมส่ง</div><p>'+esc(qAns).replace(k4,'<strong class="cq-hl">'+k4+'</strong>')+'</p><button type="button" class="btn sec xs-b" data-cqcp="qq">'+crI('copy')+' คัดลอก</button></div></div>';}
+ /* R653 fifth question: "we've run ads for ages and got no customers, when will we?" */
+ {const bk=S.L.filter(x=>x.book),pend=S.L.filter(x=>x.eng&&x.ask&&!x.book),LG=bk.filter(x=>x.lag!=null).map(x=>x.lag).sort((p,q)=>p-q),lagM=LG.length?LG[LG.length>>1]:null,lagT=lagM==null?'':(lagM<1?'ไม่ถึง 1':lagM.toFixed(1));
+  const perDay=S.n/days,br=S.s4&&S.n?S.s4/S.n:null,bmR=CQ_BM[1][0]*CQ_BM[2][0]*CQ_BM[3][0],rate=br||bmR,dPer=perDay>0?1/rate/perDay:null,cpb2=S.sp!=null&&S.s4?S.sp/S.s4:null,expP=Math.round(pend.length*CQ_BM[3][0]);
+  const wk=AU?AU.L.reduce((t,g)=>({on:Math.max(t.on,g.wOn),sp:Math.max(t.sp,g.wSp)}),{on:0,sp:0}):null;
+  const wr=[],wl=(...z)=>wr.push(cqLi(...z));
+  wl(S.s4>0,S.s4?'ได้ลูกค้าแล้ว '+fN(S.s4)+' คน ใน '+days+' วัน':'ยังไม่มีลูกค้าส่งสลิปในช่วง '+days+' วันนี้',(cpb2!=null?'ต้นทุนต่อลูกค้า ฿'+fN(Math.round(cpb2)):'')+(P.n?(cpb2!=null?' · ':'')+'ช่วงก่อน '+fN(P.s4)+' คน':''),CQ_DEF[3],S.s4?LS('wb','ลูกค้าที่ส่งสลิปแล้ว',bk):'');
+  wl(perDay>=1,'แชทเข้าเฉลี่ย '+perDay.toFixed(1)+' ห้อง/วัน รวม '+fN(S.n)+' ห้อง',wk&&wk.sp?'มีแชทเข้า '+wk.on+'/'+wk.sp+' สัปดาห์ที่ยิงแอด':'','ห้องที่ลูกค้าทักในช่วงนี้');
+  wl(pend.length>0,'ถามราคา / คิวแล้ว ยังไม่จอง '+fN(pend.length)+' คน','ถ้าปิดได้ตามเกณฑ์ '+Math.round(CQ_BM[3][0]*100)+'% จะได้ลูกค้าเพิ่มราว '+fN(Math.max(expP,pend.length?1:0))+' คน','คนที่คุยต่อและถามราคา/โปร/ผ่อน/นัด/คิว แต่ยังไม่ส่งสลิป',pend.length?LS('wp','ถามราคา/คิวแล้ว ยังไม่จอง',pend):'');
+  if(lagM!=null)wl(true,'คนที่จองใช้เวลาตัดสินใจ ค่ากลาง '+lagT+' วัน','นับจากทักครั้งแรกถึงวันที่ส่งสลิป','คนที่จองในช่วงนี้');
+  if(dPer!=null)wl(!!br,(br?'อัตราตอนนี้':'ถ้าปิดได้ตามเกณฑ์ปกติ')+' ได้ลูกค้า 1 คน ทุก ~'+(dPer<1?'ไม่ถึง 1':dPer.toFixed(dPer<10?1:0))+' วัน','ทุก ~'+fN(Math.round(1/rate))+' แชท ได้ลูกค้า 1 คน ('+cqF(rate)+' ของแชท)'+(br?'':' · เกณฑ์ = คุยต่อ '+Math.round(CQ_BM[1][0]*100)+'% × ถามราคา '+Math.round(CQ_BM[2][0]*100)+'% × ปิดจอง '+Math.round(CQ_BM[3][0]*100)+'%'),'ลูกค้า ÷ แชทในช่วงนี้');
+  const stuck=['','ลูกค้าทักแล้วไม่คุยต่อ','คุยแล้วยังไม่ไปถึงเรื่องราคา/คิว','ถามราคา/คิวแล้วยังไม่ปิดจอง'][bi];
+  const wAns=(S.s4?'ไม่ได้ไม่มีลูกค้าครับ ช่วง '+days+' วันนี้ได้ลูกค้าโอนแล้ว '+fN(S.s4)+' คน จาก '+fN(S.n)+' แชท'+(cpb2!=null?' (ต้นทุนต่อลูกค้า ฿'+fN(Math.round(cpb2))+')':'')+' เฉลี่ยได้ลูกค้า 1 คน ทุก ~'+(dPer<1?'ไม่ถึง 1':dPer.toFixed(dPer<10?1:0))+' วัน'
+    :'แอดยังส่งคนเข้ามาได้ '+fN(S.n)+' แชทใน '+days+' วัน (เฉลี่ย '+perDay.toFixed(1)+' ห้อง/วัน) แต่ยังไม่มีใครส่งสลิป จุดที่ติดคือ '+stuck)+
+   (pend.length?'\nตอนนี้มีคนถามราคา/คิวแล้วแต่ยังไม่จอง '+fN(pend.length)+' คน ถ้าตามปิดได้ตามเกณฑ์ปกติจะได้ลูกค้าเพิ่มราว '+fN(Math.max(expP,1))+' คน':'')+
+   (lagM!=null&&lagM>=1?'\nคนที่จองใช้เวลาตัดสินใจราว '+lagT+' วันหลังทักครั้งแรก ลูกค้าที่เพิ่งทักจึงยังอยู่ในช่วงตัดสินใจ':'')+
+   '\nสิ่งที่ทำให้ได้ลูกค้าเร็วขึ้นคือตามคนที่ถามราคา/คิวแล้วให้ปิดจอง ไม่ใช่หยุดแอดหรือเปลี่ยนแอด';
+  RP.cqWt=wAns;const k5='ไม่ใช่หยุดแอดหรือเปลี่ยนแอด';
+  h+='<div class="cq-rb"><h3>'+crI('alert')+' ถ้ามีคนถามว่า "ยิงมานานแล้วไม่ได้ลูกค้าเลย เมื่อไรจะได้?"<span class="cq-tg o">ใช้ตอบ</span></h3><ul>'+wr.join('')+'</ul><div class="cq-rba"><div class="cq-rbl">'+crI('msg')+' คำตอบพร้อมส่ง</div><p>'+esc(wAns).replace(k5,'<strong class="cq-hl">'+k5+'</strong>').replace(/\n/g,'<br>')+'</p><button type="button" class="btn sec xs-b" data-cqcp="wt">'+crI('copy')+' คัดลอก</button></div></div>';}
  /* R566 the three "if someone asks" boxes become one tabbed card */
- {const parts=h.slice(h0).split('<div class="cq-rb">').filter(Boolean);if(parts.length){const IC=['wallet','target','msg','chart'];if(RP.cqQ==null||RP.cqQ>=parts.length)RP.cqQ=0;
+ {const parts=h.slice(h0).split('<div class="cq-rb">').filter(Boolean);if(parts.length){const IC=['wallet','target','msg','chart','clock'];if(RP.cqQ==null||RP.cqQ>=parts.length)RP.cqQ=0;
   const qs=parts.map(p=>{const m=p.match(/ถ้ามีคนถามว่า "([^"]*)"/);return m?m[1]:'';});
   h=h.slice(0,h0)+'<div class="cq-qa"><div class="cq-qh">'+crI('bulb')+'<b>คำถามที่คนยิงแอดมักโดนถาม</b><small>เลือกคำถาม แล้วใช้ตัวเลขด้านล่างตอบ</small></div><div class="cq-qt" role="tablist">'+qs.map((q,i)=>'<button type="button" role="tab" data-cqq="'+i+'" class="'+(i===RP.cqQ?'on':'')+'">'+crI(IC[i]||'msg')+'<span>'+q+'</span></button>').join('')+'</div>'+
    parts.map((p,i)=>'<div class="cq-rb" data-cqp="'+i+'"'+(i===RP.cqQ?'':' hidden')+'>'+p).join('')+'</div>';}}
@@ -12839,7 +12857,7 @@ RP.cqL={};const LS=(k,t,L)=>{RP.cqL[k]={t,L:L.slice().sort((p,q)=>q.real-p.real)
  return h;}
 document.addEventListener('click',ev=>{const li=ev.target.closest('[data-cql]');if(li&&RP.cqL&&RP.cqL[li.dataset.cql]){const g=RP.cqL[li.dataset.cql];modal('@users|'+g.t+' · '+g.L.length+' คน','เรียงจากคนที่พิมพ์มากสุด · กดเปิดแชทเพื่อดูบทสนทนาจริง',g.L.map(x=>custRow(x.c,'<small class="mut">ลูกค้าพิมพ์ '+x.real+' ข้อความ</small>')).join('')||'<p class="mut">ไม่มี</p>');return;}});
 document.addEventListener('click',ev=>{const q=ev.target.closest('[data-cqq]');if(q){const w=q.closest('.cq-qa');RP.cqQ=+q.dataset.cqq;w.querySelectorAll('[data-cqq]').forEach(x=>x.classList.toggle('on',x===q));w.querySelectorAll('[data-cqp]').forEach(x=>x.hidden=x.dataset.cqp!==q.dataset.cqq);return;}});
-document.addEventListener('click',ev=>{const b=ev.target.closest('[data-cqcp]');const tx=b&&(b.dataset.cqcp==='rb'?RP.cqRb:b.dataset.cqcp==='au'?RP.cqAu:b.dataset.cqcp==='pp'?RP.cqPp:b.dataset.cqcp==='qq'?RP.cqQq:RP.cqAns);if(!b||!tx)return;const done=()=>{const o=b.innerHTML;b.textContent='คัดลอกแล้ว';setTimeout(()=>{b.innerHTML=o;},1600);};
+document.addEventListener('click',ev=>{const b=ev.target.closest('[data-cqcp]');const tx=b&&(b.dataset.cqcp==='rb'?RP.cqRb:b.dataset.cqcp==='au'?RP.cqAu:b.dataset.cqcp==='pp'?RP.cqPp:b.dataset.cqcp==='qq'?RP.cqQq:b.dataset.cqcp==='wt'?RP.cqWt:RP.cqAns);if(!b||!tx)return;const done=()=>{const o=b.innerHTML;b.textContent='คัดลอกแล้ว';setTimeout(()=>{b.innerHTML=o;},1600);};
  try{navigator.clipboard.writeText(tx).then(done,()=>{});}catch(_){}});
 window.__crRender=D=>renderRep(D);
 {const _r0=renderRep;renderRep=function(D){const r=_r0.apply(this,arguments);try{const el=$('crBody'),C=RP.C;if(el&&D.pend){const hn=el.querySelector('.cr-hint');if(hn)hn.insertAdjacentHTML('beforeend','<span class="cr-pend"> · กำลังโหลดช่วงก่อนหน้าเพื่อเทียบ % (ตัวเลขช่วงที่เลือกครบแล้ว)</span>');}
