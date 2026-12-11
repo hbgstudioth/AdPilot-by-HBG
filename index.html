@@ -6153,6 +6153,22 @@ html[data-theme=dark] .nc-tr{background:#13121a;border-color:rgba(255,255,255,.1
 .up-t td:first-child{min-width:200px}.up-bar{display:block;height:4px;border-radius:4px;background:color-mix(in srgb,#c2410c 10%,transparent);margin-top:5px}.up-bar i{display:block;height:100%;border-radius:4px;background:#ea580c}
 .up-n{margin-top:10px}
 @media(max-width:760px){.cr-up .up-ks{grid-template-columns:1fr 1fr}}
+/* R656 budget guide */
+.bp-gd{background:linear-gradient(135deg,#f5f2ff,#fff);border:1px solid #e6e0ff;border-radius:20px;padding:14px 16px;margin:0 0 14px}
+.bp-gdh{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.bp-gdh b{font-size:15px;color:#1e1b4b}.bp-gdh small{color:var(--mut);font-size:12px}.bp-gdh .vi{color:#6c4df6}
+.bp-gdb{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.bp-gdb button{display:inline-flex;align-items:center;gap:8px;border:1.5px solid #d9d1ff;background:#fff;color:#3b2fa0;font:inherit;font-size:13px;font-weight:600;padding:9px 14px;border-radius:12px;cursor:pointer}
+.bp-gdb button:hover{border-color:#6c4df6}.bp-gdb button.on{background:#6c4df6;border-color:#6c4df6;color:#fff}
+.bp-gdb .bp-gx{border-style:dashed;color:var(--mut);font-weight:500}
+.bp-gl2{list-style:none;display:flex;flex-wrap:wrap;gap:6px 14px;margin:12px 0 0;padding:0;font-size:12.5px;color:#1e1b4b}
+.bp-gl2 li{display:flex;align-items:center;gap:6px}.bp-gl2 li>b{display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:#6c4df6;color:#fff;font-size:11px}
+.bp-gl2 li.o>b{background:#16a34a}.bp-gl2 li.o>b .vi{width:12px;height:12px}
+#bpW.bp-gon .bp-need{position:relative;outline:2.5px solid #6c4df6;outline-offset:2px;border-radius:12px;background:#f7f4ff;padding:6px;box-sizing:border-box}#bpW.bp-gon .bp-g3 .bp-need .bp-in em{display:none}#bpW.bp-gon .bp-tw.bp-need{padding:0;outline-offset:-2px}#bpW.bp-gon .bp-tw.bp-need::before{top:-11px;left:auto;right:12px}#bpW.bp-gon .bp-tw.bp-need{overflow:visible}
+#bpW.bp-gon .bp-need::before{content:attr(data-step);position:absolute;z-index:2;top:-11px;left:-9px;width:22px;height:22px;border-radius:50%;background:#6c4df6;color:#fff;font-size:12px;font-weight:700;display:grid;place-items:center;box-shadow:0 3px 8px -2px rgba(108,77,246,.6)}
+#bpW.bp-gon .bp-need input{border-color:#6c4df6!important;background:#fff!important}
+#bpW.bp-gon .bp-out{position:relative;outline:2.5px solid #16a34a;outline-offset:5px;border-radius:14px}
+#bpW.bp-gon .bp-out::before{content:attr(data-step);position:absolute;z-index:2;top:-12px;right:10px;padding:2px 10px;border-radius:999px;background:#16a34a;color:#fff;font-size:11px;font-weight:700}
+#bpW.bp-gon .bp-f:not(.bp-need) .bp-in,#bpW.bp-gon .bp-seg:not(:has(.bp-on)){opacity:.7}
 </style>
 
 <div class="bgfx" aria-hidden="true"><i></i><i></i><i></i></div>
@@ -9538,7 +9554,7 @@ function bpRender(){bpLoad();const W=$('bpW');if(!W)return;const acc=bpAcc();
  const seg=(id,L,cur)=>'<div class="bp-seg" data-bps="'+id+'">'+L.map(([v,t])=>'<button type="button" data-v="'+v+'" class="'+(v===cur?'bp-on':'')+'">'+t+'</button>').join('')+'</div>';
  const fld=(id,lab,val,u,extra)=>'<label class="bp-f"><span class="bp-l">'+lab+(extra||'')+'</span><span class="bp-in"><input id="'+id+'" inputmode="decimal" value="'+esc(val===''?'':bpF(val))+'"><em>'+u+'</em></span></label>';
  const dm=new Date(new Date().getFullYear(),new Date().getMonth()+1,0).getDate();
- let h='<div class="bp-top">';
+ let h=bpGuideHTML()+'<div class="bp-top">';
  h+='<section class="bp-c"><header><span class="bp-st">1</span><h2>งบประมาณรวม</h2>'+seg('inMode',[['month','กรอกรายเดือน'],['day','กรอกรายวัน']],BP.inMode)+'</header>'+
   '<label class="bp-f bp-big"><span class="bp-l" id="bpTL">'+(BP.inMode==='month'?'งบประมาณรายเดือน':'งบประมาณรายวัน')+'</span><span class="bp-in"><input id="bpTotal" inputmode="decimal" value="'+esc(bpF(BP.total))+'"><em>บาท</em></span></label>'+
   '<div class="bp-g3">'+fld('bpDays','จำนวนวัน',BP.days,'วัน',' <button type="button" class="bp-chip" data-bpdm="'+dm+'">เดือนนี้ ('+dm+')</button>')+fld('bpPs','งบ / ชุดโฆษณา / วัน',BP.ps,'บาท')+fld('bpCps','ครีเอทีฟ / ชุดโฆษณา',BP.cps,'ชิ้น')+'</div>'+
@@ -9558,7 +9574,19 @@ function bpRender(){bpLoad();const W=$('bpW');if(!W)return;const acc=bpAcc();
   '<thead><tr><th class="l">'+BPD[BP.dim].t+'</th><th class="in" id="bpThA"></th><th class="in">งบ/ชุด/วัน</th><th class="in">ครีเอทีฟ/ชุด</th><th class="in">ต้นทุน/แชท</th><th id="bpThB"></th><th>ชุดโฆษณา</th><th>ครีเอทีฟ</th><th>แชทโดยประมาณ</th><th>งบที่ใช้จริง</th><th></th></tr></thead><tbody id="bpRows"></tbody><tfoot><tr id="bpFoot"></tr></tfoot></table></div>'+
   '<div class="bp-btns"><button type="button" class="btn pri sm" data-bpadd="1">'+I('plus','s')+BPD[BP.dim].add+'</button><button type="button" class="btn sec sm" data-bpeq="1">แบ่งเท่ากัน</button><button type="button" class="btn sec sm" data-bppre="1">ใช้ค่าแนะนำ</button><span class="bp-sp"></span><span class="bp-l">ปัดจำนวนชุดโฆษณา</span>'+seg('round',[['floor','ปัดลง'],['round','ใกล้เคียง'],['ceil','ปัดขึ้น']],BP.round)+'</div>'+
   '<details class="bp-fx"><summary>ดูวิธีคำนวณ</summary><div id="bpFx"></div></details></section>';
- W.innerHTML=h;const vs=$('bpView');if(vs)[...vs.children].forEach(b=>b.classList.toggle('bp-on',b.dataset.v===BP.view));bpRowsDraw();bpUpd();}
+ W.innerHTML=h;const vs=$('bpView');if(vs)[...vs.children].forEach(b=>b.classList.toggle('bp-on',b.dataset.v===BP.view));bpRowsDraw();bpUpd();bpGuide();}
+/* R656 "what do you want to know" guide: highlights the fields to fill (numbered) and where the answer appears */
+const BPG={chat:{t:'มีงบ อยากรู้ว่าจะได้กี่แชท',ic:'msg',est:'b2c',f:[['bpTotal','ใส่งบประมาณรวม'],['bpDays','จำนวนวันที่ยิง'],['bpCpc','ต้นทุน/แชท (เว้นว่าง = ใช้ค่าเฉลี่ยบัญชี)']],o:[['#bpRes','แชทโดยประมาณ']]},
+ budget:{t:'อยากได้แชทเท่านี้ ต้องใช้งบเท่าไหร่',ic:'wallet',est:'c2b',f:[['bpGoal','จำนวนแชทที่อยากได้'],['bpCpc','ต้นทุน/แชท (เว้นว่าง = ใช้ค่าเฉลี่ยบัญชี)'],['bpDays','จำนวนวันที่ยิง']],o:[['#bpRes','งบที่ต้องใช้ · กด "ใช้ตัวเลขนี้เป็นงบรวม" ได้']]},
+ sets:{t:'ต้องเตรียมกี่ชุดโฆษณา / ครีเอทีฟ',ic:'layers',f:[['bpTotal','ใส่งบประมาณรวม'],['bpPs','งบต่อชุดโฆษณาต่อวัน'],['bpCps','ครีเอทีฟต่อชุดโฆษณา'],['@bpRows','แบ่งงบในตาราง (% หรือจำนวนเงิน)']],o:[['.bp-k','จำนวนชุดโฆษณาและครีเอทีฟ']]}};
+function bpGuideHTML(){const g=BP.gm||'';return'<section class="bp-gd"><div class="bp-gdh">'+I('bulb','s')+'<b>อยากรู้อะไร?</b><small>เลือกก่อน ระบบจะไฮไลต์ช่องที่ต้องกรอกเป็นลำดับ 1 2 3 และจุดที่ดูผลลัพธ์</small></div><div class="bp-gdb">'+
+ Object.entries(BPG).map(([k,o])=>'<button type="button" data-bpgm="'+k+'" class="'+(g===k?'on':'')+'">'+I(o.ic,'s')+'<span>'+o.t+'</span></button>').join('')+(g?'<button type="button" class="bp-gx" data-bpgm="">ปิดไฮไลต์</button>':'')+'</div>'+
+ (g?'<ol class="bp-gl2">'+BPG[g].f.map((f,i)=>'<li><b>'+(i+1)+'</b>'+f[1]+'</li>').join('')+'<li class="o"><b>'+I('check','s')+'</b>ดูผล: '+BPG[g].o.map(x=>x[1]).join(', ')+'</li></ol>':'')+'</section>';}
+function bpGuide(){const W=$('bpW');if(!W)return;W.querySelectorAll('.bp-need,.bp-out').forEach(e=>{e.classList.remove('bp-need','bp-out');e.removeAttribute('data-step');});W.classList.toggle('bp-gon',!!BP.gm);const G=BPG[BP.gm];if(!G)return;
+ G.f.forEach(([id],i)=>{const el=id[0]==='@'?(($(id.slice(1))||{}).closest?$(id.slice(1)).closest('.bp-tw'):null):($(id)&&$(id).closest('.bp-f'));if(el){el.classList.add('bp-need');el.dataset.step=String(i+1);}});
+ G.o.forEach(([sel])=>{const el=W.querySelector(sel);if(el){el.classList.add('bp-out');el.dataset.step='ผลลัพธ์';}});}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-bpgm]');if(!b)return;bpLoad();const k=b.dataset.bpgm;BP.gm=k;const G=BPG[k];if(G&&G.est)BP.est=G.est;bpSave();bpRender();
+ const f=G&&$(G.f[0][0].replace('@',''));if(f){f.scrollIntoView({behavior:'smooth',block:'center'});if(f.focus&&f.tagName==='INPUT')setTimeout(()=>f.focus({preventScroll:true}),350);}});
 function bpRowsDraw(){const tb=$('bpRows');if(!tb)return;const al=BP.sets[BP.dim].alloc,G=bpCpc();
  tb.innerHTML=bpRows().map((r,i)=>{const av=al==='pct'?r.pct:r.amt,auto=BP.dim==='svc'?bpAcc(r.name):null,ph=auto?auto.v:G;
   return'<tr data-i="'+i+'"><td class="l"><div class="bp-nm"><i style="background:'+BPC[i%BPC.length]+'"></i><div><input class="bp-name" data-k="name" value="'+esc(r.name||'')+'" placeholder="'+BPD[BP.dim].t+'">'+(r.desc?'<small>'+esc(r.desc)+'</small>':'')+'</div></div></td>'+
