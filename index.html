@@ -7434,6 +7434,8 @@ html[data-theme=dark] .gx-hero p,html[data-theme=dark] .gx-acc small,html[data-t
 html[data-theme=dark] .gx-qa button,html[data-theme=dark] .gx-c h4 small{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.08)}
 html[data-theme=dark] .gx-st{background:rgba(31,191,117,.12);color:#7fe0b4}
 @media print{.gx-hero,.gx-r{display:none!important}}
+/* filter button sits in the tab row flow so it never covers a tab */
+@media(min-width:761px){html:not(#_) body #dTabs{padding-right:12px!important}html:not(#_) body #dTabs>#dType.dty{position:relative!important;right:auto!important;top:auto!important;transform:none!important;margin-left:auto!important;order:99;align-self:center;flex:none}}
 </style>
 <script type="text/plain" id="appMain">
 /* REAL_DATA: snapshot from Meta Ads (read-only). Rebuild with tools/embed.py */
