@@ -6776,7 +6776,7 @@ html[data-theme=dark] .ap-aur i{opacity:.35}html[data-theme=dark] .ap-aur b{back
 #fbg .fbb{background:linear-gradient(135deg,#7b5cff,#5b3fd6)!important;box-shadow:0 14px 28px -14px rgba(91,63,214,.8)!important}
 #fbg .fbb.fbac,#fbg .fbb.fbsec{background:#f1edff!important;box-shadow:none!important}
 </style>
-<div id="fbg"><div class="ap-aur"><i></i><i></i><i></i><s></s><b></b></div><div class="bx">
+<div id="fbg"><div class="ap-aur"><i></i><i></i><i></i><s></s><b></b></div><div class="fb-deco" aria-hidden="true"><svg viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice"><g fill="none" stroke="#6c4df6"><circle cx="800" cy="500" r="330" stroke-opacity=".08"/><circle cx="800" cy="500" r="450" stroke-opacity=".06" stroke-dasharray="2 8"/><circle cx="800" cy="500" r="590" stroke-opacity=".05"/></g><path class="fd-path" d="M-60 860 C 260 800, 470 700, 640 600 S 1020 330, 1680 150" fill="none" stroke="#6c4df6" stroke-opacity=".32" stroke-width="2" stroke-dasharray="3 12" stroke-linecap="round"/><path class="fd-path b" d="M-60 240 C 220 300, 400 360, 560 380" fill="none" stroke="#e8742f" stroke-opacity=".28" stroke-width="2" stroke-dasharray="3 12" stroke-linecap="round"/><g class="fd-p a" style="opacity:0.55"><g transform="translate(1290 190) rotate(-6) scale(3.2)" fill="none" stroke="#6c4df6" stroke-width="0.96" stroke-linejoin="round"><path d="M21.6 2.4 2.4 10.5l6.5 2.7z"/><path d="M21.6 2.4 10.5 14l4.5 7.6z"/><path d="M8.9 13.2l1.6.8-1.4 4.6z"/></g></g><g class="fd-p b" style="opacity:0.4"><g transform="translate(560 330) rotate(4) scale(1.8)" fill="none" stroke="#6c4df6" stroke-width="1.71" stroke-linejoin="round"><path d="M21.6 2.4 2.4 10.5l6.5 2.7z"/><path d="M21.6 2.4 10.5 14l4.5 7.6z"/><path d="M8.9 13.2l1.6.8-1.4 4.6z"/></g></g><g class="fd-p c" style="opacity:0.35"><g transform="translate(230 700) rotate(-12) scale(2.2)" fill="none" stroke="#6c4df6" stroke-width="1.40" stroke-linejoin="round"><path d="M21.6 2.4 2.4 10.5l6.5 2.7z"/><path d="M21.6 2.4 10.5 14l4.5 7.6z"/><path d="M8.9 13.2l1.6.8-1.4 4.6z"/></g></g><g class="fd-p d" style="opacity:0.3"><g transform="translate(1380 760) rotate(8) scale(1.5)" fill="none" stroke="#6c4df6" stroke-width="2.05" stroke-linejoin="round"><path d="M21.6 2.4 2.4 10.5l6.5 2.7z"/><path d="M21.6 2.4 10.5 14l4.5 7.6z"/><path d="M8.9 13.2l1.6.8-1.4 4.6z"/></g></g></svg><div class="fd-chip a" style="left:16%;top:22%"><svg class="vi"><use href="#i-chart"/></svg></div><div class="fd-chip b" style="left:80%;top:30%"><svg class="vi"><use href="#i-msg"/></svg></div><div class="fd-chip c" style="left:12%;top:62%"><svg class="vi"><use href="#i-target"/></svg></div><div class="fd-chip d" style="left:84%;top:70%"><svg class="vi"><use href="#i-users"/></svg></div></div><div class="bx">
  <svg class="lo" viewBox="0 0 512 512" role="img" aria-label="AdPilot"><defs><linearGradient id="lg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8b6cff"/><stop offset=".55" stop-color="#5a3fe0"/><stop offset="1" stop-color="#1e1b4b"/></linearGradient><linearGradient id="lg2" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".35"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><clipPath id="lc"><rect width="512" height="512" rx="116"/></clipPath></defs><g class="sq"><rect width="512" height="512" rx="116" fill="url(#lg1)"/><g clip-path="url(#lc)"><rect class="sh" x="-200" y="-100" width="220" height="720" fill="url(#lg2)" transform="rotate(20)"/></g><g class="pl"><g transform="translate(86 96) scale(13.33)"><path d="M21.6 2.4 2.4 10.5l6.5 2.7z" fill="#fff"/><path d="M21.6 2.4 10.5 14l4.5 7.6z" fill="#e6e0ff"/><path d="M8.9 13.2l1.6.8-1.4 4.6z" fill="#c9bdff"/></g></g></g></svg>
  <h1>AdPilot</h1>
  <p>เข้าสู่ระบบด้วย Facebook ที่มีสิทธิ์ในบัญชีโฆษณา<br>ระบบจะดึงข้อมูลสดจาก Meta แบบอ่านอย่างเดียว</p>
@@ -7395,6 +7395,21 @@ boot();
 })();
 </script>
 <style id="gxCss">
+/* R-fb-deco: flight paths, paper planes and floating glass chips around the loading card */
+#fbg .fb-deco{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+#fbg .fb-deco>svg{position:absolute;inset:0;width:100%;height:100%}
+#fbg .fd-path{animation:fdFlow 6s linear infinite}#fbg .fd-path.b{animation-duration:8s}
+@keyframes fdFlow{to{stroke-dashoffset:-150}}
+#fbg .fd-p{transform-box:fill-box;transform-origin:center;animation:fdFloat 7s ease-in-out infinite}
+#fbg .fd-p.b{animation-delay:-2s;animation-duration:8s}#fbg .fd-p.c{animation-delay:-4s;animation-duration:9s}#fbg .fd-p.d{animation-delay:-1s}
+@keyframes fdFloat{0%,100%{transform:translate(0,0)}50%{transform:translate(10px,-12px)}}
+#fbg .fd-chip{position:absolute;width:52px;height:52px;border-radius:16px;display:grid;place-items:center;background:linear-gradient(160deg,rgba(255,255,255,.75),rgba(255,255,255,.35));border:1px solid rgba(255,255,255,.8);box-shadow:0 14px 30px -16px rgba(60,40,140,.45),inset 0 1px 0 #fff;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:#6c4df6;animation:fdFloat 8s ease-in-out infinite}
+#fbg .fd-chip .vi{width:22px;height:22px}
+#fbg .fd-chip.b{color:#1f9e8a;animation-delay:-3s;width:46px;height:46px}#fbg .fd-chip.c{color:#e8742f;animation-delay:-5s;width:44px;height:44px}#fbg .fd-chip.d{color:#e0699a;animation-delay:-1.5s}
+#fbg .bx{z-index:1}
+@media (max-width:700px){#fbg .fd-chip{display:none}}
+@media (prefers-reduced-motion:reduce){#fbg .fd-path,#fbg .fd-p,#fbg .fd-chip{animation:none}}
+
 /* R-cmp-charts: compare page charts in the dashboard glass style */
 html:not(#_):not(#_) .cmp-vbar{background:linear-gradient(180deg,rgba(255,255,255,.32),rgba(255,255,255,.06) 45%,rgba(0,0,0,.06)),var(--ac)!important;border-radius:9px 9px 3px 3px!important;box-shadow:0 8px 14px -10px color-mix(in srgb,var(--ac) 85%,transparent),inset 0 1px 0 rgba(255,255,255,.4)}
 html:not(#_):not(#_) .cmp-vbs{background:linear-gradient(180deg,transparent,light-dark(rgba(108,77,246,.04),rgba(255,255,255,.03)));border-radius:10px 10px 0 0}
