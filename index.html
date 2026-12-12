@@ -7395,6 +7395,16 @@ boot();
 })();
 </script>
 <style id="gxCss">
+/* R-wk-trend: weekly trend chart in the glass style */
+html:not(#_):not(#_) .wk-b3:not(.run):not(.cur){fill:url(#wkGb);filter:drop-shadow(0 6px 8px rgba(108,77,246,.12))}
+html:not(#_):not(#_) .wk-b3.cur{fill:url(#wkGc);filter:drop-shadow(0 10px 12px rgba(108,77,246,.35))}
+html[data-theme=dark]:not(#_):not(#_) .wk-b3:not(.run):not(.cur){fill:#2e2a48}
+html:not(#_):not(#_) .wk-ln3{stroke-width:3;filter:drop-shadow(0 4px 5px rgba(214,81,125,.28))}
+html:not(#_):not(#_) .wk-pt3{stroke-width:2.5;r:5px;filter:drop-shadow(0 1px 2px rgba(30,27,75,.2))}
+html:not(#_):not(#_) .wk-lv3,html:not(#_):not(#_) .wk-bv3{paint-order:stroke;stroke:light-dark(#fff,#16151d);stroke-width:4px;stroke-linejoin:round}
+html:not(#_):not(#_) .wk-avg{stroke-dasharray:3 6}
+html[data-theme=dark]:not(#_):not(#_) .wk-gl{opacity:.25}
+
 /* R-fb-deco: flight paths, paper planes and floating glass chips around the loading card */
 #fbg .fb-deco{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
 #fbg .fb-deco>svg{position:absolute;inset:0;width:100%;height:100%}
@@ -11195,7 +11205,7 @@ function wkChart(rows,W,tot,ci){const CH={chat:['chat','cpchat','แชท','ต
  if(Q.length>1){let d='M'+Q[0][0].toFixed(1)+','+Q[0][1].toFixed(1);for(let i=1;i<Q.length;i++){const [x0,y0]=Q[i-1],[x1,y1]=Q[i],mx=(x0+x1)/2;d+=' C'+mx.toFixed(1)+','+y0.toFixed(1)+' '+mx.toFixed(1)+','+y1.toFixed(1)+' '+x1.toFixed(1)+','+y1.toFixed(1);}g+='<path class="wk-ln3" d="'+d+'"/>';}
  P.forEach((q,i)=>{if(!q)return;g+='<circle class="wk-pt3'+(rows[i].run?' run':'')+'" cx="'+q[0].toFixed(1)+'" cy="'+q[1].toFixed(1)+'" r="4"/><text class="wk-lv3" x="'+q[0].toFixed(1)+'" y="'+(q[1]-10).toFixed(1)+'">'+lf(lv[i])+'</text>';});
  rows.forEach((r,i)=>{g+='<rect class="wk-hit" data-wi="'+i+'" x="'+(ml+bw*i).toFixed(1)+'" y="'+mt+'" width="'+bw.toFixed(1)+'" height="'+ih+'"/>';});
- return'<svg viewBox="0 0 '+cw+' '+ch+'" class="wk-svg2" role="img" aria-label="กราฟ'+bl+'และ'+ll+'ราย'+wkU()+'">'+g+'</svg>';}
+ return'<svg viewBox="0 0 '+cw+' '+ch+'" class="wk-svg2" role="img" aria-label="กราฟ'+bl+'และ'+ll+'ราย'+wkU()+'"><defs><linearGradient id="wkGb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ddd3ff"/><stop offset="1" stop-color="#c7b8ff"/></linearGradient><linearGradient id="wkGc" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8f74ff"/><stop offset="1" stop-color="#5a3ee0"/></linearGradient><linearGradient id="wkGl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".3"/><stop offset=".4" stop-color="#fff" stop-opacity=".04"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>'+g.replace(/(<rect class="wk-b3 (?!run)[^"]*" x="([\d.]+)" y="([\d.]+)" width="([\d.]+)" height="([\d.]+)" rx="6"\/>)/g,(m,a,x,y,w,h)=>a+(+h>3?'<rect class="wk-gl" x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="6" fill="url(#wkGl)" pointer-events="none"/>':''))+'</svg>';}
 function wkRch(ids,k,a,all){const src=(WKF.d&&WKF.d.wr)||REAL.wreach;const r=src&&src[k]&&src[k][a];if(!r)return null;if(all)return r.a??null;let t=0;ids.forEach(id=>{t+=(r.c&&r.c[id])||0;});return t;}
 function wkRF(o,v){o.reach=v;o.freq=v&&o.imp&&(o.run||o.n>=o.need)?o.imp/v:null;}
 /* R421 next-month forecast: base = last 28 full days; results scale with spend^0.85 (diminishing returns); range from weekly cost swings */
