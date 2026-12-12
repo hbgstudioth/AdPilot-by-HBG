@@ -9877,7 +9877,6 @@ function lnFlex(D,one){const T=(t,o)=>Object.assign({type:'text',text:String(t==
   {type:'box',layout:'vertical',spacing:'2px',contents:[{type:'box',layout:'baseline',spacing:'4px',contents:[{type:'icon',url:lnIc('ยอดใช้จ่าย','v'),size:'xs'},T('ยอดใช้จ่าย',{size:'xxs',color:LX.mu})]},{type:'box',layout:'baseline',spacing:'8px',contents:[T(lnB(C.sp),{size:'3xl',weight:'bold',flex:0}),T(spC?spC.t+(D.mode==='m'?' vs เดือนก่อน':' vs ช่วงก่อน'):'',{size:'xxs',color:spC?spC.c:LX.mu,flex:0})]},...(DD?[T('เฉลี่ย '+lnB(C.sp/DD)+'/วัน · '+DD+' วัน',{size:'xxs',color:LX.mu})]:[])]},
   hr(),
   grid([cChat(C),cCpc(C)]),grid([cPur(C),cCpp(C)]),
-  grid([cell('อิมเพรสชัน',lnK(C.imp),lnChg(C.imp,P.imp)),D.s===D.u?cell('การเข้าถึง',lnK(C.reach),lnChg(C.reach,P.reach)):cell('CPM',C.cpm!=null?lnB(C.cpm):'-',lnChg(C.cpm,P.cpm,true))]),
   ...tpBlk,
   ...(D.mtd&&D.s!==D.ms?[hr(),{type:'box',layout:'horizontal',contents:[T('สะสมเดือนนี้',{size:'xxs',color:LX.ac,weight:'bold',flex:1}),T('ตั้งแต่ '+lnDT(D.ms),{size:'xxs',color:LX.mu,align:'end',flex:0})]},
    grid([cell('ยอดใช้จ่าย',lnB(D.mtd.sp),null),cChat(D.mtd),cPur(D.mtd)]),grid([cCpc(D.mtd),cCpp(D.mtd)])]:[])])};
@@ -9935,7 +9934,6 @@ function lnExplain(DS){const pc=(c,p)=>c!=null&&p?Math.round((c-p)/p*100):null,c
   L.push(C.chat?'• มีคนทักแชทเข้ามาจากโฆษณา '+nn(C.chat)+' ครั้ง เฉลี่ยค่าโฆษณา '+bt(C.cpc)+' ต่อ 1 แชท'+cmp(C.cpc,P.cpc,false,D.mode)+' (ยิ่งต่ำยิ่งคุ้ม)':'• ช่วงนี้ยังไม่มีคนทักแชทที่นับได้จากโฆษณา');
   L.push(C.pur?'• ปิดการขายที่ระบบนับได้ '+nn(C.pur)+' ครั้ง เฉลี่ยค่าโฆษณา '+bt(C.cpp)+' ต่อการขาย 1 ครั้ง'+cmp(C.cpp,P.cpp,false,D.mode):'• ยังไม่มีการขายที่ระบบนับได้ในช่วงนี้ (การขายที่ปิดในแชทอาจยังไม่ถูกบันทึกเข้า Meta)');
   if(D.days>1){const a=n=>{const v=n/D.days;return v<10?v.toFixed(1):Math.round(v).toLocaleString('th-TH');};L.push('• เฉลี่ยต่อวัน ('+D.days+' วัน): ใช้งบวันละ '+bt(C.sp/D.days)+' ได้แชทวันละ '+a(C.chat)+' ครั้ง ขายได้วันละ '+a(C.pur)+' ครั้ง');}
-  L.push('• โฆษณาขึ้นให้คนเห็นรวม '+nn(C.imp)+' ครั้ง'+(C.cpm!=null?' ค่าโฆษณาเฉลี่ย '+bt(C.cpm)+' ต่อการเห็น 1,000 ครั้ง':''));
   const T=D.tpc;if(T){L.push('');L.push('แคมเปญวิดีโอ (TP) '+T.k+' แคมเปญ ใช้งบ '+bt(T.sp));L.push('แคมเปญกลุ่มนี้ตั้งเป้าให้คนดูวิดีโอจนจบหรืออย่างน้อย 15 วินาที เรียกว่า ThruPlay ไม่ได้มุ่งให้ทักแชททันที จึงวัดผลจากจำนวน ThruPlay และค่าโฆษณาต่อ ThruPlay ไม่ใช่จำนวนแชท');
    if(T.n!=null){const TP=D.tpp||{};L.push('• มีคนดูวิดีโอแบบ ThruPlay '+nn(T.n)+' ครั้ง'+cmp(T.n,TP.n,null,D.mode));if(D.days>1)L.push('• เฉลี่ยวันละ '+nn(T.n/D.days)+' ThruPlay');if(T.cpt!=null)L.push('• ค่าโฆษณาเฉลี่ย '+bt2(T.cpt)+' ต่อ ThruPlay 1 ครั้ง'+cmp(T.cpt,TP.cpt,false,D.mode));if(T.v3)L.push('• คนที่ดูอย่างน้อย 3 วินาที '+nn(T.v3)+' ครั้ง');if(T.vr!=null)L.push('• ทุก 100 ครั้งที่โฆษณาขึ้น มีคนดูถึง ThruPlay ประมาณ '+T.vr.toFixed(1)+' ครั้ง');}
    else L.push('• ยังไม่มีตัวเลข ThruPlay (รอแอปดึงข้อมูลรอบใหม่)');}
