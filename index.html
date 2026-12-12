@@ -5394,6 +5394,7 @@ html:not(#_) body #crTabs [role=tab].on::after{background:var(--tn)!important}ht
 .ln-f{display:flex;align-items:center;gap:8px;justify-content:flex-end;margin-top:12px;flex-wrap:wrap}.ln-f small{flex:1;min-width:200px}
 .ln-btn .vi{color:#06c755}
 .ln-acc{display:flex;flex-direction:column;gap:8px;margin:0 0 12px;padding:10px 12px;border:1px solid var(--line);border-radius:14px;background:color-mix(in srgb,#6c4df6 4%,transparent)}.ln-ar{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.ln-al{font-size:12.5px;font-weight:600;color:var(--ink)}.ln-all{margin-left:auto;border:0;background:none;color:#6c4df6;font:inherit;font-size:12px;cursor:pointer;text-decoration:underline}
+.ln-ex{margin-top:12px;border:1px solid var(--line,#ece9f5);border-radius:14px;padding:10px 12px;background:#fbfaff}.ln-exh{display:flex;align-items:center;gap:10px;justify-content:space-between;margin-bottom:8px}.ln-exh b{display:block;font-size:13.5px}.ln-exh small{color:#8a86a3;font-size:12px}#lnEx{width:100%;box-sizing:border-box;border:1px solid #e6e2f3;border-radius:10px;padding:10px;font:inherit;font-size:13px;line-height:1.55;resize:vertical;background:#fff;color:inherit}
 .ln-note{margin:0 0 10px;padding:8px 12px;border-radius:12px;background:#fff6e5;color:#8a5a00;font-size:12.5px}
 .ln-chips{display:flex;flex-wrap:wrap;gap:6px}.ln-chip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--card,#fff);border-radius:999px;padding:5px 11px;font:inherit;font-size:12px;color:var(--ink);cursor:pointer}.ln-chip i{width:12px;height:12px;border-radius:4px;border:1.5px solid #c9c0f5;flex:none}.ln-chip.on{border-color:#6c4df6;background:#efebff}.ln-chip.on i{background:#6c4df6;border-color:#6c4df6}
 .ln-pt{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:0 0 8px;font-size:12px}.ln-pt button{border:1px solid var(--line);background:var(--card,#fff);border-radius:999px;padding:4px 10px;font:inherit;font-size:12px;cursor:pointer;color:var(--ink);max-width:220px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ln-pt button.on{background:#1e1b4b;color:#fff;border-color:#1e1b4b}
@@ -9910,9 +9911,26 @@ function lnDraw(){const C=$('lnC');if(!C)return;
  if(DS[0]&&DS[0].mpart)h+='<p class="ln-note">ข้อมูลที่ดึงไว้เริ่มวันที่ '+lnDT(DS[0].s)+' เลยยังไม่ครบตั้งแต่วันที่ 1 ถ้าต้องการทั้งเดือน ให้เปลี่ยนช่วงวันที่ด้านบนของแอปเป็น "เดือนนี้" ก่อน</p>';
  else{if(LN.FS.length>1)h+='<div class="ln-pt"><span class="mut">ตัวอย่าง '+LN.FS.length+' ข้อความ:</span>'+(LN.sp==='card'?LN.FS.map((f,i)=>({acc:'ชุดที่ '+(i+1)})):DS).map((d,i)=>'<button type="button" data-lnpv="'+i+'" class="'+(i===LN.pv?'on':'')+'">'+esc(d.acc)+'</button>').join('')+'</div>';
   h+='<div class="ln-pv">'+LN.FS[LN.pv].contents.contents.map(lnPv).join('')+'</div>';}
+ if(DS.length&&!(DS[0]&&DS[0].mpart)){LN.EX=lnExplain(DS);h+='<div class="ln-ex"><div class="ln-exh"><div><b>คำอธิบายสำหรับคนที่ไม่ได้ดูแอด</b><small>ไม่ได้ส่งเข้าไลน์ กดคัดลอกไปวางเองได้</small></div><button type="button" class="btn sec sm" data-lncp="1">'+I('copy','s')+'คัดลอก</button></div><textarea id="lnEx" readonly rows="9">'+esc(LN.EX)+'</textarea></div>';}
  const n=LN.FS.length;
  h+='<div class="ln-f"><small class="mut">'+(LN.quota!=null?'โควตา LINE เดือนนี้ ใช้ไป '+fN(LN.used||0)+' / '+fN(LN.quota)+' ข้อความ · ':'')+'ส่งเข้ากลุ่มนับโควตาตามจำนวนสมาชิก'+(n>1?' × '+n+' ข้อความ':'')+'</small><button type="button" class="btn sec sm" data-lnx="1">ยกเลิก</button><button type="button" class="btn pri sm" data-lnsend="1"'+(n&&LN.to?'':' disabled')+'>'+I('send','s')+'ส่งเข้าไลน์'+(n>1?' ('+n+')':'')+'</button></div>';
  C.innerHTML=h;}
+/* plain-language summary for people who don't read ad numbers; shown under the preview with a copy button, never sent */
+function lnExplain(DS){const pc=(c,p)=>c!=null&&p?Math.round((c-p)/p*100):null,cmp=(c,p,lowGood,mode)=>{const v=pc(c,p);if(v==null||!isFinite(v))return'';const w=mode==='m'?'เดือนก่อนช่วงเดียวกัน':'ช่วงก่อนหน้า';if(Math.abs(v)<1)return' (ใกล้เคียง'+w+')';const up=v>0;return' ('+(up?'เพิ่มขึ้น':'ลดลง')+' '+Math.abs(v)+'% จาก'+w+(lowGood!=null?(up!==lowGood?' ดีขึ้น':' แย่ลง'):'')+')';};
+ const bt=n=>Math.round(n).toLocaleString('th-TH')+' บาท',nn=n=>Math.round(n).toLocaleString('th-TH'),bt2=n=>(n<10?(+n).toFixed(2):Math.round(n).toLocaleString('th-TH'))+' บาท';
+ return DS.map(D=>{const C=D.cur,P=D.prev||{},per=D.s===D.u?lnDT(D.s):lnDT(D.s)+' ถึง '+lnDT(D.u),L=[];
+  L.push('สรุปโฆษณา '+D.acc+' ('+per+')');
+  L.push('• ใช้งบโฆษณาไป '+bt(C.sp)+cmp(C.sp,P.sp,null,D.mode));
+  L.push(C.chat?'• มีคนทักแชทเข้ามาจากโฆษณา '+nn(C.chat)+' ครั้ง เฉลี่ยค่าโฆษณา '+bt(C.cpc)+' ต่อ 1 แชท'+cmp(C.cpc,P.cpc,false,D.mode)+' (ยิ่งต่ำยิ่งคุ้ม)':'• ช่วงนี้ยังไม่มีคนทักแชทที่นับได้จากโฆษณา');
+  L.push(C.pur?'• ปิดการขายที่ระบบนับได้ '+nn(C.pur)+' ครั้ง เฉลี่ยค่าโฆษณา '+bt(C.cpp)+' ต่อการขาย 1 ครั้ง'+cmp(C.cpp,P.cpp,false,D.mode):'• ยังไม่มีการขายที่ระบบนับได้ในช่วงนี้ (การขายที่ปิดในแชทอาจยังไม่ถูกบันทึกเข้า Meta)');
+  L.push('• โฆษณาขึ้นให้คนเห็นรวม '+nn(C.imp)+' ครั้ง'+(C.cpm!=null?' ค่าโฆษณาเฉลี่ย '+bt(C.cpm)+' ต่อการเห็น 1,000 ครั้ง':''));
+  const T=D.tpc;if(T){L.push('');L.push('แคมเปญวิดีโอ (TP) '+T.k+' แคมเปญ ใช้งบ '+bt(T.sp));L.push('แคมเปญกลุ่มนี้ตั้งเป้าให้คนดูวิดีโอจนจบหรืออย่างน้อย 15 วินาที เรียกว่า ThruPlay ไม่ได้มุ่งให้ทักแชททันที จึงวัดผลจากจำนวน ThruPlay และค่าโฆษณาต่อ ThruPlay ไม่ใช่จำนวนแชท');
+   if(T.n!=null){const TP=D.tpp||{};L.push('• มีคนดูวิดีโอแบบ ThruPlay '+nn(T.n)+' ครั้ง'+cmp(T.n,TP.n,null,D.mode));if(T.cpt!=null)L.push('• ค่าโฆษณาเฉลี่ย '+bt2(T.cpt)+' ต่อ ThruPlay 1 ครั้ง'+cmp(T.cpt,TP.cpt,false,D.mode));if(T.v3)L.push('• คนที่ดูอย่างน้อย 3 วินาที '+nn(T.v3)+' ครั้ง');if(T.vr!=null)L.push('• ทุก 100 ครั้งที่โฆษณาขึ้น มีคนดูถึง ThruPlay ประมาณ '+T.vr.toFixed(1)+' ครั้ง');}
+   else L.push('• ยังไม่มีตัวเลข ThruPlay (รอแอปดึงข้อมูลรอบใหม่)');}
+  const top=D.camps.slice(0,3);if(top.length){L.push('');L.push('แคมเปญหลัก');top.forEach(c=>L.push('• '+c.n+': ใช้ '+bt(c.sp)+(c.tp?(c.tpn?' ได้ ThruPlay '+nn(c.tpn)+' ครั้ง ('+bt2(c.sp/c.tpn)+'/ครั้ง)':''):'')+(c.chat?' แชท '+nn(c.chat)+' ('+bt(c.sp/c.chat)+'/แชท)':c.tp?'':' ยังไม่มีแชท')+(c.pur?' ขายได้ '+nn(c.pur):'')));}
+  const gt=D.F+D.M;if(gt){const fp=Math.round(D.F/gt*100),ta=D.ages.slice().sort((a,b)=>b[1]-a[1])[0];L.push('');L.push('คนที่เห็นโฆษณา (ตามงบที่ใช้): ผู้หญิง '+fp+'% ผู้ชาย '+(100-fp)+'%'+(ta&&D.agT?' กลุ่มอายุที่ใช้งบมากสุดคือ '+ta[0]+' ปี ('+Math.round(ta[1]/D.agT*100)+'%)':''));}
+  if(D.mtd&&D.s!==D.ms)L.push('','ยอดสะสมตั้งแต่ต้นเดือน: ใช้งบ '+bt(D.mtd.sp)+' แชท '+nn(D.mtd.chat)+' ครั้ง ขายได้ '+nn(D.mtd.pur)+' ครั้ง');
+  return L.join('\n');}).join('\n\n────────\n\n');}
 async function lnSend(){const FS=LN.FS||[];if(!FS.length||!LN.to)return;const b=document.querySelector('[data-lnsend]');if(b){b.disabled=true;b.textContent='กำลังส่ง…';}
  try{for(let i=0;i<FS.length;i+=5){const part=FS.slice(i,i+5);await window.__line.call({action:'send',to:LN.to,messages:part,title:part.map(f=>f.altText).join(' | ').slice(0,200)});}
   toast('ส่งเข้าไลน์แล้ว'+(FS.length>1?' '+FS.length+' ข้อความ':''),1);$('lnW').hidden=true;LN.groups=null;}catch(e){apAsk({t:'ส่งเข้าไลน์ไม่สำเร็จ',one:1,html:'<p class="stg-e">'+esc(String(e&&e.message||e))+'</p>'});lnDraw();}}
@@ -9927,7 +9945,8 @@ document.addEventListener('click',e=>{const t=e.target;if(!t.closest)return;let 
  if(t.closest('[data-lnall]')){const allIds=lnAccs().map(a=>a.id);LN.acc=lnSel().length===allIds.length?[allIds[0]]:allIds;LN.pv=0;lnSaveAcc();lnDraw();return;}
  if((b=t.closest('[data-lnpv]'))){LN.pv=+b.dataset.lnpv||0;lnDraw();return;}
  if(t.closest('[data-lnre]')){lnLoad(true);return;}
- if(t.closest('[data-lnsend]')){lnSend();return;}});
+ if(t.closest('[data-lnsend]')){lnSend();return;}
+ if(t.closest('[data-lncp]')){const x=LN.EX||'',ok=()=>toast('คัดลอกคำอธิบายแล้ว',1),fb=()=>{const a=$('lnEx');if(a){a.select();try{document.execCommand('copy');ok();}catch(e){}}};if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(x).then(ok,fb);else fb();return;}});
 document.addEventListener('change',e=>{if(e.target.id==='lnTo'){LN.to=e.target.value;try{localStorage.setItem('ap-lnto',LN.to);}catch(_){}lnDraw();}});
 /* R594 radius suggestions while typing: well-known places with coordinates (approx.), plus "use what I typed" */
 const RADP=[['สยามพารากอน','ห้าง · กรุงเทพฯ',13.7462,100.5347],['เซ็นทรัลเวิลด์','ห้าง · กรุงเทพฯ',13.7466,100.5393],['ไอคอนสยาม','ห้าง · กรุงเทพฯ',13.7266,100.5106],['เทอร์มินอล 21 อโศก','ห้าง · กรุงเทพฯ',13.7377,100.5604],['เอ็มควอเทียร์ / เอ็มโพเรียม','ห้าง · กรุงเทพฯ',13.7310,100.5697],
