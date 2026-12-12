@@ -7395,6 +7395,11 @@ boot();
 })();
 </script>
 <style id="gxCss">
+/* R-dt-tools: view + type buttons sit together at the end of the last tab row */
+html:not(#_):not(#_) #dTabs>.ib-vw{order:98;margin-left:auto!important}
+html:not(#_):not(#_) #dTabs:has(>.ib-vw:not([hidden])){padding-right:56px!important}
+html:not(#_):not(#_) #dTabs:has(>.ib-vw:not([hidden]))>#dType.dty{position:absolute!important;right:8px!important;bottom:5px!important;top:auto!important;transform:none!important;margin:0!important;height:38px;display:flex;align-items:center}
+
 /* R-plane-splash: paper plane flies into the loading / welcome logo */
 #fbg .lo .pl,.wl-lo .pl{transform-box:view-box;transform-origin:50% 50%;opacity:0;transform:translate(-70px,70px) scale(.6) rotate(-8deg);animation:plFly .9s .35s cubic-bezier(.2,.9,.25,1.15) forwards}
 @keyframes plFly{to{opacity:1;transform:none}}
