@@ -7395,6 +7395,18 @@ boot();
 })();
 </script>
 <style id="gxCss">
+/* R-toolbtn: round toolbar buttons in one glass style (alert bell, PDF, filters) */
+html:not(#_):not(#_) .pf-bar .cpal-b,html:not(#_):not(#_) .pf-bar>.pdf-btn,html:not(#_):not(#_) .pf-bar .sdd-b{width:40px!important;height:40px!important;min-height:40px!important;border-radius:50%!important;background:linear-gradient(160deg,#fff,#f6f3ff)!important;border:1px solid #e3dcff!important;box-shadow:0 6px 14px -8px rgba(108,77,246,.35),inset 0 1px 0 #fff!important;color:#6c4df6!important}
+html:not(#_):not(#_) .pf-bar .cpal-b.hot{color:#e5384f!important;border-color:#ffd3da!important;box-shadow:0 6px 14px -8px rgba(229,56,79,.4),inset 0 1px 0 #fff!important}
+html:not(#_):not(#_) .pf-bar .cpal-b.hot::before,html:not(#_):not(#_) .pf-bar .cpal-b.hot::after{border-color:rgba(229,56,79,.28)}
+html:not(#_):not(#_) .pf-bar .cpal-b .cpal-v,html:not(#_):not(#_) .pf-bar>.pdf-btn b,html:not(#_):not(#_) .pf-bar .sdd-b .sdd-v{background:#f1edff!important;color:#5b3fe0!important;border-radius:7px;box-shadow:0 0 0 2px #fff,0 0 0 3px #e3dcff!important;font-weight:700}
+html:not(#_):not(#_) .pf-bar .cpal-b.hot .cpal-v{background:#fff0f2!important;color:#d1324a!important;box-shadow:0 0 0 2px #fff,0 0 0 3px #ffd3da!important}
+html:not(#_):not(#_) .pf-bar .cpal-b .cpal-n{background:linear-gradient(145deg,#ff6b81,#e5384f)!important;color:#fff!important;box-shadow:0 0 0 2px #fff,0 4px 8px -3px rgba(229,56,79,.6)!important}
+html:not(#_):not(#_) .pf-bar>.pdf-btn:hover,html:not(#_):not(#_) .pf-bar .sdd-b:hover{background:#f5f2ff!important;border-color:#b9a8ff!important}
+html[data-theme=dark]:not(#_):not(#_) .pf-bar .cpal-b,html[data-theme=dark]:not(#_):not(#_) .pf-bar>.pdf-btn,html[data-theme=dark]:not(#_):not(#_) .pf-bar .sdd-b{background:linear-gradient(160deg,#211f2e,#1b1a23)!important;border-color:#34304a!important;color:#b7a6ff!important;box-shadow:none!important}
+html[data-theme=dark]:not(#_):not(#_) .pf-bar .cpal-b.hot{color:#ff7b8f!important}
+html[data-theme=dark]:not(#_):not(#_) .pf-bar .cpal-b .cpal-v,html[data-theme=dark]:not(#_):not(#_) .pf-bar>.pdf-btn b,html[data-theme=dark]:not(#_):not(#_) .pf-bar .sdd-b .sdd-v{background:#2c2843!important;color:#cfc4ff!important;box-shadow:0 0 0 2px #15141c!important}
+
 /* R-people: person icons for women / men */
 .gs-bl span{display:inline-flex;align-items:center;gap:5px}.gs-pi{width:20px!important;height:20px!important;flex:none}.gs-bl small.gs-u{display:inline-flex;align-items:center;gap:4px}.gs-u .gs-pi{width:18px!important;height:18px!important;color:#94a3b8}
 
