@@ -7394,6 +7394,47 @@ const s=document.createElement('script');s.async=true;s.defer=true;s.crossOrigin
 boot();
 })();
 </script>
+<style id="gxCss">
+/* R-glass: frosted-glass look (light theme only) + dashboard greeting and side column. Purely additive: no existing element is moved or removed */
+html:not([data-theme=dark]) body{background:radial-gradient(520px 420px at 4% 8%,rgba(140,120,255,.5) 0%,transparent 70%),radial-gradient(620px 480px at 98% 6%,rgba(120,180,255,.5) 0%,transparent 70%),radial-gradient(700px 520px at 88% 98%,rgba(255,160,200,.4) 0%,transparent 70%),radial-gradient(600px 520px at 12% 96%,rgba(120,220,200,.36) 0%,transparent 70%),radial-gradient(420px 360px at 50% 50%,rgba(190,170,255,.3) 0%,transparent 70%),linear-gradient(160deg,#dcdcff,#ece4ff 45%,#dbe9ff)!important;background-attachment:fixed!important}
+@media(min-width:1024px){html:not([data-theme=dark]) body header.top,html:not([data-theme=dark]) body aside#sb{background:rgba(255,255,255,.4)!important;backdrop-filter:blur(22px) saturate(160%);-webkit-backdrop-filter:blur(22px) saturate(160%);border:1px solid rgba(255,255,255,.75)!important;box-shadow:0 10px 40px -18px rgba(76,60,170,.35),inset 0 1px 0 rgba(255,255,255,.9)!important}}
+html:not([data-theme=dark]) body .card,html:not([data-theme=dark]) body #dTabs,html:not([data-theme=dark]) body .kgs>.kg,html:not([data-theme=dark]) body .crst{background:rgba(255,255,255,.6)!important;backdrop-filter:blur(16px) saturate(150%);-webkit-backdrop-filter:blur(16px) saturate(150%);border:1px solid rgba(255,255,255,.85)!important;box-shadow:0 12px 36px -20px rgba(76,60,170,.35),inset 0 1px 0 #fff!important}
+html:not([data-theme=dark]) body .kgs .kpi:not(.on){background:linear-gradient(180deg,rgba(255,255,255,.95),rgba(246,244,255,.85))!important}
+html:not([data-theme=dark]) body .btn.pri{background:linear-gradient(135deg,#7c63ff,#5b5bf0)!important;box-shadow:0 8px 20px -10px rgba(91,91,240,.9)!important}
+html:not([data-theme=dark]) body aside#sb .acct2{background:linear-gradient(135deg,rgba(255,255,255,.75),rgba(236,232,255,.6))!important;border:1px solid rgba(255,255,255,.9)!important;box-shadow:0 8px 24px -14px rgba(76,60,170,.45),inset 0 1px 0 #fff!important}
+html:not([data-theme=dark]) body aside#sb .acct2 *{color:#2a2363!important}
+html:not([data-theme=dark]) body aside#sb .acct2 button{background:rgba(108,77,246,.10)!important;border-color:transparent!important}
+html:not([data-theme=dark]) body .ac-c,html:not([data-theme=dark]) body .ac-g{background:rgba(255,255,255,.82)!important;border-color:rgba(255,255,255,.9)!important}
+#v-dashboard .crst-c{display:flex!important;flex-wrap:wrap;align-items:center;gap:6px 12px}#v-dashboard .crst-s{flex-basis:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#v-dashboard .crst-b{flex:1;min-width:60px}#v-dashboard .crst-n{display:flex;gap:10px}
+@media(min-width:1200px){main#v-dashboard.gx-on:not([hidden]){display:grid!important;grid-template-columns:minmax(0,1fr) 268px;column-gap:16px;align-items:start}main#v-dashboard.gx-on>*:not(.gx-r){grid-column:1;min-width:0}main#v-dashboard.gx-on>.gx-r{grid-column:2;grid-row:1 / span 40;position:sticky;top:calc(var(--topH,54px) + 14px)}}
+@media(min-width:1200px) and (max-width:1680px){main#v-dashboard.gx-on .kgs{grid-template-columns:minmax(0,1fr)!important}}
+@media(max-width:1199px){main#v-dashboard .gx-r{display:none}}
+.gx-hero{position:relative;overflow:hidden;border-radius:24px;padding:20px 24px;margin:4px 0 12px;min-height:76px;background:linear-gradient(120deg,rgba(255,255,255,.72),rgba(236,230,255,.55) 55%,rgba(214,228,255,.55));border:1px solid rgba(255,255,255,.9);box-shadow:0 14px 40px -22px rgba(76,60,170,.5),inset 0 1px 0 #fff;backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)}
+.gx-hero h2{margin:0 0 4px;font-size:22px;color:#1e1b4b;padding-right:200px}.gx-hero p{margin:0;color:#5b5880;font-size:13.5px;padding-right:200px}
+.gx-hero svg{position:absolute;right:24px;top:6px;height:110px;pointer-events:none}
+@media(max-width:760px){.gx-hero svg{display:none}.gx-hero h2,.gx-hero p{padding-right:0}.gx-hero h2{font-size:18px}}
+.gx-r{display:flex;flex-direction:column;gap:12px}
+.gx-c{border-radius:20px;padding:14px 16px;background:rgba(255,255,255,.6);border:1px solid rgba(255,255,255,.9);box-shadow:0 12px 32px -20px rgba(76,60,170,.45),inset 0 1px 0 #fff;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+.gx-c h4{margin:0 0 10px;font-size:13.5px;color:#1e1b4b;display:flex;justify-content:space-between;align-items:center;gap:6px}
+.gx-c h4 small{font-weight:500;color:#7a76a3;font-size:11px;background:rgba(255,255,255,.7);padding:3px 8px;border-radius:99px;white-space:nowrap}
+.gx-st{display:flex;align-items:center;gap:8px;font-size:12.5px;color:#137a55;background:rgba(220,248,234,.75);cursor:pointer}.gx-st i{width:8px;height:8px;border-radius:50%;background:#1fbf75;box-shadow:0 0 0 4px rgba(31,191,117,.18);flex:none}
+.gx-st.w{color:#9a5b00;background:rgba(255,241,214,.8)}.gx-st.w i{background:#e0a100;box-shadow:0 0 0 4px rgba(224,161,0,.18)}
+.gx-qa{display:flex;flex-direction:column;gap:8px}
+.gx-qa button{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:14px;background:rgba(255,255,255,.7);border:1px solid rgba(255,255,255,.95);font-size:13px;color:#2a2363;font-weight:600;box-shadow:0 4px 12px -8px rgba(76,60,170,.35);transition:transform .15s,box-shadow .15s}
+.gx-qa button:hover{transform:translateY(-1px);box-shadow:0 8px 18px -10px rgba(76,60,170,.5)}.gx-qa button:focus-visible{outline:2px solid #6c4df6;outline-offset:2px}
+.gx-qa button b{width:30px;height:30px;border-radius:10px;display:grid;place-items:center;color:#fff;flex:none}.gx-qa button b .vi{width:15px;height:15px}
+.gx-big{font-size:24px;font-weight:800;color:#1e1b4b;letter-spacing:-.02em}
+.gx-up{font-size:12px;color:#1f9e6a;font-weight:600}.gx-dn{font-size:12px;color:#d1435b;font-weight:600}.gx-cm{font-size:11.5px;color:#7a76a3}
+.gx-acc{display:flex;align-items:center;gap:10px;padding:7px 0;border-top:1px solid rgba(120,110,200,.12);font-size:12.5px;color:#2a2363}.gx-acc:first-of-type{border-top:0}
+.gx-acc em{width:32px;height:32px;border-radius:11px;display:grid;place-items:center;color:#fff;font-style:normal;font-weight:700;font-size:11.5px;flex:none}
+.gx-acc span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.gx-acc small{display:block;color:#7a76a3;font-size:11px}
+html[data-theme=dark] .gx-hero,html[data-theme=dark] .gx-c{background:rgba(30,27,60,.6);border-color:rgba(255,255,255,.08);box-shadow:none}
+html[data-theme=dark] .gx-hero h2,html[data-theme=dark] .gx-c h4,html[data-theme=dark] .gx-big,html[data-theme=dark] .gx-acc,html[data-theme=dark] .gx-qa button{color:#ece9ff}
+html[data-theme=dark] .gx-hero p,html[data-theme=dark] .gx-acc small,html[data-theme=dark] .gx-cm{color:#a9a5cc}
+html[data-theme=dark] .gx-qa button,html[data-theme=dark] .gx-c h4 small{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.08)}
+html[data-theme=dark] .gx-st{background:rgba(31,191,117,.12);color:#7fe0b4}
+@media print{.gx-hero,.gx-r{display:none!important}}
+</style>
 <script type="text/plain" id="appMain">
 /* REAL_DATA: snapshot from Meta Ads (read-only). Rebuild with tools/embed.py */
 const REAL=/*REAL*/window.__REAL/*/REAL*/;
@@ -11419,6 +11460,33 @@ document.addEventListener('click',e=>{const t=e.target.closest('.rid[data-cp]');
   new MutationObserver(()=>requestAnimationFrame(mv)).observe(dt,{subtree:true,attributes:true,attributeFilter:['class']});addEventListener('resize',()=>requestAnimationFrame(mv));dt.addEventListener('scroll',()=>requestAnimationFrame(mv),{passive:true});addEventListener('hashchange',()=>setTimeout(mv,50));setTimeout(mv,300);
   dt.addEventListener('click',e=>{if(!e.target.closest('[role=tab]'))return;const g=document.querySelector('#v-dashboard .dgrid');if(!g)return;g.classList.remove('t-in');void g.offsetWidth;g.classList.add('t-in');clearTimeout(mv.t);mv.t=setTimeout(()=>g.classList.remove('t-in'),1200);});}
 })();
+
+/* R-glass: dashboard greeting + side column (status, shortcuts, 7-day spend, accounts). Every step is guarded: if anything fails the dashboard stays exactly as before */
+(()=>{try{const m=document.getElementById('v-dashboard');if(!m||m.querySelector('.gx-r'))return;
+ const ic=n=>'<svg class="vi"><use href="#i-'+n+'"/></svg>';
+ const hero=document.createElement('div');hero.className='gx-hero';hero.innerHTML='<h2 id="gxHi"></h2><p>ดูผลโฆษณา จัดการแคมเปญ และส่งรายงานให้ทีม ครบในที่เดียว</p><svg viewBox="0 0 260 160" aria-hidden="true"><defs><linearGradient id="gxa" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#b9a8ff"/><stop offset="1" stop-color="#7c9bff"/></linearGradient></defs><rect x="60" y="40" width="150" height="95" rx="14" fill="url(#gxa)" opacity=".9"/><rect x="72" y="52" width="126" height="70" rx="8" fill="#fff" opacity=".85"/><path d="M80 110 L105 92 L125 100 L150 76 L175 84 L190 66" fill="none" stroke="#6c4df6" stroke-width="4" stroke-linecap="round"/><rect x="30" y="20" width="70" height="44" rx="10" fill="#fff" opacity=".7"/><rect x="40" y="32" width="36" height="6" rx="3" fill="#b9a8ff"/><rect x="40" y="44" width="50" height="6" rx="3" fill="#d9d2ff"/><circle cx="222" cy="40" r="16" fill="#fff" opacity=".75"/><path d="M215 40l5 5 9-10" stroke="#1fbf75" stroke-width="3" fill="none" stroke-linecap="round"/></svg>';
+ const hd=m.querySelector(':scope>.hd');if(hd)hd.after(hero);else m.prepend(hero);
+ const r=document.createElement('aside');r.className='gx-r';r.setAttribute('aria-label','ทางลัดและสรุปย่อ');
+ r.innerHTML='<div class="gx-c gx-st" id="gxSt" role="button" tabindex="0" title="กดเพื่อโหลดข้อมูลใหม่"><i></i><span>ข้อมูลล่าสุด</span></div><div class="gx-c"><h4>ทางลัด</h4><div class="gx-qa"><button type="button" data-lnopen="1"><b style="background:#06c755">'+ic('send')+'</b>ส่งสรุปเข้าไลน์</button><button type="button" data-gxgo="report"><b style="background:#3b82f6">'+ic('doc')+'</b>สร้างรายงาน</button><button type="button" data-gxgo="setup"><b style="background:#e0699a">'+ic('plus')+'</b>สร้างแคมเปญ</button><button type="button" data-gxgo="spy"><b style="background:#7c63ff">'+ic('eye')+'</b>ส่องแอดคู่แข่ง</button></div></div><div class="gx-c" id="gxSp"></div><div class="gx-c" id="gxAc" hidden></div>';
+ m.appendChild(r);m.classList.add('gx-on');
+ r.addEventListener('click',e=>{const b=e.target.closest('[data-gxgo]');if(b){const t=document.querySelector('aside#sb [data-v="'+b.dataset.gxgo+'"]');if(t)t.click();return;}if(e.target.closest('#gxSt')){const lb=document.querySelector('.live-b');if(lb)lb.click();}});
+ r.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.id==='gxSt'){e.preventDefault();e.target.click();}});
+ const fm=n=>Math.round(+n||0).toLocaleString('th-TH'),sum=a=>a.reduce((t,x)=>t+(+x.sp||0),0);
+ const paint=()=>{try{
+  const h=new Date().getHours(),nm=String((()=>{try{return localStorage.getItem('ap-fbme')||'';}catch(e){return'';}})()).trim().split(/\s+/)[0];
+  const hi=document.getElementById('gxHi');if(hi)hi.textContent=(h<12?'สวัสดีตอนเช้า':h<17?'สวัสดีตอนบ่าย':'สวัสดีตอนค่ำ')+(nm?' คุณ'+nm:'')+' 👋';
+  const lb=document.querySelector('.live-b'),st=document.getElementById('gxSt');if(st){const t=lb?(lb.getAttribute('title')||lb.textContent||'').trim():'';st.querySelector('span').textContent=lb?(lb.textContent||'').trim()||'ข้อมูลล่าสุด':'ยังไม่ได้เชื่อมข้อมูลจริง';st.title=(t?t+' · ':'')+'กดเพื่อโหลดข้อมูลใหม่';st.classList.toggle('w',!lb||!/\bok\b/.test(lb.className));}
+  const R=window.__REAL||{},D=(R.daily||[]).slice().sort((a,b)=>a.d<b.d?-1:1),sp=document.getElementById('gxSp');
+  if(sp){if(D.length<2){sp.hidden=true;}else{sp.hidden=false;const L7=D.slice(-7),P7=D.length>=14?D.slice(-14,-7):[],a=sum(L7),b=sum(P7),mx=Math.max(1,...L7.map(x=>+x.sp||0)),pts=L7.map((x,i)=>[i*(250/Math.max(1,L7.length-1)),70-(+x.sp||0)/mx*60]),pa='M'+pts.map(p=>p[0].toFixed(1)+' '+p[1].toFixed(1)).join(' L'),pc=b?(a-b)/b*100:null;
+   sp.innerHTML='<h4>ค่าใช้จ่าย <small>'+L7.length+' วันล่าสุด</small></h4><div class="gx-big">฿'+fm(a)+'</div><div>'+(pc!=null&&isFinite(pc)?'<span class="'+(pc>=0?'gx-up">▲ ':'gx-dn">▼ ')+Math.abs(pc).toFixed(1)+'%</span> <span class="gx-cm">เทียบ 7 วันก่อน</span>':'<span class="gx-cm">ยังไม่มีช่วงก่อนหน้าให้เทียบ</span>')+'</div><svg viewBox="-4 0 258 80" width="100%" height="76" aria-hidden="true"><defs><linearGradient id="gxs" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#7c63ff" stop-opacity=".35"/><stop offset="1" stop-color="#7c63ff" stop-opacity="0"/></linearGradient></defs><path d="'+pa+' L250 80 L0 80Z" fill="url(#gxs)"/><path d="'+pa+'" fill="none" stroke="#6c4df6" stroke-width="2.5" stroke-linejoin="round"/>'+pts.map(p=>'<circle cx="'+p[0].toFixed(1)+'" cy="'+p[1].toFixed(1)+'" r="3" fill="#fff" stroke="#6c4df6" stroke-width="2"/>').join('')+'</svg>';}}
+  const A=window.__REALALL||{},AC=(A.account&&A.account.list)||[],by=A.byAcc||{},ac=document.getElementById('gxAc');
+  if(ac){const V=AC.map(a=>({n:String(a.name||a.id||''),v:sum(((by[a.id]||{}).daily)||[])})).filter(x=>x.v>0).sort((p,q)=>q.v-p.v),T=V.reduce((t,x)=>t+x.v,0);
+   if(V.length<2){ac.hidden=true;}else{ac.hidden=false;const col=['#7c63ff','#e0699a','#1f9e8a','#d9822b','#3b82f6','#a855f7'],esc=t=>t.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+    ac.innerHTML='<h4>บัญชีโฆษณา <small>สัดส่วนงบทั้งช่วง</small></h4>'+V.slice(0,6).map((x,i)=>{const ab=(x.n.split(/\s*-\s*/).pop()||x.n).replace(/[^\p{L}\p{N}]/gu,'').slice(0,2)||'#';return'<div class="gx-acc"><em style="background:'+col[i%col.length]+'">'+esc(ab)+'</em><span title="'+esc(x.n)+'">'+esc(x.n)+'<small>฿'+fm(x.v)+'</small></span><b>'+Math.round(x.v/T*100)+'%</b></div>';}).join('');}}
+ }catch(e){console.warn('gx paint',e);}};
+ paint();addEventListener('ap-sync',()=>setTimeout(paint,50));setInterval(paint,60000);
+ const mo=new MutationObserver(()=>{clearTimeout(mo.t);mo.t=setTimeout(paint,120);});const kp=document.getElementById('kpis');if(kp)mo.observe(kp,{childList:true,subtree:true,characterData:true});
+}catch(e){console.warn('gx init',e);}})();
 </script><script>
 /* R58 TH/EN switch. English uses Meta Ads Manager wording. Thai text is translated on screen by longest-phrase match;
    campaign, ad set and ad names (user data) are never touched. */
