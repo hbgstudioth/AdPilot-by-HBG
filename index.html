@@ -9851,8 +9851,13 @@ function lnFlex(D,one){const T=(t,o)=>Object.assign({type:'text',text:String(t==
  const cRow=(c,col)=>c.tp?{type:'box',layout:'vertical',spacing:'2px',contents:[{type:'box',layout:'horizontal',contents:[T(lnB(c.sp),{size:'xxs',color:col,flex:1}),T('ThruPlay '+(c.tpn==null?'-':lnK(c.tpn)),{size:'xxs',color:'#1C7ED6',weight:'bold',flex:2,align:'center'}),T(c.tpn?lnCt(c.sp/c.tpn)+'/TP':c.tpn==null?'รอข้อมูล TP':'ยังไม่มี TP',{size:'xxs',color:c.tpn?'#1C7ED6':LX.mu,weight:'bold',flex:1,align:'end'})]},
    {type:'box',layout:'horizontal',contents:[T('แคมเปญ TP',{size:'xxs',color:LX.mu,flex:1}),T('แชท '+lnK(c.chat)+' · ซื้อ '+lnK(c.pur||0),{size:'xxs',color:LX.ok,flex:2,align:'center'}),T(c.chat?lnB(c.sp/c.chat)+'/แชท':'-',{size:'xxs',color:c.chat?LX.wa:LX.mu,flex:1,align:'end'})]}]}
   :{type:'box',layout:'horizontal',contents:[T(lnB(c.sp),{size:'xxs',color:col,flex:1}),T('แชท '+lnK(c.chat)+' · ซื้อ '+lnK(c.pur||0),{size:'xxs',color:LX.ok,flex:2,align:'center'}),T(c.chat?lnB(c.sp/c.chat)+'/แชท':'ยังไม่มีแชท',{size:'xxs',color:c.chat?LX.wa:LX.bad,flex:1,align:'end'})]};
+ /* per-day averages over the calendar days of the range (only when the range is longer than one day) */
+ const DD=D.days>1?D.days:0,avN=n=>{const v=n/DD;return v<10?(Math.round(v*10)/10).toFixed(1):lnK(v);},
+  avgRow=X=>DD?[{type:'box',layout:'horizontal',contents:[T('เฉลี่ยต่อวัน',{size:'xxs',color:LX.ac,weight:'bold',flex:1}),T(DD+' วัน',{size:'xxs',color:LX.mu,align:'end',flex:0})]},
+   grid([cell('ใช้/วัน',lnB(X.sp/DD),null,['#A78BFA','#6C4DF6']),cell('แชท/วัน',avN(X.chat),null,LT.chat),cell('ซื้อ/วัน',avN(X.pur),null,LT.pur)])]:[],
+  avgLine=X=>DD?[{type:'box',layout:'horizontal',contents:[T('เฉลี่ย/วัน',{size:'xxs',color:LX.mu,flex:0}),T(lnB(X.sp/DD)+' · แชท '+avN(X.chat)+' · ซื้อ '+avN(X.pur),{size:'xxs',weight:'bold',align:'end',flex:1})]}]:[];
  /* TP block: only when TP campaigns spent in the range */
- const TQ=D.tpc,TPV=D.tpp||{},tpBlk=TQ?[hr(),{type:'box',layout:'horizontal',contents:[T('แคมเปญ ThruPlay (TP) · '+TQ.k+' แคมเปญ',{size:'xxs',color:'#1C7ED6',weight:'bold',flex:1}),T('ใช้ '+lnB(TQ.sp),{size:'xxs',color:LX.mu,align:'end',flex:0})]},
+ const TQ=D.tpc,TPV=D.tpp||{},tpBlk=TQ?[hr(),{type:'box',layout:'horizontal',contents:[T('แคมเปญ ThruPlay (TP) · '+TQ.k+' แคมเปญ',{size:'xxs',color:'#1C7ED6',weight:'bold',flex:1}),T('ใช้ '+lnB(TQ.sp),{size:'xxs',color:LX.mu,align:'end',flex:0})]},...(DD&&TQ.n!=null?[T('เฉลี่ยวันละ '+avN(TQ.n)+' ThruPlay · ใช้ '+lnB(TQ.sp/DD)+'/วัน',{size:'xxs',color:LX.mu})]:[]),
    grid([cell('ThruPlay',TQ.n==null?'-':lnK(TQ.n),lnChg(TQ.n,TPV.n),LT.tp),cell('ต้นทุน/ThruPlay',TQ.cpt!=null?lnCt(TQ.cpt):'-',lnChg(TQ.cpt,TPV.cpt,true),LT.tpc)]),
    grid([cell('ดูวิดีโอ 3 วิ',TQ.v3==null?'-':lnK(TQ.v3),lnChg(TQ.v3,TPV.v3)),cell('ThruPlay/อิมเพรสชัน',TQ.vr!=null?TQ.vr.toFixed(1)+'%':'-',lnChg(TQ.vr,TPV.vr))])]:[];
  const bar=(pct,col,h)=>({type:'box',layout:'vertical',height:h||'4px',backgroundColor:LX.ln,cornerRadius:'2px',contents:[{type:'box',layout:'vertical',width:Math.max(2,Math.min(100,Math.round(pct)))+'%',height:h||'4px',backgroundColor:col,cornerRadius:'2px',contents:[]}]});
@@ -9862,7 +9867,7 @@ function lnFlex(D,one){const T=(t,o)=>Object.assign({type:'text',text:String(t==
  if(one){const c3=D.camps.slice(0,3),tp=Math.max(1,...c3.map(c=>c.sp)),gt0=D.F+D.M||1,fp0=Math.round(D.F/gt0*100),sc=lnChg(C.sp,P.sp);
   return{type:'bubble',size:'mega',styles:sty,header:head('ADS REPORT · บัญชี'),body:body([
    {type:'box',layout:'vertical',spacing:'2px',contents:[{type:'box',layout:'baseline',spacing:'4px',contents:[{type:'icon',url:lnIc('ยอดใช้จ่าย','v'),size:'xs'},T('ยอดใช้จ่าย',{size:'xxs',color:LX.mu})]},{type:'box',layout:'baseline',spacing:'8px',contents:[T(lnB(C.sp),{size:'xxl',weight:'bold',flex:0}),T(sc?sc.t+(D.mode==='m'?' vs เดือนก่อน':' vs ช่วงก่อน'):'',{size:'xxs',color:sc?sc.c:LX.mu,flex:0})]}]},
-   grid([cChat(C),cCpc(C)]),grid([cPur(C),cCpp(C)]),...tpBlk,
+   grid([cChat(C),cCpc(C)]),grid([cPur(C),cCpp(C)]),...avgLine(C),...tpBlk,
    hr(),T('แคมเปญเด่น (ซื้อ > แชท) · '+D.camps.filter(c=>c.on).length+' ที่เปิดอยู่',{size:'xxs',color:LX.ac2,weight:'bold'}),
    ...(c3.length?c3.map(c=>({type:'box',layout:'vertical',spacing:'3px',contents:[T(c.n,{size:'xxs',weight:'bold'}),bar(c.sp/tp*100,LX.ac2,'3px'),cRow(c,LX.tx)]})):[T('ไม่มีแคมเปญที่ใช้งบในช่วงนี้',{size:'xxs',color:LX.mu})]),
    hr(),{type:'box',layout:'horizontal',contents:[{type:'box',layout:'baseline',spacing:'4px',flex:1,contents:[{type:'icon',url:'https://hbgstudioth.github.io/AdPilot-by-HBG/icons/line/fem.png',size:'sm'},T('หญิง '+fp0+'%',{size:'xxs',color:LX.f,weight:'bold',flex:0})]},{type:'box',layout:'baseline',spacing:'4px',flex:1,justifyContent:'flex-end',contents:[{type:'icon',url:'https://hbgstudioth.github.io/AdPilot-by-HBG/icons/line/mal.png',size:'sm'},T('ชาย '+(100-fp0)+'%',{size:'xxs',color:LX.m,weight:'bold',flex:0})]}]},
@@ -9873,7 +9878,7 @@ function lnFlex(D,one){const T=(t,o)=>Object.assign({type:'text',text:String(t==
  const b1={type:'bubble',size:'mega',styles:sty,header:head('ADS REPORT'),body:body([
   {type:'box',layout:'vertical',spacing:'2px',contents:[{type:'box',layout:'baseline',spacing:'4px',contents:[{type:'icon',url:lnIc('ยอดใช้จ่าย','v'),size:'xs'},T('ยอดใช้จ่าย',{size:'xxs',color:LX.mu})]},{type:'box',layout:'baseline',spacing:'8px',contents:[T(lnB(C.sp),{size:'3xl',weight:'bold',flex:0}),T(spC?spC.t+(D.mode==='m'?' vs เดือนก่อน':' vs ช่วงก่อน'):'',{size:'xxs',color:spC?spC.c:LX.mu,flex:0})]}]},
   hr(),
-  grid([cChat(C),cCpc(C)]),grid([cPur(C),cCpp(C)]),
+  grid([cChat(C),cCpc(C)]),grid([cPur(C),cCpp(C)]),...avgRow(C),
   grid([cell('อิมเพรสชัน',lnK(C.imp),lnChg(C.imp,P.imp)),D.s===D.u?cell('การเข้าถึง',lnK(C.reach),lnChg(C.reach,P.reach)):cell('CPM',C.cpm!=null?lnB(C.cpm):'-',lnChg(C.cpm,P.cpm,true))]),
   ...tpBlk,
   ...(D.mtd&&D.s!==D.ms?[hr(),{type:'box',layout:'horizontal',contents:[T('สะสมเดือนนี้',{size:'xxs',color:LX.ac,weight:'bold',flex:1}),T('ตั้งแต่ '+lnDT(D.ms),{size:'xxs',color:LX.mu,align:'end',flex:0})]},
@@ -9931,9 +9936,10 @@ function lnExplain(DS){const pc=(c,p)=>c!=null&&p?Math.round((c-p)/p*100):null,c
   L.push('• ใช้งบโฆษณาไป '+bt(C.sp)+cmp(C.sp,P.sp,null,D.mode));
   L.push(C.chat?'• มีคนทักแชทเข้ามาจากโฆษณา '+nn(C.chat)+' ครั้ง เฉลี่ยค่าโฆษณา '+bt(C.cpc)+' ต่อ 1 แชท'+cmp(C.cpc,P.cpc,false,D.mode)+' (ยิ่งต่ำยิ่งคุ้ม)':'• ช่วงนี้ยังไม่มีคนทักแชทที่นับได้จากโฆษณา');
   L.push(C.pur?'• ปิดการขายที่ระบบนับได้ '+nn(C.pur)+' ครั้ง เฉลี่ยค่าโฆษณา '+bt(C.cpp)+' ต่อการขาย 1 ครั้ง'+cmp(C.cpp,P.cpp,false,D.mode):'• ยังไม่มีการขายที่ระบบนับได้ในช่วงนี้ (การขายที่ปิดในแชทอาจยังไม่ถูกบันทึกเข้า Meta)');
+  if(D.days>1){const a=n=>{const v=n/D.days;return v<10?v.toFixed(1):Math.round(v).toLocaleString('th-TH');};L.push('• เฉลี่ยต่อวัน ('+D.days+' วัน): ใช้งบวันละ '+bt(C.sp/D.days)+' ได้แชทวันละ '+a(C.chat)+' ครั้ง ขายได้วันละ '+a(C.pur)+' ครั้ง');}
   L.push('• โฆษณาขึ้นให้คนเห็นรวม '+nn(C.imp)+' ครั้ง'+(C.cpm!=null?' ค่าโฆษณาเฉลี่ย '+bt(C.cpm)+' ต่อการเห็น 1,000 ครั้ง':''));
   const T=D.tpc;if(T){L.push('');L.push('แคมเปญวิดีโอ (TP) '+T.k+' แคมเปญ ใช้งบ '+bt(T.sp));L.push('แคมเปญกลุ่มนี้ตั้งเป้าให้คนดูวิดีโอจนจบหรืออย่างน้อย 15 วินาที เรียกว่า ThruPlay ไม่ได้มุ่งให้ทักแชททันที จึงวัดผลจากจำนวน ThruPlay และค่าโฆษณาต่อ ThruPlay ไม่ใช่จำนวนแชท');
-   if(T.n!=null){const TP=D.tpp||{};L.push('• มีคนดูวิดีโอแบบ ThruPlay '+nn(T.n)+' ครั้ง'+cmp(T.n,TP.n,null,D.mode));if(T.cpt!=null)L.push('• ค่าโฆษณาเฉลี่ย '+bt2(T.cpt)+' ต่อ ThruPlay 1 ครั้ง'+cmp(T.cpt,TP.cpt,false,D.mode));if(T.v3)L.push('• คนที่ดูอย่างน้อย 3 วินาที '+nn(T.v3)+' ครั้ง');if(T.vr!=null)L.push('• ทุก 100 ครั้งที่โฆษณาขึ้น มีคนดูถึง ThruPlay ประมาณ '+T.vr.toFixed(1)+' ครั้ง');}
+   if(T.n!=null){const TP=D.tpp||{};L.push('• มีคนดูวิดีโอแบบ ThruPlay '+nn(T.n)+' ครั้ง'+cmp(T.n,TP.n,null,D.mode));if(D.days>1)L.push('• เฉลี่ยวันละ '+nn(T.n/D.days)+' ThruPlay');if(T.cpt!=null)L.push('• ค่าโฆษณาเฉลี่ย '+bt2(T.cpt)+' ต่อ ThruPlay 1 ครั้ง'+cmp(T.cpt,TP.cpt,false,D.mode));if(T.v3)L.push('• คนที่ดูอย่างน้อย 3 วินาที '+nn(T.v3)+' ครั้ง');if(T.vr!=null)L.push('• ทุก 100 ครั้งที่โฆษณาขึ้น มีคนดูถึง ThruPlay ประมาณ '+T.vr.toFixed(1)+' ครั้ง');}
    else L.push('• ยังไม่มีตัวเลข ThruPlay (รอแอปดึงข้อมูลรอบใหม่)');}
   const top=D.camps.slice(0,3);if(top.length){L.push('');L.push('แคมเปญหลัก');top.forEach(c=>L.push('• '+c.n+': ใช้ '+bt(c.sp)+(c.tp?(c.tpn?' ได้ ThruPlay '+nn(c.tpn)+' ครั้ง ('+bt2(c.sp/c.tpn)+'/ครั้ง)':''):'')+(c.chat?' แชท '+nn(c.chat)+' ('+bt(c.sp/c.chat)+'/แชท)':c.tp?'':' ยังไม่มีแชท')+(c.pur?' ขายได้ '+nn(c.pur):'')));}
   const gt=D.F+D.M;if(gt){const fp=Math.round(D.F/gt*100),ta=D.ages.slice().sort((a,b)=>b[1]-a[1])[0];L.push('');L.push((D.cfN?'คนที่เห็นโฆษณาทั้งบัญชี':'คนที่เห็นโฆษณา')+' (ตามงบที่ใช้): ผู้หญิง '+fp+'% ผู้ชาย '+(100-fp)+'%'+(ta&&D.agT?' กลุ่มอายุที่ใช้งบมากสุดคือ '+ta[0]+' ปี ('+Math.round(ta[1]/D.agT*100)+'%)':''));}
