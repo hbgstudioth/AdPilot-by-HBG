@@ -5380,6 +5380,33 @@ html body #crTabs [data-crt] .vi{color:var(--tn)}
 html body #crTabs [data-crt].on{color:var(--tn)!important}html body #crTabs [data-crt].on::after{background:var(--tn)!important}
 html:not(#_) body #crTabs [role=tab].on::after{background:var(--tn)!important}html:not(#_) body #crTabs [role=tab] .vi{color:var(--tn)!important}html:not(#_) body #crTabs [role=tab].on{color:var(--tn)!important}
 #crBody .cr-note{opacity:.75;font-size:11px}
+/* R640 chat report: charts in the app's glass style, icon tiles on KPI cards, long notes folded */
+html body #crBody .kcs .kc{position:relative;padding-right:56px}
+html body #crBody .kc .kc-ic{position:absolute;top:12px;right:12px;width:34px;height:34px;border-radius:12px;display:grid;place-items:center;color:var(--tn,#6c4df6);background:color-mix(in srgb,var(--tn,#6c4df6) 12%,var(--bg));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--tn,#6c4df6) 18%,transparent)}
+html body #crBody .kc .kc-ic .vi{width:17px;height:17px}
+html body #crBody .kc .v{font-size:26px;letter-spacing:-.3px}
+html body #crBody .dd2{position:relative;background:repeating-linear-gradient(to top,transparent 0 37px,color-mix(in srgb,var(--line) 55%,transparent) 37px 38px);background-clip:content-box;border-bottom:1px solid color-mix(in srgb,var(--line) 90%,transparent)}
+html body #crBody .dd2 .pr{gap:4px}
+html body #crBody .dd2 .pr i{max-width:20px;border-radius:7px 7px 3px 3px;box-shadow:0 4px 10px -6px rgba(76,52,200,.55)}
+html body #crBody .dd2 .pr i:first-child{background:linear-gradient(180deg,#9d84ff,#6c4df6)!important}
+html body #crBody .dd2 .pr i:nth-child(2){background:linear-gradient(180deg,#f7b3cf,#e0699a)!important;box-shadow:0 4px 10px -6px rgba(217,79,138,.55)}
+html body #crBody .dd2 .pr i b{color:var(--ink,#1e1b4b);font-weight:600;opacity:.75}
+html body #crBody .dd2 small{font-weight:500}
+html body #crBody .cr-lg i{border-radius:50%!important;width:9px!important;height:9px!important}
+html body #crBody .vb>span::before{content:'';position:absolute;left:50%;transform:translateX(-50%);bottom:0;top:16px;width:100%;max-width:38px;border-radius:9px 9px 4px 4px;background:color-mix(in srgb,var(--tn,#6c4df6) 6%,transparent);pointer-events:none}
+html body #crBody .vb>span i{position:relative;border-radius:9px 9px 4px 4px;background:linear-gradient(180deg,color-mix(in srgb,var(--tn,#6c4df6) 55%,var(--bg)),color-mix(in srgb,var(--tn,#6c4df6) 85%,var(--bg)))!important}html body #crBody .vb:has(>span.hi)>span:not(.hi) i{background:linear-gradient(180deg,color-mix(in srgb,var(--tn,#6c4df6) 38%,var(--bg)),color-mix(in srgb,var(--tn,#6c4df6) 26%,var(--bg)))!important}
+html body #crBody .vb>span.hi i{opacity:1;background:linear-gradient(180deg,color-mix(in srgb,var(--tn,#6c4df6) 78%,#fff),color-mix(in srgb,var(--tn,#6c4df6) 92%,#000))!important;box-shadow:0 6px 14px -8px var(--tn,#6c4df6)}
+html body #crBody .vb>span.hi b{color:var(--tn,#6c4df6)}
+html body #crBody .cr-dr>.t{height:6px;border-radius:99px;background:color-mix(in srgb,var(--tn,#6c4df6) 8%,color-mix(in srgb,var(--line) 60%,transparent))}
+html body #crBody .cr-dr>.t i{border-radius:99px;background:linear-gradient(90deg,color-mix(in srgb,var(--c,var(--tn,#6c4df6)) 55%,var(--bg)),var(--c,var(--tn,#6c4df6)))}
+html body #crBody .cr-clip{display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+html body #crBody .cr-clip.open{display:block;-webkit-line-clamp:unset}
+html body #crBody .cr-clip{cursor:pointer}html body #crBody .cr-more{display:inline-flex;align-items:center;gap:4px;margin:0 6px 0 0;padding:1px 8px 1px 5px;vertical-align:1px;border:0;border-radius:99px;font:inherit;font-size:11.5px;font-weight:600;cursor:pointer;color:var(--tn,#6c4df6);background:color-mix(in srgb,var(--tn,#6c4df6) 9%,transparent)}
+html body #crBody .cr-more .vi{width:13px;height:13px}
+html body #crBody .cr-clip:hover .cr-more{background:color-mix(in srgb,var(--tn,#6c4df6) 16%,transparent)}
+html body #crBody .cr-mut-ic{display:flex;align-items:center;gap:8px}
+html body #crBody .cr-mut-ic>.vi{flex:none;width:16px;height:16px;color:color-mix(in srgb,var(--tn,#6c4df6) 70%,var(--mut))}
+
 /* R633 LINE report modal */
 .ln-w{position:fixed;inset:0;z-index:120;background:rgba(20,16,50,.45);display:flex;align-items:center;justify-content:center;padding:16px}
 .ln-w[hidden]{display:none}
@@ -13153,7 +13180,17 @@ const CR_KT=[[/ทั้งหมด/,'#6c4df6'],[/ใหม่/,'#d94f8a'],[/�
 const CR_TT={ov:'#6c4df6',cq:'#e0661a',up:'#c2410c',cust:'#1a9a5c',beh:'#2f6fe0',adm:'#d9822b'};
 function crTone(el,tb){el.querySelectorAll('section.card:not(.cr-cq)').forEach(sc=>{const h=(sc.querySelector('h2')||{}).textContent||'';const t=CR_TN.find(x=>x[0].test(h));if(t){sc.classList.add('cr-tn');sc.style.setProperty('--tn',t[1]);}});
  el.querySelectorAll('.kcs .kc').forEach(k=>{const l=(k.querySelector('.l')||{}).textContent||'';const t=CR_KT.find(x=>x[0].test(l));k.style.setProperty('--tn',t?t[1]:'#6c4df6');k.classList.add('cr-tn');});
- tb.querySelectorAll('[data-crt]').forEach(b=>b.style.setProperty('--tn',CR_TT[b.dataset.crt]||'#6c4df6'));}
+ tb.querySelectorAll('[data-crt]').forEach(b=>b.style.setProperty('--tn',CR_TT[b.dataset.crt]||'#6c4df6'));crPolish(el);}
+
+/* R640 icon tile per KPI card + fold long explanations behind a small "คำอธิบาย" chip (text stays in the page, links still work when opened) */
+const CR_KI=[[/ทั้งหมด/,'msg'],[/ใหม่/,'plus'],[/ข้อความจากลูกค้า/,'send'],[/ส่งข้อความ/,'repeat'],[/อัตราการตอบ/,'check'],[/เวลาตอบ/,'clock'],[/คุย/,'layers'],[/เบอร์/,'users']];
+function crPolish(el){try{
+ el.querySelectorAll('.kcs .kc').forEach(k=>{if(k.querySelector(':scope>.kc-ic'))return;const l=(k.querySelector('.l')||{}).textContent||'';const t=CR_KI.find(x=>x[0].test(l));k.insertAdjacentHTML('afterbegin','<span class="kc-ic" aria-hidden="true"><svg class="vi"><use href="#i-'+(t?t[1]:'chart')+'"/></svg></span>');});
+ el.querySelectorAll('p.xs.mut,p.cr-hint,.cr-hint,.cr-note').forEach(p=>{if(p.dataset.fold||p.closest('.cr-skw'))return;p.dataset.fold='1';const tx=(p.textContent||'').trim();if(tx.length<120)return;
+  const keep=p.closest('.card')?[...p.querySelectorAll('button.lnk,[data-skw]')]:[];p.classList.add('cr-clip');p.dataset.crmore='1';p.title='กดเพื่ออ่านคำอธิบายทั้งหมด';
+  p.insertAdjacentHTML('afterbegin','<span class="cr-more"><svg class="vi"><use href="#i-help"/></svg>คำอธิบาย</span>');let at=p;keep.forEach(k=>{at.after(k);at=k;});});
+}catch(e){}}
+document.addEventListener('click',e=>{const p=e.target.closest&&e.target.closest('#crBody [data-crmore]');if(!p||e.target.closest('a,button,select,input'))return;const o=p.classList.toggle('open');const c=p.querySelector(':scope>.cr-more');if(c)c.innerHTML='<svg class="vi"><use href="#i-'+(o?'minus':'help')+'"/></svg>'+(o?'ย่อ':'คำอธิบาย');});
 $('crTabs').addEventListener('click',e=>{const b=e.target.closest('[data-crt]');if(!b)return;CRK=b.dataset.crt;try{localStorage.setItem('ap-crtab',CRK);}catch(_){}crTabsApply();const tb=$('crTabs');if(tb.classList.contains('stuck'))scrollTo({top:Math.max(0,tb.getBoundingClientRect().top+scrollY-(parseFloat(getComputedStyle(tb).top)||0)),behavior:'smooth'});window.dispatchEvent(new Event('resize'));});
 const crT=()=>{const t=document.querySelector('header.top');let v=8;if(t&&getComputedStyle(t).position==='sticky')v=(parseFloat(getComputedStyle(t).top)||0)+t.offsetHeight+8;document.documentElement.style.setProperty('--crT',v+'px');};crT();addEventListener('resize',crT);addEventListener('hashchange',()=>setTimeout(crT,50));try{new ResizeObserver(crT).observe(document.querySelector('header.top'));}catch(e){}
 addEventListener('scroll',()=>{const tb=$('crTabs');if(!tb||!tb.offsetParent)return;tb.classList.toggle('stuck',scrollY>0&&tb.getBoundingClientRect().top<=(parseFloat(getComputedStyle(tb).top)||0)+.5);},{passive:true});
