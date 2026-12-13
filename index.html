@@ -15300,7 +15300,7 @@ async function expFrame(kind,w,base,say){say=say||(()=>{});
   imgs.push(c.toDataURL('image/jpeg',.9));tx.forEach(t=>t.B.removeAttribute('data-pxt'));}
  let blob,fn;say('กำลังรวมไฟล์…');
  if(kind==='pdf'){const J=new w.jspdf.jsPDF({orientation:'landscape',unit:'px',format:[1280,720],hotfixes:['px_scaling'],compress:true});imgs.forEach((d,i)=>{if(i)J.addPage([1280,720],'landscape');J.addImage(d,'JPEG',0,0,1280,720);(LK[i]||[]).forEach(l=>{try{J.link(l.x,l.y,l.w,l.h,{url:l.u});}catch(e){}});});blob=J.output('blob');fn=base+'.pdf';}
- else{const p=new w.PptxGenJS();p.layout='LAYOUT_WIDE';p.title=base;p.company='AdPilot';const TP='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==',k=13.333/1280;
+ else{const p=new w.PptxGenJS();p.layout='LAYOUT_WIDE';p.title=base;p.company='AdPilot';const TP='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR4nGNgYGBgAAAABQABpfZFQAAAAABJRU5ErkJggg==',k=13.333/1280;
   imgs.forEach((d,i)=>{const s=p.addSlide();s.background={data:d};
    (TX[i]||[]).forEach(t=>{try{s.addText(t.runs,{x:t.x*k,y:t.y*k,w:Math.max(.1,t.w*k),h:Math.max(.1,t.h*k),margin:0,valign:'top',align:t.al,fit:'none',wrap:!t.one,lineSpacingMultiple:t.lsm,fontFace:'Prompt'});}catch(e){}});
    (LK[i]||[]).forEach(l=>{s.addImage({data:TP,x:l.x*k,y:l.y*k,w:l.w*k,h:l.h*k,transparency:100,hyperlink:{url:l.u,tooltip:'ดูโพสต์'}});});});
