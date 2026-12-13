@@ -5416,6 +5416,10 @@ html body #crBody .cr-hint .cr-more{margin-left:6px}html body #crBody .cr-g2:has
 html body #crBody .cr-fux{margin-top:16px;padding-top:14px;border-top:1px dashed color-mix(in srgb,var(--tn,#6c4df6) 25%,var(--line))}html body #crBody .cr-fux h3{display:flex;align-items:center;gap:6px;margin:0 0 2px;font-size:14px;color:color-mix(in srgb,var(--tn,#6c4df6) 62%,var(--ink,#1e1b4b))}html body #crBody .cr-fux h3 .vi{color:var(--tn,#6c4df6)}
 html body #crBody .src2.srcx{margin-top:14px;align-items:start}html body #crBody .srcx .chlist{margin-top:0}
 @keyframes crFlash{0%{box-shadow:0 0 0 3px color-mix(in srgb,var(--tn,#6c4df6) 45%,transparent)}100%{box-shadow:var(--sh)}}html body #crBody section.cr-flash{animation:crFlash 1.6s ease-out}
+/* R644 numbers in chat report tables: soft pill buttons instead of underlined links */
+html body #crBody .cr-tb button.lnk,html body #crModal .cr-tb button.lnk{display:inline-flex;align-items:center;justify-content:center;min-width:34px;padding:3px 10px;border-radius:99px;text-decoration:none;font-weight:600;font-variant-numeric:tabular-nums;color:var(--tn,#6c4df6);background:color-mix(in srgb,var(--tn,#6c4df6) 10%,transparent);transition:background .15s}
+html body #crBody .cr-tb button.lnk:hover,html body #crModal .cr-tb button.lnk:hover{background:color-mix(in srgb,var(--tn,#6c4df6) 20%,transparent)}
+html body #crBody .cr-tb td{font-variant-numeric:tabular-nums}
 html body #crBody .cq-tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;margin-top:10px}
 html body #crBody .cq-tile{display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;font:inherit;color:inherit;cursor:pointer;padding:14px;border-radius:16px;border:1px solid color-mix(in srgb,var(--qc) 18%,transparent);background:linear-gradient(160deg,color-mix(in srgb,var(--qc) 9%,var(--bg)),var(--bg) 70%);transition:transform .15s,box-shadow .15s}
 html body #crBody .cq-tile:hover{transform:translateY(-2px);box-shadow:0 8px 20px -12px var(--qc)}
