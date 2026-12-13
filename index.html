@@ -13654,16 +13654,19 @@ function convCsv(){const q=v=>'"'+String(v==null?'':v).replace(/"/g,'""')+'"';
 
 /* ---------- R321 which ad each customer came from: Meta webhook -> Supabase Edge Function (adref) -> here.
    Reads with the Page token, so only people who manage the Page can see it. ---------- */
-const ADR_K='ap-adref-url',ADR={},ADRT={},ADM={};
+const ADR_K='ap-adref-url',ADR={},ADRT={},ADM={},ADRM={};
 const ADR_DEF='https://qbujdwwmeuyrpjklhkzj.supabase.co';
 const adrBase=()=>{let v=null;try{v=localStorage.getItem(ADR_K);}catch(e){}return(v==null?ADR_DEF:v).trim().replace(/\/+$/,'');};
 const adrFn=()=>{const b=adrBase();return b?(/\/functions\/v1\//.test(b)?b:b+'/functions/v1/adref'):'';};
 const adOf=c=>{const L=ADR[c.pid]&&ADR[c.pid][c.cust.id];return L&&L[0]||null;};
 const adsOf=c=>(ADR[c.pid]&&ADR[c.pid][c.cust.id])||[];
 async function adrLoad(force){const fn=adrFn();if(!fn||!CH.pages)return;let ch=false;if(force||!CH.metaT||Date.now()-CH.metaT>12e4){CH.metaT=Date.now();metaLoad();}
- await Promise.all(CH.pages.map(async p=>{if(!force&&ADRT[p.id]&&Date.now()-ADRT[p.id]<12e4)return;ADRT[p.id]=Date.now();
-  try{const r=await fetch(fn+'?'+qs({page_id:p.id}),{headers:{'x-page-token':p.tok}});const j=await r.json();if(!r.ok)throw new Error(j.error||r.status);
-   ADR[p.id]=adrParse(j);ch=true;TRK=null;CH.adrErr=null;
+ /* R-adtag: a chat that just came in without an AD tag re-checks every 15 s for 2 min (Meta's ad click can land a few seconds after the message); those checks ask only for clicks newer than the last one */
+ const fresh=pid=>Object.values(CH.convs||{}).some(c=>c&&c.pid===pid&&T(c.upd)>Date.now()-12e4&&!adOf(c));
+ await Promise.all(CH.pages.map(async p=>{const el=ADRT[p.id]?Date.now()-ADRT[p.id]:1e12,inc=!force&&ADR[p.id]&&el<12e4;if(!force&&el<12e4&&!(fresh(p.id)&&el>15e3))return;ADRT[p.id]=Date.now();
+  try{const q={page_id:p.id};if(inc&&ADRM[p.id])q.since=new Date(T(ADRM[p.id])-12e4).toISOString();const r=await fetch(fn+'?'+qs(q),{headers:{'x-page-token':p.tok}});const j=await r.json();if(!r.ok)throw new Error(j.error||r.status);
+   const N=adrParse(j);(j.data||[]).forEach(x=>{if(!ADRM[p.id]||T(x.ts)>T(ADRM[p.id]))ADRM[p.id]=x.ts;});
+   if(q.since){const M=ADR[p.id];let any=false;Object.keys(N).forEach(k=>{any=true;M[k]=adDedupe((M[k]||[]).concat(N[k]));});if(!any)return;}else ADR[p.id]=N;ch=true;TRK=null;CH.adrErr=null;
    if(!(p.id in SUB)){SUB[p.id]=0;gj(GV+p.id+'/subscribed_apps?'+qs({access_token:p.tok})).then(j=>{const me=(j.data||[]).find(x=>String(x.id)==='1185369740732140');if(me&&(me.subscribed_fields||[]).includes('messaging_referrals')){adsMark(p.id);renderList();renderInfo();}}).catch(()=>{});}}
   catch(e){CH.adrErr=e.message||String(e);console.warn('adref',p.id,e);}}));
  if(ch){renderList();renderInfo();}}
@@ -13805,7 +13808,7 @@ document.addEventListener('change',async e=>{const t=e.target;if(t.dataset&&t.da
 document.addEventListener('submit',e=>{if(e.target.id!=='adrF')return;e.preventDefault();const u=e.target.u.value.trim();
  if(u&&!/^https:\/\/[a-z0-9-]+\.supabase\.co(\/functions\/v1\/[\w-]+)?\/?$/i.test(u))return alert('ใส่ URL แบบ https://xxxx.supabase.co');
  const k=(e.target.k&&e.target.k.value||'').trim();if(k&&!/^(sb_publishable_[\w-]+|eyJ[\w.-]+)$/.test(k))return alert('Publishable key ต้องขึ้นต้นด้วย sb_publishable_');
- try{u?localStorage.setItem(ADR_K,u):localStorage.removeItem(ADR_K);localStorage.setItem(RTK,k);}catch(_){}rtStop();rtStart();Object.keys(ADRT).forEach(k=>delete ADRT[k]);$('crModal').hidden=true;adrLoad(true);});
+ try{u?localStorage.setItem(ADR_K,u):localStorage.removeItem(ADR_K);localStorage.setItem(RTK,k);}catch(_){}rtStop();rtStart();Object.keys(ADRT).forEach(k=>delete ADRT[k]);Object.keys(ADRM).forEach(k=>delete ADRM[k]);$('crModal').hidden=true;adrLoad(true);});
 document.addEventListener('click',async e=>{const t=e.target;if(!t.closest)return;let b;
  if(t.closest('#chAdr'))return adrSetup();
  if((b=t.closest('#chPgs [data-pg]'))){CH.pg=b.dataset.pg;return renderList();}
