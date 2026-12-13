@@ -5456,8 +5456,11 @@ html body #crBody section.o2 .vb{height:110px;margin-top:6px}
 #crBody .cr-rep .cr-go{position:static;box-shadow:none;padding:14px 0 0;margin-top:12px;border-top:1px solid var(--line)}
 @media (max-width:700px){#crBody .cr-rep .cr-rpf{grid-template-columns:1fr}#crBody .cr-rep .cr-go{flex-direction:column;align-items:stretch}}
 /* R646 wide screens: behaviour cards side by side instead of stretched across the whole width */
-@media (min-width:1500px){html body #crBody>section.o1.cr-w,html body #crBody>section.o2.cr-w{grid-column:auto}
- html body #crBody>section.o1{align-self:start}html body #crBody section.o1 .vb>span i{max-width:34px}
+/* R647 the two cards had different heights and left a big empty gap: each card keeps the full row, and the 'came back' card splits into two columns inside */
+@media (min-width:1500px){html body #crBody section.o1 .vb>span i{max-width:34px}
+ html body #crBody>section.o2.cr-w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:28px;align-content:start}
+ html body #crBody>section.o2.cr-w>*{grid-column:1}
+ html body #crBody>section.o2.cr-w>.cr-fux{grid-column:2;grid-row:1/span 20;margin-top:0!important;padding-top:0!important;border-top:0!important;padding-left:28px;border-left:1px dashed var(--line)}
  html body #crBody .cq-tiles{grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}}
 @media (min-width:1500px){html body #crBody section.o6:has(>.lw-tiles){display:grid;grid-template-columns:260px minmax(0,1fr);column-gap:18px;align-items:start}
  html body #crBody section.o6>*{grid-column:1/-1}html body #crBody section.o6:has(>.lw-tiles)>.ds3{grid-column:1;grid-row:3/5;grid-template-columns:1fr;margin-top:8px}
