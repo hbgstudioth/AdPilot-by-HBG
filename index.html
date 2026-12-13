@@ -12996,10 +12996,10 @@ function dupPairs(m,cname){const out=[],seen=new Map();m.forEach((y,k)=>{if(y.c)
    Not installed or failing = off for this session, and the report works exactly as before. */
 const CC={off:false};
 const ccFn=()=>{if(CC.off)return'';const b=adrBase();return b?b.replace(/\/functions\/v1\/.*$/,'')+'/functions/v1/chatcache':'';};
-async function ccCall(p,q,body){const fn=ccFn();if(!fn||!p||!p.tok)return null;const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),body&&body.kind==='put'?6e4:2e4);
+async function ccCall(p,q,body){const fn=ccFn();if(!fn||!p||!p.tok)return null;const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),body?6e4:9e4);
  try{const r=await fetch(fn+'?'+qs(Object.assign({page_id:p.id},q||{})),body?{method:'POST',headers:{'x-page-token':p.tok,'content-type':'application/json'},body:JSON.stringify(Object.assign({page_id:p.id},body)),signal:ac.signal}:{headers:{'x-page-token':p.tok},signal:ac.signal});
   if(r.status===404){CC.off=true;return null;}const j=await r.json().catch(()=>null);return r.ok&&j&&!j.error?j:null;}
- catch(e){if(!body||body.kind!=='put')CC.off=true;console.warn('chatcache',e);return null;}finally{clearTimeout(tm);}}
+ catch(e){/* only a missing/blocked function turns the cache off; a slow answer just skips it for this Page this time */if(e&&e.name!=='AbortError'&&(!body||body.kind!=='put'))CC.off=true;console.warn('chatcache',e);return null;}finally{clearTimeout(tm);}}
 const ccMsg=m=>{const o={t:m.t,c:m.c,text:String(m.text||'').slice(0,500)};if(m.img)o.img=m.img;return o;};
 async function ccPut(p,L,cov){let B=[],n=0;const go=async()=>{if(!B.length)return true;const j=await ccCall(p,null,{kind:'put',rows:B});B=[];n=0;return!!j;};
  for(const c of L){const r={raw:c._raw,full:c.full,msgs:c.msgs.map(ccMsg)},z=JSON.stringify(r).length;if(B.length&&(n+z>15e5||B.length>=100)&&!(await go()))return false;B.push(r);n+=z;}if(!(await go()))return false;
