@@ -7403,6 +7403,25 @@ boot();
 })();
 </script>
 <style id="gxCss">
+/* R-three-pages */
+html:not(#_):not(#_) #v-budget .bp-kv{position:relative;overflow:hidden;color:#1e1b4b;background:rgba(255,255,255,.72)!important;border:1px solid rgba(255,255,255,.95);box-shadow:0 12px 30px -18px rgba(76,60,170,.45),0 2px 6px rgba(76,60,170,.06);padding:12px 14px 12px 16px}
+html:not(#_):not(#_) #v-budget .bp-kv::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--kc)}
+html:not(#_):not(#_) #v-budget .bp-kv.v1{--kc:#6c4df6}
+html:not(#_):not(#_) #v-budget .bp-kv.v2{--kc:#1f9e8a}
+html:not(#_):not(#_) #v-budget .bp-kv.v3{--kc:#e0699a}
+html:not(#_):not(#_) #v-budget .bp-kv small,html:not(#_):not(#_) #v-budget .bp-kv em{color:#6e6a8f;opacity:1;font-weight:600}
+html:not(#_):not(#_) #v-budget .bp-kv b{color:var(--kc)}
+html[data-theme=dark]:not(#_):not(#_) #v-budget .bp-kv{background:rgba(255,255,255,.05)!important;border-color:rgba(255,255,255,.08);color:#eeedf4}
+html[data-theme=dark]:not(#_):not(#_) #v-budget .bp-kv small,html[data-theme=dark]:not(#_):not(#_) #v-budget .bp-kv em{color:#b9b3d6}
+html[data-theme=dark]:not(#_):not(#_) #v-budget .bp-kv.v1{--kc:#a993ff}
+html[data-theme=dark]:not(#_):not(#_) #v-budget .bp-kv.v2{--kc:#6fd3b8}
+html[data-theme=dark]:not(#_):not(#_) #v-budget .bp-kv.v3{--kc:#ff9cc2}
+html[data-theme=dark]:not(#_):not(#_) #v-budget .bp-kv.v2 b{color:var(--kc)!important}
+html:not(#_):not(#_) #pfk>.kpi:not(.pfk-ed){background:rgba(255,255,255,.72);border:1px solid rgba(255,255,255,.95);box-shadow:0 12px 30px -18px rgba(76,60,170,.45),0 2px 6px rgba(76,60,170,.06)}
+html[data-theme=dark]:not(#_):not(#_) #pfk>.kpi:not(.pfk-ed){background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.08);box-shadow:0 12px 30px -18px rgba(0,0,0,.6)}
+html:not(#_):not(#_) #pfk>.pfk-ed{border:1px dashed rgba(108,77,246,.35);background:rgba(255,255,255,.35);color:#6c4df6;min-height:0;align-self:stretch;flex-direction:row;gap:6px;font-weight:600}
+html:not(#_):not(#_) #setupMain>.card.step{box-shadow:0 14px 36px -20px rgba(76,60,170,.4),0 2px 6px rgba(76,60,170,.05)}
+
 /* R-fc-menu */
 #v-forecast .wk-g:has(#wkPer),#v-forecast .wk-g:has(#wkR),#v-forecast .wk-g:has(#wkSt),#v-forecast .wk-g:has(#wkNm){display:none}
 html:not(#_):not(#_) #v-weekly .wk-tabs button[data-wkt="fc"]{color:#6c4df6!important;font-weight:700}
@@ -7749,7 +7768,7 @@ const rgTh=n=>{const k=String(n||'').toLowerCase().replace(/province|changwat/g,
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const I=(n,c)=>'<svg class="vi'+(c?' '+c:'')+'"><use href="#i-'+n+'"/></svg>';
-const fm=n=>Math.round(n).toLocaleString('th-TH');
+const fm=n=>(n==null||n===''||!isFinite(+n))?'–':Math.round(n).toLocaleString('th-TH');
 /* R583 Meta's 6 objectives (Ads Manager Thai names), each with the performance goals AdPilot can set up */
 const OBJ=[{k:'msg',t:'ข้อความ / ทัก IB',c:'MSG',m:'การมีส่วนร่วม'},{k:'tp',t:'ThruPlay',c:'TP',m:'การมีส่วนร่วม'},{k:'eng',t:'การมีส่วนร่วมกับโพสต์',c:'EGM',m:'การมีส่วนร่วม'},{k:'aware',t:'การรับรู้',c:'AWN',m:'การรับรู้'},{k:'leads',t:'แลนดิ้งเพจ',c:'LD',m:'จำนวนผู้เข้าชม'},{k:'traffic',t:'คลิกลิงก์',c:'TF',m:'จำนวนผู้เข้าชม'},{k:'lead',t:'ฟอร์มลูกค้า (Instant Form)',c:'LEAD',m:'ข้อมูลลูกค้า'},{k:'sales',t:'ยอดขายบนเว็บไซต์',c:'SALES',m:'ยอดขาย'},{k:'app',t:'การติดตั้งแอป',c:'APP',m:'การโปรโมทแอพ'}];
 const OBJM=['การรับรู้','จำนวนผู้เข้าชม','การมีส่วนร่วม','ข้อมูลลูกค้า','การโปรโมทแอพ','ยอดขาย'];
