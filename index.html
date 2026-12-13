@@ -4520,7 +4520,30 @@ html:not(#_) .pf-bar>.pf-qf,html:not(#_) .pf-bar>.pdf-btn,html:not(#_) .pf-bar>.
 @keyframes rpBg{from{background:rgba(18,14,40,0);backdrop-filter:blur(0)}to{background:rgba(18,14,40,.55);backdrop-filter:blur(3px)}}
 @keyframes rpPop{from{opacity:0;transform:translateY(28px) scale(.94);filter:blur(4px)}to{opacity:1;transform:none;filter:none}}
 .rp-mos{position:relative}.rp-fw.rp-wait{opacity:0}.rp-fw.rp-rise{animation:rpRise .7s cubic-bezier(.16,1,.3,1) both}@keyframes rpRise{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
-.rp-in{position:absolute;inset:0;z-index:5;display:grid;place-items:center;cursor:pointer;background:radial-gradient(90% 70% at 50% 30%,#2e2370 0%,#17122f 70%);color:#fff;transition:opacity .55s ease,transform .55s ease}.rp-in[hidden]{display:none}.rp-in.out{opacity:0;transform:scale(1.04);pointer-events:none}
+.rp-in{position:absolute;inset:0;z-index:5;display:grid;place-items:center;cursor:pointer;background:radial-gradient(90% 70% at 50% 30%,#2e2370 0%,#17122f 70%);color:#fff;transition:opacity .55s ease,transform .55s ease}.rp-in[hidden]{display:none}
+/* R650 intro motion with paper planes (AdPilot mark): one orbits the page count leaving a gold trail, one flies the dotted route like the cover, one rides the progress bar */
+.rp-in .rpi-bg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.rp-in .rpi-fp{animation:rpiDash 1.8s linear infinite}
+@keyframes rpiDash{to{stroke-dashoffset:-48}}
+.rp-in .rpi-orb{width:168px;height:168px;margin:0 auto 14px}
+.rp-in .rpi-orb>i{display:none}
+.rp-in .rpi-sky{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.rp-in .rpi-r1{transform-origin:80px 80px;animation:rpSp 14s linear infinite}
+.rp-in .rpi-r2{transform-origin:80px 80px;animation:rpSp 9s linear infinite reverse}
+.rp-in .rpi-st path{fill:#f3d68b;transform-box:fill-box;transform-origin:center;animation:rpiTw 1.8s ease-in-out infinite}
+.rp-in .rpi-st path:nth-child(2){animation-delay:.5s;fill:#c9bcff}.rp-in .rpi-st path:nth-child(3){animation-delay:.9s}.rp-in .rpi-st path:nth-child(4){animation-delay:1.3s;fill:#c9bcff}
+@keyframes rpiTw{0%,100%{opacity:.15;transform:scale(.5)}50%{opacity:1;transform:scale(1.15)}}
+.rp-in .rpi-pl{filter:drop-shadow(0 0 6px rgba(233,196,106,.7))}
+.rp-in .rpi-glow{position:absolute;inset:38px;border-radius:50%;background:radial-gradient(circle,rgba(124,92,255,.75),rgba(108,77,246,.15) 60%,transparent 72%);animation:rpPu 1.6s ease-in-out infinite}
+.rp-in .rpi-orb b{font-size:40px}
+.rp-in .rpi-bar{position:relative;overflow:visible;height:4px;margin-top:6px}
+.rp-in .rpi-bar>i{border-radius:9px}
+.rp-in .rpi-bp{position:absolute;top:50%;left:0;width:26px;height:20px;margin:-10px 0 0 -13px;filter:drop-shadow(0 0 6px rgba(233,196,106,.8));animation:rpiBp 1.15s cubic-bezier(.4,0,.2,1) both}
+.rp-in .rpi-bp svg{width:100%;height:100%;display:block}
+@keyframes rpiBp{from{left:0}to{left:100%}}
+.rp-in.out .rpi-bp{animation:rpiOff .6s cubic-bezier(.5,0,.75,0) forwards}
+@keyframes rpiOff{from{left:100%;transform:none}to{left:100%;transform:translate(160px,-120px) rotate(-30deg) scale(.6);opacity:0}}
+.rp-in.out{opacity:0;transform:scale(1.04);pointer-events:none}
 .rp-in::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 20% 80%,rgba(233,196,106,.18),transparent 40%),radial-gradient(circle at 85% 15%,rgba(108,77,246,.45),transparent 45%);animation:rpGl 3s ease-in-out infinite alternate}@keyframes rpGl{to{opacity:.55;transform:scale(1.08)}}
 .rpi-c{position:relative;text-align:center;width:min(420px,86%)}
 .rpi-orb{position:relative;width:118px;height:118px;margin:0 auto 18px;display:grid;place-items:center;align-content:center}
@@ -13730,14 +13753,24 @@ function crDeckCard(){const n=CD_SECS.filter(([k])=>CDS.sec[k]).length,K=RP.K||{
 function cdIc(n){const s=document.getElementById('i-'+n);return'<svg viewBox="'+(s&&s.getAttribute('viewBox')||'0 0 24 24')+'" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">'+(s?s.innerHTML:'')+'</svg>';}
 const cdP=(n,d)=>d?(n/d*100).toFixed(n/d<.1&&n>0?1:0)+'%':'0%';
 /* bar chart as svg (one or two series) */
-function cdBars(v,labs,o){o=o||{};const W=o.w||1168,H=o.h||300,n=v.length,v2=o.v2,mx=Math.max(1,...v,...(v2||[])),pt=24,pb=o.sub?40:26,bw=W/n,two=!!v2,gw=Math.min(bw*(two?.36:.6),o.max||60);let g='';
+/* R651 charts drawn like the app's bars: pale column track, rounded gradient bar, stronger tone on the highlighted bar */
+const cdMix=(c,t,w)=>{const h=x=>[1,3,5].map(i=>parseInt(x.slice(i,i+2),16)),A=h(c),B=h(w||'#ffffff');return'#'+A.map((v,i)=>Math.round(B[i]+(v-B[i])*t).toString(16).padStart(2,'0')).join('');};
+let CDG=0;
+function cdBars(v,labs,o){o=o||{};const W=o.w||1168,H=o.h||300,n=v.length,v2=o.v2,mx=Math.max(1,...v,...(v2||[])),pt=24,pb=o.sub?40:26,bw=W/n,two=!!v2,gw=Math.min(bw*(two?.34:.56),o.max||60),tw=Math.min(bw*.86,two?gw*2+16:gw+14),tn=o.c||'#6c4df6',id='cdg'+(++CDG),hasHi=!!o.hi;
+ const gr=(k,a,b)=>'<linearGradient id="'+id+k+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+a+'"/><stop offset="1" stop-color="'+b+'"/></linearGradient>';
+ let g='<defs>'+gr('n',cdMix(tn,.55),cdMix(tn,.85))+gr('h',cdMix(tn,.78),cdMix(tn,.92,'#000000'))+gr('d',cdMix(tn,.38),cdMix(tn,.26))+(two?gr('b',cdMix(o.cb||'#e0699a',.5),o.cb||'#e0699a')+gr('a','#9d84ff',tn):'')+'</defs>';
  [.25,.5,.75,1].forEach(f=>{const y=pt+(H-pt-pb)*(1-f);g+='<line x1="0" x2="'+W+'" y1="'+y.toFixed(1)+'" y2="'+y.toFixed(1)+'" stroke="#eeebfa"/>';});
- const one=(val,x,c)=>{const h=(H-pt-pb)*val/mx,y=H-pb-h;g+='<rect x="'+x.toFixed(1)+'" y="'+y.toFixed(1)+'" width="'+gw.toFixed(1)+'" height="'+Math.max(h,val?2:0).toFixed(1)+'" rx="'+Math.min(6,gw/3).toFixed(1)+'" fill="'+c+'"/>';
-  if(val&&(n<=31||o.all))g+='<text x="'+(x+gw/2).toFixed(1)+'" y="'+(y-6).toFixed(1)+'" text-anchor="middle" font-size="'+(n>20||two?10.5:13)+'" font-weight="600" fill="#1e1b4b">'+(o.fmt?o.fmt(val):fN(val))+'</text>';};
- v.forEach((val,i)=>{const x0=bw*i+(bw-(two?gw*2+3:gw))/2,hi=o.hi?o.hi.includes(i):true;one(val,x0,hi?(o.c||'#6c4df6'):(o.c2||'#d6cffb'));if(two)one(v2[i],x0+gw+3,o.cb||'#e0699a');
-  const step=Math.ceil(n/18);if(labs[i]!=null&&i%step===0){g+='<text x="'+(bw*i+bw/2).toFixed(1)+'" y="'+(H-pb+17)+'" text-anchor="middle" font-size="12" fill="#6b6890">'+esc(labs[i])+'</text>';if(o.sub&&o.sub[i])g+='<text x="'+(bw*i+bw/2).toFixed(1)+'" y="'+(H-pb+33)+'" text-anchor="middle" font-size="11" fill="#9a97b8">'+esc(o.sub[i])+'</text>';}});
- return'<svg viewBox="0 0 '+W+' '+H+'" width="100%" style="display:block">'+g+'</svg>';}
-const cdHr=(rows,col)=>{const mx=Math.max(1,...rows.map(r=>r[1]));return'<div class="cd-hr">'+rows.map(([l,v,sub,c])=>'<div><span>'+l+'</span><p><i style="width:'+(v/mx*100).toFixed(1)+'%;background:'+(c||col||'#6c4df6')+'"></i></p><b>'+fN(v)+(sub?'<small>'+sub+'</small>':'')+'</b></div>').join('')+'</div>';};
+ const rb=(x,y,w,h,r1,r2)=>{r1=Math.min(r1,w/2,h);r2=Math.min(r2,w/2,Math.max(0,h-r1));const f=v=>+v.toFixed(1);return'M'+f(x)+' '+f(y+h-r2)+'V'+f(y+r1)+'Q'+f(x)+' '+f(y)+' '+f(x+r1)+' '+f(y)+'H'+f(x+w-r1)+'Q'+f(x+w)+' '+f(y)+' '+f(x+w)+' '+f(y+r1)+'V'+f(y+h-r2)+'Q'+f(x+w)+' '+f(y+h)+' '+f(x+w-r2)+' '+f(y+h)+'H'+f(x+r2)+'Q'+f(x)+' '+f(y+h)+' '+f(x)+' '+f(y+h-r2)+'Z';};
+ const one=(val,x,fill,hi,lc)=>{const h=(H-pt-pb)*val/mx,y=H-pb-h,hh=Math.max(h,val?3:0);if(hh)g+='<path d="'+rb(x,H-pb-hh,gw,hh,Math.min(9,gw/3),Math.min(4,gw/5))+'" fill="'+fill+'"'+(hi?' style="filter:drop-shadow(0 6px 8px '+cdMix(tn,.45)+')"':'')+'/>';
+  if(val&&(n<=31||o.all))g+='<text x="'+(x+gw/2).toFixed(1)+'" y="'+(y-6).toFixed(1)+'" text-anchor="middle" font-size="'+(n>20||two?10.5:13)+'" font-weight="'+(hi?700:600)+'" fill="'+(lc||'#1e1b4b')+'">'+(o.fmt?o.fmt(val):fN(val))+'</text>';};
+ v.forEach((val,i)=>{const cx=bw*i+bw/2,hi=hasHi&&o.hi.includes(i);
+  g+='<path d="'+rb(cx-tw/2,pt-4,tw,H-pb-pt+4,10,4)+'" fill="'+cdMix(tn,.06)+'"/>';
+  if(two){const x0=cx-(gw*2+3)/2;one(val,x0,'url(#'+id+'a)',false);one(v2[i],x0+gw+3,'url(#'+id+'b)',false);}
+  else one(val,cx-gw/2,'url(#'+id+(hasHi?(hi?'h':'d'):'n')+')',hi,hi?tn:null);
+  const step=Math.ceil(n/18);if(labs[i]!=null&&i%step===0){g+='<text x="'+cx.toFixed(1)+'" y="'+(H-pb+17)+'" text-anchor="middle" font-size="12" font-weight="'+(hi?600:400)+'" fill="'+(hi?tn:'#6b6890')+'">'+esc(labs[i])+'</text>';if(o.sub&&o.sub[i])g+='<text x="'+cx.toFixed(1)+'" y="'+(H-pb+33)+'" text-anchor="middle" font-size="11" fill="#9a97b8">'+esc(o.sub[i])+'</text>';}});
+ return'<svg viewBox="0 0 '+W+' '+H+'" width="100%" style="display:block;overflow:visible">'+g+'</svg>';}
+
+const cdHr=(rows,col)=>{const mx=Math.max(1,...rows.map(r=>r[1]));return'<div class="cd-hr">'+rows.map(([l,v,sub,c])=>{const t=c||col||'#6c4df6';return'<div><span>'+l+'</span><p style="background:'+cdMix(t,.08)+'"><i style="width:'+(v/mx*100).toFixed(1)+'%;background:linear-gradient(90deg,'+cdMix(t,.5)+','+t+')"></i></p><b>'+fN(v)+(sub?'<small>'+sub+'</small>':'')+'</b></div>';}).join('')+'</div>';};
 function crDeck(){const K=RP.D&&RP.K;const R=window.__repDeck;if(!K||!R)return null;const{kpi,tbl,dl}=R.kit,E=esc;
  const S=K.S,P=K.P,a=K.a,e=K.e,pa=K.pa,C=K.C,rg=cdRg(K),pgl=cdPg(K),ttl=(CDS.ttl||'สรุปรายงานแชท').trim(),nd=Math.max(1,Math.round((e-a)/864e5));let PG=0;
  const foot=()=>'<footer><span>'+E(pgl)+' · '+E(ttl)+' · '+E(rg)+'</span><span>'+(++PG)+'</span></footer>';
@@ -15085,7 +15118,7 @@ function pvIntro(){const m=el('rpMo'),o=el('rpIn'),fw=el('rpFw'),BUILT=BB();if(!
  if(RMO()){o.hidden=true;fw.classList.remove('rp-wait');return;}
  const L=pvSel(),n=L?L.length:BUILT.n,X=BUILT.X||{},na=(X.A||[]).length||1,ns=new Set((L||BUILT.P||[]).map(x=>x.k)).size;
  const st=EXT&&EXT.steps?EXT.steps:[[`รวมข้อมูล ${na} บัญชีโฆษณา`,'chart'],[`วิเคราะห์ ${ns} ส่วนของรายงาน`,'bolt'],[`จัดวาง ${n} หน้าสไลด์`,'doc']];
- o.innerHTML=`<div class="rpi-c"><div class="rpi-orb"><i></i><i></i><i></i><b>${n}</b><small>หน้า</small></div><h4>${PVF&&PVF.t?'กำลังเตรียม '+E(PVF.t):'กำลังเตรียมรายงานของคุณ'}</h4><p>${E((BUILT.acn||'')+' · '+((EXT?EXT.rg:CUR.rg)||''))}</p><ul>${st.map(([t,ic],i)=>`<li style="--d:${.15+i*.28}s">${I(ic,'s')}<span>${t}</span><em>${I('check','s')}</em></li>`).join('')}</ul><div class="rpi-bar"><i></i></div></div>`;
+ o.innerHTML=`<svg class="rpi-bg" viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g transform="translate(980 70) scale(10)" fill="none" stroke="rgba(190,175,255,.12)" stroke-width=".09" stroke-linejoin="round"><path d="M21.6 2.4 2.4 10.5l6.5 2.7z"/><path d="M21.6 2.4 10.5 14l4.5 7.6z"/><path d="M8.9 13.2l1.6.8-1.4 4.6z"/></g><path id="rpiFp" class="rpi-fp" d="M-60 640C240 610 470 560 660 470S960 300 1340 150" fill="none" stroke="rgba(190,175,255,.3)" stroke-width="1.6" stroke-dasharray="2 10" stroke-linecap="round"/><g opacity=".75"><animateMotion dur="5s" repeatCount="indefinite" rotate="auto" keyPoints="0;1" keyTimes="0;1" calcMode="spline" keySplines=".45 0 .25 1"><mpath href="#rpiFp"/></animateMotion><g transform="scale(1.9)"><path d="M13 0-11-9-5 0z" fill="#fff"/><path d="M13 0-5 0-11 9z" fill="#c9bcff"/><path d="M13 0-5 0-7 4z" fill="#8f74ff"/></g></g><g opacity=".35"><animateMotion dur="7s" begin="-3s" repeatCount="indefinite" rotate="auto"><mpath href="#rpiFp"/></animateMotion><g transform="scale(1.1)"><path d="M13 0-11-9-5 0z" fill="#fff"/><path d="M13 0-5 0-11 9z" fill="#c9bcff"/><path d="M13 0-5 0-7 4z" fill="#8f74ff"/></g></g></svg><div class="rpi-c"><div class="rpi-orb"><span class="rpi-glow"></span><svg class="rpi-sky" viewBox="0 0 160 160" aria-hidden="true"><circle class="rpi-r1" cx="80" cy="80" r="70" fill="none" stroke="rgba(255,255,255,.16)" stroke-width="1.2" stroke-dasharray="1.5 7" stroke-linecap="round"/><circle class="rpi-r2" cx="80" cy="80" r="50" fill="none" stroke="rgba(169,147,255,.28)" stroke-width="1" stroke-dasharray="26 10 4 10"/><g><circle cx="80" cy="80" r="70" fill="none" stroke="#a993ff" stroke-opacity="0.12" stroke-width="3" stroke-linecap="round" stroke-dasharray="120 320.8" transform="rotate(-188.2 80 80)"/><circle cx="80" cy="80" r="70" fill="none" stroke="#a993ff" stroke-opacity="0.3" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="70 370.8" transform="rotate(-147.3 80 80)"/><circle cx="80" cy="80" r="70" fill="none" stroke="#e9c46a" stroke-opacity="0.9" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="30 410.8" transform="rotate(-114.6 80 80)"/><animateTransform attributeName="transform" type="rotate" from="0 80 80" to="360 80 80" dur="2.6s" repeatCount="indefinite"/></g><g class="rpi-st"><path d="M24 30l1.6 4 4 1.6-4 1.6-1.6 4-1.6-4-4-1.6 4-1.6z"/><path d="M136 116l1.2 3 3 1.2-3 1.2-1.2 3-1.2-3-3-1.2 3-1.2z"/><path d="M140 34l.9 2.2 2.2.9-2.2.9-.9 2.2-.9-2.2-2.2-.9 2.2-.9z"/><path d="M20 124l.9 2.2 2.2.9-2.2.9-.9 2.2-.9-2.2-2.2-.9 2.2-.9z"/></g><g><animateMotion dur="2.6s" repeatCount="indefinite" rotate="auto" path="M80 10A70 70 0 1 1 79.99 10"/><g class="rpi-pl" transform="scale(1.05)"><path d="M13 0-11-9-5 0z" fill="#fff"/><path d="M13 0-5 0-11 9z" fill="#c9bcff"/><path d="M13 0-5 0-7 4z" fill="#8f74ff"/></g></g></svg><b>${n}</b><small>หน้า</small></div><h4>${PVF&&PVF.t?'กำลังเตรียม '+E(PVF.t):'กำลังเตรียมรายงานของคุณ'}</h4><p>${E((BUILT.acn||'')+' · '+((EXT?EXT.rg:CUR.rg)||''))}</p><ul>${st.map(([t,ic],i)=>`<li style="--d:${.15+i*.28}s">${I(ic,'s')}<span>${t}</span><em>${I('check','s')}</em></li>`).join('')}</ul><div class="rpi-bar"><i></i><span class="rpi-bp"><svg viewBox="-12 -10 26 20" aria-hidden="true"><path d="M13 0-11-9-5 0z" fill="#fff"/><path d="M13 0-5 0-11 9z" fill="#c9bcff"/><path d="M13 0-5 0-7 4z" fill="#8f74ff"/></svg></span></div></div>`;
  o.hidden=false;o.classList.remove('out');fw.classList.add('rp-wait');o.parentElement.scrollTop=0;
  const done=()=>{if(o.hidden)return;o.classList.add('out');fw.classList.remove('rp-wait');fw.classList.add('rp-rise');setTimeout(()=>{o.hidden=true;fw.classList.remove('rp-rise');},700);};
  o.onclick=done;PIT=setTimeout(done,1250);}
