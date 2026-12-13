@@ -5404,6 +5404,10 @@ html body #crBody .cr-clip.open{display:block;-webkit-line-clamp:unset}
 html body #crBody .cr-clip{cursor:pointer}html body #crBody .cr-more{display:inline-flex;align-items:center;gap:4px;margin:0 6px 0 0;padding:1px 8px 1px 5px;vertical-align:1px;border:0;border-radius:99px;font:inherit;font-size:11.5px;font-weight:600;cursor:pointer;color:var(--tn,#6c4df6);background:color-mix(in srgb,var(--tn,#6c4df6) 9%,transparent)}
 html body #crBody .cr-more .vi{width:13px;height:13px}
 html body #crBody .cr-clip:hover .cr-more{background:color-mix(in srgb,var(--tn,#6c4df6) 16%,transparent)}
+html body .cq-own{display:flex;flex-direction:column;gap:4px;margin:6px 0 4px;padding:8px 10px;border-radius:10px;background:color-mix(in srgb,#d6455d 6%,transparent)}
+html body .cq-who{align-self:flex-start;display:inline-flex;align-items:center;gap:4px;font-size:11.5px;font-weight:700;padding:2px 9px;border-radius:99px;color:#fff}html body .cq-who .vi{width:12px;height:12px}
+html body .cq-who.adm{background:#d6455d}html body .cq-who.ads{background:#6c4df6}html body .cq-who.both{background:linear-gradient(90deg,#d6455d,#6c4df6)}
+html body .cq-how{font-size:12.5px;line-height:1.45;color:var(--ink,#1e1b4b)}
 html body #crBody .cr-mut-ic{display:flex;align-items:center;gap:8px}
 html body #crBody .cr-mut-ic>.vi{flex:none;width:16px;height:16px;color:color-mix(in srgb,var(--tn,#6c4df6) 70%,var(--mut))}
 
@@ -13417,7 +13421,24 @@ const cqReal=y=>y.c&&String(y.text||'').trim()&&!FIX_SYS.test(y.text)&&!FU_BTN.t
 const cqAdm=(y,c)=>!y.c&&String(y.text||'').trim()&&!isAutoMsg(y.text,c.name)&&!IS_SYS.test(y.text);
 const CQ_CTA=new RegExp(LONG_CTA.source+'|ช่วงไหน|เข้ามา(ปรึกษา|ประเมิน|พบ|ตรวจ)|ยืนยัน(วัน|นัด)');
 /* R568 one tile per number, with a short plain-language source line and an optional people list */
-const cqLi=(ok,t,sub,src,lk)=>'<li class="'+(ok?'g':'b')+(lk?' ck':'')+'"'+(lk?' data-cql="'+lk+'" title="กดเพื่อดูรายชื่อ"':'')+'>'+crI(ok?'check':'alert')+'<span><b>'+t+'</b>'+(sub?'<small>'+sub+'</small>':'')+(src?'<em class="cq-src">นับจาก: '+src+'</em>':'')+(lk?'<i class="cq-ck">ดูรายชื่อ ›</i>':'')+'</span></li>';
+/* R642 every red item says who fixes it (แอดมิน / Ads Op) and how */
+const CQ_OWN=[[/ต้นทุน\/แชท/,'ads','ปิดชุดโฆษณาที่ต้นทุน/แชทสูงกว่าค่าเฉลี่ย ย้ายงบไปชุดที่ได้แชทถูก และลองครีเอทีฟใหม่ 2-3 ชิ้น'],
+ [/แชทเข้า/,'ads','เช็คว่าแอดไม่ได้หยุดหรือติดรีวิว เพิ่มงบในชุดที่ต้นทุน/แชทดี และเปิดครีเอทีฟใหม่'],
+ [/Audience|แชทมาจาก/,'ads','ปรับกลุ่มเป้าหมาย อายุ เพศ ความสนใจ ให้ตรงกับลูกค้าที่จองจริง แล้วปิดกลุ่มที่แชทเยอะแต่ไม่ถามบริการ'],
+ [/ไม่มีคนตอบ|ตอบครั้งแรก/,'adm','จัดคนเฝ้าแชทช่วงที่ลูกค้าทักเยอะ (ดูแท็บแอดมินและการตอบ) ตอบภายใน 5 นาที และตั้งข้อความตอบเร็วสำหรับคำถามราคา'],
+ [/ตอบแล้วลูกค้าเงียบ/,'adm','ตอบสิ่งที่ลูกค้าถามก่อน แล้วปิดท้ายด้วยคำถาม เช่น "สะดวกเข้ามาปรึกษาวันไหนคะ"'],
+ [/ถามราคาแล้วยังไม่ได้ตัวเลข/,'adm','บอกราคาเริ่มต้นหรือช่วงราคาทันที แล้วค่อยชวนปรึกษา ไม่ให้ลูกค้ารอ'],
+ [/บ่นแพง|ติดเรื่องราคา/,'both','แอดมิน: เสนอผ่อน 0% หรือโปรที่ตรงงบ · Ads Op: ถ้าเกิน 30% ให้ใส่ราคาเริ่มต้นในแอดเพื่อคัดคนงบไม่ถึงออก'],
+ [/ปิดจอง|ถามราคา ?\/ ?คิว|ยังไม่จอง/,'adm','หลังบอกราคา เสนอโปร/ผ่อน + ให้เลือก 2 วันเวลา + ส่งลิงก์มัดจำในข้อความเดียว แล้วทักตามภายใน 24 ชม.'],
+ [/คุยต่อ |พิมพ์ข้อความเอง|พิมพ์เฉลี่ย/,'ads','คนทักแล้วไม่คุยต่อ มักมาจากแอดที่ดึงคนไม่ตรงกลุ่ม หรือข้อความต้อนรับที่ไม่ชวนคุย ตรวจ Audience และคำถามในปุ่มแชทของแอด'],
+ [/เปรียบเทียบ/,'adm','ส่งเคสจริงที่ใกล้เคียงกับลูกค้า + บอกจุดต่างของคลินิกให้ชัด'],
+ [/ปลอดภัย|ผลข้างเคียง/,'adm','ส่งรีวิว/เคสหลังทำ และคำอธิบายจากหมอเรื่องการพักฟื้น'],
+ [/ยังไม่พร้อม/,'adm','ถามวันที่สะดวก จดไว้ แล้วทักกลับตามวันนั้น เก็บไว้ในลิสต์ follow-up'],
+ [/ไม่ชวนนัด/,'adm','ทุกแชทที่คุยเกิน 3 ข้อความ ปิดท้ายด้วยการชวนนัด: เสนอ 2 วันเวลา + ลิงก์มัดจำ'],
+ [/ยังไม่ได้มัดจำ/,'adm','ส่งลิงก์มัดจำพร้อมวันเวลาที่ลูกค้าเลือกในข้อความเดียว แล้วทักตามถ้ายังไม่โอนใน 2 ชม.']];
+const CQ_OWNL={adm:['users','แอดมิน'],ads:['mega','Ads Op'],both:['layers','แอดมิน + Ads Op']};
+const cqOwn=t=>{const x=CQ_OWN.find(z=>z[0].test(String(t).replace(/<[^>]+>/g,'')));if(!x)return'';const L=CQ_OWNL[x[1]];return'<div class="cq-own"><span class="cq-who '+x[1]+'">'+crI(L[0])+' '+L[1]+' ต้องแก้</span><span class="cq-how">'+esc(x[2])+'</span></div>';};
+const cqLi=(ok,t,sub,src,lk)=>'<li class="'+(ok?'g':'b')+(lk?' ck':'')+'"'+(lk?' data-cql="'+lk+'" title="กดเพื่อดูรายชื่อ"':'')+'>'+crI(ok?'check':'alert')+'<span><b>'+t+'</b>'+(sub?'<small>'+sub+'</small>':'')+(src?'<em class="cq-src">นับจาก: '+src+'</em>':'')+(ok?'':cqOwn(t))+(lk?'<i class="cq-ck">ดูรายชื่อ ›</i>':'')+'</span></li>';
 function cqConv(c,a,e){const inR=t=>t>=a&&t<e;let why=new Set(),cta=false,bookT=null,obj=false,tap=false,real=0,first=null,adm1=null,eng=false,ask=false,lead=false,book=false,askP=null,gotP=false,last=null;
  for(const y of c.msgs){if(y.c&&inR(y.t))tap=true;
   if(cqReal(y)&&inR(y.t)){real++;if(first==null)first=y.t;if(adm1!=null)eng=true;const tx=y.text;if(LONG_WHY[1].re.test(tx))obj=true;LONG_WHY.forEach(w=>{if(w.re&&w.re.test(tx))why.add(w.k);});if(CQ_ASK.test(tx)){ask=true;if(FIX_PRICE.test(tx)&&askP==null)askP=y.t;}
@@ -13465,7 +13486,7 @@ function cqHTML(C,a,e,pa){const S=cqStats(C,a,e),P=cqStats(C,pa,a);if(!S.n)retur
  const pct=(x,y)=>y?(x/y*100).toFixed(0)+'%':'-',days=Math.max(1,Math.round((e-a)/864e5));
  const cpc=S.sp!=null&&S.chat?S.sp/S.chat:null,pcpc=P.sp!=null&&P.chat?P.sp/P.chat:null,cpb=S.sp!=null&&S.s4?S.sp/S.s4:null,pcpb=P.sp!=null&&P.s4?P.sp/P.s4:null;
  const AU=cqAud(a,e),AC=cqAudChat({L:S.L});
- const adL=[],afL=[],ln=(arr,good,txt,sub)=>arr.push('<li class="'+(good?'g':'b')+'">'+crI(good?'check':'alert')+'<span><b>'+txt+'</b>'+(sub?'<small>'+sub+'</small>':'')+'</span></li>');
+ const adL=[],afL=[],ln=(arr,good,txt,sub)=>arr.push('<li class="'+(good?'g':'b')+'">'+crI(good?'check':'alert')+'<span><b>'+txt+'</b>'+(sub?'<small>'+sub+'</small>':'')+(good?'':cqOwn(txt))+'</span></li>');
  ln(adL,true,'แชทเข้ามา '+fN(S.n)+' ห้อง · เฉลี่ย '+(S.n/days).toFixed(1)+' ห้อง/วัน',P.n?'ช่วงก่อน '+fN(P.n)+' ห้อง ('+(S.n>=P.n?'+':'')+((S.n-P.n)/P.n*100).toFixed(0)+'%)':'');
  if(AU){const cont=AU.L.filter(g=>g.cont);ln(adL,cont.length===AU.L.length,(cont.length===AU.L.length?'ทุก Audience ':cont.length+' จาก '+AU.L.length+' Audience ')+'ได้แชทเข้าทุกสัปดาห์ที่เปิดแอด',AU.L.map(g=>CQ_AUN[g.k]+' '+fN(g.chat)+' แชท · มีแชท '+g.dOn+'/'+g.dSp+' วัน').join(' · '));}
  ln(adL,S.ask/S.n>=.2,fN(S.ask)+' คน ('+pct(S.ask,S.n)+') พิมพ์ถามราคา / โปร / คิวเอง','แปลว่าคนที่โฆษณาพาเข้ามา สนใจบริการจริง');
