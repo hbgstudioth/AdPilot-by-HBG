@@ -12960,9 +12960,24 @@ function dupPairs(m,cname){const out=[],seen=new Map();m.forEach((y,k)=>{if(y.c)
 
 /* data: conversations active since the start of the previous period (for the % change pills) */
 /* R558 two-phase load: the chosen period is listed + read in full first and shown right away; the previous period (only used for the % pills) loads after in the background */
+/* R-chatcache: shared report cache in Supabase (Edge Function chatcache). Each device reads saved chats first, asks Facebook only for chats that changed, then saves them back.
+   Not installed or failing = off for this session, and the report works exactly as before. */
+const CC={off:false};
+const ccFn=()=>{if(CC.off)return'';const b=adrBase();return b?b.replace(/\/functions\/v1\/.*$/,'')+'/functions/v1/chatcache':'';};
+async function ccCall(p,q,body){const fn=ccFn();if(!fn||!p||!p.tok)return null;const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),body&&body.kind==='put'?6e4:2e4);
+ try{const r=await fetch(fn+'?'+qs(Object.assign({page_id:p.id},q||{})),body?{method:'POST',headers:{'x-page-token':p.tok,'content-type':'application/json'},body:JSON.stringify(Object.assign({page_id:p.id},body)),signal:ac.signal}:{headers:{'x-page-token':p.tok},signal:ac.signal});
+  if(r.status===404){CC.off=true;return null;}const j=await r.json().catch(()=>null);return r.ok&&j&&!j.error?j:null;}
+ catch(e){if(!body||body.kind!=='put')CC.off=true;console.warn('chatcache',e);return null;}finally{clearTimeout(tm);}}
+const ccMsg=m=>{const o={t:m.t,c:m.c,text:String(m.text||'').slice(0,500)};if(m.img)o.img=m.img;return o;};
+async function ccPut(p,L,cov){let B=[],n=0;const go=async()=>{if(!B.length)return true;const j=await ccCall(p,null,{kind:'put',rows:B});B=[];n=0;return!!j;};
+ for(const c of L){const r={raw:c._raw,full:c.full,msgs:c.msgs.map(ccMsg)},z=JSON.stringify(r).length;if(B.length&&(n+z>15e5||B.length>=100)&&!(await go()))return false;B.push(r);n+=z;}if(!(await go()))return false;
+ if(cov&&!(await ccCall(p,null,{kind:'put',rows:[],cov:{from:new Date(cov[0]).toISOString(),to:new Date(cov[1]).toISOString()}})))return false;return true;}
 async function fetchRep(r){const K=r.since+'|'+r.until;const hit=RP.data[K];if(hit&&(hit.pend||Date.now()-hit.t<5*6e4))return hit;
  const P=await loadPages();const a=+new Date(r.since+'T00:00:00'),e=Math.min(Date.now(),+new Date(crAdd(r.until,1)+'T00:00:00'));const since=a-(e-a);
- const errs=[],capHit=[],ST={},pf={};const prog=()=>{const f=P.reduce((t,p)=>t+(pf[p.id]||0),0)/Math.max(1,P.length);setProg(f*0.25);};
+ const errs=[],capHit=[],ST={},pf={},SV={},GL={},t0=Date.now();
+ await Promise.all(P.map(async p=>{const j=await ccCall(p,{since:new Date(since).toISOString()});if(j&&Array.isArray(j.list)){const m={};j.list.forEach(x=>{if(x&&x[0]&&x[0].id)m[x[0].id]=x;});SV[p.id]={cov:j.cov?[T(j.cov.from),T(j.cov.to)]:null,m};}}));
+ const svOk=(p,at)=>{const S=SV[p.id];return!!(S&&S.cov&&S.cov[0]<=at&&S.cov[1]>=at);};
+ const svAdd=(p,lo,hi,out,seen)=>{Object.values(SV[p.id].m).forEach(x=>{const r=x[0],t=T(r.updated_time);if(t>=lo&&t<hi&&!seen.has(r.id)){seen.add(r.id);out.push([r,p]);}});};const prog=()=>{const f=P.reduce((t,p)=>t+(pf[p.id]||0),0)/Math.max(1,P.length);setProg(f*0.25);};
  /* list a page's chats (newest first, 100 per call) until updated_time < stopAt; keeps the cursor + leftovers so the next phase continues where this stopped */
  const listTo=async(p,stopAt,out,live)=>{const s=ST[p.id]=ST[p.id]||{url:GV+p.id+'/conversations?'+qs({platform:'messenger',fields:'id,updated_time,message_count,link,participants',limit:100,access_token:p.tok}),held:[],n:0,done:false};
   const take=L=>{for(let i=0;i<L.length;i++){const c=L[i];if(T(c.updated_time)<stopAt){s.held=L.slice(i);return true;}out.push([c,p]);s.n++;}s.held=[];return false;};
@@ -12970,19 +12985,29 @@ async function fetchRep(r){const K=r.since+'|'+r.until;const hit=RP.data[K];if(h
   while(s.url&&s.n<50000){const j=await gj(s.url);const L=j.data||[];s.url=j.paging&&j.paging.next||null;if(take(L))return;if(live){pf[p.id]=s.url?Math.min(.9,1-1/(1+s.n/150)):1;prog();}}
   if(s.url)capHit.push(p.name);s.done=true;};
  /* read messages only for chats that changed since the last report (kept on this device in IndexedDB) */
- const readAll=async(raws,live)=>{const C=await rcGet(raws.map(x=>x[0].id)),convs=[],todo=[];
-  raws.forEach(([raw,p])=>{const c=conv2(Object.assign({},raw,{messages:{data:[]}}),p);c.u=raw.updated_time;c.full=false;c.first=null;const k=C[raw.id];if(k&&k.u===raw.updated_time){c.msgs=k.msgs;c.full=k.full;}else todo.push([c,k]);convs.push(c);});
+ const readAll=async(raws,live)=>{const C=await rcGet(raws.map(x=>x[0].id)),convs=[];let todo=[];
+  raws.forEach(([raw,p])=>{const c=conv2(Object.assign({},raw,{messages:{data:[]}}),p);c.u=raw.updated_time;c._raw=raw;c.full=false;c.first=null;const k=C[raw.id];if(k&&k.u===raw.updated_time){c.msgs=k.msgs;c.full=k.full;}else todo.push([c,k]);convs.push(c);});
+  const need={};todo.forEach(x=>{const c=x[0],S=SV[c.pid],v=S&&S.m[c.id];if(v&&v[2]&&v[0].updated_time===c.u)(need[c.pid]=need[c.pid]||[]).push(c);});
+  await Promise.all(Object.keys(need).map(async pid=>{const p=P.find(q=>q.id===pid),L=need[pid];for(let i=0;i<L.length;i+=200){const ch=L.slice(i,i+200),j=await ccCall(p,null,{kind:'get',ids:ch.map(c=>c.id)});if(!j||!Array.isArray(j.data))return;const by={};j.data.forEach(r=>by[r.conv_id]=r);
+   ch.forEach(c=>{const r=by[c.id];if(r&&Array.isArray(r.msgs)&&r.msgs.length&&T(r.u)===T(c.u)){c.msgs=r.msgs;c.full=!!r.full;c._sv=1;}});}}));
+  const fromSv=todo.filter(x=>x[0]._sv);todo=todo.filter(x=>!x[0]._sv);
   const tot=todo.length;let dn=0;const st=live&&$('crStep');if(st&&tot)st.textContent='กำลังดึงข้อความ '+tot+' แชทที่มีอัปเดต'+(convs.length>tot?' (อีก '+(convs.length-tot)+' แชทใช้ข้อมูลที่จำไว้)':'')+'...';
-  let qi=0;const worker=async()=>{while(qi<todo.length){const [c,k]=todo[qi++];try{await rcFetch(c,k,since);}catch(er){}dn++;if(live)setProg(.25+.75*dn/Math.max(1,tot));}};
+  let qi=0;const worker=async()=>{while(qi<todo.length){const [c,k]=todo[qi++];try{await rcFetch(c,k,since);c._gf=1;}catch(er){}dn++;if(live)setProg(.25+.75*dn/Math.max(1,tot));}};
   await Promise.all(Array.from({length:Math.min(12,tot)},worker));
   convs.forEach(c=>{const f=c.msgs.find(m=>m.c);c.first=c.full&&f?f.t:null;c.last=c.msgs.length?c.msgs[c.msgs.length-1].t:T(c.u);c.more=null;c._adm=null;});
-  rcPut(todo.map(x=>x[0]));return convs;};
- const rawA=[];await Promise.all(P.map(async p=>{try{await listTo(p,a,rawA,true);}catch(er){errs.push([p,er]);ST[p.id]&&(ST[p.id].done=true);}finally{pf[p.id]=1;prog();}}));
+  rcPut(todo.concat(fromSv).map(x=>x[0]));return convs;};
+ /* save what came from Facebook back to the shared cache (background); cov = this page's chats updated in [lo, t0] were all listed */
+ const ccSave=(convs,covOf)=>{P.forEach(p=>{const L=convs.filter(c=>c.pid===p.id&&(c._gf||GL[p.id]&&GL[p.id].has(c.id)));const cv=covOf(p);if(L.length||cv)ccPut(p,L,cv).catch(()=>{});});};
+ const rawA=[],LO={},seenA=new Set();await Promise.all(P.map(async p=>{const sv=svOk(p,a),lo=sv?Math.max(a,SV[p.id].cov[1]-9e5):a,L=[];let bad=false;
+  try{await listTo(p,lo,L,true);}catch(er){bad=true;errs.push([p,er]);ST[p.id]&&(ST[p.id].done=true);}finally{pf[p.id]=1;prog();}
+  GL[p.id]=new Set(L.map(x=>x[0].id));L.forEach(x=>{seenA.add(x[0].id);rawA.push(x);});if(sv)svAdd(p,a,Infinity,rawA,seenA);LO[p.id]=bad||capHit.includes(p.name)?null:lo;}));
  setProg(.25);const convs=await readAll(rawA,true);setProg(1);
+ ccSave(convs,p=>LO[p.id]!=null?[LO[p.id],t0]:null);
  const out={t:Date.now(),a,e,pa:a,since,convs,errs,capHit,pend:true,partial:convs.filter(c=>!c.full).length};RP.data[K]=out;
  /* phase 2 (background): previous period for the comparison pills */
- (async()=>{try{const rawB=[];await Promise.all(P.map(async p=>{try{await listTo(p,since,rawB,false);}catch(er){errs.push([p,er]);}}));
-   const seen=new Set(convs.map(c=>c.id));const more=await readAll(rawB.filter(x=>!seen.has(x[0].id)),false);out.convs=convs.concat(more);out.partial=out.convs.filter(c=>!c.full).length;}
+ (async()=>{try{const rawB=[],LB={},seen=new Set(convs.map(c=>c.id));await Promise.all(P.map(async p=>{const S=SV[p.id];if(S&&S.cov&&S.cov[0]<=since&&S.cov[1]>=a){svAdd(p,since,a,rawB,seen);return;}const L=[];let bad=false;try{await listTo(p,since,L,false);}catch(er){bad=true;errs.push([p,er]);}
+    L.forEach(x=>{if(!seen.has(x[0].id)){seen.add(x[0].id);rawB.push(x);GL[p.id]&&GL[p.id].add(x[0].id);}});LB[p.id]=bad||LO[p.id]==null||capHit.includes(p.name)?null:since;}));
+   const more=await readAll(rawB,false);out.convs=convs.concat(more);ccSave(more,p=>LB[p.id]!=null?[LB[p.id],t0]:null);out.partial=out.convs.filter(c=>!c.full).length;}
   catch(er){console.warn('rep prev',er);}
   out.pa=since;out.pend=false;out.t=Date.now();if(RP.data[K]===out&&RP.D===out&&location.hash==='#chatrep'&&!RP.busy){const y=scrollY;renderRep(out);scrollTo(0,y);}})();
  return out;}
