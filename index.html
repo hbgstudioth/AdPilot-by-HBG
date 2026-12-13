@@ -13691,7 +13691,7 @@ function crAdrLoad(D){const fn=adrFn();if(!fn)return;const P={};D.convs.forEach(
 function crSrc(c){const L=(ADR[c.pid]&&ADR[c.pid][c.cid])||[];if(L.length)return{k:'ad',L};const r=CU[c.pid+'|'+c.cid]||{};
  if(r.ad||c.msgs.some(m=>m.c&&ADX.test(m.text||'')))return{k:'adx',L:[]};if(!ADR[c.pid])return{k:RAD.on[c.pid]===1||!RAD.on[c.pid]&&adrFn()?'na':'unk',L:[]};
  const f=c.first||(r.first&&T(r.first));if(!f)return{k:'unk',L:[]};const S=trkStart(c.pid);return{k:S<Infinity&&f>=S?'org':'unk',L:[]};}
-const SRCT={ad:'จากโฆษณา',adx:'จากโฆษณา (ไม่มี Ad ID)',org:'ออร์แกนิก',unk:'ไม่ทราบที่มา',na:'กำลังตรวจที่มา'};
+const SRCT={ad:'AD',adx:'AD (ไม่มี Ad ID)',org:'Organic',unk:'ไม่ทราบที่มา',na:'กำลังตรวจที่มา'};
 const srcTag=k=>'<span class="cx-tag srk-'+k+'">'+SRCT[k]+'</span>';
 function adChips(L){const M=new Map();L.slice().reverse().forEach(a=>{const id=a.ad_id||a.ad_title||'?';const o=M.get(id)||{a,n:0};o.n++;M.set(id,o);});
  return'<div class="src-ch">'+[...M.values()].map((o,i)=>'<span title="'+esc(o.a.ad_id?'Ad ID '+o.a.ad_id:'ไม่มี Ad ID')+'"><em>'+(i+1)+'</em>'+esc(adNm(o.a,o.a.ad_id&&ADM[o.a.ad_id]))+(o.n>1?' <b>×'+o.n+'</b>':'')+'</span>').join('')+'</div>';}
