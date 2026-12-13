@@ -12898,19 +12898,21 @@ const isAutoMsg=(t,cname)=>{t=String(t||'').trim();if(FIX_AUTO.test(t))return tr
 const FIX_PRICE=/ราคา|เท่า(ไร|ไหร่|หร่)|กี่บาท|ค่าใช้จ่าย/i,FIX_HASPRICE=/\d{1,3}(,\d{3})+|\d{4,}|\d+\s*(บาท|k\b)|฿/i,FIX_ASK=/เบอร์|โทร|ไลน์|line|ส่งรูป|ขอรูป|ภาพถ่าย/i;
 const PAY=/linksplus\.omise\.co/i,ORDER=/you created an order|คุณร้องขอไป|คุณสร้างคำสั่งซื้อ/i,ORD_ANY=/you created an order|คุณร้องขอไป|คุณสร้างคำสั่งซื้อ|linksplus/i;
 /* R625 buyers from transfer slips, no AI: a customer image counts as a slip when the customer says they paid near it, or the page confirms the money after it.
-   Text-only: customer says paid + page confirms. Tall image (h/w >= 1.6, like bank slips) right after the page sent payment details = likely slip. Admins can mark wrong ones (ap-slipx). */
-const SLIP_C=/โอน(ให้|ไป)?(แล้ว|เรียบร้อย|ละ|เสร็จ)|ส่งสลิป|แนบสลิป|สลิป(ค่ะ|คะ|ครับ|นะ|โอน|มัดจำ|ชำระ)|ชำระ(แล้ว|เรียบร้อย)|จ่าย(แล้ว|เรียบร้อย)|มัดจำ(แล้ว|เรียบร้อย)|โอนมัดจำ|transferred|paid already/i;
-const SLIP_A=/ได้รับ(ยอด|สลิป|เงิน|การชำระ|การโอน|มัดจำ)|ยอด(เงิน|โอน|มัดจำ)?\s*เข้า(แล้ว|เรียบร้อย)|ตรวจสอบ(ยอด|สลิป)(แล้ว|เรียบร้อย)|ขอบคุณ(สำหรับ|ที่)(การ)?(โอน|ชำระ|มัดจำ)|ยืนยันการ(จอง|ชำระ|นัด)(เรียบร้อย|แล้ว|สำเร็จ)|(จอง|ชำระ|มัดจำ)(คิว)?(เรียบร้อย|สำเร็จ)/i;
-const SLIP_ASK=/เลขบัญชี|เลขที่บัญชี|บัญชี\s*(ธนาคาร|ชื่อ)|ธนาคาร(กสิกร|ไทยพาณิชย์|กรุงเทพ|กรุงไทย|กรุงศรี)|พร้อมเพย์|promptpay|โอน(มัดจำ|ได้ที่|เข้า)|ชำระ(ได้ที่|ผ่าน)|qr\s*code|สแกน\s*qr/i;
+   Text-only: customer says paid + page confirms. Portrait image (h/w >= 1.05: K+, make, Krungthai, TrueMoney slips are 1.1–1.6) right after the page sent payment details = likely slip. Admins can mark wrong ones (ap-slipx). */
+const SLIP_C=/โอน(ให้|ไป)?(แล้ว|เรียบร้อย|ละ|เสร็จ)|ส่งสลิป|แนบสลิป|สลิป(ค่ะ|คะ|ครับ|นะ|โอน|มัดจำ|ชำระ)|ชำระ(แล้ว|เรียบร้อย)|จ่าย(แล้ว|เรียบร้อย)|มัดจำ(แล้ว|เรียบร้อย)|โอนมัดจำ|ส่งการชำระเงิน|ยืนยันการชำระเงินแล้ว|แนบสลิปแล้ว|transferred|paid already/i;
+/* R-slip2: customer checks right after sending the image ("เรียบร้อยไหมครับ") */
+const SLIP_C2=/^\s*(เรียบร้อย(ไหม|มั้ย|ยัง|นะ|แล้ว)?|ได้(รับ)?(ยัง|ไหม|มั้ย)|เช็ค(ยอด|ให้)|ตรวจสอบ(ให้|ด้วย))\s*(ครับ|คะ|ค่ะ|นะ|จ้า|ค่า)*\s*[?]*\s*$/i;
+const SLIP_A=/ได้รับ(ยอด|สลิป|เงิน|การชำระ|การโอน|มัดจำ)|ยอด(เงิน|โอน|มัดจำ)?\s*เข้า(แล้ว|เรียบร้อย)|ตรวจสอบ(ยอด|สลิป)(แล้ว|เรียบร้อย)|ขอบคุณ(สำหรับ|ที่)(การ)?(โอน|ชำระ|มัดจำ)|ยืนยันการ(จอง|ชำระ|นัด)(เรียบร้อย|แล้ว|สำเร็จ)|(จอง|ชำระ|มัดจำ)(คิว)?(เรียบร้อย|สำเร็จ)|ลงคิว(ผ่าตัด|ทำ)?\s*ให้(?!\s*หลัง)|ลงคิว(ไว้)?(แล้ว|เรียบร้อย)|รับยอด(แล้ว|เรียบร้อย|ค่ะ|คะ|ครับ|นะ|\s|$)|พยาบาล(จะ)?โทร|โทร(คอนเฟิร์ม|ยืนยัน)นัด/i;
+const SLIP_ASK=/เลขบัญชี|เลขที่บัญชี|บัญชี\s*(ธนาคาร|ชื่อ)|ธนาคาร(กสิกร|ไทยพาณิชย์|กรุงเทพ|กรุงไทย|กรุงศรี)|พร้อมเพย์|promptpay|โอน(มัดจำ|ได้ที่|เข้า)|ชำระ(ได้ที่|ผ่าน)|qr\s*code|สแกน\s*qr|ส่งสลิป|แจ้งสลิป|หลักฐานการ(ชำระ|โอน)|(ชำระ|โอน)(จอง|มัดจำ)|ลิงก์(ชำระ|จ่าย)|payment\s*link|linksplus|omise|truemoney|ส่งคำขอให้โอน/i;
 const SLIPX=(()=>{try{return JSON.parse(localStorage.getItem('ap-slipx')||'{}')||{};}catch(e){return{};}})();
 const slipSave=()=>{try{localStorage.setItem('ap-slipx',JSON.stringify(SLIPX));}catch(e){}};
 function slipOf(c){if(SLIPX[c.id]===0)return null;if(c._slip!==undefined&&c._slipN===c.msgs.length)return c._slip;const M=c.msgs;let r=null;
  const near=(i,dir,ms,f)=>{const t0=M[i].t;for(let j=i+dir;j>=0&&j<M.length;j+=dir){if(Math.abs(M[j].t-t0)>ms)break;if(f(M[j]))return M[j];}return null;};
  for(let i=0;i<M.length&&!r;i++){const y=M[i];if(!y.c)continue;
-  if(y.img){const cs=SLIP_C.test(y.text||'')||near(i,-1,30*6e4,z=>z.c&&SLIP_C.test(z.text||''))||near(i,1,30*6e4,z=>z.c&&SLIP_C.test(z.text||''));
+  if(y.img){const cs=SLIP_C.test(y.text||'')||near(i,-1,30*6e4,z=>z.c&&SLIP_C.test(z.text||''))||near(i,1,30*6e4,z=>z.c&&(SLIP_C.test(z.text||'')||SLIP_C2.test(z.text||'')));
    const ac=near(i,1,864e5,z=>!z.c&&SLIP_A.test(z.text||''));
    if(cs||ac){r={t:y.t,lv:'img',why:ac?'ส่งรูปสลิป + เพจยืนยันได้รับยอด':'ส่งรูปพร้อมบอกว่าโอนแล้ว'};break;}
-   const ask=near(i,-1,3*864e5,z=>!z.c&&SLIP_ASK.test(z.text||''));if(ask&&y.img>=1.6){r={t:y.t,lv:'maybe',why:'ส่งรูปทรงสลิปหลังเพจส่งเลขบัญชี/ช่องทางโอน'};break;}}
+   const ask=near(i,-1,3*864e5,z=>!z.c&&SLIP_ASK.test(z.text||''));if(ask&&y.img>=1.05){r={t:y.t,lv:'maybe',why:'ส่งรูปทรงสลิปหลังเพจส่งเลขบัญชี/ช่องทางโอน'};break;}}
   else if(SLIP_C.test(y.text||'')){const ac=near(i,1,864e5,z=>!z.c&&SLIP_A.test(z.text||''));if(ac)r={t:y.t,lv:'txt',why:'ลูกค้าบอกว่าโอนแล้ว + เพจยืนยันได้รับยอด'};}}
  if(!r&&SLIPX[c.id]===1){const L=M.filter(m=>m.c);r={t:(L[L.length-1]||M[M.length-1]||{t:c.last}).t,lv:'man',why:'แอดมินยืนยันเองว่าซื้อแล้ว'};}
  c._slip=r;c._slipN=M.length;return r;}
