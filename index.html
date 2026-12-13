@@ -13428,7 +13428,8 @@ function fixItems(C,a,e){const dataEnd=Math.max(...C.map(c=>c.last)),items=[];
 function longItems(C,a,e){const dataEnd=Math.max(...C.map(c=>c.last)),out=[];
  C.forEach(c=>{if(!c.msgs.some(x=>x.c&&x.t>=a&&x.t<e))return;const m=c.msgs.filter(x=>!FIX_SYS.test(x.text)&&(x.text.trim()||!x.c));
   let turns=0;for(let i=1;i<m.length;i++)if(m[i-1].c&&!m[i].c&&!isAutoMsg(m[i].text,c.name))turns++;if(turns<=10)return;
-  const order=!!slipOf(c),cust=m.filter(x=>x.c),adm=m.filter(x=>!x.c&&!isAutoMsg(x.text,c.name)&&x.text.trim()),why=[];
+  /* R648 'ปิดจองได้' = slip inside the selected range, same rule as the ซื้อแล้ว list */
+  const order=(sl=>!!(sl&&sl.t>=a&&sl.t<e))(slipOf(c)),cust=m.filter(x=>x.c),adm=m.filter(x=>!x.c&&!isAutoMsg(x.text,c.name)&&x.text.trim()),why=[];
   if(!order){const last=m[m.length-1];if(last.c&&dataEnd-last.t>2*36e5&&fuRealC(last))why.push({k:'noreply',d:'“'+last.text.slice(0,60)+'” · '+fmtWhen(last.t)});
    LONG_WHY.filter(w=>w.re).forEach(w=>{const hit=cust.find(x=>w.re.test(x.text));if(hit)why.push({k:w.k,d:'ลูกค้า: “'+hit.text.replace(/\s+/g,' ').slice(0,70)+'”'});});
    const la=adm[adm.length-1];if(!adm.slice(-3).some(x=>LONG_CTA.test(x.text)))why.push({k:'nocta',d:la?'ข้อความล่าสุดของแอดมิน: “'+la.text.replace(/\s+/g,' ').slice(0,60)+'”':'ไม่มีข้อความชวนนัด'});}
