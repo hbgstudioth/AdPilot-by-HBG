@@ -12704,6 +12704,8 @@ const dkey=t=>{const x=new Date(t);return x.getFullYear()+'-'+String(x.getMonth(
 const DOW=['อา','จ','อ','พ','พฤ','ศ','ส'];
 const tok=()=>window.__apTok&&window.__apTok();
 
+/* R-chatrep: report fetches give up after 30 s and retry (max 3 tries) so one slow Page can't hold the whole report */
+async function gjT(url){for(let k=0;;k++){const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),3e4);try{return await gj(url,{signal:ac.signal});}catch(e){const net=e&&(e.name==='AbortError'||e.name==='TypeError'||/Failed to fetch|network/i.test(e.message||''));if(!net||k>=2)throw e;await new Promise(r=>setTimeout(r,1500*(k+1)));}finally{clearTimeout(tm);}}}
 async function gj(url,opt){const r=await fetch(url,opt);let j;try{j=await r.json();}catch(e){throw new Error('Meta ตอบกลับไม่ถูกต้อง ('+r.status+')');}
  if(j&&j.error){const e=new Error(j.error.error_user_msg||j.error.message||'Meta error');e.code=j.error.code;e.sub=j.error.error_subcode;throw e;}return j;}
 const permErr=e=>e&&([10,200,190,230,298].includes(e.code)||/permission|pages_messaging|scope/i.test(e.message||''));
@@ -13009,12 +13011,12 @@ async function fetchRep(r){const K=r.since+'|'+r.until;const hit=RP.data[K];if(h
  const errs=[],capHit=[],ST={},pf={},SV={},GL={},t0=Date.now();
  await Promise.all(P.map(async p=>{const j=await ccCall(p,{since:new Date(since).toISOString()});if(j&&Array.isArray(j.list)){const m={};j.list.forEach(x=>{if(x&&x[0]&&x[0].id)m[x[0].id]=x;});SV[p.id]={cov:j.cov?[T(j.cov.from),T(j.cov.to)]:null,m};}}));
  const svOk=(p,at)=>{const S=SV[p.id];return!!(S&&S.cov&&S.cov[0]<=at&&S.cov[1]>=at);};
- const svAdd=(p,lo,hi,out,seen)=>{Object.values(SV[p.id].m).forEach(x=>{const r=x[0],t=T(r.updated_time);if(t>=lo&&t<hi&&!seen.has(r.id)){seen.add(r.id);out.push([r,p]);}});};const prog=()=>{const f=P.reduce((t,p)=>t+(pf[p.id]||0),0)/Math.max(1,P.length);setProg(f*0.25);};
+ const svAdd=(p,lo,hi,out,seen)=>{Object.values(SV[p.id].m).forEach(x=>{const r=x[0],t=T(r.updated_time);if(t>=lo&&t<hi&&!seen.has(r.id)){seen.add(r.id);out.push([r,p]);}});};const prog=()=>{const f=P.reduce((t,p)=>t+(pf[p.id]||0),0)/Math.max(1,P.length);setProg(f*0.25);const st=$('crStep'),W=P.filter(p=>(pf[p.id]||0)<1);if(st&&W.length)st.textContent='กำลังไล่รายการแชท: '+W.slice(0,3).map(p=>p.name+(ST[p.id]?' ('+ST[p.id].n.toLocaleString()+' แชท)':'')).join(', ')+(W.length>3?' และอีก '+(W.length-3)+' เพจ':'')+'...';};
  /* list a page's chats (newest first, 100 per call) until updated_time < stopAt; keeps the cursor + leftovers so the next phase continues where this stopped */
  const listTo=async(p,stopAt,out,live)=>{const s=ST[p.id]=ST[p.id]||{url:GV+p.id+'/conversations?'+qs({platform:'messenger',fields:'id,updated_time,message_count,link,participants',limit:100,access_token:p.tok}),held:[],n:0,done:false};
   const take=L=>{for(let i=0;i<L.length;i++){const c=L[i];if(T(c.updated_time)<stopAt){s.held=L.slice(i);return true;}out.push([c,p]);s.n++;}s.held=[];return false;};
   if(s.done)return;if(take(s.held))return;
-  while(s.url&&s.n<50000){const j=await gj(s.url);const L=j.data||[];s.url=j.paging&&j.paging.next||null;if(take(L))return;if(live){pf[p.id]=s.url?Math.min(.9,1-1/(1+s.n/150)):1;prog();}}
+  while(s.url&&s.n<50000){const j=await gjT(s.url);const L=j.data||[];s.url=j.paging&&j.paging.next||null;if(take(L))return;if(live){pf[p.id]=s.url?Math.min(.9,1-1/(1+s.n/150)):1;prog();}}
   if(s.url)capHit.push(p.name);s.done=true;};
  /* read messages only for chats that changed since the last report (kept on this device in IndexedDB) */
  const readAll=async(raws,live)=>{const C=await rcGet(raws.map(x=>x[0].id)),convs=[];let todo=[];
@@ -13024,12 +13026,14 @@ async function fetchRep(r){const K=r.since+'|'+r.until;const hit=RP.data[K];if(h
    ch.forEach(c=>{const r=by[c.id];if(r&&Array.isArray(r.msgs)&&r.msgs.length&&T(r.u)===T(c.u)){c.msgs=r.msgs;c.full=!!r.full;c._sv=1;}});}}));
   const fromSv=todo.filter(x=>x[0]._sv);todo=todo.filter(x=>!x[0]._sv);
   const tot=todo.length;let dn=0;const st=live&&$('crStep');if(st&&tot)st.textContent='กำลังดึงข้อความ '+tot+' แชทที่มีอัปเดต'+(convs.length>tot?' (อีก '+(convs.length-tot)+' แชทใช้ข้อมูลที่จำไว้)':'')+'...';
-  let qi=0;const worker=async()=>{while(qi<todo.length){const [c,k]=todo[qi++];try{await rcFetch(c,k,since);c._gf=1;}catch(er){}dn++;if(live)setProg(.25+.75*dn/Math.max(1,tot));}};
-  await Promise.all(Array.from({length:Math.min(12,tot)},worker));
+  let qi=0,buf=[];const flush=()=>{const B=buf;buf=[];if(!B.length)return;rcPut(B);P.forEach(p=>{const L=B.filter(c=>c.pid===p.id);if(L.length){L.forEach(c=>c._up=1);ccPut(p,L,null).catch(()=>{});}});};
+  /* save every 100 chats as they come in, so a refresh or a second device doesn't start over */
+  const worker=async()=>{while(qi<todo.length){const [c,k]=todo[qi++];try{await rcFetch(c,k,since);c._gf=1;buf.push(c);if(buf.length>=100)flush();}catch(er){}dn++;if(live){setProg(.25+.75*dn/Math.max(1,tot));const st=$('crStep');if(st&&tot>50)st.textContent='กำลังดึงข้อความ '+dn.toLocaleString()+' / '+tot.toLocaleString()+' แชท'+(convs.length>tot?' (อีก '+(convs.length-tot).toLocaleString()+' แชทใช้ข้อมูลที่เก็บไว้)':'')+'...';}}};
+  await Promise.all(Array.from({length:Math.min(12,tot)},worker));flush();
   convs.forEach(c=>{const f=c.msgs.find(m=>m.c);c.first=c.full&&f?f.t:null;c.last=c.msgs.length?c.msgs[c.msgs.length-1].t:T(c.u);c.more=null;c._adm=null;});
   rcPut(todo.concat(fromSv).map(x=>x[0]));return convs;};
  /* save what came from Facebook back to the shared cache (background); cov = this page's chats updated in [lo, t0] were all listed */
- const ccSave=(convs,covOf)=>{P.forEach(p=>{const L=convs.filter(c=>c.pid===p.id&&(c._gf||GL[p.id]&&GL[p.id].has(c.id)));const cv=covOf(p);if(L.length||cv)ccPut(p,L,cv).catch(()=>{});});};
+ const ccSave=(convs,covOf)=>{P.forEach(p=>{const L=convs.filter(c=>c.pid===p.id&&!c._up&&(c._gf||GL[p.id]&&GL[p.id].has(c.id)));const cv=covOf(p);if(L.length||cv)ccPut(p,L,cv).catch(()=>{});});};
  const rawA=[],LO={},seenA=new Set();await Promise.all(P.map(async p=>{const sv=svOk(p,a),lo=sv?Math.max(a,SV[p.id].cov[1]-9e5):a,L=[];let bad=false;
   try{await listTo(p,lo,L,true);}catch(er){bad=true;errs.push([p,er]);ST[p.id]&&(ST[p.id].done=true);}finally{pf[p.id]=1;prog();}
   GL[p.id]=new Set(L.map(x=>x[0].id));L.forEach(x=>{seenA.add(x[0].id);rawA.push(x);});if(sv)svAdd(p,a,Infinity,rawA,seenA);LO[p.id]=bad||capHit.includes(p.name)?null:lo;}));
@@ -13057,7 +13061,7 @@ function rcMsg(m,t,pid){const o={t,c:!(m.from&&m.from.id===pid),text:m.message||
 /* newest first; stop at messages we already have, or (for long chats) once a page is older than the report window, max 20 pages */
 async function rcFetch(c,k,since){const pid=c.pid,have=k&&k.full&&k.msgs.length?k.msgs[k.msgs.length-1].t:null,got=[];
  let url=GV+c.id+'/messages?'+qs({fields:'from,created_time,message,attachments.limit(1){mime_type,image_data{width,height}}',limit:100,access_token:c.tok}),n=0,merged=false;
- while(url&&n<20){const j=await gj(url);n++;let old=false,inR=false;for(const m of(j.data||[])){const t=T(m.created_time);if(have!=null&&t<=have){old=true;break;}if(t>=since)inR=true;got.push(rcMsg(m,t,pid));}
+ while(url&&n<20){const j=await gjT(url);n++;let old=false,inR=false;for(const m of(j.data||[])){const t=T(m.created_time);if(have!=null&&t<=have){old=true;break;}if(t>=since)inR=true;got.push(rcMsg(m,t,pid));}
   url=j.paging&&j.paging.next;if(old){merged=true;break;}if(!inR&&have==null&&n>=1&&url){break;}}
  c.msgs=(merged?k.msgs:[]).concat(got).sort((x,y)=>x.t-y.t);c.full=merged||!url;}
 /* R304 conversations longer than the first 100 messages: read the rest back to the first message (max 2,000 per chat) */
