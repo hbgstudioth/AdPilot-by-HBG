@@ -7403,6 +7403,13 @@ boot();
 })();
 </script>
 <style id="gxCss">
+/* R-slip3 per-Page slip words */
+#v-chatrep .cr-skw{display:grid;gap:8px;margin:8px 0 10px;padding:12px;border-radius:12px;background:light-dark(rgba(108,77,246,.06),rgba(108,77,246,.12));border:1px solid light-dark(rgba(108,77,246,.18),rgba(160,140,255,.25))}
+#v-chatrep .cr-skw label{display:grid;gap:4px;font-size:12px;font-weight:600}
+#v-chatrep .cr-skw input,#v-chatrep .cr-skw select{font:inherit;font-weight:400;padding:7px 10px;border-radius:8px;border:1px solid light-dark(#d9d4f0,#3a3550);background:light-dark(#fff,#1b1926);color:inherit}
+#v-chatrep .cr-skw-b{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+#v-chatrep button.lnk[data-skw]{background:none;border:0;padding:0;color:var(--pri,#6c4df6);font:inherit;font-weight:600;cursor:pointer;text-decoration:underline}
+
 /* R-three-pages */
 html:not(#_):not(#_) #v-budget .bp-kv{position:relative;overflow:hidden;color:#1e1b4b;background:rgba(255,255,255,.72)!important;border:1px solid rgba(255,255,255,.95);box-shadow:0 12px 30px -18px rgba(76,60,170,.45),0 2px 6px rgba(76,60,170,.06);padding:12px 14px 12px 16px}
 html:not(#_):not(#_) #v-budget .bp-kv::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--kc)}
@@ -12906,16 +12913,39 @@ const SLIP_A=/ได้รับ(ยอด|สลิป|เงิน|การ�
 const SLIP_ASK=/เลขบัญชี|เลขที่บัญชี|บัญชี\s*(ธนาคาร|ชื่อ)|ธนาคาร(กสิกร|ไทยพาณิชย์|กรุงเทพ|กรุงไทย|กรุงศรี)|พร้อมเพย์|promptpay|โอน(มัดจำ|ได้ที่|เข้า)|ชำระ(ได้ที่|ผ่าน)|qr\s*code|สแกน\s*qr|ส่งสลิป|แจ้งสลิป|หลักฐานการ(ชำระ|โอน)|(ชำระ|โอน)(จอง|มัดจำ)|ลิงก์(ชำระ|จ่าย)|payment\s*link|linksplus|omise|truemoney|ส่งคำขอให้โอน/i;
 const SLIPX=(()=>{try{return JSON.parse(localStorage.getItem('ap-slipx')||'{}')||{};}catch(e){return{};}})();
 const slipSave=()=>{try{localStorage.setItem('ap-slipx',JSON.stringify(SLIPX));}catch(e){}};
-function slipOf(c){if(SLIPX[c.id]===0)return null;if(c._slip!==undefined&&c._slipN===c.msgs.length)return c._slip;const M=c.msgs;let r=null;
+/* R-slip3 standard for every Page: score signals around each customer image instead of one Page's wording.
+   strong (one is enough with the image): page confirms money/booking after it · customer says paid near it · Meta payment line ("ส่งการชำระเงิน")
+   support: page asked for payment / sent a payment link before it (+2) · customer checks "เรียบร้อยไหม" after it (+1) · portrait shape like a slip (+1, tall +1)
+   against: page answers it like a photo to assess ("ทรงนี้", "ประเมิน", "หมอดู") (-3)
+   img = image + strong signal, score >= 4 · maybe = score >= 3 · Pages can add their own words (ap-slipkw, per Page or all Pages) */
+const SLIP_A2=/ได้รับ(แล้ว|เรียบร้อย)|รับทราบ(ยอด|การโอน|การชำระ|สลิป)|เช็ค(ยอด)?(แล้ว|เรียบร้อย)|ตรวจ(สอบ)?(แล้ว|เรียบร้อย)(ค่ะ|คะ|ครับ|นะ)|บันทึก(การจอง|คิว|นัด)|จอง(คิว)?ให้(แล้ว|เรียบร้อย)|นัด(ให้)?(แล้ว|เรียบร้อย)|คอนเฟิร์ม(คิว|นัด|การจอง)|ยืนยัน(คิว|นัด)(ให้)?(แล้ว|เรียบร้อย)?|ออกใบเสร็จ|เลขพัสดุ|จัดส่ง(ให้)?(แล้ว|ภายใน|วันนี้|พรุ่งนี้)|แพ็ค(ของ)?(ให้)?(แล้ว|เลย)/i;
+const SLIP_ASK2=/ยอด(ชำระ|โอน)|ค่ามัดจำ|มัดจำ\s*[\d,]+|โอน(ได้|มาได้|เลย)|2c2p|gbprime|ksher|chillpay|paysolution|beamcheckout|stripe\.com|pay\.|ชำระ(เงิน)?(ได้เลย|ผ่านลิงก์)/i;
+const SLIP_NO=/ทรง(นี้|แบบนี้)|ประเมิน(ให้|เบื้องต้น)|ให้หมอ(ดู|ประเมิน)|หมอดู|ทำได้(ค่ะ|คะ|ครับ)|เคสนี้|ขอรูป(เพิ่ม|ด้าน)/;
+const SLIP_KW=(()=>{try{return JSON.parse(localStorage.getItem('ap-slipkw')||'{}')||{};}catch(e){return{};}})();let SLIPV=1;
+const kwRe=L=>{const w=(L||[]).map(x=>String(x).trim()).filter(x=>x.length>=2).map(x=>x.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'));return w.length?new RegExp(w.join('|'),'i'):null;};
+const KWC={};function slipKw(pid){const k=pid+'|'+SLIPV;if(KWC[k])return KWC[k];const A=[].concat((SLIP_KW['*']||{}).a||[],(SLIP_KW[pid]||{}).a||[]),Q=[].concat((SLIP_KW['*']||{}).k||[],(SLIP_KW[pid]||{}).k||[]);return KWC[k]={a:kwRe(A),k:kwRe(Q)};}
+function slipOf(c){if(SLIPX[c.id]===0)return null;if(c._slip!==undefined&&c._slipN===c.msgs.length&&c._slipV===SLIPV)return c._slip;const M=c.msgs;let r=null;const K=slipKw(c.pid);
+ const isA=z=>{const t=z.text||'';return SLIP_A.test(t)||SLIP_A2.test(t)||!!(K.a&&K.a.test(t));},isQ=z=>{const t=z.text||'';return SLIP_ASK.test(t)||SLIP_ASK2.test(t)||!!(K.k&&K.k.test(t));},isC=z=>SLIP_C.test(z.text||'');
  const near=(i,dir,ms,f)=>{const t0=M[i].t;for(let j=i+dir;j>=0&&j<M.length;j+=dir){if(Math.abs(M[j].t-t0)>ms)break;if(f(M[j]))return M[j];}return null;};
- for(let i=0;i<M.length&&!r;i++){const y=M[i];if(!y.c)continue;
-  if(y.img){const cs=SLIP_C.test(y.text||'')||near(i,-1,30*6e4,z=>z.c&&SLIP_C.test(z.text||''))||near(i,1,30*6e4,z=>z.c&&(SLIP_C.test(z.text||'')||SLIP_C2.test(z.text||'')));
-   const ac=near(i,1,864e5,z=>!z.c&&SLIP_A.test(z.text||''));
-   if(cs||ac){r={t:y.t,lv:'img',why:ac?'ส่งรูปสลิป + เพจยืนยันได้รับยอด':'ส่งรูปพร้อมบอกว่าโอนแล้ว'};break;}
-   const ask=near(i,-1,3*864e5,z=>!z.c&&SLIP_ASK.test(z.text||''));if(ask&&y.img>=1.05){r={t:y.t,lv:'maybe',why:'ส่งรูปทรงสลิปหลังเพจส่งเลขบัญชี/ช่องทางโอน'};break;}}
-  else if(SLIP_C.test(y.text||'')){const ac=near(i,1,864e5,z=>!z.c&&SLIP_A.test(z.text||''));if(ac)r={t:y.t,lv:'txt',why:'ลูกค้าบอกว่าโอนแล้ว + เพจยืนยันได้รับยอด'};}}
+ /* the page's first real reply after the image (skip the customer's own follow-ups) */
+ const reply=i=>{for(let j=i+1;j<M.length&&M[j].t-M[i].t<=864e5;j++)if(!M[j].c&&(M[j].text||'').trim())return M[j];return null;};
+ let best=null;
+ for(let i=0;i<M.length;i++){const y=M[i];if(!y.c)continue;
+  if(y.img){const ac=near(i,1,864e5,z=>!z.c&&isA(z)),cs=isC(y)||near(i,-1,30*6e4,z=>z.c&&isC(z))||near(i,1,30*6e4,z=>z.c&&isC(z)),
+    ck=near(i,1,30*6e4,z=>z.c&&SLIP_C2.test(z.text||'')),ask=near(i,-1,3*864e5,z=>!z.c&&isQ(z)),rp=reply(i),no=rp&&SLIP_NO.test(rp.text||'')&&!isA(rp);
+   const strong=!!(ac||cs);let sc=(ac?3:0)+(cs?3:0)+(ask?2:0)+(ck?1:0)+(y.img>=1.05?1:0)+(y.img>=1.5?1:0)-(no?3:0);
+   const lv=strong&&sc>=4?'img':sc>=3&&!no?'maybe':null;if(!lv)continue;
+   const why=[ac&&'เพจยืนยันได้รับยอด/ลงคิว',cs&&'ลูกค้าบอกว่าโอนแล้ว',ask&&'เพจส่งช่องทางโอนก่อนหน้า',ck&&'ลูกค้าถามว่าเรียบร้อยไหม',y.img>=1.05&&'รูปทรงสลิป'].filter(Boolean).join(' + ');
+   const o={t:y.t,lv,why:(lv==='img'?'ส่งรูปสลิป: ':'น่าจะเป็นสลิป: ')+why,sc};if(lv==='img'){r=o;break;}if(!best)best=o;}
+  else if(isC(y)){const ac=near(i,1,864e5,z=>!z.c&&isA(z));if(ac){r={t:y.t,lv:'txt',why:'ลูกค้าบอกว่าโอนแล้ว + เพจยืนยันได้รับยอด'};break;}}}
+ if(!r)r=best;
  if(!r&&SLIPX[c.id]===1){const L=M.filter(m=>m.c);r={t:(L[L.length-1]||M[M.length-1]||{t:c.last}).t,lv:'man',why:'แอดมินยืนยันเองว่าซื้อแล้ว'};}
- c._slip=r;c._slipN=M.length;return r;}
+ c._slip=r;c._slipN=M.length;c._slipV=SLIPV;return r;}
+function slipKwBox(C){if(!RP.skw)return'';const P={};C.forEach(c=>{if(c.pid&&!P[c.pid])P[c.pid]=c.page||c.pid;});const pg=RP.skwP&&(RP.skwP==='*'||P[RP.skwP])?RP.skwP:'*',v=SLIP_KW[pg]||{};
+ return'<div class="cr-skw" id="crSkw"><label>เพจ <select data-skwp><option value="*">ทุกเพจ</option>'+Object.keys(P).map(k=>'<option value="'+esc(k)+'"'+(k===pg?' selected':'')+'>'+esc(P[k])+'</option>').join('')+'</select></label>'+
+  '<label>คำที่แอดมินใช้ยืนยันว่าได้รับเงิน / ลงคิวแล้ว<input data-skwa value="'+esc((v.a||[]).join(', '))+'" placeholder="เช่น รับโอนแล้วค่ะ, ล็อกคิวให้แล้ว"></label>'+
+  '<label>คำที่เพจใช้ขอให้โอน / ส่งลิงก์ชำระ<input data-skwk value="'+esc((v.k||[]).join(', '))+'" placeholder="เช่น ชื่อบัญชี, ลิงก์จ่ายเงินของร้าน"></label>'+
+  '<div class="cr-skw-b"><small class="mut">คั่นด้วยจุลภาค · ระบบมีคำพื้นฐานที่ใช้ได้ทุกเพจอยู่แล้ว ช่องนี้ใช้เพิ่มคำเฉพาะของเพจ · บันทึกในเครื่องนี้</small><button type="button" class="btn sm pri" data-skws>บันทึกและคำนวณใหม่</button></div></div>';}
 const SLIP_LV={img:'สลิปโอนเงิน',txt:'แจ้งโอน + เพจยืนยัน',maybe:'น่าจะเป็นสลิป',man:'ยืนยันเอง'};
 /* R630 ใกล้จอง: admin offers/asks about an appointment, customer answers with a day/time or agrees within 3 days; or a payment link was sent */
 const HOT_A=/นัด|จอง|คิว|วันไหน|สะดวก(วัน|เข้า|มา|ช่วง)|ว่าง(วัน|ช่วง)|ยืนยัน(วัน|นัด|คิว)|มัดจำ|ลิงก์ชำระ|เข้ามา(ปรึกษา|ประเมิน|พบ|ตรวจ|ทำ)/;
@@ -13118,7 +13148,7 @@ function renderRep(D){const el=$('crBody');RP.D=D;
  const paid=paidAll.filter(x=>pf==='all'||(pf==='buy'?!x.hot:!!x.hot));
  const Dd=paidAll.filter(x=>!x.hot&&x.days!=null).map(x=>x.days).sort((p,q)=>p-q);
  const BR=[['วันเดียวกับที่ทัก',0,0],['1–3 วันถัดมา',1,3],['4–7 วันถัดมา',4,7],['8–30 วันถัดมา',8,30],['เกิน 30 วัน',31,1e9]],Bc=BR.map(([,lo,hi])=>Dd.filter(n=>n>=lo&&n<=hi).length);
- h+='<div class="cr-g2"><section class="card"><div class="ch-h"><h2><svg class="vi"><use href="#i-card"/></svg>ลูกค้าที่ซื้อแล้ว และใกล้จอง <small class="pill">'+paidAll.length+'</small></h2><div class="seg sm" id="crPayF">'+[['all','ทั้งหมด',paidAll.length],['buy','ซื้อแล้ว',nT],['wait','ใกล้จอง',paidAll.length-nT]].map(([k,l,n])=>'<button type="button" data-pf="'+k+'" class="'+(pf===k?'on':'')+'">'+l+' <small>'+n+'</small></button>').join('')+'</div></div><p class="xs mut">ซื้อแล้ว = ลูกค้าส่งสลิปโอนเงิน / แจ้งโอนแล้วเพจยืนยันยอด (ดูจากข้อความรอบรูป ไม่ใช้ AI) เท่านั้น · ใกล้จอง = แอดมินคุยเรื่องนัด/จอง แล้วลูกค้าตอบวันเวลาหรือตกลง แต่ยังไม่เจอสลิป · กด "ไม่ใช่การซื้อ" ถ้าระบบจับผิด</p>'+
+ h+='<div class="cr-g2"><section class="card"><div class="ch-h"><h2><svg class="vi"><use href="#i-card"/></svg>ลูกค้าที่ซื้อแล้ว และใกล้จอง <small class="pill">'+paidAll.length+'</small></h2><div class="seg sm" id="crPayF">'+[['all','ทั้งหมด',paidAll.length],['buy','ซื้อแล้ว',nT],['wait','ใกล้จอง',paidAll.length-nT]].map(([k,l,n])=>'<button type="button" data-pf="'+k+'" class="'+(pf===k?'on':'')+'">'+l+' <small>'+n+'</small></button>').join('')+'</div></div><p class="xs mut">ซื้อแล้ว = ลูกค้าส่งสลิปโอนเงิน / แจ้งโอนแล้วเพจยืนยันยอด (ดูจากข้อความรอบรูป ไม่ใช้ AI) เท่านั้น · ใกล้จอง = แอดมินคุยเรื่องนัด/จอง แล้วลูกค้าตอบวันเวลาหรือตกลง แต่ยังไม่เจอสลิป · กด "ไม่ใช่การซื้อ" ถ้าระบบจับผิด <button type="button" class="lnk" data-skw>ตั้งคำที่ใช้จับของแต่ละเพจ</button></p>'+slipKwBox(C)+
   '<div class="cr-list" data-noi18n>'+(paid.length?paid.map(x=>custRow(x.c,srcTag(crSrc(x.c).k)+(x.hot?' <span class="cx-tag w" title="'+esc(x.hot.why)+'">'+crI('clock')+' ใกล้จอง</span> <small class="mut">'+esc(x.hot.why)+'</small>':'')+(x.slip?' <span class="cx-tag '+(x.slip.lv==='maybe'?'w':'ok')+' sl-tg" title="'+esc(x.slip.why)+'">'+crI('card')+' '+SLIP_LV[x.slip.lv]+'</span> <button type="button" class="sl-x" data-slipx="'+esc(x.c.id)+'" title="กดถ้าไม่ใช่การซื้อ">ไม่ใช่การซื้อ</button>':'')+(x.amt?' <span class="cx-tag">฿'+esc(x.amt.replace(/\.00$/,''))+'</span>':'')+(x.days!=null?' <span class="cx-tag">'+crI('clock')+' '+(x.days?x.days+' วัน':'วันเดียวกัน')+'</span>':''))).join(''):'<p class="mut">'+(paidAll.length?'ไม่มีรายชื่อในกลุ่มนี้':'ยังไม่มีลูกค้าที่ซื้อแล้วหรือใกล้จองในช่วงนี้')+'</p>')+'</div></section>'+
   '<section class="card"><div class="ch-h"><h2><svg class="vi"><use href="#i-cart"/></svg>ลูกค้าใช้เวลากี่วันถึงตัดสินใจซื้อ</h2></div><p class="xs mut">นับจากทักครั้งแรก → ส่งสลิป · ทักวันนี้ ซื้อพรุ่งนี้ = 1 วันถัดมา</p>'+
   (Dd.length?'<div class="ds3"><div><small>เฉลี่ย</small><b>'+(Dd.reduce((t,n)=>t+n,0)/Dd.length).toFixed(1)+'</b><em>วัน</em></div><div><small>ส่วนใหญ่ (ค่ากลาง)</small><b>'+Dd[Dd.length>>1]+'</b><em>วัน</em></div><div><small>ซื้อภายใน 3 วัน</small><b>'+(Dd.filter(n=>n<=3).length/Dd.length*100).toFixed(0)+'%</b><em>'+Dd.filter(n=>n<=3).length+' จาก '+Dd.length+' คน</em></div></div>'+vbars(Bc,BR.map(b=>b[0]),-1,'var(--blue)'):'<p class="mut">ยังไม่มีลูกค้าที่ซื้อแล้วในช่วงนี้</p>')+'</section></div>';
@@ -13861,6 +13891,9 @@ document.addEventListener('click',async e=>{const t=e.target;let b;
  if((b=t.closest('#crPages [data-pg]'))){RP.pg=b.dataset.pg;return RP.D&&renderRep(RP.D);}
  const rr=()=>RP.D&&renderRep(RP.D);
  if((b=t.closest('#crPayF [data-pf]'))){RP.payF=b.dataset.pf;return rr();}
+ if(t.closest('[data-skw]')){RP.skw=!RP.skw;return rr();}
+ if(t.closest('[data-skws]')){const bx=$('crSkw');if(!bx)return;const pg=bx.querySelector('[data-skwp]').value,sp=x=>x.split(/[,\n]/).map(w=>w.trim()).filter(w=>w.length>=2).slice(0,40);
+  const a=sp(bx.querySelector('[data-skwa]').value),k=sp(bx.querySelector('[data-skwk]').value);if(a.length||k.length)SLIP_KW[pg]={a,k};else delete SLIP_KW[pg];try{localStorage.setItem('ap-slipkw',JSON.stringify(SLIP_KW));}catch(_){}SLIPV++;RP.skw=false;return rr();}
  if((b=t.closest('[data-slipx]'))){e.preventDefault();e.stopPropagation();const id=b.dataset.slipx;apAsk({t:'ไม่นับห้องนี้เป็นการซื้อ?',s:'ระบบจะไม่นับรูป/ข้อความในห้องนี้เป็นสลิปอีก (บันทึกในเครื่องนี้)',ok:'ไม่นับเป็นการซื้อ'}).then(ok=>{if(!ok)return;SLIPX[id]=0;slipSave();rr();});return;}
  if((b=t.closest('#crHm [data-hm]'))){RP.hm=b.dataset.hm;return rr();}
  if((b=t.closest('#crHu [data-hu]'))){RP.hu=b.dataset.hu;return rr();}
@@ -13885,7 +13918,7 @@ document.addEventListener('click',async e=>{const t=e.target;let b;
  if((b=t.closest('[data-chretry]'))){CH.pages=null;return b.dataset.chretry==='report'?report(true):b.dataset.chretry==='thread'?loadThread(CH.sel):inbox(true);}});
 document.addEventListener('contextmenu',e=>{const b=e.target.closest('#cxQr [data-qr]');if(!b)return;e.preventDefault();qrEdit(+b.dataset.qr);});
 document.addEventListener('input',e=>{if(e.target.id==='chQ'){CH.q=e.target.value;renderList();}if(e.target.id==='cxIn'){const x=e.target;x.style.height='auto';x.style.height=Math.min(140,x.scrollHeight)+'px';}});
-document.addEventListener('change',e=>{if(e.target.id==='crDeep'){RP.deep=+e.target.value;if(RP.D)renderRep(RP.D);}if(e.target.id==='cxTag')CH.tag=e.target.checked;});
+document.addEventListener('change',e=>{if(e.target.matches&&e.target.matches('[data-skwp]')){RP.skwP=e.target.value;if(RP.D)renderRep(RP.D);return;}if(e.target.id==='crDeep'){RP.deep=+e.target.value;if(RP.D)renderRep(RP.D);}if(e.target.id==='cxTag')CH.tag=e.target.checked;});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('cxLb')&&!$('cxLb').hidden){$('cxLb').hidden=true;return;}if(e.key==='Escape'&&$('crModal'))$('crModal').hidden=true;if(e.target.id==='cxIn'&&e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();send();}});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&location.hash==='#chat')inbox();});
 setInterval(()=>{if(location.hash==='#chat'&&CH.sel)renderWin();},6e4);
