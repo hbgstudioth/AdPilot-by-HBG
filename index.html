@@ -7071,22 +7071,22 @@ window.__fetchPagePosts=async(acc,force,pids)=>{if(!TOK)throw new Error('ยั�
  out.sort((a,b)=>String(b.ct).localeCompare(String(a.ct)));try{localStorage.setItem(K,JSON.stringify({t:Date.now(),d:out}));}catch(e){}return out;};
 /* R166 caption of a post: post message (user token, then page token), else the ad's own text */
 /* R700 comments under the ads' posts, read with Page tokens (not the ad account quota); top-level only, newest first, stops at the range start */
-window.__askCmtPerm=()=>new Promise(res=>{if(!window.FB)return res(false);FB.login(r=>{if(r&&r.authResponse){TOK=r.authResponse.accessToken;res(true);}else res(false);},{scope:'ads_read,pages_show_list,pages_read_engagement,pages_read_user_content',auth_type:'rerequest'});});
+window.__askCmtPerm=()=>new Promise(res=>{if(!window.FB)return res(false);FB.login(r=>{if(r&&r.authResponse){TOK=r.authResponse.accessToken;res(true);}else res(false);},{scope:'ads_read,pages_show_list,pages_read_engagement',auth_type:'rerequest'});});
 window.__fetchAdComments=async(P,sinceYmd,onProg)=>{if(!TOK)throw new Error('ยังไม่ได้เชื่อม Facebook');
  const perms=await G('me/permissions',{}).catch(()=>[]);const ok=n=>(Array.isArray(perms)?perms:[]).some(x=>x.permission===n&&x.status==='granted');
  if(!ok('pages_show_list')||!ok('pages_read_engagement'))return{perm:1};
  const TK={},AC=await G('me/accounts',{fields:'id,name,access_token',limit:100}).catch(()=>[]);(Array.isArray(AC)?AC:[]).forEach(x=>{if(x.access_token)TK[x.id]={t:x.access_token,n:x.name||''};});
  for(const id of [...new Set(P.map(p=>p.pg))].filter(x=>!TK[x]).slice(0,5)){const j=await G(id,{fields:'id,name,access_token'}).catch(()=>null);if(j&&j.access_token)TK[id]={t:j.access_token,n:j.name||''};}
- const since=Date.parse((sinceYmd||'1970-01-01')+'T00:00:00+07:00'),C=[],posts=[];let permFail=0,noTok=0,done=0;
+ const since=Date.parse((sinceYmd||'1970-01-01')+'T00:00:00+07:00'),C=[],posts=[];let permFail=0,noTok=0,done=0,pMsg='';
  const pErr=e=>!!e&&([10,200,190].includes(+e.code)||/permission|pages_read/i.test(e.message||''));
  const one=async p=>{const tk=TK[p.pg];if(!tk){noTok++;return;}let url=GR+p.s+'/comments?'+new URLSearchParams({fields:'id,message,created_time,like_count,comment_count,permalink_url,from{id},message_tags,attachment{type},comments.limit(5){from{id}}',filter:'toplevel',order:'reverse_chronological',limit:100,access_token:tk.t}),n=0,pages=0;
-  while(url&&pages<3){const j=await F(url).catch(e=>({error:{message:e.message}}));pages++;if(j.error){if(pErr(j.error))permFail++;break;}let old=false;
+  while(url&&pages<3){const j=await F(url).catch(e=>({error:{message:e.message}}));pages++;if(j.error){if(pErr(j.error)){permFail++;pMsg=pMsg||String(j.error.message||'');}break;}let old=false;
    (j.data||[]).forEach(x=>{const ts=Date.parse(x.created_time||'');if(ts<since)old=true;if(x.from&&x.from.id===p.pg)return;const tags=(x.message_tags||[]).filter(g=>g.id!==p.pg);
     C.push({id:x.id,m:x.message||'',t:x.created_time||'',lk:x.like_count||0,rc:x.comment_count||0,u:x.permalink_url||'',p:p.s,tg:tags.length,tgn:tags.map(g=>g.name||''),st:x.attachment&&/sticker|animated_image|photo/.test(x.attachment.type||'')?1:0,rp:((x.comments&&x.comments.data)||[]).some(r=>r.from&&r.from.id===p.pg)?1:0,old:ts<since?1:0});n++;});
    url=!old&&j.paging&&j.paging.next||null;}
   posts.push({s:p.s,pg:p.pg,pgn:tk.n,sp:p.sp,ad:p.ads[0],nAds:p.ads.length,img:p.img,on:p.on,n});};
  const Q=P.slice();await Promise.all([0,1,2].map(async()=>{while(Q.length){await one(Q.shift());done++;try{onProg&&onProg(done,P.length);}catch(e){}}}));
- if(!C.length&&permFail&&permFail>=P.length-noTok)return{perm:2};
+ if(!C.length&&permFail&&permFail>=P.length-noTok)return{perm:2,msg:pMsg};
  return{C,posts,noTok};};
 window.__postMsg=async(sid,adId)=>{if(!TOK||!sid)return'';sid=String(sid);const K='ap-pm-'+sid;try{const c=localStorage.getItem(K);if(c)return c;}catch(e){}
  const rd=async tk=>{try{const j=await F(GR+sid+'?'+new URLSearchParams({fields:'message',access_token:tk}));return(j&&j.message)||'';}catch(e){return'';}};
@@ -10045,7 +10045,7 @@ async function cmtLoad(force){const R0=typeof REAL!=='undefined'?REAL:null;if(!R
  if(!force){if(CMT.key===key&&CMT.d&&CMT.st==='ok')return renderCmt();try{const c=JSON.parse(localStorage.getItem(K)||'null');if(c&&c.k===key&&Date.now()-c.t<3600e3){CMT.d=c.d;CMT.st='ok';CMT.key=key;return renderCmt();}}catch(e){}}
  if(CMT.busy)return;CMT.busy=1;CMT.st='load';CMT.prog=[0,P.length];renderCmt();
  try{const r=await window.__fetchAdComments(P,rg.since,(d,n)=>{CMT.prog=[d,n];const pr=document.querySelector('#cmtW .cmt-prog i');if(pr)pr.style.width=Math.round(d/n*100)+'%';const pt=document.querySelector('#cmtW .cmt-prog-t');if(pt)pt.textContent='อ่านแล้ว '+d+' จาก '+n+' โพสต์';});
-  if(r.perm){CMT.st='perm';return;}
+  if(r.perm){CMT.st='perm';CMT.permMsg=r.perm===2?(r.msg||'ไม่ทราบสาเหตุ'):'';return;}
   if(!r.C.length&&r.noTok===P.length){CMT.st='err';CMT.err='อ่านคอมเมนต์ไม่ได้ เพราะบัญชี Facebook ที่ล็อกอินไม่ได้เป็นผู้ดูแลเพจของแอดเหล่านี้ (อาจดูแลผ่าน Business Manager)';return;}
   CMT.d={at:Date.now(),C:r.C,posts:r.posts,nP:P.length,noTok:r.noTok,since:rg.since,until:rg.until};CMT.st='ok';CMT.key=key;
   try{localStorage.setItem(K,JSON.stringify({t:Date.now(),k:key,d:CMT.d}));}catch(e){}}
@@ -10067,7 +10067,7 @@ function renderCmt(){const w=$('cmtW');if(!w)return;const head=(sub,right)=>'<se
  const empty=(ic,b,p,btn)=>{w.innerHTML=head('ลูกค้าคอมเมนต์เรื่องอะไรใต้แอดที่ยิง สรุปเป็นหัวข้อ พร้อมตัวอย่างคอมเมนต์จริง')+'<div class="cmt-empty">'+I(ic)+'<b>'+b+'</b><p>'+p+'</p>'+(btn||'')+'</div></section>';};
  if(typeof REALON==='undefined'||!REALON)return empty('plug','ยังไม่ได้เชื่อม Facebook','เชื่อม Facebook แล้วระบบจะอ่านคอมเมนต์ใต้แอดที่ยิงให้');
  if(CMT.st==='load'){const p=CMT.prog||[0,1];return empty('clock','กำลังอ่านคอมเมนต์ใต้แอด','<span class="cmt-prog-t">อ่านแล้ว '+p[0]+' จาก '+p[1]+' โพสต์</span><span class="cmt-prog"><i style="width:'+Math.round(p[0]/Math.max(1,p[1])*100)+'%"></i></span>');}
- if(CMT.st==='perm')return empty('lock','ต้องอนุญาตให้แอปอ่านคอมเมนต์ของเพจก่อน','กดปุ่มด้านล่าง แล้วเลือกเพจที่ใช้ยิงแอด (สิทธิ์ pages_read_engagement และ pages_read_user_content ใช้อ่านอย่างเดียว ไม่โพสต์หรือลบอะไร)','<button type="button" class="btn pri sm" data-cmtask="1">'+I('lock','s')+'อนุญาตอ่านคอมเมนต์</button>');
+ if(CMT.st==='perm')return CMT.permMsg?empty('lock','Meta ยังไม่ให้แอปอ่านคอมเมนต์ของเพจ','Meta ตอบว่า: <code>'+esc(CMT.permMsg)+'</code><br>ถ้าข้อความพูดถึง pages_read_user_content ต้องเพิ่มสิทธิ์นี้ในหน้าตั้งค่าแอป AdPilot by HBG ที่ developers.facebook.com (กรณีการใช้งานเกี่ยวกับเพจ) ก่อน แล้วกดลองใหม่','<button type="button" class="btn sec sm" data-cmtre="1">'+I('repeat','s')+'ลองใหม่</button>'):empty('lock','ต้องอนุญาตให้แอปอ่านคอมเมนต์ของเพจก่อน','กดปุ่มด้านล่าง แล้วเลือกเพจที่ใช้ยิงแอด (สิทธิ์ pages_read_engagement ใช้อ่านอย่างเดียว ไม่โพสต์หรือลบอะไร)','<button type="button" class="btn pri sm" data-cmtask="1">'+I('lock','s')+'อนุญาตอ่านคอมเมนต์</button>');
  if(CMT.st==='err')return empty('alert','ดึงคอมเมนต์ไม่สำเร็จ',esc(CMT.err),'<button type="button" class="btn sec sm" data-cmtre="1">'+I('repeat','s')+'ลองใหม่</button>');
  if(CMT.st==='none')return empty('msg','ไม่มีแอดที่ใช้โพสต์ของเพจในช่วงนี้','คอมเมนต์จะอยู่บนโพสต์ของแอด ลองเปลี่ยนช่วงวันที่');
  if(CMT.st!=='ok'||!CMT.d){if(!CMT.busy)setTimeout(()=>cmtLoad(),0);return empty('clock','กำลังเตรียมอ่านคอมเมนต์','');}
