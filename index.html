@@ -7070,6 +7070,24 @@ window.__fetchPagePosts=async(acc,force,pids)=>{if(!TOK)throw new Error('ยั�
  if(!out.length){const e=new Error('ยังอ่านโพสต์ของเพจ '+want.slice(0,3).map(x=>nm[x]||x).join(', ')+' ไม่ได้ เพราะบัญชี Facebook ที่ล็อกอินไม่ได้เป็นผู้ดูแลเพจนี้โดยตรง (อาจดูแลผ่าน Business Manager) และบัญชีโฆษณานี้ยังไม่มีแอดที่ใช้โพสต์จากเพจ');e.code='nopage';throw e;}
  out.sort((a,b)=>String(b.ct).localeCompare(String(a.ct)));try{localStorage.setItem(K,JSON.stringify({t:Date.now(),d:out}));}catch(e){}return out;};
 /* R166 caption of a post: post message (user token, then page token), else the ad's own text */
+/* R700 comments under the ads' posts, read with Page tokens (not the ad account quota); top-level only, newest first, stops at the range start */
+window.__askCmtPerm=()=>new Promise(res=>{if(!window.FB)return res(false);FB.login(r=>{if(r&&r.authResponse){TOK=r.authResponse.accessToken;res(true);}else res(false);},{scope:'ads_read,pages_show_list,pages_read_engagement,pages_read_user_content',auth_type:'rerequest'});});
+window.__fetchAdComments=async(P,sinceYmd,onProg)=>{if(!TOK)throw new Error('ยังไม่ได้เชื่อม Facebook');
+ const perms=await G('me/permissions',{}).catch(()=>[]);const ok=n=>(Array.isArray(perms)?perms:[]).some(x=>x.permission===n&&x.status==='granted');
+ if(!ok('pages_show_list')||!ok('pages_read_engagement'))return{perm:1};
+ const TK={},AC=await G('me/accounts',{fields:'id,name,access_token',limit:100}).catch(()=>[]);(Array.isArray(AC)?AC:[]).forEach(x=>{if(x.access_token)TK[x.id]={t:x.access_token,n:x.name||''};});
+ for(const id of [...new Set(P.map(p=>p.pg))].filter(x=>!TK[x]).slice(0,5)){const j=await G(id,{fields:'id,name,access_token'}).catch(()=>null);if(j&&j.access_token)TK[id]={t:j.access_token,n:j.name||''};}
+ const since=Date.parse((sinceYmd||'1970-01-01')+'T00:00:00+07:00'),C=[],posts=[];let permFail=0,noTok=0,done=0;
+ const pErr=e=>!!e&&([10,200,190].includes(+e.code)||/permission|pages_read/i.test(e.message||''));
+ const one=async p=>{const tk=TK[p.pg];if(!tk){noTok++;return;}let url=GR+p.s+'/comments?'+new URLSearchParams({fields:'id,message,created_time,like_count,comment_count,permalink_url,from{id},message_tags,attachment{type},comments.limit(5){from{id}}',filter:'toplevel',order:'reverse_chronological',limit:100,access_token:tk.t}),n=0,pages=0;
+  while(url&&pages<3){const j=await F(url).catch(e=>({error:{message:e.message}}));pages++;if(j.error){if(pErr(j.error))permFail++;break;}let old=false;
+   (j.data||[]).forEach(x=>{const ts=Date.parse(x.created_time||'');if(ts<since)old=true;if(x.from&&x.from.id===p.pg)return;const tags=(x.message_tags||[]).filter(g=>g.id!==p.pg);
+    C.push({id:x.id,m:x.message||'',t:x.created_time||'',lk:x.like_count||0,rc:x.comment_count||0,u:x.permalink_url||'',p:p.s,tg:tags.length,tgn:tags.map(g=>g.name||''),st:x.attachment&&/sticker|animated_image|photo/.test(x.attachment.type||'')?1:0,rp:((x.comments&&x.comments.data)||[]).some(r=>r.from&&r.from.id===p.pg)?1:0,old:ts<since?1:0});n++;});
+   url=!old&&j.paging&&j.paging.next||null;}
+  posts.push({s:p.s,pg:p.pg,pgn:tk.n,sp:p.sp,ad:p.ads[0],nAds:p.ads.length,img:p.img,on:p.on,n});};
+ const Q=P.slice();await Promise.all([0,1,2].map(async()=>{while(Q.length){await one(Q.shift());done++;try{onProg&&onProg(done,P.length);}catch(e){}}}));
+ if(!C.length&&permFail&&permFail>=P.length-noTok)return{perm:2};
+ return{C,posts,noTok};};
 window.__postMsg=async(sid,adId)=>{if(!TOK||!sid)return'';sid=String(sid);const K='ap-pm-'+sid;try{const c=localStorage.getItem(K);if(c)return c;}catch(e){}
  const rd=async tk=>{try{const j=await F(GR+sid+'?'+new URLSearchParams({fields:'message',access_token:tk}));return(j&&j.message)||'';}catch(e){return'';}};
  let m=await rd(TOK);const pid=sid.split('_')[0];
@@ -7945,6 +7963,61 @@ html body main.view .gx-hero .gx-fly .gx-pl{animation:gxFly 11s cubic-bezier(.45
 
 /* filter button sits in the tab row flow so it never covers a tab */
 @media(min-width:761px){html:not(#_) body #dTabs{padding-right:12px!important}html:not(#_) body #dTabs>#dType.dty{position:relative!important;right:auto!important;top:auto!important;transform:none!important;margin-left:auto!important;order:99;align-self:center;flex:none}}
+</style>
+<style id="cmtCss">
+/* R700 comments tab */
+#cmtW{display:flex;flex-direction:column;gap:14px;grid-column:1/-1;min-width:0}
+.cmt-top{padding:18px 20px}
+.cmt-h{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.cmt-h h2{display:flex;align-items:center;gap:8px;margin:0;font-size:18px}.cmt-h h2 svg{color:#6c4df6}
+.cmt-h p{margin:4px 0 0;font-size:13px;color:var(--mut)}
+.cmt-ctl{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.cmt-k{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:14px}
+.cmt-k>div{border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;gap:2px;background:light-dark(#f5f2ff,rgba(123,92,255,.12))}
+.cmt-k small{font-size:12px;color:var(--mut)}.cmt-k b{font-size:28px;line-height:1.1;color:light-dark(#1e1b4b,#fff)}.cmt-k b.sm{font-size:17px;line-height:1.35;padding-top:4px}.cmt-k em{font-style:normal;font-size:12px;color:var(--mut)}
+.cmt-k .r{background:light-dark(#fff1f3,rgba(212,64,90,.14))}.cmt-k .r b{color:light-dark(#be123c,#ff8fa3)}
+.cmt-k .o{background:light-dark(#fff6ea,rgba(224,161,0,.13))}.cmt-k .o b{color:light-dark(#b45309,#f6c66b)}
+.cmt-k .g{background:light-dark(#ecf8f1,rgba(34,160,107,.14))}.cmt-k .g b{color:light-dark(#15803d,#7fe0ae)}
+.cmt-bars{display:flex;flex-direction:column;gap:4px;margin-top:16px}
+.cmt-bar{display:grid;grid-template-columns:minmax(150px,240px) 1fr 92px;align-items:center;gap:12px;border:0;background:none;font:inherit;color:inherit;text-align:left;padding:6px 8px;border-radius:10px;cursor:pointer}
+.cmt-bar:hover{background:light-dark(#f7f5ff,rgba(255,255,255,.05))}
+.cmt-bn{display:flex;align-items:center;gap:7px;font-size:13.5px;min-width:0}.cmt-bn svg{color:var(--c);flex:none}
+.cmt-bt{height:10px;border-radius:99px;background:light-dark(#f0eef6,rgba(255,255,255,.07));overflow:hidden}.cmt-bt i{display:block;height:100%;border-radius:99px;background:var(--c)}
+.cmt-bv{font-size:12px;color:var(--mut);text-align:right;white-space:nowrap}.cmt-bv b{font-size:14px;color:light-dark(#1e1b4b,#fff);margin-right:4px}
+.cmt-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:start}
+.cmt-c{padding:16px 18px;border-top:4px solid var(--c)}
+.cmt-c header{display:flex;align-items:center;gap:12px}
+.cmt-ic{width:40px;height:40px;flex:none;border-radius:12px;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 14%,transparent);color:var(--c)}
+.cmt-c h3{margin:0;font-size:16px}.cmt-c header p{margin:2px 0 0;font-size:12.5px;color:var(--mut)}
+.cmt-unb{color:light-dark(#be123c,#ff8fa3);font-weight:600}
+.cmt-tip{display:flex;gap:7px;align-items:flex-start;margin-top:10px;font-size:12.5px;padding:8px 10px;border-radius:10px;background:light-dark(#fbf8ef,rgba(200,147,58,.1));color:light-dark(#6b5420,#e8d2a4)}.cmt-tip svg{flex:none;color:#c8933a;margin-top:1px}
+.cmt-subs{display:flex;flex-direction:column;gap:12px;margin-top:12px}
+.cmt-s{border:1px solid light-dark(#eee9f8,rgba(255,255,255,.07));border-radius:14px;padding:10px 12px}
+.cmt-sh{display:grid;grid-template-columns:1fr auto;gap:4px 10px;align-items:center}.cmt-sh b{font-size:13.5px}.cmt-sh span{font-size:12px;color:var(--mut)}
+.cmt-sh i{grid-column:1/-1;height:4px;border-radius:9px;background:light-dark(#f0eef6,rgba(255,255,255,.07));overflow:hidden}.cmt-sh em{display:block;height:100%;background:var(--c);border-radius:9px}
+.cmt-s ul{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-direction:column;gap:6px}
+.cmt-q{background:light-dark(#faf9fd,rgba(255,255,255,.035));border-radius:10px;padding:8px 10px;border-left:3px solid light-dark(#d9f0e4,#2c5e46)}
+.cmt-q.un{border-left-color:light-dark(#f6c9d0,#7a2a3a)}
+.cmt-q p{margin:0;font-size:13.5px;line-height:1.5;overflow-wrap:anywhere;white-space:pre-line}
+.cmt-qm{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;margin-top:5px;font-size:11.5px;color:var(--mut)}
+.cmt-qm span,.cmt-qm a{display:inline-flex;align-items:center;gap:4px}.cmt-qm svg{width:12px;height:12px}
+.cmt-qm a{color:#6c4df6;text-decoration:none;font-weight:600}.cmt-qm a:hover{text-decoration:underline}
+.cmt-ok{color:light-dark(#15803d,#7fe0ae)}.cmt-wait{color:light-dark(#be123c,#ff8fa3);font-weight:600}
+.cmt-ad{max-width:240px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cmt-more{margin-top:8px;border:0;background:none;font:inherit;font-size:12.5px;font-weight:600;color:#6c4df6;cursor:pointer;padding:4px 0}.cmt-less{margin-top:10px}
+.cmt-pt{padding:16px 18px}.cmt-pt h3{display:flex;align-items:center;gap:8px;margin:0 0 10px;font-size:16px}
+.cmt-pt ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.cmt-pt li{display:grid;grid-template-columns:48px 1fr auto auto;gap:12px;align-items:center;padding:8px;border-radius:12px;background:light-dark(#faf9fd,rgba(255,255,255,.035))}
+.cmt-pt img,.cmt-ph{width:48px;height:48px;border-radius:10px;object-fit:cover;display:grid;place-items:center;background:light-dark(#eee9f8,rgba(255,255,255,.07));color:var(--mut)}
+.cmt-pt li>div{min-width:0;display:flex;flex-direction:column;gap:4px}.cmt-pt li b{font-size:13.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cmt-pt small{font-size:11.5px;color:var(--mut)}.cmt-pt em{font-style:normal;font-weight:700;font-size:18px}
+.cmt-pt a{color:#6c4df6;display:grid;place-items:center;width:30px;height:30px;border-radius:8px}.cmt-pt a:hover{background:light-dark(#f5f2ff,rgba(255,255,255,.06))}
+.cmt-mix{display:flex;height:6px;border-radius:9px;overflow:hidden;gap:2px;max-width:340px}.cmt-mix i{background:var(--c)}
+.cmt-empty{display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;padding:34px 16px 18px;color:var(--mut)}.cmt-empty>svg{width:34px;height:34px;color:#6c4df6}.cmt-empty b{color:light-dark(#1e1b4b,#fff);font-size:15px}.cmt-empty p{margin:0;font-size:13px;max-width:520px;display:flex;flex-direction:column;align-items:center;gap:8px}
+.cmt-prog{display:block;width:260px;height:6px;border-radius:9px;background:light-dark(#eee9f8,rgba(255,255,255,.08));overflow:hidden}.cmt-prog i{display:block;height:100%;background:#6c4df6;transition:width .3s}
+.cmt-note{display:flex;align-items:center;gap:6px;margin:10px 0 0}
+@media (max-width:900px){.cmt-grid{grid-template-columns:1fr}.cmt-k{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.cmt-bar{grid-template-columns:1fr 70px}.cmt-bt{grid-column:1/-1;grid-row:2}.cmt-pt li{grid-template-columns:40px 1fr auto}.cmt-pt li>a{display:none}.cmt-pt img,.cmt-ph{width:40px;height:40px}}
 </style>
 <script type="text/plain" id="appMain">
 /* REAL_DATA: snapshot from Meta Ads (read-only). Rebuild with tools/embed.py */
@@ -9907,6 +9980,123 @@ document.addEventListener('change',e=>{if(e.target.id==='crfMin'){CRF_MIN=+e.tar
 document.addEventListener('toggle',e=>{if(e.target.classList&&e.target.classList.contains('crf-good'))CRF_OK=e.target.open;},true);
 {const _sd=setDT;setDT=function(k){const r=_sd.apply(this,arguments);/* R574: defer so init (saved tab = crf) never touches consts declared later */setTimeout(()=>{try{if(k==='crf'&&DT==='crf')renderCrf();crfBadge();}catch(e){console.warn('crf',e);}},0);return r;};}
 {const _dr=draw;draw=function(){const r=_dr.apply(this,arguments);try{crfBadge();if(DT==='crf')renderCrf();}catch(_){}return r;};}
+
+/* R700 Comments tab: what customers comment on the ads that ran, grouped into topics, each topic split into the kinds of comments with real examples.
+   Loads only when the tab is opened (Page tokens, not the ad account quota), top 30 ad posts by spend, cached 1 hour */
+const CMT_T=[
+ {k:'neg',n:'ไม่พอใจ / ร้องเรียน',ic:'alert',c:'#d4405a',tip:'ควรตอบก่อน คนอื่นเห็นคอมเมนต์นี้ใต้แอด',s:[
+  ['ไม่มีคนตอบ / ตอบช้า',/ไม่(มี)?(ใคร|คน)?ตอบ|ไม่ตอบ|ตอบช้า|ทักไปแล้ว(ไม่|เงียบ)|อ่านแล้วไม่ตอบ|เงียบ|รอนาน|ไม่อ่าน/],
+  ['ว่าแพง',/แพง(ไป|มาก|จัง|เกิน|จัด|ชิบ|ฉิบ|อะ|นะ)|ราคาโหด|ไม่คุ้ม|เกินราคา/],
+  ['สงสัยว่าจริงไหม / ว่าหลอก',/หลอก|โกง|มิจ|ปลอม|จริง(ไหม|มั้ย|หรอ|เหรอ|ป่าว|รึเปล่า)|โม้|เวอร์|ตอแหล|ขี้โม้|โฆษณาเกินจริง|ไม่จริง|scam|fake/],
+  ['เคยใช้แล้วผิดหวัง',/ไม่เห็นผล|ไม่ได้ผล|ผิดหวัง|แย่|ห่วย|เสียดายเงิน|เสียเงินฟรี|ไม่ดีเลย|แย่มาก|พัง|เป็นแผลเป็น|ไม่หาย(เลย)?\s|ไม่หายเลย|ไม่ประทับใจ|บริการแย่|พูดจาไม่ดี/],
+  ['ไม่อยากเห็นแอดนี้',/เลิกยิง|เห็นบ่อย|เด้งบ่อย|ขึ้นบ่อย|รำคาญ|น่ารำคาญ|ยิงแอดบ่อย|spam/]]},
+ {k:'spam',n:'สแปม / ขายของแฝง',ic:'x',c:'#8b8aa0',tip:'ซ่อนหรือลบได้ ไม่ต้องตอบ',s:[
+  ['ลิงก์ / ไลน์คนอื่น',/https?:\/\/|www\.|\.com|\.ly|line\.me|แอดไลน์|ไอดีไลน์|id\s?line|ทักไลน์/],
+  ['ชวนหารายได้ / พนัน',/รายได้|หารายได้|งานออนไลน์|รับสมัคร|เครดิตฟรี|สล็อต|slot|บาคาร่า|แทงบอล|ปั๊มไลค์|ปั้มไลค์|กู้เงิน|เงินด่วน/],
+  ['ขายของ / โปรโมตร้านอื่น',/รับทำ|รับยิงแอด|รับออกแบบ|สนใจทักมา(ที่)?เพจ|ฝากร้าน|ขายส่ง|ตัวแทนจำหน่าย/]]},
+ {k:'price',n:'ถามราคา / โปร',ic:'coin',c:'#c8933a',tip:'ตอบราคาเริ่มต้นใต้คอมเมนต์ แล้วชวนทักแชท',s:[
+  ['ผ่อน / จ่ายแบบไหน',/ผ่อน|0\s?%|บัตรเครดิต|โอน|มัดจำ|จ่าย(ยังไง|แบบไหน|ได้)|ชำระ|เก็บเงินปลายทาง|cod\b/],
+  ['ถามโปร / ส่วนลด',/โปร|ส่วนลด|ลดราคา|ลด\s?\d|ลดไหม|ลดได้|แถม|โค้ด|คูปอง|ราคาพิเศษ|ฟรี|promotion|discount/],
+  ['ถามราคาตรงๆ',/ราคา|เท่า(ไหร่|ไร|ไหล|ไร่)|เท่าหร่|กี่บาท|กี่ตัง|กี่เงิน|ค่าใช้จ่าย|ค่าบริการ|เรท|ราคา?ยังไง|price|how much|\bpm\b|ส่งราคา|ขอราคา|ทักราคา/]]},
+ {k:'book',n:'จองคิว / นัดหมาย',ic:'clock',c:'#3a9aa3',tip:'ลูกค้าพร้อมซื้อ ตอบเร็ว ให้ลิงก์จองหรือชวนทักแชท',s:[
+  ['ถามคิวว่าง / วันเวลา',/คิว(ว่าง)?|ว่างไหม|ว่างวัน|ว่างมั้ย|วันไหน|กี่โมง|เปิด(กี่โมง|วันไหน|ทุกวัน)|ปิดกี่โมง|เสาร์|อาทิตย์|วันหยุด|เวลาทำการ/],
+  ['อยากจอง / อยากนัด',/จอง|นัด|ขอนัด|อยากทำ|อยากไป|ไปทำ|เข้าไปทำ|ขอเข้าไป|walk.?in|book/]]},
+ {k:'loc',n:'สาขา / ที่อยู่ / ส่งของ',ic:'pin',c:'#6c4df6',tip:'ปักหมุดคอมเมนต์ที่มีที่อยู่และแผนที่ไว้บนสุด',s:[
+  ['ถามการส่ง',/ส่ง(ของ|ไป|ฟรี|ด่วน|ต่างประเทศ|ไหม|มั้ย|กี่วัน)|จัดส่ง|ค่าส่ง|ขนส่ง|kerry|flash|ไปรษณีย์|ems|ส่งต่างจังหวัด/],
+  ['ถามสาขา / อยู่ที่ไหน',/สาขา|อยู่(ที่)?ไหน|อยู่ตรงไหน|ที่อยู่|แถวไหน|แถว\S+|โลเคชั่น|location|พิกัด|แผนที่|map|ไปยังไง|เดินทาง|ที่จอดรถ|ใกล้(\S+)?ไหม|จังหวัด|ต่างจังหวัด|กทม|เชียงใหม่|ขอนแก่น|ภูเก็ต|โคราช|ชลบุรี|พัทยา|หาดใหญ่/]]},
+ {k:'svc',n:'ถามรายละเอียดบริการ / สินค้า',ic:'help',c:'#2f7fd1',tip:'ทำโพสต์หรือรีลตอบคำถามที่ถามบ่อย แล้วแปะลิงก์ใต้คอมเมนต์',s:[
+  ['เจ็บไหม / ปลอดภัยไหม',/เจ็บ|ปวด|ปลอดภัย|อันตราย|ผลข้างเคียง|แพ้|ดื้อ|ยาชา|ฟื้นตัว|พักฟื้น|อย\.|อ\.ย\.|ขึ้นทะเบียน|มีใบ|หมอ(ทำ)?(เอง|ไหม)|แพทย์|ใบประกอบ|ของแท้|แท้ไหม|แท้มั้ย/],
+  ['ผลอยู่ได้นาน / กี่ครั้งเห็นผล',/อยู่ได้(นาน)?|อยู่กี่|กี่ครั้ง|กี่วัน|กี่เดือน|นานไหม|นานแค่ไหน|เห็นผล|ผลลัพธ์|ได้ผลไหม|ได้ผลมั้ย|ถาวร|ต้องทำซ้ำ/],
+  ['เหมาะกับตัวเองไหม',/เหมาะ(กับ)?|ทำได้ไหม|ทำได้มั้ย|ใช้ได้ไหม|ใช้ได้มั้ย|ได้ไหมคะ|ได้มั้ยคะ|ได้ไหมครับ|ได้มั้ยครับ|อายุ\s?\d|ผิว\S*|คนท้อง|ให้นม|ผู้ชาย(ทำ)?ได้|ไซส์|size|สี(อะไร|ไหน)|มีสี/],
+  ['ทำยังไง / มีอะไรบ้าง',/ทำยังไง|ทำอย่างไร|ขั้นตอน|ใช้ยังไง|ใช้อย่างไร|มีอะไรบ้าง|ต่างกัน(ยังไง)?|ต่างจาก|แบบไหนดี|อันไหนดี|ตัวไหนดี|ใช้อะไร|ยี่ห้อ|รุ่นไหน|กี่\s?(cc|ยูนิต|unit|ช็อต|shot|ml)/]]},
+ {k:'int',n:'สนใจ / ขอรายละเอียด',ic:'msg',c:'#1f9e8a',tip:'ตอบใต้คอมเมนต์ว่าส่งรายละเอียดทางแชทแล้ว และทักไปจริง',s:[
+  ['บอกว่าทักแชทไปแล้ว',/ทัก(ไป)?แล้ว|ทักแชทแล้ว|ส่งข้อความ(ไป)?แล้ว|inbox\s?แล้ว|ib\s?แล้ว|ทักอินบ็อกแล้ว|ทักไปละ/],
+  ['ขอให้ทักกลับ / ส่งรายละเอียด',/ขอ(รายละเอียด|ข้อมูล|ดู)|รายละเอียด|ทักหน่อย|ทักกลับ|ทักมา|ส่งมา|inbox|ib\b|อินบ็อก|อินบอก|dm|pm\s?(หน่อย|มา)|ขอเบอร์|เบอร์โทร|โทร(หา|กลับ)|ติดต่อ(ยังไง|ได้ทาง)|ช่องทาง/],
+  ['พิมพ์ว่าสนใจ',/สนใจ|สนจัย|สนในจ|interested|อยากได้|เอา(ค่ะ|คะ|ครับ|ด้วย|\s?\d)|cf\b|เอฟ|f\b/]]},
+ {k:'pos',n:'ชม / รีวิว / เคยใช้',ic:'heart',c:'#d0708a',tip:'กดถูกใจและตอบขอบคุณ ใช้คอมเมนต์ดีๆ ทำเป็นรีวิวได้',s:[
+  ['เคยใช้แล้ว ชอบ',/เคย(ทำ|ใช้|ไป|ซื้อ)|ทำ(มา)?แล้ว|ใช้(มา)?แล้ว|ซื้อ(มา)?แล้ว|กลับมา(ทำ)?(อีก|ซ้ำ)|ประจำ|ลูกค้าเก่า|ไปมาแล้ว/],
+  ['ชมสินค้า / บริการ',/ดี(มาก|สุด|ค่ะ|ครับ|จริง|งาม)|ประทับใจ|ชอบ(มาก)?|ปัง|เริ่ด|เลิศ|สวย|น่ารัก|ใจดี|มือเบา|แนะนำ(เลย)?|เยี่ยม|สุดยอด|ถูกใจ|ปลื้ม|good|great|love|nice|best|wow|ว้าว/],
+  ['ขอบคุณ / ให้กำลังใจ',/ขอบคุณ|ขอบใจ|thank|เป็นกำลังใจ|สู้ๆ|สู้ ๆ|ปังๆ|รวยๆ|ขายดี/]]},
+ {k:'tag',n:'แท็กเพื่อน / ชวนกัน',ic:'users',c:'#7a5cff',tip:'คนชวนเพื่อนมาดู แอดนี้ถูกแชร์ต่อ ตอบชวนทั้งคู่ทักแชท',s:[
+  ['ชวนไปด้วยกัน',/ไปกัน|ไปด้วยกัน|ไปทำกัน|ไปด้วย|มาทำกัน|เอาไหม|เอามั้ย|อันนี้ไง|ดูอันนี้|ดูนี่|ที่บอก|อันที่บอก|ฝากด้วย/],
+  ['แท็กชื่อเพื่อนอย่างเดียว',/^$/]]},
+ {k:'emo',n:'อีโมจิ / สติกเกอร์ / สั้นๆ',ic:'star',c:'#e0a100',tip:'มีส่วนร่วมกับแอด กดถูกใจตอบได้',s:[
+  ['อีโมจิหรือสติกเกอร์',/^$/],
+  ['พิมพ์สั้นๆ',/^$/]]},
+ {k:'oth',n:'อื่นๆ',ic:'layers',c:'#9a98ad',tip:'',s:[['ข้อความอื่นๆ',/^$/]]}];
+const CMT_TM=Object.fromEntries(CMT_T.map(t=>[t.k,t]));
+function cmtNorm(s){return String(s||'').toLowerCase().replace(/[่-๋]{2,}/g,m=>m[0]).replace(/(.)\1{2,}/g,'$1$1').replace(/\s+/g,' ').trim();}
+function cmtClass(c){const raw=String(c.m||''),tagN=c.tg||0;
+ let t=raw;(c.tgn||[]).forEach(n=>{if(n)t=t.split(n).join(' ');});t=cmtNorm(t);
+ const letters=t.replace(/[^a-zก-ฮะ-ูเ-์0-9]/gi,'');
+ if(!letters){if(tagN)return['tag',1];return['emo',0];}
+ for(const T of CMT_T){if(T.k==='tag'||T.k==='emo'||T.k==='oth')continue;for(let i=0;i<T.s.length;i++)if(T.s[i][1].test(t))return[T.k,i];}
+ if(tagN)return['tag',CMT_TM.tag.s[0][1].test(t)?0:letters.length<=12?1:0];
+ if(CMT_TM.tag.s[0][1].test(t))return['tag',0];
+ if(letters.length<=3)return['emo',1];
+ return['oth',0];}
+let CMT={st:'',d:null,err:'',key:'',mode:(()=>{try{return localStorage.getItem('ap-cmt-mode')||'rg';}catch(e){return'rg';}})(),open:{},busy:0,pg:''};
+function cmtPosts(){if(typeof REALON==='undefined'||!REALON||!REAL)return[];const M={};
+ (REAL.ads||[]).concat(REAL.act0||[]).forEach(a=>{const s=a.cr&&a.cr.s;if(!s||!String(s).includes('_'))return;const o=M[s]||(M[s]={s,pg:String(s).split('_')[0],sp:0,ads:[],img:(a.cr&&a.cr.img)||'',on:0});o.sp+=+a.sp||0;o.ads.push(a.n||a.id);if(a.st==='ACTIVE')o.on=1;if(!o.img&&a.cr.img)o.img=a.cr.img;});
+ return Object.values(M).sort((a,b)=>b.sp-a.sp||b.on-a.on).slice(0,30);}
+async function cmtLoad(force){const R0=typeof REAL!=='undefined'?REAL:null;if(!R0||!window.__fetchAdComments){CMT.st='err';CMT.err='ยังไม่ได้เชื่อม Facebook';return renderCmt();}
+ const P=cmtPosts(),rg=R0.range||{},key=RID+'|'+(rg.since||'')+'|'+(rg.until||'')+'|'+P.map(p=>p.s).join(',');const K='ap-cmt1-'+RID+'-'+(rg.since||'')+'-'+(rg.until||'');
+ if(!P.length){CMT.st='none';CMT.d=null;CMT.key=key;return renderCmt();}
+ if(!force){if(CMT.key===key&&CMT.d&&CMT.st==='ok')return renderCmt();try{const c=JSON.parse(localStorage.getItem(K)||'null');if(c&&c.k===key&&Date.now()-c.t<3600e3){CMT.d=c.d;CMT.st='ok';CMT.key=key;return renderCmt();}}catch(e){}}
+ if(CMT.busy)return;CMT.busy=1;CMT.st='load';CMT.prog=[0,P.length];renderCmt();
+ try{const r=await window.__fetchAdComments(P,rg.since,(d,n)=>{CMT.prog=[d,n];const pr=document.querySelector('#cmtW .cmt-prog i');if(pr)pr.style.width=Math.round(d/n*100)+'%';const pt=document.querySelector('#cmtW .cmt-prog-t');if(pt)pt.textContent='อ่านแล้ว '+d+' จาก '+n+' โพสต์';});
+  if(r.perm){CMT.st='perm';return;}
+  if(!r.C.length&&r.noTok===P.length){CMT.st='err';CMT.err='อ่านคอมเมนต์ไม่ได้ เพราะบัญชี Facebook ที่ล็อกอินไม่ได้เป็นผู้ดูแลเพจของแอดเหล่านี้ (อาจดูแลผ่าน Business Manager)';return;}
+  CMT.d={at:Date.now(),C:r.C,posts:r.posts,nP:P.length,noTok:r.noTok,since:rg.since,until:rg.until};CMT.st='ok';CMT.key=key;
+  try{localStorage.setItem(K,JSON.stringify({t:Date.now(),k:key,d:CMT.d}));}catch(e){}}
+ catch(e){console.warn('comments',e);CMT.st='err';CMT.err=e.message||String(e);}
+ finally{CMT.busy=0;renderCmt();}}
+const cmtAgo=t=>{const d=(Date.now()-Date.parse(t))/36e5;if(!(d>=0))return'';if(d<1)return Math.max(1,Math.round(d*60))+' นาทีก่อน';if(d<24)return Math.round(d)+' ชม.ก่อน';const n=Math.round(d/24);return n<45?n+' วันก่อน':new Date(t).toLocaleDateString('th-TH',{day:'numeric',month:'short',year:'2-digit'});};
+const cmtN=n=>Number(n||0).toLocaleString('th-TH');
+function cmtGroup(){const D=CMT.d;if(!D)return null;const L=D.C.filter(c=>CMT.mode==='all'||!c.old);const PM={};D.posts.forEach(p=>PM[p.s]=p);
+ const G={};L.forEach(c=>{const[k,i]=c.st&&!cmtNorm(c.m)?['emo',0]:cmtClass(c);c.k=k;c.i=i;const g=G[k]||(G[k]={k,T:CMT_TM[k],n:0,un:0,lk:0,subs:{}});g.n++;if(!c.rp)g.un++;g.lk+=c.lk;const s=g.subs[i]||(g.subs[i]={i,n:0,L:[]});s.n++;s.L.push(c);});
+ const order=Object.values(G).sort((a,b)=>(a.k==='oth')-(b.k==='oth')||b.n-a.n);
+ order.forEach(g=>{g.S=Object.values(g.subs).sort((a,b)=>b.n-a.n);g.S.forEach(s=>s.L.sort((a,b)=>(b.lk+b.rc*2)-(a.lk+a.rc*2)||String(b.t).localeCompare(a.t)));});
+ const byPost={};L.forEach(c=>{const o=byPost[c.p]||(byPost[c.p]={p:PM[c.p],n:0,K:{}});o.n++;o.K[c.k]=(o.K[c.k]||0)+1;});
+ return{L,G:order,tot:L.length,un:L.filter(c=>!c.rp).length,neg:(G.neg?G.neg.n:0),PM,top:Object.values(byPost).filter(x=>x.p).sort((a,b)=>b.n-a.n).slice(0,5)};}
+function cmtQuote(c,PM){const p=PM[c.p]||{};return'<li class="cmt-q'+(c.rp?'':' un')+'"><p>'+(c.m?esc(c.m.length>220?c.m.slice(0,220)+'…':c.m):'<i class="mut">'+(c.tg?'แท็กเพื่อน':'สติกเกอร์ / รูป')+'</i>')+'</p><div class="cmt-qm">'+
+  (c.lk?'<span>'+I('heart','s')+cmtN(c.lk)+'</span>':'')+(c.rc?'<span>'+I('msg','s')+cmtN(c.rc)+' ตอบกลับ</span>':'')+'<span>'+esc(cmtAgo(c.t))+'</span>'+
+  (c.rp?'<span class="cmt-ok">'+I('check','s')+'เพจตอบแล้ว</span>':'<span class="cmt-wait">ยังไม่ได้ตอบ</span>')+
+  '<span class="cmt-ad" title="'+esc(p.ad||'')+'">'+I('mega','s')+esc(String(p.ad||'').slice(0,40))+'</span>'+(c.u?'<a href="'+esc(c.u)+'" target="_blank" rel="noopener">เปิดดู'+I('ext','s')+'</a>':'')+'</div></li>';}
+function renderCmt(){const w=$('cmtW');if(!w)return;const head=(sub,right)=>'<section class="card cmt-top"><div class="cmt-h"><div><h2>'+I('msg')+'คอมเมนต์ลูกค้าในแอด</h2><p>'+sub+'</p></div><div class="cmt-ctl">'+(right||'')+'</div></div>';
+ const empty=(ic,b,p,btn)=>{w.innerHTML=head('ลูกค้าคอมเมนต์เรื่องอะไรใต้แอดที่ยิง สรุปเป็นหัวข้อ พร้อมตัวอย่างคอมเมนต์จริง')+'<div class="cmt-empty">'+I(ic)+'<b>'+b+'</b><p>'+p+'</p>'+(btn||'')+'</div></section>';};
+ if(typeof REALON==='undefined'||!REALON)return empty('plug','ยังไม่ได้เชื่อม Facebook','เชื่อม Facebook แล้วระบบจะอ่านคอมเมนต์ใต้แอดที่ยิงให้');
+ if(CMT.st==='load'){const p=CMT.prog||[0,1];return empty('clock','กำลังอ่านคอมเมนต์ใต้แอด','<span class="cmt-prog-t">อ่านแล้ว '+p[0]+' จาก '+p[1]+' โพสต์</span><span class="cmt-prog"><i style="width:'+Math.round(p[0]/Math.max(1,p[1])*100)+'%"></i></span>');}
+ if(CMT.st==='perm')return empty('lock','ต้องอนุญาตให้แอปอ่านคอมเมนต์ของเพจก่อน','กดปุ่มด้านล่าง แล้วเลือกเพจที่ใช้ยิงแอด (สิทธิ์ pages_read_engagement และ pages_read_user_content ใช้อ่านอย่างเดียว ไม่โพสต์หรือลบอะไร)','<button type="button" class="btn pri sm" data-cmtask="1">'+I('lock','s')+'อนุญาตอ่านคอมเมนต์</button>');
+ if(CMT.st==='err')return empty('alert','ดึงคอมเมนต์ไม่สำเร็จ',esc(CMT.err),'<button type="button" class="btn sec sm" data-cmtre="1">'+I('repeat','s')+'ลองใหม่</button>');
+ if(CMT.st==='none')return empty('msg','ไม่มีแอดที่ใช้โพสต์ของเพจในช่วงนี้','คอมเมนต์จะอยู่บนโพสต์ของแอด ลองเปลี่ยนช่วงวันที่');
+ if(CMT.st!=='ok'||!CMT.d){if(!CMT.busy)setTimeout(()=>cmtLoad(),0);return empty('clock','กำลังเตรียมอ่านคอมเมนต์','');}
+ const R=cmtGroup(),D=CMT.d;
+ const modeSeg='<div class="seg cmt-mode" role="group" aria-label="ช่วงของคอมเมนต์"><button type="button" data-cmtm="rg" class="'+(CMT.mode==='rg'?'on':'')+'">ช่วงที่เลือก</button><button type="button" data-cmtm="all" class="'+(CMT.mode==='all'?'on':'')+'">ทั้งหมดของโพสต์</button></div>';
+ const right=modeSeg+'<button type="button" class="btn sec sm" data-cmtre="1" title="ดึงคอมเมนต์ใหม่">'+I('repeat','s')+'ดึงใหม่</button>';
+ const sub='จาก '+cmtN(D.posts.length)+' โพสต์แอดที่ใช้เงินมากสุด'+(D.since?' · '+(CMT.mode==='rg'?'คอมเมนต์ช่วง '+esc(typeof rgTxt==='function'?rgTxt({since:D.since,until:D.until}):D.since+' - '+D.until):'คอมเมนต์ล่าสุดของแต่ละโพสต์ (โพสต์ละ 100 ขึ้นไป)'):'')+' · อ่านเมื่อ '+esc(cmtAgo(new Date(D.at).toISOString()));
+ if(!R.tot){w.innerHTML=head(sub,right)+'<div class="cmt-empty">'+I('msg')+'<b>ยังไม่มีคอมเมนต์ลูกค้า'+(CMT.mode==='rg'?'ในช่วงนี้':'')+'</b><p>'+(CMT.mode==='rg'?'กด "ทั้งหมดของโพสต์" เพื่อดูคอมเมนต์เก่าของโพสต์เดียวกัน':'แอดในช่วงนี้ยังไม่มีคนคอมเมนต์')+'</p></div></section>';return;}
+ const pc=n=>Math.round(n/R.tot*100);const big=R.G.filter(g=>g.k!=='oth')[0];
+ const kpi='<div class="cmt-k"><div><small>คอมเมนต์ลูกค้า</small><b>'+cmtN(R.tot)+'</b><em>'+R.G.length+' หัวข้อ</em></div><div class="r"><small>ยังไม่ได้ตอบ</small><b>'+cmtN(R.un)+'</b><em>'+pc(R.un)+'% ของคอมเมนต์</em></div><div class="o"><small>ไม่พอใจ / ร้องเรียน</small><b>'+cmtN(R.neg)+'</b><em>'+(R.neg?'ควรตอบก่อน':'ไม่มี')+'</em></div><div class="g"><small>พูดถึงมากสุด</small><b class="sm">'+esc(big?big.T.n:'-')+'</b><em>'+(big?pc(big.n)+'% · '+cmtN(big.n)+' คอมเมนต์':'')+'</em></div></div>';
+ const bars='<div class="cmt-bars">'+R.G.map(g=>'<button type="button" class="cmt-bar" data-cmtgo="'+g.k+'" style="--c:'+g.T.c+'"><span class="cmt-bn">'+I(g.T.ic,'s')+esc(g.T.n)+'</span><span class="cmt-bt"><i style="width:'+Math.max(2,g.n/R.G[0].n*100)+'%"></i></span><span class="cmt-bv"><b>'+cmtN(g.n)+'</b> '+pc(g.n)+'%</span></button>').join('')+'</div>';
+ const card=g=>{const op=CMT.open[g.k];return'<section class="card cmt-c" id="cmt-'+g.k+'" style="--c:'+g.T.c+'"><header><span class="cmt-ic">'+I(g.T.ic)+'</span><div><h3>'+esc(g.T.n)+'</h3><p>'+cmtN(g.n)+' คอมเมนต์ · '+pc(g.n)+'%'+(g.un?' · <b class="cmt-unb">ยังไม่ตอบ '+cmtN(g.un)+'</b>':' · ตอบครบแล้ว')+'</p></div></header>'+
+  (g.T.tip?'<div class="cmt-tip">'+I('bulb','s')+esc(g.T.tip)+'</div>':'')+
+  '<div class="cmt-subs">'+g.S.map(s=>{const lim=op?8:2;return'<div class="cmt-s"><div class="cmt-sh"><b>'+esc((g.T.s[s.i]||g.T.s[0])[0])+'</b><span>'+cmtN(s.n)+' คอมเมนต์</span><i><em style="width:'+Math.round(s.n/g.n*100)+'%"></em></i></div><ul>'+s.L.slice(0,lim).map(c=>cmtQuote(c,R.PM)).join('')+'</ul>'+(!op&&s.L.length>lim?'<button type="button" class="cmt-more" data-cmtop="'+g.k+'">ดูตัวอย่างเพิ่ม ('+cmtN(Math.min(s.L.length,8)-lim)+')</button>':'')+'</div>';}).join('')+'</div>'+
+  (op?'<button type="button" class="cmt-more cmt-less" data-cmtop="'+g.k+'">ย่อ</button>':'')+'</section>';};
+ const top=R.top.length?'<section class="card cmt-pt"><h3>'+I('mega','s')+'แอดที่มีคอมเมนต์มากสุด</h3><ol>'+R.top.map(x=>'<li>'+(x.p.img?'<img src="'+esc(x.p.img)+'" alt="" loading="lazy">':'<span class="cmt-ph">'+I('image','s')+'</span>')+'<div><b>'+esc(x.p.ad||x.p.s)+'</b><span class="cmt-mix">'+R.G.filter(g=>x.K[g.k]).map(g=>'<i style="--c:'+g.T.c+';flex:'+x.K[g.k]+'" title="'+esc(g.T.n)+' '+x.K[g.k]+'"></i>').join('')+'</span><small>'+R.G.filter(g=>x.K[g.k]).slice(0,3).map(g=>esc(g.T.n)+' '+x.K[g.k]).join(' · ')+'</small></div><em>'+cmtN(x.n)+'</em><a href="https://www.facebook.com/'+esc(x.p.s)+'" target="_blank" rel="noopener" title="เปิดโพสต์">'+I('ext','s')+'</a></li>').join('')+'</ol></section>':'';
+ w.innerHTML=head(sub,right)+kpi+bars+(D.noTok?'<p class="xs mut cmt-note">'+I('alert','s')+' อ่านไม่ได้ '+D.noTok+' โพสต์ เพราะบัญชีที่ล็อกอินไม่ได้ดูแลเพจนั้นโดยตรง</p>':'')+'</section>'+
+  '<div class="cmt-grid">'+R.G.map(card).join('')+'</div>'+top+
+  '<p class="xs mut cmt-note">จัดหัวข้อจากคำในคอมเมนต์ (1 คอมเมนต์อยู่ได้หัวข้อเดียว เรียงจากเรื่องที่ควรตอบก่อน) · ตอนนี้อ่านเฉพาะคอมเมนต์บน Facebook ยังไม่รวม Instagram · ไม่นับคอมเมนต์ของเพจเอง</p>';}
+document.addEventListener('click',e=>{const t=e.target;
+ const m=t.closest('[data-cmtm]');if(m){CMT.mode=m.dataset.cmtm;try{localStorage.setItem('ap-cmt-mode',CMT.mode);}catch(_){}renderCmt();return;}
+ if(t.closest('[data-cmtre]')){cmtLoad(true);return;}
+ if(t.closest('[data-cmtask]')){window.__askCmtPerm&&window.__askCmtPerm().then(ok=>{if(ok)cmtLoad(true);});return;}
+ const o=t.closest('[data-cmtop]');if(o){const k=o.dataset.cmtop;CMT.open[k]=!CMT.open[k];renderCmt();if(!CMT.open[k]){const c=$('cmt-'+k);if(c)c.scrollIntoView({block:'nearest'});}return;}
+ const g=t.closest('[data-cmtgo]');if(g){const c=$('cmt-'+g.dataset.cmtgo);if(c)scrollTo({top:Math.max(0,c.getBoundingClientRect().top+scrollY-140),behavior:'smooth'});}});
+{const tb=$('dTabs'),ty=$('dType');if(tb){const b=document.createElement('button');b.type='button';b.setAttribute('role','tab');b.dataset.dt='cmt';b.innerHTML=I('msg','s')+'คอมเมนต์ลูกค้า';ty?tb.insertBefore(b,ty):tb.appendChild(b);}
+ const g=document.querySelector('#v-dashboard .dgrid');if(g){const w=document.createElement('div');w.id='cmtW';w.className='cmt-w';w.dataset.dt='cmt';w.hidden=true;g.appendChild(w);}}
+{const _sd=setDT;setDT=function(k){const r=_sd.apply(this,arguments);setTimeout(()=>{try{if(k==='cmt'&&DT==='cmt')cmtLoad();}catch(e){console.warn('cmt',e);}},0);return r;};}
+{const _dr=draw;draw=function(){const r=_dr.apply(this,arguments);try{if(DT==='cmt')cmtLoad();}catch(_){}return r;};}
 
 /* R572 clearer closed-ad group names + small (i) explanation */
 const SGT={g1:'ครีเอทีฟนี้เคยอยู่แค่ชุดโฆษณานี้ชุดเดียว ยังไม่เคยลองกับกลุ่มเป้าหมายอื่น\nควรทำ: ลองย้ายไปชุดโฆษณาอื่นก่อนตัดทิ้ง',g3:'ครีเอทีฟนี้เคยลองในชุดโฆษณาอื่นแล้ว แต่ปิดไปหมดทุกชุด แปลว่าลองครบแล้วยังไม่ได้ผล\nควรทำ: แก้ครีเอทีฟหรือทำตัวใหม่',g2:'ปิดในชุดนี้ แต่ครีเอทีฟเดียวกันยังเปิดอยู่ในชุดโฆษณาอื่น\nควรทำ: ยังไม่ต้องทำอะไร ดูผลในชุดที่ยังเปิดประกอบ'};
