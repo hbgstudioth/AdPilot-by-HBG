@@ -8018,6 +8018,36 @@ html body main.view .gx-hero .gx-fly .gx-pl{animation:gxFly 11s cubic-bezier(.45
 .cmt-note{display:flex;align-items:center;gap:6px;margin:10px 0 0}
 @media (max-width:900px){.cmt-grid{grid-template-columns:1fr}.cmt-k{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:560px){.cmt-bar{grid-template-columns:1fr 70px}.cmt-bt{grid-column:1/-1;grid-row:2}.cmt-pt li{grid-template-columns:40px 1fr auto}.cmt-pt li>a{display:none}.cmt-pt img,.cmt-ph{width:40px;height:40px}}
+
+/* R701 compact comments tab */
+#cmtW{gap:10px}
+#cmtW .cmt-top{padding:14px 16px}
+#cmtW .cmt-h h2{font-size:16px}#cmtW .cmt-h p{font-size:12px;margin-top:2px}
+#cmtW .cmt-k{gap:8px;margin-top:10px}#cmtW .cmt-k>div{padding:8px 12px;border-radius:12px}
+#cmtW .cmt-k small{font-size:11.5px}#cmtW .cmt-k b{font-size:21px}#cmtW .cmt-k b.sm{font-size:14.5px;padding-top:2px}#cmtW .cmt-k em{font-size:11px}
+#cmtW .cmt-bars{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:22px;row-gap:0;margin-top:10px}
+#cmtW .cmt-bar{grid-template-columns:minmax(120px,190px) 1fr 66px;gap:8px;padding:4px 6px}
+#cmtW .cmt-bn{font-size:12.5px;gap:6px}#cmtW .cmt-bt{height:7px}#cmtW .cmt-bv{font-size:11px}#cmtW .cmt-bv b{font-size:12.5px}
+#cmtW .cmt-grid{display:block;columns:2 330px;column-gap:10px}#cmtW .cmt-grid>.cmt-c{break-inside:avoid;margin:0 0 10px;display:block;width:100%}
+#cmtW .cmt-c{padding:12px 14px;border-top-width:3px}
+#cmtW .cmt-c header{gap:10px}#cmtW .cmt-ic{width:32px;height:32px;border-radius:10px}#cmtW .cmt-ic svg{width:16px;height:16px}
+#cmtW .cmt-c h3{font-size:14.5px}#cmtW .cmt-c header p{font-size:11.5px;margin-top:0}
+#cmtW .cmt-tip{margin-top:8px;font-size:11.5px;padding:5px 8px;border-radius:8px}
+#cmtW .cmt-subs{gap:6px;margin-top:8px}
+#cmtW .cmt-s{padding:7px 9px;border-radius:10px}
+#cmtW .cmt-sh b{font-size:12.5px}#cmtW .cmt-sh span{font-size:11px}#cmtW .cmt-sh i{height:3px}
+#cmtW .cmt-s ul{margin-top:6px;gap:4px}
+#cmtW .cmt-q{padding:5px 8px;border-radius:8px}
+#cmtW .cmt-q p{font-size:12.5px;line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;white-space:normal}
+#cmtW .cmt-qm{font-size:10.5px;gap:2px 9px;margin-top:3px}#cmtW .cmt-ad{max-width:150px}
+#cmtW .cmt-more{font-size:11.5px;margin-top:4px;padding:2px 0}
+#cmtW .cmt-pt{padding:12px 14px}#cmtW .cmt-pt h3{font-size:14.5px;margin-bottom:8px}
+#cmtW .cmt-pt ol{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:6px}
+#cmtW .cmt-pt li{grid-template-columns:36px 1fr auto auto;gap:8px;padding:6px}
+#cmtW .cmt-pt img,#cmtW .cmt-ph{width:36px;height:36px;border-radius:8px}
+#cmtW .cmt-pt li b{font-size:12.5px}#cmtW .cmt-pt small{font-size:10.5px}#cmtW .cmt-pt em{font-size:15px}#cmtW .cmt-pt a{width:26px;height:26px}
+#cmtW .cmt-note{font-size:11px;margin-top:6px}
+@media (max-width:700px){#cmtW .cmt-bars{grid-template-columns:1fr}#cmtW .cmt-grid{columns:1}}
 </style>
 <script type="text/plain" id="appMain">
 /* REAL_DATA: snapshot from Meta Ads (read-only). Rebuild with tools/embed.py */
@@ -10062,7 +10092,7 @@ function cmtGroup(){const D=CMT.d;if(!D)return null;const L=D.C.filter(c=>CMT.mo
 function cmtQuote(c,PM){const p=PM[c.p]||{};return'<li class="cmt-q'+(c.rp?'':' un')+'"><p>'+(c.m?esc(c.m.length>220?c.m.slice(0,220)+'…':c.m):'<i class="mut">'+(c.tg?'แท็กเพื่อน':'สติกเกอร์ / รูป')+'</i>')+'</p><div class="cmt-qm">'+
   (c.lk?'<span>'+I('heart','s')+cmtN(c.lk)+'</span>':'')+(c.rc?'<span>'+I('msg','s')+cmtN(c.rc)+' ตอบกลับ</span>':'')+'<span>'+esc(cmtAgo(c.t))+'</span>'+
   (c.rp?'<span class="cmt-ok">'+I('check','s')+'เพจตอบแล้ว</span>':'<span class="cmt-wait">ยังไม่ได้ตอบ</span>')+
-  '<span class="cmt-ad" title="'+esc(p.ad||'')+'">'+I('mega','s')+esc(String(p.ad||'').slice(0,40))+'</span>'+(c.u?'<a href="'+esc(c.u)+'" target="_blank" rel="noopener">เปิดดู'+I('ext','s')+'</a>':'')+'</div></li>';}
+  (c.u?'<a href="'+esc(c.u)+'" target="_blank" rel="noopener" title="'+esc('แอด: '+(p.ad||''))+'">เปิดดู'+I('ext','s')+'</a>':'')+'</div></li>';}
 function renderCmt(){const w=$('cmtW');if(!w)return;const head=(sub,right)=>'<section class="card cmt-top"><div class="cmt-h"><div><h2>'+I('msg')+'คอมเมนต์ลูกค้าในแอด</h2><p>'+sub+'</p></div><div class="cmt-ctl">'+(right||'')+'</div></div>';
  const empty=(ic,b,p,btn)=>{w.innerHTML=head('ลูกค้าคอมเมนต์เรื่องอะไรใต้แอดที่ยิง สรุปเป็นหัวข้อ พร้อมตัวอย่างคอมเมนต์จริง')+'<div class="cmt-empty">'+I(ic)+'<b>'+b+'</b><p>'+p+'</p>'+(btn||'')+'</div></section>';};
  if(typeof REALON==='undefined'||!REALON)return empty('plug','ยังไม่ได้เชื่อม Facebook','เชื่อม Facebook แล้วระบบจะอ่านคอมเมนต์ใต้แอดที่ยิงให้');
@@ -10081,7 +10111,7 @@ function renderCmt(){const w=$('cmtW');if(!w)return;const head=(sub,right)=>'<se
  const bars='<div class="cmt-bars">'+R.G.map(g=>'<button type="button" class="cmt-bar" data-cmtgo="'+g.k+'" style="--c:'+g.T.c+'"><span class="cmt-bn">'+I(g.T.ic,'s')+esc(g.T.n)+'</span><span class="cmt-bt"><i style="width:'+Math.max(2,g.n/R.G[0].n*100)+'%"></i></span><span class="cmt-bv"><b>'+cmtN(g.n)+'</b> '+pc(g.n)+'%</span></button>').join('')+'</div>';
  const card=g=>{const op=CMT.open[g.k];return'<section class="card cmt-c" id="cmt-'+g.k+'" style="--c:'+g.T.c+'"><header><span class="cmt-ic">'+I(g.T.ic)+'</span><div><h3>'+esc(g.T.n)+'</h3><p>'+cmtN(g.n)+' คอมเมนต์ · '+pc(g.n)+'%'+(g.un?' · <b class="cmt-unb">ยังไม่ตอบ '+cmtN(g.un)+'</b>':' · ตอบครบแล้ว')+'</p></div></header>'+
   (g.T.tip?'<div class="cmt-tip">'+I('bulb','s')+esc(g.T.tip)+'</div>':'')+
-  '<div class="cmt-subs">'+g.S.map(s=>{const lim=op?8:2;return'<div class="cmt-s"><div class="cmt-sh"><b>'+esc((g.T.s[s.i]||g.T.s[0])[0])+'</b><span>'+cmtN(s.n)+' คอมเมนต์</span><i><em style="width:'+Math.round(s.n/g.n*100)+'%"></em></i></div><ul>'+s.L.slice(0,lim).map(c=>cmtQuote(c,R.PM)).join('')+'</ul>'+(!op&&s.L.length>lim?'<button type="button" class="cmt-more" data-cmtop="'+g.k+'">ดูตัวอย่างเพิ่ม ('+cmtN(Math.min(s.L.length,8)-lim)+')</button>':'')+'</div>';}).join('')+'</div>'+
+  '<div class="cmt-subs">'+g.S.map(s=>{const lim=op?6:1;return'<div class="cmt-s"><div class="cmt-sh"><b>'+esc((g.T.s[s.i]||g.T.s[0])[0])+'</b><span>'+cmtN(s.n)+' คอมเมนต์</span><i><em style="width:'+Math.round(s.n/g.n*100)+'%"></em></i></div><ul>'+s.L.slice(0,lim).map(c=>cmtQuote(c,R.PM)).join('')+'</ul>'+(!op&&s.L.length>lim?'<button type="button" class="cmt-more" data-cmtop="'+g.k+'">ดูตัวอย่างเพิ่ม ('+cmtN(Math.min(s.L.length,6)-lim)+')</button>':'')+'</div>';}).join('')+'</div>'+
   (op?'<button type="button" class="cmt-more cmt-less" data-cmtop="'+g.k+'">ย่อ</button>':'')+'</section>';};
  const top=R.top.length?'<section class="card cmt-pt"><h3>'+I('mega','s')+'แอดที่มีคอมเมนต์มากสุด</h3><ol>'+R.top.map(x=>'<li>'+(x.p.img?'<img src="'+esc(x.p.img)+'" alt="" loading="lazy">':'<span class="cmt-ph">'+I('image','s')+'</span>')+'<div><b>'+esc(x.p.ad||x.p.s)+'</b><span class="cmt-mix">'+R.G.filter(g=>x.K[g.k]).map(g=>'<i style="--c:'+g.T.c+';flex:'+x.K[g.k]+'" title="'+esc(g.T.n)+' '+x.K[g.k]+'"></i>').join('')+'</span><small>'+R.G.filter(g=>x.K[g.k]).slice(0,3).map(g=>esc(g.T.n)+' '+x.K[g.k]).join(' · ')+'</small></div><em>'+cmtN(x.n)+'</em><a href="https://www.facebook.com/'+esc(x.p.s)+'" target="_blank" rel="noopener" title="เปิดโพสต์">'+I('ext','s')+'</a></li>').join('')+'</ol></section>':'';
  w.innerHTML=head(sub,right)+kpi+bars+(D.noTok?'<p class="xs mut cmt-note">'+I('alert','s')+' อ่านไม่ได้ '+D.noTok+' โพสต์ เพราะบัญชีที่ล็อกอินไม่ได้ดูแลเพจนั้นโดยตรง</p>':'')+'</section>'+
