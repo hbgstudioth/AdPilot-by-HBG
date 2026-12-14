@@ -4,6 +4,12 @@
 
 ---
 
+## 2026-12-14 · แท็บคอมเมนต์: ปุ่มขอสิทธิ์ pages_read_user_content
+
+- เมื่อ Meta ตอบว่าต้องใช้ pages_read_user_content จะมีปุ่ม "ขอสิทธิ์ pages_read_user_content" (กดหลังเพิ่มสิทธิ์นี้ในหน้าตั้งค่าแอป Meta แล้ว)
+
+---
+
 ## 2026-12-14 · แก้ปุ่ม "อนุญาตอ่านคอมเมนต์" ขึ้น Invalid Scopes
 
 - ปุ่มขอสิทธิ์ขอแค่ pages_show_list + pages_read_engagement (ที่แอปมีอยู่แล้ว) ไม่ขอ pages_read_user_content ที่แอปยังไม่ได้เพิ่มใน Meta

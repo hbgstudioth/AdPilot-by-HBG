@@ -7071,7 +7071,7 @@ window.__fetchPagePosts=async(acc,force,pids)=>{if(!TOK)throw new Error('ยั�
  out.sort((a,b)=>String(b.ct).localeCompare(String(a.ct)));try{localStorage.setItem(K,JSON.stringify({t:Date.now(),d:out}));}catch(e){}return out;};
 /* R166 caption of a post: post message (user token, then page token), else the ad's own text */
 /* R700 comments under the ads' posts, read with Page tokens (not the ad account quota); top-level only, newest first, stops at the range start */
-window.__askCmtPerm=()=>new Promise(res=>{if(!window.FB)return res(false);FB.login(r=>{if(r&&r.authResponse){TOK=r.authResponse.accessToken;res(true);}else res(false);},{scope:'ads_read,pages_show_list,pages_read_engagement',auth_type:'rerequest'});});
+window.__askCmtPerm=uc=>new Promise(res=>{if(!window.FB)return res(false);FB.login(r=>{if(r&&r.authResponse){TOK=r.authResponse.accessToken;res(true);}else res(false);},{scope:'ads_read,pages_show_list,pages_read_engagement'+(uc?',pages_read_user_content':''),auth_type:'rerequest'});});
 window.__fetchAdComments=async(P,sinceYmd,onProg)=>{if(!TOK)throw new Error('ยังไม่ได้เชื่อม Facebook');
  const perms=await G('me/permissions',{}).catch(()=>[]);const ok=n=>(Array.isArray(perms)?perms:[]).some(x=>x.permission===n&&x.status==='granted');
  if(!ok('pages_show_list')||!ok('pages_read_engagement'))return{perm:1};
@@ -10067,7 +10067,7 @@ function renderCmt(){const w=$('cmtW');if(!w)return;const head=(sub,right)=>'<se
  const empty=(ic,b,p,btn)=>{w.innerHTML=head('ลูกค้าคอมเมนต์เรื่องอะไรใต้แอดที่ยิง สรุปเป็นหัวข้อ พร้อมตัวอย่างคอมเมนต์จริง')+'<div class="cmt-empty">'+I(ic)+'<b>'+b+'</b><p>'+p+'</p>'+(btn||'')+'</div></section>';};
  if(typeof REALON==='undefined'||!REALON)return empty('plug','ยังไม่ได้เชื่อม Facebook','เชื่อม Facebook แล้วระบบจะอ่านคอมเมนต์ใต้แอดที่ยิงให้');
  if(CMT.st==='load'){const p=CMT.prog||[0,1];return empty('clock','กำลังอ่านคอมเมนต์ใต้แอด','<span class="cmt-prog-t">อ่านแล้ว '+p[0]+' จาก '+p[1]+' โพสต์</span><span class="cmt-prog"><i style="width:'+Math.round(p[0]/Math.max(1,p[1])*100)+'%"></i></span>');}
- if(CMT.st==='perm')return CMT.permMsg?empty('lock','Meta ยังไม่ให้แอปอ่านคอมเมนต์ของเพจ','Meta ตอบว่า: <code>'+esc(CMT.permMsg)+'</code><br>ถ้าข้อความพูดถึง pages_read_user_content ต้องเพิ่มสิทธิ์นี้ในหน้าตั้งค่าแอป AdPilot by HBG ที่ developers.facebook.com (กรณีการใช้งานเกี่ยวกับเพจ) ก่อน แล้วกดลองใหม่','<button type="button" class="btn sec sm" data-cmtre="1">'+I('repeat','s')+'ลองใหม่</button>'):empty('lock','ต้องอนุญาตให้แอปอ่านคอมเมนต์ของเพจก่อน','กดปุ่มด้านล่าง แล้วเลือกเพจที่ใช้ยิงแอด (สิทธิ์ pages_read_engagement ใช้อ่านอย่างเดียว ไม่โพสต์หรือลบอะไร)','<button type="button" class="btn pri sm" data-cmtask="1">'+I('lock','s')+'อนุญาตอ่านคอมเมนต์</button>');
+ if(CMT.st==='perm')return CMT.permMsg?empty('lock','Meta ยังไม่ให้แอปอ่านคอมเมนต์ของเพจ','Meta ตอบว่า: <code>'+esc(CMT.permMsg)+'</code><br>ถ้าข้อความพูดถึง pages_read_user_content ต้องเพิ่มสิทธิ์นี้ในหน้าตั้งค่าแอป AdPilot by HBG ที่ developers.facebook.com (กรณีการใช้งานเกี่ยวกับเพจ) ก่อน แล้วกดปุ่มขอสิทธิ์ด้านล่าง','<span style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center">'+(/pages_read_user_content/.test(CMT.permMsg)?'<button type="button" class="btn pri sm" data-cmtask="2">'+I('lock','s')+'ขอสิทธิ์ pages_read_user_content</button>':'')+'<button type="button" class="btn sec sm" data-cmtre="1">'+I('repeat','s')+'ลองใหม่</button></span>'):empty('lock','ต้องอนุญาตให้แอปอ่านคอมเมนต์ของเพจก่อน','กดปุ่มด้านล่าง แล้วเลือกเพจที่ใช้ยิงแอด (สิทธิ์ pages_read_engagement ใช้อ่านอย่างเดียว ไม่โพสต์หรือลบอะไร)','<button type="button" class="btn pri sm" data-cmtask="1">'+I('lock','s')+'อนุญาตอ่านคอมเมนต์</button>');
  if(CMT.st==='err')return empty('alert','ดึงคอมเมนต์ไม่สำเร็จ',esc(CMT.err),'<button type="button" class="btn sec sm" data-cmtre="1">'+I('repeat','s')+'ลองใหม่</button>');
  if(CMT.st==='none')return empty('msg','ไม่มีแอดที่ใช้โพสต์ของเพจในช่วงนี้','คอมเมนต์จะอยู่บนโพสต์ของแอด ลองเปลี่ยนช่วงวันที่');
  if(CMT.st!=='ok'||!CMT.d){if(!CMT.busy)setTimeout(()=>cmtLoad(),0);return empty('clock','กำลังเตรียมอ่านคอมเมนต์','');}
@@ -10090,7 +10090,7 @@ function renderCmt(){const w=$('cmtW');if(!w)return;const head=(sub,right)=>'<se
 document.addEventListener('click',e=>{const t=e.target;
  const m=t.closest('[data-cmtm]');if(m){CMT.mode=m.dataset.cmtm;try{localStorage.setItem('ap-cmt-mode',CMT.mode);}catch(_){}renderCmt();return;}
  if(t.closest('[data-cmtre]')){cmtLoad(true);return;}
- if(t.closest('[data-cmtask]')){window.__askCmtPerm&&window.__askCmtPerm().then(ok=>{if(ok)cmtLoad(true);});return;}
+ {const ak=t.closest('[data-cmtask]');if(ak){window.__askCmtPerm&&window.__askCmtPerm(ak.dataset.cmtask==='2').then(ok=>{if(ok)cmtLoad(true);});return;}}
  const o=t.closest('[data-cmtop]');if(o){const k=o.dataset.cmtop;CMT.open[k]=!CMT.open[k];renderCmt();if(!CMT.open[k]){const c=$('cmt-'+k);if(c)c.scrollIntoView({block:'nearest'});}return;}
  const g=t.closest('[data-cmtgo]');if(g){const c=$('cmt-'+g.dataset.cmtgo);if(c)scrollTo({top:Math.max(0,c.getBoundingClientRect().top+scrollY-140),behavior:'smooth'});}});
 {const tb=$('dTabs'),ty=$('dType');if(tb){const b=document.createElement('button');b.type='button';b.setAttribute('role','tab');b.dataset.dt='cmt';b.innerHTML=I('msg','s')+'คอมเมนต์ลูกค้า';ty?tb.insertBefore(b,ty):tb.appendChild(b);}
