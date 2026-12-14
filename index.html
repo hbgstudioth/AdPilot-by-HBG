@@ -4827,6 +4827,22 @@ html[data-theme=dark] #rpSecs.rp-ol>label.on{background:#221d36;border-color:#3a
 .pq-sib{margin:0;display:flex;align-items:center;gap:6px;font-size:11.5px;color:#5b3fd6}
 .pq-rg{margin:0;font-size:10.5px;color:var(--mut)}
 .pq-note{font-size:12px;color:var(--mut);margin:10px 2px}
+.pq-dlw{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px}
+.pq-dl{display:inline-flex;align-items:center;gap:6px;border:0;border-radius:10px;background:#fff;color:#5b3fd6;box-shadow:inset 0 0 0 1.5px #d9d0ff;font:inherit;font-size:12.5px;font-weight:600;padding:7px 12px;cursor:pointer;text-decoration:none;transition:background .15s,box-shadow .15s}
+.pq-dl:hover{background:#f5f2ff;box-shadow:inset 0 0 0 1.5px #b9a8ff}.pq-dl:disabled{cursor:progress;opacity:.8}
+.pq-dl.ok{background:#e3f6ec;color:#1f8a5b;box-shadow:inset 0 0 0 1.5px #bfe6d0}
+.pq-dl .sp{width:13px;height:13px;border:2px solid #d9d0ff;border-top-color:#6c4df6;border-radius:50%;animation:pqSp .7s linear infinite}
+@keyframes pqSp{to{transform:rotate(360deg)}}
+.pq-dlh{font-size:11px;color:var(--mut);flex-basis:100%}
+.pq-cmp{margin:16px 0 22px}
+.pq-ch{display:flex;align-items:center;flex-wrap:wrap;gap:10px 14px;padding:12px 14px;margin-bottom:12px;border-radius:16px;background:linear-gradient(135deg,#f5f2ff,#efe9ff);box-shadow:inset 0 0 0 1px #ddd5ff}
+.pq-ci{flex:none;width:38px;height:38px;border-radius:12px;background:#6c4df6;color:#fff;display:grid;place-items:center}
+.pq-ch>div{flex:1;min-width:200px}
+.pq-ch small{display:inline-flex;align-items:center;gap:4px;font-size:11px;color:#5b3fd6;font-weight:600;font-variant-numeric:tabular-nums}
+.pq-ch h2{margin:1px 0 2px;font-size:15px;line-height:1.35;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pq-ch p{margin:0;font-size:12px;color:var(--mut)}.pq-ch p b{color:var(--ink)}
+.pq-ca{display:flex;flex-wrap:wrap;gap:6px}
+.pq-cp.sec{background:#fff;color:#5b3fd6;box-shadow:inset 0 0 0 1.5px #d9d0ff}.pq-cp.sec:hover{background:#f5f2ff}
 @media (max-width:640px){.pq-c{flex-direction:column}.pq-im{width:100%}.pq-kp{grid-template-columns:repeat(3,minmax(0,1fr))}}
 html[data-theme=dark] .pq-pid{background:linear-gradient(135deg,#221d36,#1d1830);box-shadow:inset 0 0 0 1px #3a3160}html[data-theme=dark] .pq-pid code{color:#ece8ff}html[data-theme=dark] .pq-f:focus-within{box-shadow:inset 0 0 0 2px #8f76ff}
 
@@ -6771,9 +6787,9 @@ html[data-theme=dark] .mn-it{background:#15131f;border-color:#2a2540}html[data-t
   <div id="repBody"></div>
 </main>
 <main id="v-postid" class="view pad" hidden>
-  <div class="hd"><div><h1>ค้นหา ID โพสต์</h1><p class="mut">ใส่ Ad ID แล้วดูว่าเป็น Creative ตัวไหน พร้อม ID โพสต์ไว้วางในช่อง "ป้อน ID โพสต์" ตอนขึ้นแอดใหม่</p></div></div>
-  <section class="card pq-in"><label class="pq-f"><svg class="vi"><use href="#i-search"/></svg><textarea id="pqQ" rows="1" placeholder="วาง Ad ID ได้หลายตัว คั่นด้วยเว้นวรรค จุลภาค หรือขึ้นบรรทัดใหม่ (ค้นด้วยชื่อแอดหรือ ID โพสต์ก็ได้)" aria-label="Ad ID" autocomplete="off" spellcheck="false"></textarea><button type="button" class="pq-x" id="pqX" hidden aria-label="ล้าง"><svg class="vi s"><use href="#i-x"/></svg></button></label>
-    <ol class="pq-how"><li><b>1</b>วาง Ad ID ด้านบน</li><li><b>2</b>กด <span class="pq-k">คัดลอก</span> ที่ ID โพสต์</li><li><b>3</b>ใน Meta ระดับโฆษณา เลือก "ใช้โพสต์ที่มีอยู่" แล้ว "ป้อน ID โพสต์" วางได้เลย</li></ol></section>
+  <div class="hd"><div><h1>ค้นหา ID โพสต์</h1><p class="mut">ใส่ Ad ID แล้วดูว่าเป็น Creative ตัวไหน พร้อม ID โพสต์ไว้วางในช่อง "ป้อน ID โพสต์" ตอนขึ้นแอดใหม่ ใส่ Campaign ID เพื่อดู Creative ที่เปิดอยู่ทั้งหมดของแคมเปญ และโหลดวิดีโอเป็น MP4 ได้</p></div></div>
+  <section class="card pq-in"><label class="pq-f"><svg class="vi"><use href="#i-search"/></svg><textarea id="pqQ" rows="1" placeholder="วาง Ad ID หรือ Campaign ID ได้หลายตัว คั่นด้วยเว้นวรรค จุลภาค หรือขึ้นบรรทัดใหม่ (ค้นด้วยชื่อแอดหรือ ID โพสต์ก็ได้)" aria-label="Ad ID หรือ Campaign ID" autocomplete="off" spellcheck="false"></textarea><button type="button" class="pq-x" id="pqX" hidden aria-label="ล้าง"><svg class="vi s"><use href="#i-x"/></svg></button></label>
+    <ol class="pq-how"><li><b>1</b>วาง Ad ID หรือ Campaign ID ด้านบน</li><li><b>2</b>กด <span class="pq-k">คัดลอก</span> ที่ ID โพสต์</li><li><b>3</b>ใน Meta ระดับโฆษณา เลือก "ใช้โพสต์ที่มีอยู่" แล้ว "ป้อน ID โพสต์" วางได้เลย</li></ol></section>
   <div id="pqBox"></div>
 </main>
 <main id="v-spy" class="view pad" hidden>
@@ -10590,7 +10606,7 @@ function renderPq(){const box=$('pqBox');if(!box)return;const T=pqTerms(),xb=$('
  const A=pqAll();if(!T.length){const top=A.filter(x=>x.a.st==='ACTIVE'&&x.pid).sort((x,y)=>(+y.a.sp||0)-(+x.a.sp||0)).slice(0,6);
   box.innerHTML='<div class="pq-hint">'+I('bulb','s')+'<span>ลองวาง Ad ID จาก Meta หรือแตะตัวอย่างแอดที่เปิดอยู่ด้านล่าง</span></div>'+(top.length?'<div class="pq-sug">'+top.map(x=>'<button type="button" data-pqs="'+esc(x.a.id)+'"><span class="pq-st">'+(x.img?'<img src="'+esc(x.img)+'" alt="" referrerpolicy="no-referrer" onerror="this.remove()">':'')+'</span><span><b>'+esc(x.a.n)+'</b><small>Ad ID '+esc(x.a.id)+'</small></span></button>').join('')+'</div>':'');return;}
  const multi=new Set(A.map(x=>x.a.acc).filter(Boolean)).size>1,N=v=>+v||0,res=[],miss=[];
- T.forEach(t=>{const tl=t.toLowerCase();let L=A.filter(x=>x.a.id===t);if(!L.length)L=A.filter(x=>x.pid===t||x.full===t);if(!L.length&&t.length>=3)L=A.filter(x=>String(x.a.n||'').toLowerCase().includes(tl)).slice(0,12);if(L.length)L.forEach(x=>{if(!res.includes(x))res.push(x);});else miss.push(t);});
+ const camps=[];T.forEach(t=>{const tl=t.toLowerCase();let L=A.filter(x=>x.a.id===t);if(!L.length){const cm=(REAL.campaigns||[]).find(c=>String(c.id)===t)||(A.find(x=>String(x.c.id||'')===t)||{}).c;if(cm){if(!camps.some(g=>g.c===cm)){const all=A.filter(x=>x.c===cm||String(x.c.id||'')===t);camps.push({c:cm,all,on:all.filter(x=>x.a.st==='ACTIVE').sort((x,y)=>N(y.a.sp)-N(x.a.sp))});}return;}}if(!L.length)L=A.filter(x=>x.pid===t||x.full===t);if(!L.length&&t.length>=3)L=A.filter(x=>String(x.a.n||'').toLowerCase().includes(tl)).slice(0,12);if(L.length)L.forEach(x=>{if(!res.includes(x))res.push(x);});else miss.push(t);});
  const byPid={};A.forEach(x=>{if(x.pid)(byPid[x.pid]=byPid[x.pid]||[]).push(x);});
  const card=x=>{const a=x.a,sp=N(a.sp),ch=N(a.chat),pu=N(a.pur),hk=N(a.imp)&&N(a.v3)?N(a.v3)/N(a.imp)*100:null,hd=N(a.v3)&&N(a.tp)?N(a.tp)/N(a.v3)*100:null,on=a.st==='ACTIVE',sib=x.pid?(byPid[x.pid]||[]).filter(y=>y!==x):[],pc=v=>v==null?'–':(v<10?v.toFixed(1):Math.round(v))+'%';
   const kp=(l,v,s)=>'<div class="pq-kv"><span>'+l+'</span><b>'+v+'</b>'+(s?'<small>'+s+'</small>':'')+'</div>';
@@ -10599,12 +10615,27 @@ function renderPq(){const box=$('pqBox');if(!box)return;const T=pqTerms(),xb=$('
    '<h3 title="'+esc(a.n)+'">'+esc(a.n)+'</h3><p class="pq-path">'+esc(x.c.n||'-')+' <i>›</i> '+esc(x.as.n||'-')+'</p>'+
    (x.pid?'<div class="pq-pid"><div><span>ID โพสต์ <small>ใช้กับ "ป้อน ID โพสต์"</small></span><code>'+esc(x.pid)+'</code></div><button type="button" class="pq-cp" data-pqc="'+esc(x.pid)+'">'+I('copy','s')+'คัดลอก</button></div><p class="pq-full">ID แบบเต็ม (เพจ_โพสต์) <code>'+esc(x.full)+'</code><button type="button" class="pq-lk" data-pqc="'+esc(x.full)+'">คัดลอก</button>'+(x.u?' · <a href="'+esc(x.u)+'" target="_blank" rel="noopener">เปิดโพสต์ '+I('ext','s')+'</a>':'')+'</p>'
     :'<div class="pq-pid none">'+I('alert','s')+'<span>แอดนี้ไม่มี ID โพสต์ (สร้างแบบไม่ผูกกับโพสต์ เช่น Dynamic Creative) ใช้ "ป้อน ID โพสต์" ไม่ได้</span></div>')+
-   '<div class="pq-kp">'+kp('ใช้ไป',fm(sp)+' ฿')+kp('แชท',fm(ch),ch?fm(sp/ch)+' ฿/แชท':'')+kp('ซื้อ',fm(pu),pu?fm(sp/pu)+' ฿/ครั้ง':'')+(x.isV?kp('Hook',pc(hk))+kp('Hold',pc(hd)):kp('CTR',a.ctr!=null?(+a.ctr).toFixed(2)+'%':'–'))+'</div>'+
+   (x.isV&&x.cr.v?'<div class="pq-dlw"><button type="button" class="pq-dl" data-pqdl="'+esc(x.cr.v)+'" data-fn="'+esc(pqFn(a.n,x.cr.v))+'">'+I('dl','s')+'<span>ดาวน์โหลดวิดีโอ MP4</span></button></div>':'')+'<div class="pq-kp">'+kp('ใช้ไป',fm(sp)+' ฿')+kp('แชท',fm(ch),ch?fm(sp/ch)+' ฿/แชท':'')+kp('ซื้อ',fm(pu),pu?fm(sp/pu)+' ฿/ครั้ง':'')+(x.isV?kp('Hook',pc(hk))+kp('Hold',pc(hd)):kp('CTR',a.ctr!=null?(+a.ctr).toFixed(2)+'%':'–'))+'</div>'+
    (sib.length?'<p class="pq-sib">'+I('layers','s')+'โพสต์นี้ใช้อยู่ในอีก '+sib.length+' แอด รวมทั้งหมดใช้ '+fm(sib.reduce((t,y)=>t+N(y.a.sp),sp))+' ฿ · แชท '+fm(sib.reduce((t,y)=>t+N(y.a.chat),ch))+' · ซื้อ '+fm(sib.reduce((t,y)=>t+N(y.a.pur),pu))+'</p>':'')+
    '<p class="pq-rg">ข้อมูลช่วง '+esc(rgTxt(REAL.range))+(a.ct?' · เริ่มแอด '+esc(acDay(a.ct)):'')+'</p></div></article>';};
  const pids=[...new Set(res.map(x=>x.pid).filter(Boolean))];
- box.innerHTML='<div class="pq-top"><b>พบ '+res.length+' แอด</b>'+(miss.length?'<span class="pq-miss">'+I('alert','s')+'ไม่พบ '+miss.length+': '+miss.slice(0,4).map(esc).join(', ')+(miss.length>4?' …':'')+'</span>':'')+(pids.length>1?'<button type="button" class="pq-cp" data-pqc="'+esc(pids.join('\n'))+'">'+I('copy','s')+'คัดลอก ID โพสต์ทั้งหมด ('+pids.length+')</button>':'')+'</div>'+
-  (res.length?'<div class="pq-g">'+res.map(card).join('')+'</div>':'')+(miss.length?'<p class="pq-note">ไม่พบ หมายความว่าแอดนั้นไม่อยู่ในข้อมูลช่วงวันที่ที่เลือก หรืออยู่ในบัญชีที่ไม่ได้เชื่อมต่อ ลองเปลี่ยนช่วงวันที่ให้กว้างขึ้น</p>':'');}
+ const cHtml=camps.map(g=>{const cp=[...new Set(g.on.map(x=>x.pid).filter(Boolean))],nCr=new Set(g.on.map(x=>x.pid||x.cr.v||x.img||x.a.id)).size,sp=g.on.reduce((t,x)=>t+N(x.a.sp),0),ch=g.on.reduce((t,x)=>t+N(x.a.chat),0),nV=g.on.filter(x=>x.isV&&x.cr.v);
+  return'<section class="pq-cmp"><div class="pq-ch"><span class="pq-ci">'+I('layers','s')+'</span><div><small>Campaign ID '+esc(g.c.id||'')+'<button type="button" class="pq-cp sm" data-pqc="'+esc(g.c.id||'')+'" title="คัดลอก Campaign ID">'+I('copy','s')+'</button></small><h2 title="'+esc(g.c.n||'')+'">'+esc(g.c.n||'-')+'</h2><p>Creative ที่เปิดอยู่ <b>'+nCr+'</b> ตัว ใน <b>'+g.on.length+'</b> แอด'+(g.all.length>g.on.length?' · ปิดแล้ว '+(g.all.length-g.on.length)+' แอด':'')+(g.on.length?' · ใช้ไป '+fm(sp)+' ฿'+(ch?' · แชท '+fm(ch)+' ('+fm(sp/ch)+' ฿/แชท)':''):'')+'</p></div>'+
+   '<div class="pq-ca">'+(cp.length>1?'<button type="button" class="pq-cp" data-pqc="'+esc(cp.join('\n'))+'">'+I('copy','s')+'คัดลอก ID โพสต์ ('+cp.length+')</button>':'')+(nV.length>1?'<button type="button" class="pq-cp sec" data-pqdlall="'+esc(g.c.id||'')+'">'+I('dl','s')+'โหลดวิดีโอทั้งหมด ('+nV.length+')</button>':'')+'</div></div>'+
+   (g.on.length?'<div class="pq-g">'+g.on.map(card).join('')+'</div>':'<p class="pq-note">แคมเปญนี้ไม่มีแอดที่เปิดอยู่ตอนนี้'+(g.all.length?' (มีแอดที่ปิดแล้ว '+g.all.length+' ตัว ค้นด้วย Ad ID เพื่อดูทีละตัว)':'')+'</p>')+'</section>';}).join('');
+ window.__pqCamps=camps;
+ if(camps.length&&!res.length&&!miss.length){box.innerHTML=cHtml;return;}
+ box.innerHTML=cHtml+'<div class="pq-top"><b>พบ '+res.length+' แอด</b>'+(miss.length?'<span class="pq-miss">'+I('alert','s')+'ไม่พบ '+miss.length+': '+miss.slice(0,4).map(esc).join(', ')+(miss.length>4?' …':'')+'</span>':'')+(pids.length>1?'<button type="button" class="pq-cp" data-pqc="'+esc(pids.join('\n'))+'">'+I('copy','s')+'คัดลอก ID โพสต์ทั้งหมด ('+pids.length+')</button>':'')+'</div>'+
+  (res.length?'<div class="pq-g">'+res.map(card).join('')+'</div>':'')+(miss.length?'<p class="pq-note">ไม่พบ หมายความว่าแอดหรือแคมเปญนั้นไม่อยู่ในข้อมูลช่วงวันที่ที่เลือก หรืออยู่ในบัญชีที่ไม่ได้เชื่อมต่อ ลองเปลี่ยนช่วงวันที่ให้กว้างขึ้น</p>':'');}
+/* R: download the ad's video as mp4: Graph video source -> blob download; if the CDN blocks it, show a direct link to save */
+function pqFn(n,v){return(String(n||'video').replace(/[\\/:*?"<>|\n\r\t]+/g,' ').replace(/\s+/g,' ').trim().slice(0,80)||'video')+'_'+v+'.mp4';}
+function pqSave(blob,fn){const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=fn;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000);}
+async function pqDl(b){if(!b||b.disabled)return;const vid=b.dataset.pqdl,fn=b.dataset.fn||('video_'+vid+'.mp4'),w=b.parentNode,h=b.innerHTML;b.disabled=true;b.classList.add('ld');b.innerHTML='<span class="sp"></span><span>กำลังเตรียมไฟล์...</span>';
+ let src='';try{const v=await window.__apVid(vid);src=v&&v.source||'';}catch(e){b.disabled=false;b.classList.remove('ld');b.innerHTML=h;toast('โหลดวิดีโอไม่ได้: '+(e.message||'Meta ไม่ส่งไฟล์มา'),1);return false;}
+ if(!src){b.disabled=false;b.classList.remove('ld');b.innerHTML=h;toast('Meta ไม่ส่งไฟล์วิดีโอมา (อาจเป็นวิดีโอจากเพจที่บัญชีนี้ไม่ได้เป็นเจ้าของ)',1);return false;}
+ try{const r=await fetch(src);if(!r.ok)throw new Error(r.status);const bl=await r.blob();pqSave(bl.type&&/video/.test(bl.type)?bl:new Blob([bl],{type:'video/mp4'}),fn);b.disabled=false;b.classList.remove('ld');b.classList.add('ok');b.innerHTML=I('check','s')+'<span>ดาวน์โหลดแล้ว ('+(bl.size/1048576).toFixed(1)+' MB)</span>';setTimeout(()=>{if(b.isConnected){b.classList.remove('ok');b.innerHTML=h;}},2600);return true;}
+ catch(e){/* CDN without CORS: hand over the direct file link (opens the mp4, save from there) */if(!w)return false;w.innerHTML='<a class="pq-dl ok" href="'+esc(src)+'" download="'+esc(fn)+'" target="_blank" rel="noopener">'+I('dl','s')+'<span>ไฟล์พร้อมแล้ว กดเพื่อเปิด MP4</span></a><small class="pq-dlh">ถ้าเปิดเป็นวิดีโอ กด ⋮ หรือคลิกขวา แล้วเลือก "ดาวน์โหลด / บันทึกวิดีโอ" (มือถือ: กดค้างที่วิดีโอ)</small>';return true;}}
+document.addEventListener('click',e=>{const b=e.target.closest('button[data-pqdl]');if(b){e.preventDefault();pqDl(b);return;}const all=e.target.closest('[data-pqdlall]');if(all){e.preventDefault();const g=(window.__pqCamps||[]).find(x=>String(x.c.id||'')===all.dataset.pqdlall);const sec=all.closest('.pq-cmp');if(!sec)return;all.disabled=true;(async()=>{const B=[...sec.querySelectorAll('button[data-pqdl]')];let n=0;for(const x of B){if(await pqDl(x))n++;await new Promise(r=>setTimeout(r,500));}all.disabled=false;toast('เตรียมวิดีโอแล้ว '+n+'/'+B.length+' ไฟล์');})();}});
 document.addEventListener('input',e=>{if(e.target.id!=='pqQ')return;const t=e.target;t.style.height='auto';t.style.height=Math.min(160,t.scrollHeight)+'px';clearTimeout(renderPq.t);renderPq.t=setTimeout(renderPq,150);});
 document.addEventListener('click',e=>{const c=e.target.closest('[data-pqc]');if(c){e.preventDefault();pqCopy(c.dataset.pqc,c);return;}const s=e.target.closest('[data-pqs]');if(s){const q=$('pqQ');q.value=s.dataset.pqs;renderPq();q.focus();return;}if(e.target.closest('#pqX')){const q=$('pqQ');q.value='';q.style.height='';renderPq();q.focus();}});
 const acDay=x=>x?new Date(String(x).slice(0,10)+'T00:00:00').toLocaleDateString('th-TH',{day:'numeric',month:'short',year:'2-digit'}):'';
