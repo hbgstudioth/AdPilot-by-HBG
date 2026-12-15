@@ -7220,8 +7220,8 @@ async function gisBoot(){try{
  const raw=hex(crypto.getRandomValues(new Uint8Array(24))),hashed=hex(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(raw)));
  const back=m=>{const b=$g('gisBox'),a=$g('gisAlt');if(b)b.remove();if(a)a.remove();if($g('sbIn')){$g('sbIn').style.display='';$g('sbIn').disabled=false;}if(m)st(m,1);};
  gid.initialize({client_id:GCID,nonce:hashed,ux_mode:'popup',auto_select:false,itp_support:true,callback:async res=>{
-  st('กำลังเข้าสู่ระบบ...');
-  try{const r=await sb.auth.signInWithIdToken({provider:'google',token:res.credential,nonce:raw});if(r.error)throw r.error;location.replace(location.origin+location.pathname+location.hash);}
+  st('ยืนยันบัญชี Google แล้ว รอสักครู่...');
+  try{const r=await Promise.race([sb.auth.signInWithIdToken({provider:'google',token:res.credential,nonce:raw}),new Promise((_,n)=>setTimeout(()=>n(new Error('รอนานเกินไป')),20000))]);if(r.error)throw r.error;if(!r.data||!r.data.session)throw new Error('ไม่ได้ session');location.reload();}
   catch(e){back('เข้าสู่ระบบแบบใหม่ไม่สำเร็จ ('+(e.message||e)+') กดปุ่มด้านบนเพื่อเข้าแบบเดิม');}}});
  const box=document.createElement('div');box.id='gisBox';box.style.cssText='display:flex;justify-content:center;min-height:44px;margin:0 auto;color-scheme:light';
  old.parentNode.insertBefore(box,old);
