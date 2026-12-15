@@ -3886,6 +3886,7 @@ td .bdg-l{display:inline-flex;flex-direction:column;align-items:flex-end;gap:3px
 
 /* R188 list motion when a group is picked */
 .bas>li.bk-l{animation:bkInL .38s cubic-bezier(.2,.8,.3,1) both}.bas>li.bk-r{animation:bkInR .38s cubic-bezier(.2,.8,.3,1) both}
+/* R681 Audi: ad-set cards slide in from left/right when an audience group is picked; beat the ap-calm animation:none */html body main.view .bas>li.bk-l{animation:bkInL2 .5s cubic-bezier(.2,.8,.3,1) both!important}html body main.view .bas>li.bk-r{animation:bkInR2 .5s cubic-bezier(.2,.8,.3,1) both!important}@keyframes bkInL2{from{opacity:0;transform:translateX(-48px)}to{opacity:1;transform:none}}@keyframes bkInR2{from{opacity:0;transform:translateX(48px)}to{opacity:1;transform:none}}@media(prefers-reduced-motion:reduce){html body main.view .bas>li.bk-l,html body main.view .bas>li.bk-r{animation:none!important}}
 @keyframes bkInL{from{opacity:0;transform:translateX(-22px)}to{opacity:1;transform:none}}
 @keyframes bkInR{from{opacity:0;transform:translateX(22px)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){.bas>li.bk-l,.bas>li.bk-r{animation:none}}
