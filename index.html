@@ -7223,7 +7223,7 @@ async function gisBoot(){try{
   st('กำลังเข้าสู่ระบบ...');
   try{const r=await sb.auth.signInWithIdToken({provider:'google',token:res.credential,nonce:raw});if(r.error)throw r.error;location.replace(location.origin+location.pathname+location.hash);}
   catch(e){back('เข้าสู่ระบบแบบใหม่ไม่สำเร็จ ('+(e.message||e)+') กดปุ่มด้านบนเพื่อเข้าแบบเดิม');}}});
- const box=document.createElement('div');box.id='gisBox';box.style.cssText='display:flex;justify-content:center;min-height:44px;margin:0 auto';
+ const box=document.createElement('div');box.id='gisBox';box.style.cssText='display:flex;justify-content:center;min-height:44px;margin:0 auto;color-scheme:light';
  old.parentNode.insertBefore(box,old);
  gid.renderButton(box,{type:'standard',theme:'outline',size:'large',text:'signin_with',shape:'pill',locale:'th',logo_alignment:'left',width:Math.min(300,Math.max(220,old.offsetWidth||260))});
  let n=0;while(n++<30&&!box.querySelector('iframe'))await new Promise(z=>setTimeout(z,100));
