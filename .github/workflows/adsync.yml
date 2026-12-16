@@ -3,7 +3,7 @@ name: AdPilot hourly sync
 # so AdPilot opens instantly. Needs the repository secret META_SYSTEM_TOKEN (see supabase/AD-SYNC-setup.md).
 on:
   schedule:
-    - cron: "0 * * * *"
+    - cron: "15 * * * *"
   workflow_dispatch: {}
 concurrency:
   group: adsync
