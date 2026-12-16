@@ -83,7 +83,7 @@ for (const [i, t] of run.entries()) {
   const t0 = Date.now();
   const ctx = await browser.newContext({ timezoneId: "Asia/Bangkok", locale: "th-TH", viewport: { width: 1280, height: 800 } });
   await ctx.addInitScript(({ tok, accs, rk }) => {
-    window.__apBot = { tok, accs };
+    window.__apSyncBot = { tok, accs };
     try { localStorage.setItem("ap-range", JSON.stringify({ k: rk })); } catch (e) {}
   }, { tok: TOK, accs: t.accs, rk: t.rk });
   const page = await ctx.newPage();
