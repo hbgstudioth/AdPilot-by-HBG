@@ -13767,7 +13767,7 @@ html #v-dashboard>.dtabs.stuck{--sb:light-dark(#f4f2fb,#0c0b11);background:light
 #crBody .o3 .cr-dist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:28px}
 @media (max-width:860px){#crBody .o3 .cr-dist{grid-template-columns:1fr}}
 #crBody .vb{padding-bottom:50px}
-.adk-tg{cursor:pointer;border:0;font:inherit;background:color-mix(in srgb,var(--blue,#6c4df6) 10%,transparent);color:var(--blue-d,#4b33c4)}
+.adk-tg{cursor:pointer;border:0;font:inherit;font-size:11px;max-width:none!important;overflow:visible!important;display:inline-flex;align-items:center;gap:4px;vertical-align:middle;background:color-mix(in srgb,var(--blue,#6c4df6) 10%,transparent);color:var(--blue-d,#4b33c4)}
 .adk-tg:hover{background:color-mix(in srgb,var(--blue,#6c4df6) 18%,transparent)}.adk-tg em{font-style:normal;opacity:.75}.adk-tg .vi{width:12px;height:12px}
 .adk-sum{font-size:12px;color:var(--mut);margin:6px 0 2px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}.adk-sum b{color:var(--ink)}.adk-sum .vi{width:13px;height:13px}
 .adk-l{display:flex;flex-direction:column;gap:8px}
@@ -15084,7 +15084,7 @@ function adkWarm(ids){ids.forEach(id=>{if(!id)return;if(!ADF[id]&&!ADFP[id])adFr
 function buyClk(x){const L=crSrc(x.c).L||[],end=x.hot?Infinity:(x.last&&x.last.t||Infinity)+6e4;return L.filter(a=>T(a.ts)<=end);}
 const fqTxt=o=>o&&o.frequency?(+o.frequency).toFixed(1):'';
 function adkTag(x){const B=buyClk(x);if(!B.length)return'';const id=B[0].ad_id;adkWarm([id]);const f=fqTxt(ADF[id]);
- return' <button type="button" class="cx-tag adk-tg" data-adclk="'+esc(x.c.id)+'" data-adend="'+(x.hot?0:x.last.t)+'" title="กดดูว่ากดจากแอดตัวไหนบ้าง">'+crI('target')+' กดแอด '+B.length+' ครั้ง'+(f?'<em> · ความถี่แอด '+f+'</em>':'')+'</button>';}
+ return' <button type="button" class="cx-tag adk-tg" data-adclk="'+esc(x.c.id)+'" data-adend="'+(x.hot?0:x.last.t)+'" title="กดดูว่ากดจากแอดตัวไหนบ้าง">'+crI('target')+' กดแอด '+B.length+' ครั้ง'+(f?'<em>· ความถี่ '+f+'</em>':'')+'</button>';}
 function adkSum(P){const N=P.filter(x=>!x.hot).map(x=>buyClk(x).length).filter(n=>n);if(!N.length)return'';const S=N.slice().sort((a,b)=>a-b);
  return'<p class="adk-sum">'+crI('target')+' คนซื้อที่กดแอดเข้ามา <b>'+N.length+'</b> คน · กดแอดเฉลี่ย <b>'+(N.reduce((t,n)=>t+n,0)/N.length).toFixed(1)+'</b> ครั้งก่อนซื้อ · ส่วนใหญ่ '+S[S.length>>1]+' ครั้ง · กดมากกว่า 1 ครั้ง '+N.filter(n=>n>1).length+' คน</p>';}
 const ADK={c:null,end:0};
