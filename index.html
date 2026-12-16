@@ -13451,9 +13451,9 @@ window.__apWelcome=function(name){try{if(sessionStorage.getItem('ap-wel'))return
 .ci-h>small{color:var(--mut);font-size:12px}
 .ci-meta{display:inline-flex;align-items:center;gap:5px;font-size:12px;color:var(--blue-d);text-decoration:none;margin-top:4px;padding:4px 10px;border-radius:999px;background:var(--blue-s)}
 .ci-meta .vi{width:12px;height:12px}
-.ci-st{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
-.ci-st span{background:var(--sf);border-radius:10px;padding:8px 4px;text-align:center;font-size:11px;color:var(--mut);display:flex;flex-direction:column;gap:2px}
-.ci-st b{font-size:15px;color:var(--ink);white-space:nowrap}.ci-st b.w{color:var(--warn)}.ci-st b.bad{color:var(--bad)}
+.ci-st{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 0;font-size:11px;color:var(--mut);opacity:.85}
+.ci-st span{white-space:nowrap}.ci-st span+span:before{content:'·';margin:0 6px;opacity:.6}
+.ci-st b{font-weight:600;color:var(--mut)}.ci-st b.w{color:var(--warn)}.ci-st b.bad{color:var(--bad)}
 .ci-c{border:1px solid var(--line);border-radius:10px;padding:10px;flex:none}
 .ci-c h4{display:flex;align-items:center;gap:6px;font-size:13px;margin:0 0 8px;font-weight:600}.ci-c h4 .vi{color:var(--blue-d);width:14px;height:14px}.ci-c h4 span{flex:1}.ci-c h4 em{font-style:normal;font-size:12px;color:var(--ok);font-weight:600;white-space:nowrap}
 .ci-sm{display:block;font-size:11.5px;color:var(--mut);line-height:1.45}
@@ -14980,7 +14980,7 @@ function renderInfo(force){const el=$('cxI'),c=CH.convs[CH.sel];if(!el)return;if
  el.innerHTML='<button type="button" class="ibtn ci-x" id="cxInfX" aria-label="ปิดข้อมูลลูกค้า">'+ic('x')+'</button>'+
   '<div class="ci-h">'+av(c.cust.name,c.cust.id)+'<b class="ci-n"><span>'+esc(c.cust.name)+'</span><button type="button" class="ci-cp" data-cxcp="'+esc(c.cust.name)+'" title="คัดลอกชื่อ">'+ic('copy',1)+'</button>'+(c.link?'<a class="ci-cp" href="https://business.facebook.com'+esc(c.link)+'" target="_blank" rel="noopener" title="เปิดแชทนี้ใน Meta Business Suite" aria-label="เปิดแชทนี้ใน Meta Business Suite">'+ic('ext',1)+'</a>':'')+'</b><small>Messenger · '+esc(p?p.name:'')+'</small>'+
   '</div>'+
-  '<div class="ci-st"><span><b>'+fN(ins)+'</b>ข้อความลูกค้า</span><span><b>'+fN(outs)+'</b>เพจตอบ</span><span><b class="'+(w==null?'':w>36e5?'bad':'w')+'">'+(w==null?'ตอบแล้ว':dur(w))+'</b>'+(w==null?'สถานะ':'รอตอบ')+'</span></div>'+
+  '<div class="ci-st"><span><b>'+fN(ins)+'</b> ข้อความลูกค้า</span><span><b>'+fN(outs)+'</b> เพจตอบ</span><span>'+(w==null?'ตอบแล้ว':'รอตอบ <b class="'+(w>36e5?'bad':'w')+'">'+dur(w)+'</b>')+'</span></div>'+
   card('mega','ที่มาของแชท',srcCard(c))+
   card('mail','เบอร์โทรลูกค้า',(P.length?P.map(x=>'<div class="ci-ph"><a href="tel:'+x+'">'+phFmt(x)+'</a><button type="button" class="ci-cp" data-cxcp="'+x+'" title="คัดลอกเบอร์">'+ic('copy',1)+'</button>'+((r.phm||[]).includes(x)?'<button type="button" class="ci-cp" data-cxphrm="'+x+'" title="ลบเบอร์">'+ic('x',1)+'</button>':'')+'</div>').join('')+'<small class="ci-sm">หาเบอร์ให้เองจากข้อความลูกค้า</small>':'<small class="ci-sm">ยังไม่พบเบอร์ในแชท ระบบจะจับให้เองเมื่อลูกค้าพิมพ์เบอร์</small>')+
    '<form class="ci-add" data-ciform="ph"><input class="inp" name="v" inputmode="tel" placeholder="เพิ่มเบอร์เอง"><button class="btn sec" type="submit">เพิ่ม</button></form>')+
