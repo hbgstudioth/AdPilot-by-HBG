@@ -15163,7 +15163,7 @@ async function metaLoad(){const fn=adrFn();if(!fn){CH.metaDone=1;return;}if(!CH.
    Object.keys(OW).forEach(k=>{if(k.startsWith(p.id+'|'))delete OW[k];});
    j.data.forEach(x=>{if(x.k==='owner'&&x.v&&x.v.n)OW[okey(p.id,x.psid)]={n:String(x.v.n),by:x.by_name,t:x.updated_at,a:x.v.a?1:0};if(x.k==='admins'&&Array.isArray(x.v))x.v.forEach(n=>{if(n&&!TEAMS.includes(n))TEAMS.push(String(n));});});
    CH.metaOk=true;ch=true;}catch(e){CH.metaOk=false;console.warn('meta',p.id,e);}}));
- CH.metaDone=1;if(ch){renderList();if(CH.sel&&CH.convs[CH.sel])ownHead();}ownScan();}
+ CH.metaDone=1;ownFix();if(ch){renderList();if(CH.sel&&CH.convs[CH.sel])ownHead();}ownScan();}
 async function metaPut(pid,psid,k,v){const p=pageOf(pid),fn=adrFn();if(!p||!fn)throw new Error('ยังไม่ได้ตั้ง Supabase');
  const r=await fetch(fn,{method:'POST',headers:{'x-page-token':p.tok,'Content-Type':'application/json'},body:JSON.stringify({page_id:pid,psid,k,v,by:meName()})});const j=await r.json().catch(()=>({}));if(!r.ok||!j.ok)throw new Error(j.error||('HTTP '+r.status));}
 async function setOwner(c,n){const k=okey(c.pid,c.cust.id||c.id),prev=OW[k];{const r=crmOf(c);if(n)delete r.owoff;else r.owoff=1;crmSave();}if(n)OW[k]={n,by:meName(),t:new Date().toISOString()};else delete OW[k];renderList();ownHead();
@@ -15177,7 +15177,7 @@ function ownPick(){const c=CH.convs[CH.sel];if(!c)return;const cur=ownerOf(c),me
   (cur?'<button type="button" class="ow-o" data-owset="">'+ic('x',1)+'<span>ไม่มีผู้ดูแล</span></button>':'')+'</div>'+
   '<form class="ci-add" id="owAddF" style="margin-top:10px"><input class="inp" name="n" maxlength="40" placeholder="ชื่อแอดมินคนอื่น" autocomplete="off"><button class="btn sec" type="submit">'+ic('plus',1)+'ใส่ชื่อนี้</button></form>'+
   '<button type="button" class="btn sec" id="owMg" style="margin-top:10px">'+ic('sliders',1)+'จัดการรายชื่อแอดมิน</button>');}
-async function teamSave(L){try{localStorage.setItem(TEAMK,JSON.stringify(L));}catch(e){}TEAMS=L.slice();
+async function teamSave(L){try{localStorage.setItem(TEAMK,JSON.stringify(L));}catch(e){}TEAMS=L.slice();ownFix();
  await Promise.all((CH.pages||[]).map(p=>metaPut(p.id,'_team','admins',L).catch(e=>console.warn('team',e))));}
 function teamMgr(){const L=teamList();
  modal('@users|รายชื่อแอดมิน','ใช้ติดชื่อผู้รับผิดชอบแชท แก้ชื่อแล้วแชทที่ติดชื่อเดิมจะเปลี่ยนตาม',
@@ -15185,7 +15185,8 @@ function teamMgr(){const L=teamList();
   '<form class="ci-add" id="owNewF" style="margin-top:10px"><input class="inp" name="n" maxlength="40" placeholder="เพิ่มชื่อแอดมิน" autocomplete="off"><button class="btn sec" type="submit">'+ic('plus',1)+'เพิ่ม</button></form>');}
 /* R727 auto owner: read the admin's self-introduction in the page's own messages ("แอดมินแพรวค่ะ", "ดิฉันชื่อ...", "Admin Bee", "แพรวยินดีให้บริการ")
    and set that name as the chat's owner when the chat has none. A chat whose owner was removed by hand is never re-tagged. */
-const IN_T='(?=\\s|ค่ะ|คะ|ค่า|คับ|ครับ|คร้าบ|นะ|จ้า|จ้ะ|ยินดี|ดูแล|รับ|ขอ|จะ|ได้|พร้อม|ให้|จาก|ประจำ|เอง|ที่|สวัสดี|[!.,~)\\]:;"\'?\\-]|$)',
+const IN_W='ค่ะ|คะ|ค่า|คับ|ครับ|คร้าบ|นะ|จ้า|จ้ะ|ยินดี|ดูแล|รับ|ขอ|จะ|ได้|พร้อม|ให้|จาก|ประจำ|เอง|ที่|สวัสดี|เป็น|ผู้|ช่วย|ตอบ|แจ้ง|ส่ง|อยู่|กำลัง|คอย|เข้า|ค่ะ',
+ IN_T='(?=\\s|'+IN_W+'|[!.,~)\\]:;"\'?\\-]|$)',
  IN_N='((?:[A-Za-z][A-Za-z.]{1,14})|(?:[ก-ฮเแโใไ][\\u0E00-\\u0E7F]{1,11}?))',
  IN_RX=[new RegExp('(?:แอดมิน|แอดมิ้น|แอ็ดมิน|แอด(?!มิ)|admin)\\s*(?:ชื่อ\\s*)?(?:น้อง|พี่)?\\s*'+IN_N+IN_T,'gi'),
   new RegExp('(?:ดิฉัน|ผม|หนู|ฉัน|เรา)\\s*ชื่อ\\s*(?:น้อง|พี่)?\\s*'+IN_N+IN_T,'g'),
@@ -15194,13 +15195,16 @@ const IN_T='(?=\\s|ค่ะ|คะ|ค่า|คับ|ครับ|คร้�
  IN_SX=['มา','ไป','ดู','มี','รอ','นะ','เอง','ชื่อ','จ้ะ','นี่'],
  IN_SE=/^(team|page|here|will|is|are|can|the|online|reply|support|bot|system|chat|and|of|to|for|ka|kha|krub|khrab|na|please|thank|thanks|would|has|have|from|admin|ads?|staff|on|in|at|we|i|you)$/i;
 const inOk=n=>!!n&&n.length>=2&&n.length<=15&&!IN_SX.includes(n)&&!IN_SP.some(w=>n.startsWith(w))&&!IN_SE.test(n)&&!n.includes('ชื่อ');
+const inCut=n=>{const m=String(n).slice(2).match(new RegExp(IN_W));return m?String(n).slice(0,2+m.index):String(n);};
 function introName(t){t=String(t||'').slice(0,600);let best=null;
  IN_RX.forEach(rx=>{rx.lastIndex=0;let m;while((m=rx.exec(t))){const n=m[1].replace(/\.+$/,'');if(inOk(n)&&(!best||m.index<best.i))best={n,i:m.index};if(!m[0])rx.lastIndex++;}});
  if(!best)return'';const n=best.n;return/^[a-z]/i.test(n)?n[0].toUpperCase()+n.slice(1):n;}
 /* the newest page message that introduces someone wins (the admin who took over last) */
 function introOf(c,L){let h=null;(L||[]).forEach(m=>{if(m&&m.from&&m.from.id===c.pid&&m.message){const n=introName(m.message);if(n&&(!h||T(m.created_time)>=T(h.t)))h={n,t:m.created_time};}});return h&&h.n;}
 /* an intro "แฮม" or "ham" lands on a team name that already holds it ("Ham", "HamNapat Somnuan") */
-function inMap(n){const L=teamList(),lo=n.toLowerCase();return L.find(x=>x.toLowerCase()===lo)||L.find(x=>x.toLowerCase().split(/\s+/).includes(lo))||L.find(x=>lo.length>=3&&x.toLowerCase().startsWith(lo))||n;}
+/* spelling key: drops tone marks and silent letters, so พิ้ง / พิงค์ / พิ้งค์ meet */
+const inKey=n=>String(n).toLowerCase().replace(/[\u0E00-\u0E7F]\u0E4C/g,'').replace(/[\u0E48-\u0E4B\u0E47]/g,'').replace(/\s+/g,'');
+function inMap(n){const L=teamList(),lo=n.toLowerCase(),ky=inKey(n);return L.find(x=>x.toLowerCase()===lo)||L.find(x=>ky.length>=2&&inKey(x)===ky)||L.find(x=>x.toLowerCase().split(/\s+/).some(w=>w===lo||ky.length>=2&&inKey(w)===ky))||L.find(x=>x.toLowerCase().split(/\s+/).includes(lo))||L.find(x=>lo.length>=3&&x.toLowerCase().startsWith(lo))||n;}
 let OWR=0;const ownRe=()=>{clearTimeout(OWR);OWR=setTimeout(()=>{renderList();if(CH.sel&&CH.convs[CH.sel])ownHead();},250);};
 function autoOwn(c,raw){if(!c||!raw||!CH.metaDone||ownerOf(c)||crmGet(c).owoff)return;const psid=c.cust.id||c.id,k=okey(c.pid,psid),n=inMap(raw);
  OW[k]={n,by:'auto',t:new Date().toISOString(),a:1};OWS.hit++;ownRe();
@@ -15213,6 +15217,8 @@ async function ownScan(){if(OWS.on||!CH.metaDone)return;const C=Object.values(CH
   try{while(url&&n<3){const j=await gj(url);L=L.concat(j.data||[]);url=j.paging&&j.paging.next;n++;}const h=introOf(c,L);if(h)autoOwn(c,h);const r=crmOf(c);r.ows=c.upd;crmSave();}catch(e){console.warn('own scan',e);}
   OWS.done++;};
  const Q=C.slice();try{await Promise.all([0,1].map(async()=>{while(Q.length)await one(Q.shift());}));}finally{OWS.on=false;ownRe();}}
+/* R731 auto tags saved before the stop-word fix ("พิ้งเป็นผู้") are trimmed and re-mapped to the team list */
+function ownFix(){const TL=[...new Set(teamLocal().concat(TEAMS))];let ch=0;Object.entries(OW).forEach(([k,o])=>{if(!o||!o.a)return;const raw=inCut(o.n),ky=inKey(raw);const n=TL.find(x=>x.toLowerCase()===raw.toLowerCase())||TL.find(x=>ky.length>=2&&(inKey(x)===ky||x.toLowerCase().split(/\s+/).some(w=>inKey(w)===ky)))||(raw!==o.n?inMap(raw):o.n);if(n===o.n)return;ch=1;o.n=n;const i=k.indexOf('|');metaPut(k.slice(0,i),k.slice(i+1),'owner',{n,a:1}).catch(()=>{});});if(ch)ownRe();}
 function ownNote(){const a=Object.values(OW).filter(o=>o&&o.a).length;
  return OWS.on?'กำลังหาชื่อแอดมินจากแชท '+OWS.done+'/'+OWS.tot:'ติดชื่อให้เองจากข้อความแนะนำตัวของแอดมิน'+(a?' · '+a+' แชท':'');}
 async function teamRename(a,b){const L=teamList().map(x=>x===a?b:x).filter((x,i,A)=>x&&A.indexOf(x)===i);await teamSave(L);
