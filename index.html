@@ -6493,6 +6493,17 @@ html body #v-control .hd-t i{border-radius:4px}
 html body #v-control .hd-ax .hd-t{height:auto!important}html body #v-control .hd-ax b{font-size:10px;font-weight:600;color:var(--mut);text-align:left}
 html body #v-control .hd-ax .hd-n,html body #v-control .hd-ax .hd-m{font-size:10.5px;color:var(--mut)}
 @media(max-width:900px){.sc2-top{grid-template-columns:1fr}.sc2-b .seg{grid-template-columns:repeat(2,minmax(0,1fr))}html body #v-control .hb-x:not(.m){visibility:hidden}html body #v-control .hd-r{grid-template-columns:30px minmax(0,1fr) 44px!important}}
+/* R740 messages-per-chat: change vs previous period under each bar */
+html body #crBody .vb>span em .cnt-d,.cnt-d{position:static!important;display:inline;margin:0 0 0 4px!important;font-style:normal;font-size:10px;font-weight:600}html body #crBody section .ds3 .dp{margin-left:6px}.cnt-d.u{color:#1f7a5c}.cnt-d.d{color:#d1435b}.cnt-d.n{color:var(--mut)}
+/* R741 long chats balanced: 3 stat tiles across the top, reason tiles in an even grid, admin table full width */
+html:not(#_) body #crBody section.o6:has(>.lw-tiles){display:block}
+html:not(#_) body #crBody section.o6>.ds3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:10px;margin-top:10px}
+html:not(#_) body #crBody section.o6>.lw-tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px;margin-top:8px}
+html:not(#_) body #crBody section.o6>.ds3+div{margin-top:16px!important}
+html:not(#_) body #crBody section.o6 .cr-tb{max-width:none;width:100%;margin-top:16px;table-layout:fixed}
+html:not(#_) body #crBody section.o6 .cr-tb th:first-child,html:not(#_) body #crBody section.o6 .cr-tb td:first-child{width:150px;text-align:left}
+html:not(#_) body #crBody section.o6 .cr-tb th,html:not(#_) body #crBody section.o6 .cr-tb td{text-align:center}
+@media(max-width:700px){html:not(#_) body #crBody section.o6>.ds3{grid-template-columns:1fr!important}html:not(#_) body #crBody section.o6 .cr-tb{table-layout:auto;display:block;overflow-x:auto}}
 /* R735 dashboard view / campaign-type controls read as buttons: white pill, label, chevron (Audi: round grey icons did not look clickable) */
 html:not(#_):not(#_) .ib-t,html:not(#_):not(#_) #dTabs .ib-t,html:not(#_):not(#_) #dTabs .ib-t.on{height:36px;min-width:0;padding:0 10px 0 12px!important;border-radius:12px!important;background:#fff!important;border:1px solid #e3dcff!important;color:#4c35c9!important;box-shadow:0 1px 2px rgba(30,27,75,.06)!important;display:inline-flex;align-items:center;gap:6px;font:inherit;font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap;align-self:center}
 html:not(#_):not(#_) .ib-t:hover,html:not(#_):not(#_) #dTabs .ib-t:hover{background:#f5f2ff!important;border-color:#b9a8ff!important}
@@ -14459,12 +14470,15 @@ function renderRep(D){const el=$('crBody');RP.D=D;
  /* messages per chat */
  const CNT=[['1',1,1],['2',2,2],['3',3,3],['4',4,4],['5',5,5],['6–10',6,10],['11–20',11,20],['21–30',21,30],['31–50',31,50],['50+',51,1e9]];
  const rows=[];C.forEach(c=>{const n=c.msgs.filter(m=>m.c&&m.t>=a&&m.t<e&&m.text.trim()&&!IS_SYS.test(m.text)).length;if(n)rows.push({c,n,paid:RP.track.has(c.id)});});
+ /* R740 the same count for the previous period of equal length, for ▲▼ % */
+ const prow=[];if(pa!=null&&pa<a)C.forEach(c=>{const n=c.msgs.filter(m=>m.c&&m.t>=pa&&m.t<a&&m.text.trim()&&!IS_SYS.test(m.text)).length;if(n)prow.push(n);});const hasPv=prow.length>0,pg=(lo,hi)=>prow.filter(n=>n>=lo&&n<=hi).length;
+ const dch=(c,p,inv)=>{if(!hasPv||!p)return'';const d=(c-p)/p*100;return'<em class="cnt-d '+(Math.abs(d)<.5?'n':(d>0)!==!!inv?'u':'d')+'" title="ช่วงก่อน '+fN(p)+' คน">'+(Math.abs(d)<.5?'• 0%':(d>0?'▲':'▼')+Math.abs(d).toFixed(0)+'%')+'</em>';};
  RP.cntB=CNT.map(([l,lo,hi])=>({l,list:rows.filter(r=>r.n>=lo&&r.n<=hi)}));const cv=rows.map(r=>r.n).sort((p,q)=>p-q);
  RP.K.cnt={n:rows.length,B:RP.cntB.map(b=>[b.l,b.list.length,b.list.filter(x=>x.paid).length]),cv};
  h+='<section class="card cr-h o1 cr-w"><div class="ch-h"><h2><svg class="vi"><use href="#i-msg"/></svg>ลูกค้าพิมพ์มากี่ข้อความต่อแชท</h2>'+(cv.length?'<span class="xs mut">ค่ากลาง '+cv[cv.length>>1]+' · เฉลี่ย '+(cv.reduce((t,x)=>t+x,0)/cv.length).toFixed(1)+' ข้อความ</span>':'')+'</div><p class="xs mut">นับข้อความที่ลูกค้าพิมพ์ในช่วงที่เลือก (ไม่นับข้อความระบบ/สติกเกอร์) · 1 แชท = 1 ลูกค้า · กดแท่งเพื่อดูรายชื่อ</p>'+
   (rows.length?(()=>{const g=(lo,hi)=>rows.filter(r=>r.n>=lo&&r.n<=hi),A=g(1,1),M=g(2,5),L=g(6,1e9),pc=n=>(n/rows.length*100).toFixed(0)+'%',pd=L2=>{const k=L2.filter(x=>x.paid).length;return k?' · '+crI('card')+' ชำระแล้ว '+k:'';};
-   return'<div class="ds3"><div><small>พิมพ์มา 1 ข้อความ</small><b>'+fN(A.length)+'</b><em>คน · '+pc(A.length)+pd(A)+'</em></div><div><small>คุย 2–5 ข้อความ</small><b>'+fN(M.length)+'</b><em>คน · '+pc(M.length)+pd(M)+'</em></div><div><small>คุยมากกว่า 5 ข้อความ</small><b>'+fN(L.length)+'</b><em>คน · '+pc(L.length)+pd(L)+'</em></div></div>';})():'')+
-  '<div class="vb vb-tl click" id="crCnt">'+(()=>{const mx=Math.max(1,...RP.cntB.map(b=>b.list.length));return RP.cntB.map((b,i)=>{const n=b.list.length,p=b.list.filter(x=>x.paid).length;return'<span data-cb="'+i+'" title="กดเพื่อดูรายชื่อ"><b>'+(n||'')+'</b><i style="height:'+(n/mx*100).toFixed(1)+'%"></i><small>'+b.l+'</small><em>'+(rows.length?(n/rows.length*100).toFixed(0)+'%':'')+'</em>'+(p?'<em class="pd" title="ชำระเงินแล้ว (ซื้อแล้ว)">'+crI('card')+p+'</em>':'')+'</span>';}).join('');})()+'</div></section>';
+   return'<div class="ds3"><div><small>พิมพ์มา 1 ข้อความ</small><b>'+fN(A.length)+'</b><em>คน · '+pc(A.length)+pd(A)+'</em>'+(hasPv?dpill(A.length,pg(1,1),'dn'):'')+'</div><div><small>คุย 2–5 ข้อความ</small><b>'+fN(M.length)+'</b><em>คน · '+pc(M.length)+pd(M)+'</em>'+(hasPv?dpill(M.length,pg(2,5)):'')+'</div><div><small>คุยมากกว่า 5 ข้อความ</small><b>'+fN(L.length)+'</b><em>คน · '+pc(L.length)+pd(L)+'</em>'+(hasPv?dpill(L.length,pg(6,1e9)):'')+'</div></div>';})():'')+
+  '<div class="vb vb-tl click" id="crCnt">'+(()=>{const mx=Math.max(1,...RP.cntB.map(b=>b.list.length));return RP.cntB.map((b,i)=>{const n=b.list.length,p=b.list.filter(x=>x.paid).length;return'<span data-cb="'+i+'" title="กดเพื่อดูรายชื่อ"><b>'+(n||'')+'</b><i style="height:'+(n/mx*100).toFixed(1)+'%"></i><small>'+b.l+'</small><em>'+(rows.length?(n/rows.length*100).toFixed(0)+'%':'')+dch(n,pg(CNT[i][1],CNT[i][2]),i===0)+'</em>'+(p?'<em class="pd" title="ชำระเงินแล้ว (ซื้อแล้ว)">'+crI('card')+p+'</em>':'')+'</span>';}).join('');})()+'</div></section>';
  /* gap: away > 1 day and came back */
  const fu=fuItems(C,a,e);RP.fu=fu;const FU=new Map(fu.filter(x=>x.reply).map(x=>[x.c.id,x]));const gap=[];
  C.forEach(c=>{if(FU.has(c.id))return;const cm=c.msgs.filter(fuRealC);let best=null;for(let i=1;i<cm.length;i++){if(cm[i].t<a||cm[i].t>=e)continue;const d=(cm[i].t-cm[i-1].t)/864e5;if(d>1&&(!best||d>best.d))best={d,from:cm[i-1].t,back:cm[i].t};}
