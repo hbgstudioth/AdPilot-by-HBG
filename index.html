@@ -6944,14 +6944,16 @@ body.as-dgbody{cursor:grabbing;-webkit-user-select:none;user-select:none}
 #fbg .as-pin:hover{background:#fff7e0;color:#f5b301}#fbg .as-pin.on{color:#f5b301}#fbg .as-pin.on svg{fill:#f5b301}
 #fbg .bx.wide .fbi span{flex:1}
 #fbg .as-ft{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap}
-#fbg .as-rg{position:relative;margin-right:auto}
+#fbg .bx.wide{position:relative}
+#fbg .as-rg{position:absolute;top:22px;right:26px;z-index:30;animation:asIn .6s cubic-bezier(.22,1,.36,1) both}
+#fbg .bx:not(.wide)>.as-rg,#fbg.apg-sw .as-rg,#fbg.apg .as-rg{display:none}
 #fbg .as-rgb{display:flex;align-items:center;gap:9px;height:46px;padding:0 12px 0 12px;border-radius:14px;border:1px solid #e3ddff;background:#fff;color:#1e1b4b;font:inherit;cursor:pointer;text-align:left;transition:border-color .2s,box-shadow .3s}
 #fbg .as-rgb:hover,#fbg .as-rg.open .as-rgb{border-color:#b9aaff;box-shadow:0 8px 22px -14px rgba(108,77,246,.5)}
 #fbg .as-rgb>svg:first-child{width:17px;height:17px;flex:none;fill:none;stroke:#6c4df6;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 #fbg .as-rgb span{display:flex;flex-direction:column;line-height:1.25}#fbg .as-rgb b{font-size:13px;font-weight:600}#fbg .as-rgb small{font-size:11px;color:#7a7596}
 #fbg .as-rgc{width:14px;height:14px;fill:none;stroke:#8a85a3;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .3s cubic-bezier(.22,1,.36,1)}#fbg .as-rg.open .as-rgc{transform:rotate(180deg)}
 #fbg .as-rgb.as-rgf{animation:asRgF .7s cubic-bezier(.22,1,.36,1)}@keyframes asRgF{0%{border-color:#6c4df6;box-shadow:0 0 0 3px rgba(108,77,246,.16)}100%{}}
-#fbg .as-rgp{position:absolute;left:0;bottom:calc(100% + 10px);z-index:20;width:300px;background:#fff;border:1px solid #e6e0ff;border-radius:18px;padding:12px;box-shadow:0 24px 50px -24px rgba(40,25,120,.45);text-align:left;animation:asIn .45s cubic-bezier(.22,1,.36,1) both}
+#fbg .as-rgp{position:absolute;right:0;top:calc(100% + 8px);z-index:20;width:300px;background:#fff;border:1px solid #e6e0ff;border-radius:18px;padding:12px;box-shadow:0 24px 50px -24px rgba(40,25,120,.45);text-align:left;animation:asIn .45s cubic-bezier(.22,1,.36,1) both}
 #fbg .as-rgp[hidden]{display:none}
 #fbg .as-rgh{font-size:11.5px;color:#8a85a3;margin:2px 4px 8px}
 #fbg .as-rgl{display:grid;grid-template-columns:1fr 1fr;gap:6px}
@@ -6964,7 +6966,7 @@ body.as-dgbody{cursor:grabbing;-webkit-user-select:none;user-select:none}
 #fbg .as-rgx input.bad{border-color:#c23b4e}
 #fbg .as-rgok{grid-column:1/-1;height:36px;border-radius:10px;border:0;background:#efeaff;color:#5a3de0;font:inherit;font-size:12.5px;font-weight:600;cursor:pointer}#fbg .as-rgok:hover{background:#e4dcff}
 #fbg .as-rgn{margin:8px 4px 0;font-size:11px;color:#9a95ad}
-@media(max-width:760px){#fbg .as-rg{margin-right:0;flex-basis:100%;display:flex;justify-content:center}#fbg .as-rgp{left:50%;translate:-50% 0;width:min(300px,calc(100vw - 48px))}}
+@media(max-width:760px){#fbg .as-rg{top:14px;right:14px}#fbg .as-rgb{height:40px;padding:0 10px}#fbg .as-rgb small{display:none}#fbg .as-rgp{width:min(300px,calc(100vw - 48px))}}
 #fbg .as-ft .fbb{margin:0!important;width:auto;min-width:220px}
 #fbg .as-cnt{font-size:12px;color:#7a7596}#fbg .as-cnt:empty{display:none}
 #fbg .as-save{display:inline-flex;align-items:center;gap:6px;height:44px;padding:0 16px;border-radius:999px;border:1.5px solid #d3caff;background:#fff;color:#5338d8;font:600 13px Prompt,sans-serif;cursor:pointer;transition:border-color .2s,background-color .2s;animation:asFd .3s ease both}
@@ -7798,7 +7800,7 @@ async function go(acc,C){C=C||[acc];asRec(C);/* R68: with several linked account
  try{const d=await fetchAll();done_(d);}catch(e){if(bg){stQ('',1);return;}st('ดึงข้อมูลไม่สำเร็จ: '+e.message,1);$g('fbgBody').innerHTML='<button type="button" class="fbb" id="fbgRetry">ลองใหม่</button> <button type="button" class="fbb fbsec" id="fbgPick" style="margin-top:8px">เลือกบัญชีอื่น</button>';$g('fbgRetry').onclick=()=>location.reload();$g('fbgPick').onclick=()=>{try{sessionStorage.setItem('ap-pick','1');}catch(e){}location.reload();};}}
 const LS={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v);}catch(e){return d;}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}};
 function picker(L,pre){gmOff();const sel=new Set(pre);st('');{const pp=$g('fbgBody').parentNode.querySelector(':scope>p');if(pp)pp.textContent='กดชุดบัญชีเพื่อเปิดทันที หรือเลือกบัญชีเองด้านล่าง';}
- {const bx=$g('fbgBody').closest('.bx');if(bx)bx.classList.add('wide');}$g('fbgBody').innerHTML='<div class="as-top" id="asTop"></div><section class="as-sec as-secall"><div class="as-sh as-allh" id="asAllH"></div><div class="fbq"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="fbgQ" placeholder="ค้นหาชื่อหรือเลขบัญชี ('+L.length+' บัญชี)"></div><div class="fbl" id="fbgL"></div></section><div class="as-new" id="asNew" hidden><input id="asNm" maxlength="40" placeholder="ตั้งชื่อชุดบัญชีนี้ไว้เรียกใช้ครั้งหน้า"><button type="button" class="as-ok" id="asOk">บันทึกชุด</button><button type="button" class="as-cn" id="asCn">ยกเลิก</button></div><div class="as-ft"><div class="as-rg" id="asRg"></div><span class="as-cnt" id="asCnt"></span><button type="button" class="as-save" id="asSave" hidden>'+AS_I.plus+'บันทึกเป็นชุด</button><button class="fbb" id="fbgGo"></button></div>';
+ {const bx=$g('fbgBody').closest('.bx');if(bx)bx.classList.add('wide');}$g('fbgBody').innerHTML='<div class="as-top" id="asTop"></div><section class="as-sec as-secall"><div class="as-sh as-allh" id="asAllH"></div><div class="fbq"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="fbgQ" placeholder="ค้นหาชื่อหรือเลขบัญชี ('+L.length+' บัญชี)"></div><div class="fbl" id="fbgL"></div></section><div class="as-new" id="asNew" hidden><input id="asNm" maxlength="40" placeholder="ตั้งชื่อชุดบัญชีนี้ไว้เรียกใช้ครั้งหน้า"><button type="button" class="as-ok" id="asOk">บันทึกชุด</button><button type="button" class="as-cn" id="asCn">ยกเลิก</button></div><div class="as-ft"><span class="as-cnt" id="asCnt"></span><button type="button" class="as-save" id="asSave" hidden>'+AS_I.plus+'บันทึกเป็นชุด</button><button class="fbb" id="fbgGo"></button></div>';
  const draw=()=>{const q=($g('fbgQ').value||'').trim().toLowerCase();
   /* R577 group by Business */const it=([a,i])=>'<label class="fbi'+(sel.has(a.account_id)?' on':'')+'"><input type="checkbox" data-i="'+i+'"'+(sel.has(a.account_id)?' checked':'')+'><span>'+esc(a.name)+'<small>act_'+esc(a.account_id)+' · '+esc(a.currency)+'</small></span><button type="button" class="as-pin'+(asPins().includes(a.account_id)?' on':'')+'" data-pin="'+esc(a.account_id)+'" title="ปักหมุดบัญชีนี้" aria-label="ปักหมุด">'+AS_I.star+'</button></label>';
    const V=L.map((a,i)=>[a,i]).filter(([a])=>!q||(a.name+' '+a.account_id+' '+((a.business&&a.business.name)||'')).toLowerCase().includes(q)),G0={};V.forEach(x=>{const b=x[0].business,k=b&&b.id?b.id:'_';(G0[k]=G0[k]||{n:b&&b.name?b.name:'ไม่อยู่ใน Business (บัญชีส่วนตัว)',L:[]}).L.push(x);});
@@ -7820,6 +7822,7 @@ function picker(L,pre){gmOff();const sel=new Set(pre);st('');{const pp=$g('fbgBo
  const rgDraw=()=>{const B=$g('asRg');if(!B)return;const r=liveRange(),t=ymd(new Date());
   B.innerHTML='<button type="button" class="as-rgb" aria-haspopup="true" title="ช่วงวันที่ของข้อมูลที่จะเปิด">'+AS_I.clock+'<span><b>'+RGN[r.k]+'</b><small>'+rgT(r)+'</small></span><svg class="as-rgc" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button><div class="as-rgp" hidden><div class="as-rgh">ช่วงวันที่ของข้อมูล</div><div class="as-rgl">'+Object.keys(RGN).filter(k=>k!=='custom').map(k=>'<button type="button" data-rk="'+k+'"'+(r.k===k?' class="on"':'')+'>'+RGN[k]+'</button>').join('')+'</div><div class="as-rgx"><b>กำหนดเอง</b><label><small>ตั้งแต่</small><input type="date" id="asRgS" max="'+t+'" value="'+r.since+'"></label><label><small>ถึง</small><input type="date" id="asRgU" max="'+t+'" value="'+r.until+'"></label><button type="button" class="as-rgok" id="asRgOk">ใช้ช่วงนี้</button></div><p class="as-rgn">ช่วงสั้นโหลดเร็วกว่า</p></div>';};
  const rgSet=r=>{try{localStorage.setItem('ap-range',JSON.stringify(r));}catch(e){}rgDraw();const b=document.querySelector('#asRg .as-rgb');if(b){b.classList.remove('as-rgf');void b.offsetWidth;b.classList.add('as-rgf');}};
+ {const ob=$g('asRg');if(ob)ob.remove();const bx=$g('fbgBody').closest('.bx');if(bx)bx.insertAdjacentHTML('beforeend','<div class="as-rg" id="asRg"></div>');}
  rgDraw();
  $g('asRg').onclick=e=>{const B=$g('asRg'),P=B.querySelector('.as-rgp');
   if(e.target.closest('.as-rgb')){P.hidden=!P.hidden;B.classList.toggle('open',!P.hidden);return;}
