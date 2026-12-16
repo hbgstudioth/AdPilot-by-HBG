@@ -16410,6 +16410,7 @@ window.__repBuild=build;
 #v-bill .bl-gt{display:flex;align-items:center;gap:10px}#v-bill .bl-gt b{font-size:17px;font-variant-numeric:tabular-nums}#v-bill .bl-gt .btn{min-height:34px}
 #v-bill .bl-tw{overflow-x:auto}
 #v-bill .bl-t{width:100%;border-collapse:collapse;font-size:13px}
+#v-bill .bl-ta{table-layout:fixed;min-width:930px}#v-bill .bl-ta .c-p{width:150px}#v-bill .bl-ta .c-m{width:140px}#v-bill .bl-ta .c-s{width:130px}#v-bill .bl-ta .c-l{width:300px}#v-bill .bl-ta td:first-child{overflow:hidden;text-overflow:ellipsis}#v-bill .bl-ta .bl-an{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #v-bill .bl-t th{font-weight:500;color:var(--mut);font-size:12px;text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
 #v-bill .bl-t td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:middle}#v-bill .bl-t tr:last-child td{border-bottom:0}
 #v-bill .bl-t .r{text-align:right}#v-bill .bl-v{font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}#v-bill .bl-t td.mut{font-variant-numeric:tabular-nums;white-space:nowrap}
@@ -16491,7 +16492,7 @@ function draw(){const B=$('blBody');if(!B)return;const M=months();if(!ST.m)ST.m=
  if(!GS.length)h+='<section class="card bl-empty">'+I('card')+'<p>ไม่มีบัญชีที่มียอดใน'+mLbl(ST.m)+'</p></section>';
  GS.forEach(([k,gp])=>{gp.L.sort((x,y)=>y.v-x.v);const gt=sumBy(gp.L);
   h+='<section class="card bl-g"><div class="bl-gh"><div><h3>'+I('building')+esc(gp.n)+'</h3><small>'+gp.L.length+' บัญชี</small></div><div class="bl-gt"><b>'+sumTxt(gt)+'</b><button type="button" class="btn sec sm" data-blcp="'+esc(k)+'">'+I('copy')+'คัดลอกสรุปส่งลูกค้า</button></div></div>'
-   +'<div class="bl-tw"><table class="bl-t"><thead><tr><th>บัญชีโฆษณา</th><th>วิธีจ่าย</th><th class="r">'+mLbl(ST.m)+'</th><th class="r">เดือนก่อน</th><th class="r">สัดส่วน</th><th></th></tr></thead><tbody>'
+   +'<div class="bl-tw"><table class="bl-t bl-ta"><colgroup><col><col class="c-p"><col class="c-m"><col class="c-m"><col class="c-s"><col class="c-l"></colgroup><thead><tr><th>บัญชีโฆษณา</th><th>วิธีจ่าย</th><th class="r">'+mLbl(ST.m)+'</th><th class="r">เดือนก่อน</th><th class="r">สัดส่วน</th><th></th></tr></thead><tbody>'
    +gp.L.map(a=>{const p=PAY(a.pt),gv=gt[a.cur]||0,sh=gv?a.v/gv*100:0,inv=(p[0]!=='inv'?[]:DATA.INV||[]).filter(v=>v.bid===a.bid&&String(v.d).slice(0,7)===ST.m&&v.url);
     return'<tr><td><b class="bl-an">'+esc(a.n)+'</b><button type="button" class="bl-id" data-blid="'+esc(a.id)+'" title="คัดลอก ID">'+esc(a.id)+I('copy')+'</button>'+(a.bad?'<small class="bl-w">ดึงยอดไม่สำเร็จ</small>':'')+'</td>'
      +'<td><span class="bl-pt bl-'+p[0]+'">'+p[1]+'</span></td><td class="r bl-v">'+money(a.v,a.cur)+'</td><td class="r mut">'+(a.pv?money(a.pv,a.cur):'-')+'</td>'
