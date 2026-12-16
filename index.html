@@ -4772,6 +4772,7 @@ html[data-theme=dark] .pac-o:hover{background:#2a2540}
 .cxd-i{width:100%;display:flex;align-items:center;gap:8px;border:0;background:none;font:inherit;font-size:13px;color:var(--ink);text-align:left;padding:8px 10px;border-radius:9px;cursor:pointer}
 .cxd-i:hover{background:var(--sf)}
 .cxd-i.on{background:#f0ebff;color:#5b3fd6;font-weight:600}
+.ow-nt{font-size:11px;color:var(--mut);padding:8px 10px 4px;border-top:1px solid var(--line,#eee);margin-top:4px;line-height:1.4}
 .cxd-i span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .cxd-i b{flex:none;font-size:11px;font-weight:600;color:var(--mut);background:var(--sf);border-radius:999px;padding:1px 7px}
 .cxd-i.on b{background:#6c4df6;color:#fff}
@@ -13933,7 +13934,7 @@ async function loadThread(cid,quiet,older){const c=CH.convs[cid];if(!c)return;co
   if(older){CH.msgs[cid]=msgMerge(L,cur);CH.mnext[cid]=nx;}
   else{const have=cur.filter(m=>m.id),loc=cur.filter(m=>!m.id&&(m._pend||m._fail||(m._ok&&!L.some(x=>x.message===m.message&&x.from&&x.from.id===c.pid&&T(x.created_time)>=T(m.created_time)-12e4)))),gap=have.length&&L.length&&nx&&T(L[0].created_time)>T(have[have.length-1].created_time);
    if(have.length&&!gap){CH.msgs[cid]=msgMerge(have,L).concat(loc);if(!(cid in CH.mnext))CH.mnext[cid]=nx;}else{CH.msgs[cid]=L.concat(loc);CH.mnext[cid]=nx;}}
-  CH.selUpd=c.upd;if(CH.sel===cid)renderMsgs(older);if(!older&&CH.mnext[cid])autoOlder(cid);}
+  CH.selUpd=c.upd;if(CH.sel===cid)renderMsgs(older);{const h=introOf(c,CH.msgs[cid]);if(h)autoOwn(c,h);}if(!older&&CH.mnext[cid])autoOlder(cid);}
  catch(e){if(box&&!quiet)box.innerHTML=errBox(e,'thread');}}
 /* R450 older messages load by themselves back to 7 days; anything older loads one page per tap */
 const AUTO_BACK=7*864e5;
@@ -14938,7 +14939,7 @@ function scanThread(c){const L=CH.msgs[c.id]||[];let ch=false;const r=crmOf(c);
   if(!r.ad&&ADX.test(m.message||'')){r.ad={t:m.created_time,x:String(m.message).slice(0,200)};ch=true;}});
  if(L.length&&!CH.mnext[c.id]){const f=L.find(m=>!m._pend);if(f&&r.first!==f.created_time){r.first=f.created_time;ch=true;}}
  if(ch)crmSave();return ch;}
-function scanLast(c){if(c.last.fromPage)return;phFind(c.last.text).forEach(p=>crmAdd(c,'ph',p));if(!crmGet(c).ad&&ADX.test(c.last.text||'')){crmOf(c).ad={t:c.last.t,x:c.last.text};crmSave();}}
+function scanLast(c){if(c.last.fromPage){if(CH.metaDone&&!ownerOf(c)){const n=introName(c.last.text);if(n)autoOwn(c,n);}return;}phFind(c.last.text).forEach(p=>crmAdd(c,'ph',p));if(!crmGet(c).ad&&ADX.test(c.last.text||'')){crmOf(c).ad={t:c.last.t,x:c.last.text};crmSave();}}
 const BANKS=[['kbank','กสิกรไทย','#138f2d'],['scb','ไทยพาณิชย์','#4e2a84'],['bbl','กรุงเทพ','#1e4598'],['ktb','กรุงไทย','#00a6e6'],['bay','กรุงศรี','#c79a00'],['ttb','ทีทีบี','#0050f0'],['gsb','ออมสิน','#eb198d'],['pp','พร้อมเพย์','#113566'],['tmn','TrueMoney','#ff7d00'],['card','บัตรเครดิต / เดบิต','#475569'],['cash','เงินสด','#16a34a'],['other','อื่นๆ','#6b7280']];
 const bankOf=k=>BANKS.find(b=>b[0]===k)||BANKS[BANKS.length-1];
 const baht=v=>'฿'+(+v||0).toLocaleString('th-TH',{maximumFractionDigits:2});
@@ -14962,7 +14963,7 @@ function renderFl(){const el=$('chFl');if(!el)return;const P=Object.values(CH.co
  const n=k=>k==='all'?P.length:P.filter(c=>fOk(c,k)).length,fl=(CF.find(([k])=>k===CH.f)||CF[0])[1],A=['@me','@none'].concat(teamList());
  const it=(attr,v,on,l,c)=>'<button type="button" class="cxd-i'+(on?' on':'')+'" '+attr+'="'+esc(v)+'"><span>'+l+'</span><b>'+(c>999?'999+':c)+'</b></button>';
  el.innerHTML=cxDD('f',ic('filter',1)+'<span class="cxd-k">แสดง</span><span class="cxd-v">'+esc(fl)+'</span>',CF.map(([k,l])=>it('data-f',k,CH.f===k,esc(l),n(k))).join(''),CH.f!=='all')+
-  cxDD('own',ic('users',1)+'<span class="cxd-k">ผู้ดูแล</span><span class="cxd-v">'+esc(CH.own?ownLbl(CH.own):'ทุกคน')+'</span>',it('data-fown','',!CH.own,'ทุกคน',P.length)+A.map(o=>it('data-fown',o,CH.own===o,esc(ownLbl(o)),P.filter(c=>ownOk(c,o)).length)).join(''),!!CH.own);}
+  cxDD('own',ic('users',1)+'<span class="cxd-k">ผู้ดูแล</span><span class="cxd-v">'+esc(CH.own?ownLbl(CH.own):'ทุกคน')+'</span>',it('data-fown','',!CH.own,'ทุกคน',P.length)+A.map(o=>it('data-fown',o,CH.own===o,esc(ownLbl(o)),P.filter(c=>ownOk(c,o)).length)).join('')+'<div class="ow-nt">'+ownNote()+'</div>',!!CH.own);}
 function renderFp(){const fp=$('chFp');if(!fp)return;const P=Object.values(CH.convs).filter(c=>CH.pg==='all'||c.pid===CH.pg);
  const A=['@me','@none'].concat(teamList());
  fp.innerHTML='<div class="cx-fpg"><small>แสดงแชท</small><div>'+CF.map(([k,l])=>{const n=k==='all'?P.length:P.filter(c=>fOk(c,k)).length;return'<button type="button" data-f="'+k+'" class="'+(CH.f===k?'on':'')+'">'+l+'<b>'+n+'</b></button>';}).join('')+'</div></div>'+
@@ -15115,15 +15116,15 @@ function teamList(){const m=new Set(teamLocal().concat(TEAMS));Object.values(OW)
 const ownAv=n=>'<i class="ow-av" style="--oc:'+colOf('own'+n)+'">'+esc(String(n).trim().replace(/^[เแโใไ]/,'').slice(0,1).toUpperCase())+'</i>';
 const okey=(pid,psid)=>pid+'|'+psid;
 function ownerOf(c){const o=OW[okey(c.pid,c.cust.id||c.id)];return o?o.n:(crmGet(c).own||'');}
-async function metaLoad(){const fn=adrFn();if(!fn||!CH.pages)return;let ch=false;
+async function metaLoad(){const fn=adrFn();if(!fn){CH.metaDone=1;return;}if(!CH.pages)return;let ch=false;
  await Promise.all(CH.pages.map(async p=>{try{const r=await fetch(fn+'?'+qs({page_id:p.id,kind:'meta'}),{headers:{'x-page-token':p.tok}});const j=await r.json();if(!r.ok||!Array.isArray(j.data))throw new Error(j.error||r.status);
    Object.keys(OW).forEach(k=>{if(k.startsWith(p.id+'|'))delete OW[k];});
-   j.data.forEach(x=>{if(x.k==='owner'&&x.v&&x.v.n)OW[okey(p.id,x.psid)]={n:String(x.v.n),by:x.by_name,t:x.updated_at};if(x.k==='admins'&&Array.isArray(x.v))x.v.forEach(n=>{if(n&&!TEAMS.includes(n))TEAMS.push(String(n));});});
+   j.data.forEach(x=>{if(x.k==='owner'&&x.v&&x.v.n)OW[okey(p.id,x.psid)]={n:String(x.v.n),by:x.by_name,t:x.updated_at,a:x.v.a?1:0};if(x.k==='admins'&&Array.isArray(x.v))x.v.forEach(n=>{if(n&&!TEAMS.includes(n))TEAMS.push(String(n));});});
    CH.metaOk=true;ch=true;}catch(e){CH.metaOk=false;console.warn('meta',p.id,e);}}));
- if(ch){renderList();if(CH.sel&&CH.convs[CH.sel])ownHead();}}
+ CH.metaDone=1;if(ch){renderList();if(CH.sel&&CH.convs[CH.sel])ownHead();}ownScan();}
 async function metaPut(pid,psid,k,v){const p=pageOf(pid),fn=adrFn();if(!p||!fn)throw new Error('ยังไม่ได้ตั้ง Supabase');
  const r=await fetch(fn,{method:'POST',headers:{'x-page-token':p.tok,'Content-Type':'application/json'},body:JSON.stringify({page_id:pid,psid,k,v,by:meName()})});const j=await r.json().catch(()=>({}));if(!r.ok||!j.ok)throw new Error(j.error||('HTTP '+r.status));}
-async function setOwner(c,n){const k=okey(c.pid,c.cust.id||c.id),prev=OW[k];if(n)OW[k]={n,by:meName(),t:new Date().toISOString()};else delete OW[k];renderList();ownHead();
+async function setOwner(c,n){const k=okey(c.pid,c.cust.id||c.id),prev=OW[k];{const r=crmOf(c);if(n)delete r.owoff;else r.owoff=1;crmSave();}if(n)OW[k]={n,by:meName(),t:new Date().toISOString()};else delete OW[k];renderList();ownHead();
  try{await metaPut(c.pid,c.cust.id||c.id,'owner',n?{n}:null);const r=crmOf(c);if(r.own){delete r.own;crmSave();}}
  catch(e){if(prev)OW[k]=prev;else delete OW[k];const r=crmOf(c);if(n)r.own=n;else delete r.own;crmSave();renderList();ownHead();
   if(!CH.ownWarn){CH.ownWarn=1;alert('บันทึกผู้รับผิดชอบให้ทั้งทีมไม่ได้ ('+e.message+')\nเก็บไว้ในเครื่องนี้ก่อน ต้องอัปเดตฟังก์ชัน adref และสร้างตาราง chat_meta ใน Supabase');}}}
@@ -15140,6 +15141,38 @@ function teamMgr(){const L=teamList();
  modal('@users|รายชื่อแอดมิน','ใช้ติดชื่อผู้รับผิดชอบแชท แก้ชื่อแล้วแชทที่ติดชื่อเดิมจะเปลี่ยนตาม',
   '<div class="tg-l" id="owML">'+L.map(n=>'<div class="tg-r">'+ownAv(n)+'<input class="inp" data-owold="'+esc(n)+'" value="'+esc(n)+'" maxlength="40"><small>'+Object.values(OW).filter(o=>o.n===n).length+' แชท</small><button type="button" class="ci-cp" data-owdel="'+esc(n)+'" title="ลบชื่อ">'+ic('trash',1)+'</button></div>').join('')+'</div>'+
   '<form class="ci-add" id="owNewF" style="margin-top:10px"><input class="inp" name="n" maxlength="40" placeholder="เพิ่มชื่อแอดมิน" autocomplete="off"><button class="btn sec" type="submit">'+ic('plus',1)+'เพิ่ม</button></form>');}
+/* R727 auto owner: read the admin's self-introduction in the page's own messages ("แอดมินแพรวค่ะ", "ดิฉันชื่อ...", "Admin Bee", "แพรวยินดีให้บริการ")
+   and set that name as the chat's owner when the chat has none. A chat whose owner was removed by hand is never re-tagged. */
+const IN_T='(?=\\s|ค่ะ|คะ|ค่า|คับ|ครับ|คร้าบ|นะ|จ้า|จ้ะ|ยินดี|ดูแล|รับ|ขอ|จะ|ได้|พร้อม|ให้|จาก|ประจำ|เอง|ที่|สวัสดี|[!.,~)\\]:;"\'?\\-]|$)',
+ IN_N='((?:[A-Za-z][A-Za-z.]{1,14})|(?:[ก-ฮเแโใไ][\\u0E00-\\u0E7F]{1,11}?))',
+ IN_RX=[new RegExp('(?:แอดมิน|แอดมิ้น|แอ็ดมิน|แอด(?!มิ)|admin)\\s*(?:ชื่อ\\s*)?(?:น้อง|พี่)?\\s*'+IN_N+IN_T,'gi'),
+  new RegExp('(?:ดิฉัน|ผม|หนู|ฉัน|เรา)\\s*ชื่อ\\s*(?:น้อง|พี่)?\\s*'+IN_N+IN_T,'g'),
+  new RegExp('(?:^|\\s|ค่ะ|คะ|ครับ)(?:น้อง|พี่)?'+IN_N+'\\s*(?:ยินดีให้บริการ|ยินดีดูแล|ดูแลลูกค้า|รับเรื่อง)','g')],
+ IN_SP=['ขอ','จะ','ได้','ยินดี','ตอบ','แจ้ง','ส่ง','ช่วย','กำลัง','ทุก','เพจ','ของ','รบกวน','คุณ','ลูกค้า','ทาง','ทีม','เจ้าหน้าที่','คลินิก','ดูแล','ให้','แนะนำ','สอบถาม','เช็ค','เช็ก','ตรวจ','อยู่','ไม่','เป็น','พร้อม','ฝ่าย','ประจำ','ออนไลน์','รีบ','โทร','ติดต่อ','บอก','ถาม','ทราบ','กลับ','สะดวก','สามารถ','หมอ','ตอน','วันนี้','เพิ่ม','รับ','ค่ะ','ค่า','คะ','ครับ','คับ','จ้า','ส่วน','สรุป','แอด','มิน','ประเมิน','โปร','ราคา','คิว','จอง','นัด','ทำ','ต้อง','กรุณา','ลอง','เลย','ก็','คือ','แล้ว','ยัง','อีก','หรือ','ที่','ซึ่ง','นี้','นั้น','บ้าง','เหมือน','สวัสดี','อนุญาต','เข้า','ออก','ฝาก','เพื่อ','กับ','และ','แต่','จึง','จริง','ร้าน','บริษัท','ทั้ง','แชท','ข้อความ','ระบบ','อัตโนมัติ','ขณะ','ท่าน','คน','ขอโทษ','ยืนยัน','อธิบาย','เรียน','สนใจ','รายละเอียด','ข้อมูล','ส่วนลด','เคส','ผม','ดิฉัน','หนู','ฉัน','เรา'],
+ IN_SX=['มา','ไป','ดู','มี','รอ','นะ','เอง','ชื่อ','จ้ะ','นี่'],
+ IN_SE=/^(team|page|here|will|is|are|can|the|online|reply|support|bot|system|chat|and|of|to|for|ka|kha|krub|khrab|na|please|thank|thanks|would|has|have|from|admin|ads?|staff|on|in|at|we|i|you)$/i;
+const inOk=n=>!!n&&n.length>=2&&n.length<=15&&!IN_SX.includes(n)&&!IN_SP.some(w=>n.startsWith(w))&&!IN_SE.test(n)&&!n.includes('ชื่อ');
+function introName(t){t=String(t||'').slice(0,600);let best=null;
+ IN_RX.forEach(rx=>{rx.lastIndex=0;let m;while((m=rx.exec(t))){const n=m[1].replace(/\.+$/,'');if(inOk(n)&&(!best||m.index<best.i))best={n,i:m.index};if(!m[0])rx.lastIndex++;}});
+ if(!best)return'';const n=best.n;return/^[a-z]/i.test(n)?n[0].toUpperCase()+n.slice(1):n;}
+/* the newest page message that introduces someone wins (the admin who took over last) */
+function introOf(c,L){let h=null;(L||[]).forEach(m=>{if(m&&m.from&&m.from.id===c.pid&&m.message){const n=introName(m.message);if(n&&(!h||T(m.created_time)>=T(h.t)))h={n,t:m.created_time};}});return h&&h.n;}
+/* an intro "แฮม" or "ham" lands on a team name that already holds it ("Ham", "HamNapat Somnuan") */
+function inMap(n){const L=teamList(),lo=n.toLowerCase();return L.find(x=>x.toLowerCase()===lo)||L.find(x=>x.toLowerCase().split(/\s+/).includes(lo))||L.find(x=>lo.length>=3&&x.toLowerCase().startsWith(lo))||n;}
+let OWR=0;const ownRe=()=>{clearTimeout(OWR);OWR=setTimeout(()=>{renderList();if(CH.sel&&CH.convs[CH.sel])ownHead();},250);};
+function autoOwn(c,raw){if(!c||!raw||!CH.metaDone||ownerOf(c)||crmGet(c).owoff)return;const psid=c.cust.id||c.id,k=okey(c.pid,psid),n=inMap(raw);
+ OW[k]={n,by:'auto',t:new Date().toISOString(),a:1};OWS.hit++;ownRe();
+ metaPut(c.pid,psid,'owner',{n,a:1}).catch(()=>{if(OW[k]&&OW[k].a)delete OW[k];const r=crmOf(c);r.own=n;crmSave();ownRe();});}
+/* background: read recent messages of chats that have no owner yet, once per chat update */
+const OWS={on:false,done:0,tot:0,hit:0};
+async function ownScan(){if(OWS.on||!CH.metaDone)return;const C=Object.values(CH.convs||{}).filter(c=>!ownerOf(c)&&!crmGet(c).owoff&&crmGet(c).ows!==c.upd);if(!C.length)return;
+ OWS.on=true;OWS.done=0;OWS.tot=C.length;
+ const one=async c=>{const p=pageOf(c.pid);if(!p)return;let url=GV+c.id+'/messages?'+qs({fields:'message,created_time,from',limit:100,access_token:p.tok}),n=0,L=[];
+  try{while(url&&n<3){const j=await gj(url);L=L.concat(j.data||[]);url=j.paging&&j.paging.next;n++;}const h=introOf(c,L);if(h)autoOwn(c,h);const r=crmOf(c);r.ows=c.upd;crmSave();}catch(e){console.warn('own scan',e);}
+  OWS.done++;};
+ const Q=C.slice();try{await Promise.all([0,1].map(async()=>{while(Q.length)await one(Q.shift());}));}finally{OWS.on=false;ownRe();}}
+function ownNote(){const a=Object.values(OW).filter(o=>o&&o.a).length;
+ return OWS.on?'กำลังหาชื่อแอดมินจากแชท '+OWS.done+'/'+OWS.tot:'ติดชื่อให้เองจากข้อความแนะนำตัวของแอดมิน'+(a?' · '+a+' แชท':'');}
 async function teamRename(a,b){const L=teamList().map(x=>x===a?b:x).filter((x,i,A)=>x&&A.indexOf(x)===i);await teamSave(L);
  const J=[];Object.entries(OW).forEach(([k,o])=>{if(o.n===a){const [pid,psid]=k.split('|');o.n=b;J.push(metaPut(pid,psid,'owner',b?{n:b}:null).catch(()=>{}));if(!b)delete OW[k];}});
  Object.entries(CU).forEach(([k,r])=>{if(r.own===a){if(b)r.own=b;else delete r.own;}});crmSave();await Promise.all(J);renderList();ownHead();}
