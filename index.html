@@ -14239,7 +14239,7 @@ async function fetchRep(r){const K=r.since+'|'+r.until;const hit=RP.data[K];if(h
  const svOk=(p,at)=>{const S=SV[p.id];return!!(S&&S.cov&&S.cov[0]<=at&&S.cov[1]>=at);};
  const svAdd=(p,lo,hi,out,seen)=>{Object.values(SV[p.id].m).forEach(x=>{const r=x[0],t=T(r.updated_time);if(t>=lo&&t<hi&&!seen.has(r.id)){seen.add(r.id);out.push([r,p]);}});};const prog=()=>{const f=P.reduce((t,p)=>t+(pf[p.id]||0),0)/Math.max(1,P.length);setProg(f*0.25);const st=$('crStep'),W=P.filter(p=>(pf[p.id]||0)<1);if(st&&W.length)st.textContent='กำลังไล่รายการแชท: '+W.slice(0,3).map(p=>p.name+(ST[p.id]?' ('+ST[p.id].n.toLocaleString()+' แชท)':'')).join(', ')+(W.length>3?' และอีก '+(W.length-3)+' เพจ':'')+'...';};
  /* list a page's chats (newest first, 100 per call) until updated_time < stopAt; keeps the cursor + leftovers so the next phase continues where this stopped */
- const listTo=async(p,stopAt,out,live)=>{const s=ST[p.id]=ST[p.id]||{url:GV+p.id+'/conversations?'+qs({platform:'messenger',fields:'id,updated_time,message_count,link,participants,messages.limit(3){from,created_time}',limit:100,access_token:p.tok}),held:[],n:0,done:false};
+ const listTo=async(p,stopAt,out,live)=>{const s=ST[p.id]=ST[p.id]||{url:GV+p.id+'/conversations?'+qs({platform:'messenger',fields:'id,updated_time,message_count,link,participants',limit:100,access_token:p.tok}),held:[],n:0,done:false};
   const take=L=>{for(let i=0;i<L.length;i++){const c=L[i];if(T(c.updated_time)<stopAt){s.held=L.slice(i);return true;}out.push([c,p]);s.n++;}s.held=[];return false;};
   if(s.done)return;if(take(s.held))return;
   while(s.url&&s.n<50000){let j;try{j=await gjT(s.url);}catch(er){/* some Pages refuse the 3-message preview: list without it */const U=new URL(s.url),f=U.searchParams.get('fields')||'';if(!/messages\.limit/.test(f)||!/denied|permission|Unsupported/i.test(er.message||''))throw er;U.searchParams.set('fields',f.replace(/,?messages\.limit\(3\)\{[^}]*\}/,''));s.url=U.toString();j=await gjT(s.url);}const L=j.data||[];s.url=j.paging&&j.paging.next||null;if(take(L))return;if(live){pf[p.id]=s.url?Math.min(.9,1-1/(1+s.n/150)):1;prog();}}
@@ -14250,7 +14250,14 @@ async function fetchRep(r){const K=r.since+'|'+r.until;const hit=RP.data[K];if(h
   const need={};todo.forEach(x=>{const c=x[0],S=SV[c.pid],v=S&&S.m[c.id];if(v&&v[2]&&v[0].updated_time===c.u)(need[c.pid]=need[c.pid]||[]).push(c);});
   await Promise.all(Object.keys(need).map(async pid=>{const p=P.find(q=>q.id===pid),L=need[pid];for(let i=0;i<L.length;i+=200){const ch=L.slice(i,i+200),j=await ccCall(p,null,{kind:'get',ids:ch.map(c=>c.id)});if(!j||!Array.isArray(j.data))return;const by={};j.data.forEach(r=>by[r.conv_id]=r);
    ch.forEach(c=>{const r=by[c.id];if(r&&Array.isArray(r.msgs)&&r.msgs.length&&T(r.u)===T(c.u)){c.msgs=r.msgs;c.full=!!r.full;c._sv=1;}});}}));
-  /* R-pageonly: the latest 3 messages come with the list; if one of them is a customer message older than the report window, every message since then is from the Page
+  /* R742 the list no longer carries the 3-message preview (that made every list call slow on Pages with a broadcast, ~15 s per 100 chats).
+     Only chats that changed and are not in the shared cache get their preview now, 50 per call with multi-id lookup */
+  {const pv=todo.filter(x=>!x[0]._sv),byP={};pv.forEach(x=>{(byP[x[0].pid]=byP[x[0].pid]||[]).push(x[0]);});let dn=0;const tot=pv.length,st=live&&$('crStep');
+   await Promise.all(Object.keys(byP).map(async pid=>{const p=P.find(q=>q.id===pid),L=byP[pid],Q=[];for(let i=0;i<L.length;i+=50)Q.push(L.slice(i,i+50));
+    const one=async ch=>{try{const j=await gjT(GV+'?'+qs({ids:ch.map(c=>c.id).join(','),fields:'messages.limit(3){from,created_time}',access_token:p.tok}));ch.forEach(c=>{const r=j&&j[c.id];if(r&&r.messages)c._raw.messages=r.messages;});}catch(er){console.warn('preview',er);}
+     dn+=ch.length;if(st&&tot>100)st.textContent='กำลังเช็กแชทที่มีอัปเดต '+dn.toLocaleString()+' / '+tot.toLocaleString()+' แชท...';};
+    await Promise.all([0,1,2,3].map(async()=>{while(Q.length)await one(Q.shift());}));}));}
+  /* R-pageonly: the latest 3 messages (preview above); if one of them is a customer message older than the report window, every message since then is from the Page
      (a broadcast or follow-up to an old chat) and nothing in the window needs the full history, so use those 3 instead of reading the whole chat */
   todo.forEach(x=>{const c=x[0],k=x[1];if(c._sv)return;const L=((c._raw.messages||{}).data||[]).map(m=>({t:T(m.created_time),c:!(m.from&&m.from.id===c.pid),text:m.message||''}));
    if(!L.some(m=>m.c&&m.t<since))return;const last=k&&k.msgs&&k.msgs.length?k.msgs[k.msgs.length-1].t:-Infinity;c.msgs=(k?k.msgs:[]).concat(L.filter(m=>m.t>last)).sort((p,q)=>p.t-q.t);c.full=!!(k&&k.full);c._pv=1;c._gf=1;});
