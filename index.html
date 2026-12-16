@@ -3646,10 +3646,13 @@ html[data-theme=dark] .sp-b{background:#16151d;border-color:rgba(255,255,255,.1)
 .pcr-btn:hover{background:#ede7ff;border-color:#b9aaff;box-shadow:0 6px 16px -10px rgba(108,77,246,.6)}
 .wc.pcr-c{cursor:pointer;border-radius:8px;transition:background .25s,box-shadow .25s}.wc.pcr-c:hover,.wc.pcr-c:focus-visible{background:color-mix(in srgb,#6c4df6 10%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,#6c4df6 35%,transparent);outline:none}
 .wc.pcr-c i{transition:filter .25s}.wc.pcr-c:hover i{filter:brightness(1.08) saturate(1.1)}
-.wc .pcr-go{display:inline-grid;place-items:center;width:20px;height:20px;margin-left:2px;border-radius:50%;background:#fff;box-shadow:0 0 0 1px rgba(108,77,246,.35),0 2px 6px -2px rgba(108,77,246,.35);color:#6c4df6;font-style:normal;flex:none;transition:background .25s,color .25s,transform .35s cubic-bezier(.22,1,.36,1)}
-.wc .pcr-go .vi{width:11px;height:11px}.wc.pcr-c:hover .pcr-go,.wc.pcr-c:focus-visible .pcr-go{background:#6c4df6;color:#fff;transform:translateX(2px)}
-.pcr-hint{display:flex;align-items:center;gap:6px;margin:8px 0 0;color:#6c4df6;font-weight:500}.pcr-hint .vi{width:13px;height:13px}
-html[data-theme=dark] .wc .pcr-go{background:rgba(123,92,255,.22);color:#c9bcff}
+.wc.pcr-c .num{display:inline-flex;align-items:center;gap:2px;padding:1px 6px 1px 8px;border-radius:999px;transition:background .25s,color .25s}
+.wc.pcr-F .num{background:#fde6ec;color:#c0566f}.wc.pcr-M .num{background:#ebe7ff;color:#5b3fd6}
+.wc.pcr-c .pcr-ch{width:11px;height:11px;transform:rotate(-90deg);opacity:.75;transition:transform .35s cubic-bezier(.22,1,.36,1)}
+.wc.pcr-F:hover .num,.wc.pcr-F:focus-visible .num{background:#c0566f;color:#fff}.wc.pcr-M:hover .num,.wc.pcr-M:focus-visible .num{background:#6c4df6;color:#fff}
+.pcr-hint{display:flex;align-items:center;gap:6px;margin:10px 0 0;color:var(--mut,#7a7690)}.pcr-hint .vi{width:13px;height:13px;color:#6c4df6}
+.wc.pcr-c:hover .pcr-ch{transform:rotate(-90deg) translateY(2px);opacity:1}
+html[data-theme=dark] .wc.pcr-F .num{background:rgba(224,110,140,.2);color:#f3a7b9}html[data-theme=dark] .wc.pcr-M .num{background:rgba(123,92,255,.22);color:#c9bcff}
 body.pcr-lock{overflow:hidden}
 .pcr-ov{position:fixed;inset:0;z-index:1200;display:grid;place-items:center;padding:16px;background:rgba(30,27,75,0);backdrop-filter:blur(0);transition:background .35s,backdrop-filter .35s}
 .pcr-ov[hidden]{display:none}.pcr-ov.in{background:rgba(30,27,75,.32);backdrop-filter:blur(4px)}
@@ -9442,7 +9445,7 @@ function renderWho(){const el=$('who');if(!el)return;const blk=(t,ic,ix,unit)=>{
  return'<div class="wb"><div class="wb-h"><span class="wb-t">'+I(ic,'s')+t+'</span><b class="num">'+fm(T)+'</b><span class="xs mut">'+unit+'</span>'+(ix===1&&T?'<button type="button" class="pcr-btn" data-pcr="" title="ดูว่าการซื้อเกิดจากครีเอทีฟไหน">'+I('image','s')+'ซื้อจากครีเอทีฟไหน</button>':'')+'</div>'+
  '<div class="wsx"><i style="flex:'+(F||0.0001)+';background:#d0708a"></i><i style="flex:'+(M||0.0001)+';background:#6c5ce7"></i>'+(U?'<i style="flex:'+U+';background:#94a3b8"></i>':'')+'</div>'+
  '<div class="wsl xs"><span><b style="color:#d0708a">หญิง '+fm(F)+'</b> '+(T?Math.round(F/T*100):0)+'%</span><span><b style="color:#6c5ce7">ชาย '+fm(M)+'</b> '+(T?Math.round(M/T*100):0)+'%</span>'+(U?'<span class="mut">ไม่ระบุ '+fm(U)+'</span>':'')+'</div>'+
- (T?'<div class="wag">'+DAGES.map((a,i)=>'<div class="wr"><span class="wa">'+a+'</span>'+['F','M'].map(x=>{const v=GA[x].d[i][ix];return'<div class="wc'+(ix===1&&v?' pcr-c':'')+'"'+(ix===1&&v?' data-pcr="'+x+'|'+a+'" role="button" tabindex="0"':'')+' title="'+GA[x].n+' '+a+': '+fm(v)+' '+unit+(v?' · ทุน '+cp(x,i)+'/'+unit:'')+(ix===1&&v?' · กดดูครีเอทีฟที่ทำให้ซื้อ':'')+'"><i style="width:'+(v&&mx?Math.max(v/mx*78,4):0)+'%;background:'+GA[x].c+'"></i><span class="num">'+(v?fm(v):'')+'</span>'+(ix===1&&v?'<em class="pcr-go" aria-hidden="true">'+I('image')+'</em>':'')+'</div>';}).join('')+'</div>').join('')+'</div>'+
+ (T?'<div class="wag">'+DAGES.map((a,i)=>'<div class="wr"><span class="wa">'+a+'</span>'+['F','M'].map(x=>{const v=GA[x].d[i][ix];return'<div class="wc'+(ix===1&&v?' pcr-c pcr-'+x:'')+'"'+(ix===1&&v?' data-pcr="'+x+'|'+a+'" role="button" tabindex="0"':'')+' title="'+GA[x].n+' '+a+': '+fm(v)+' '+unit+(v?' · ทุน '+cp(x,i)+'/'+unit:'')+(ix===1&&v?' · กดดูครีเอทีฟที่ทำให้ซื้อ':'')+'"><i style="width:'+(v&&mx?Math.max(v/mx*78,4):0)+'%;background:'+GA[x].c+'"></i><span class="num">'+(v?fm(v):'')+(ix===1&&v?I('chev','pcr-ch'):'')+'</span></div>';}).join('')+'</div>').join('')+'</div>'+
  (ix===1&&top?'<p class="pcr-hint xs">'+I('click')+'แตะแท่งยอดซื้อ เพื่อดูว่าซื้อจากครีเอทีฟไหน</p>':'')+(top?'<p class="wtop xs">'+I('spark','s')+'มากสุด: <b>'+GA[top[0]].n+' '+top[1]+'</b> '+fm(top[2])+' '+unit+' · ทุน '+cp(top[0],DAGES.indexOf(top[1]))+'/'+unit+'</p>':''):'<p class="xs mut wnone">ยังไม่มี'+t+'ในช่วงนี้</p>')+'</div>';};
  el.innerHTML=blk('การซื้อ','cart',1,'ครั้ง')+blk('การทัก (เริ่มแชท)','msg',2,'แชท');}
 /* R720 Audi: from the age/gender page, see which creatives the purchases came from (popup, ranked 1 2 3 with pictures). Uses per-ad age x gender purchase breakdown d.pg */
