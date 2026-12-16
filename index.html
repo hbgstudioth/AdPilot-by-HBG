@@ -6336,6 +6336,11 @@ html[data-theme=dark] .nc-tr{background:#13121a;border-color:rgba(255,255,255,.1
 .dcc .cc2.is-off img,.dcc .cc2.is-off video,.dcc .cc2.is-off iframe{filter:grayscale(.75) opacity(.8)}
 .dcs .bas li.is-off{background:color-mix(in srgb,#dc2626 4%,transparent);box-shadow:inset 3px 0 0 #dc2626}
 .dcs .bas li.is-on{box-shadow:inset 3px 0 0 #16a34a}
+/* R717 ad set cards read as real cards: white card, hairline border, soft shadow, status stripe kept */
+html body .dcs .bas li{background:#fff;border:1px solid #e6e1f5;box-shadow:inset 3px 0 0 var(--bas-c,#c9c2e6),0 1px 2px rgba(30,27,75,.04),0 10px 24px -18px rgba(60,40,150,.35);transition:box-shadow .3s cubic-bezier(.22,1,.36,1),border-color .2s}
+html body .dcs .bas li.is-on{--bas-c:#16a34a}
+html body .dcs .bas li.is-off{--bas-c:#dc2626;background:#fffafa;border-color:#f3dede}
+html body .dcs .bas li:hover{border-color:#d3caf5;box-shadow:inset 3px 0 0 var(--bas-c,#c9c2e6),0 1px 2px rgba(30,27,75,.05),0 16px 30px -18px rgba(60,40,150,.45)}
 .chf{display:inline-flex;gap:4px;padding:3px;border-radius:999px;background:var(--sf,#f3f1fa);margin-left:auto}
 .chf-b{display:inline-flex;align-items:center;gap:6px;border:0;background:transparent;font:inherit;font-size:12px;font-weight:600;color:var(--mut,#6b6890);padding:6px 12px;border-radius:999px;cursor:pointer}
 .chf-b i{width:8px;height:8px;border-radius:50%}.chf-on i{background:#16a34a}.chf-off i{background:#dc2626}
