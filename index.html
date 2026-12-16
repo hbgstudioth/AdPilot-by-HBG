@@ -6470,6 +6470,29 @@ html body #ctl .crow.cg-h{display:grid!important;flex-direction:initial}
 .rb2-end .sent{flex:1;min-width:240px;margin:0}
 .rb2-end #rAdd{flex:none;margin:0}
 @media(max-width:900px){.rb2-r{grid-template-columns:repeat(2,minmax(0,1fr))}.rb2-f.w2{grid-column:span 2}.rb2-end{padding-left:0}.rb2-s{padding:12px;gap:10px}}
+/* R739 schedule: numbered steps, clean hour bars (no pill tracks), every hour labelled, thicker day strips with an hour axis */
+.sc2-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:12px;margin-top:6px}
+.sc2-s{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border-radius:16px;background:light-dark(#fff,#16151d);border:1px solid light-dark(#ebe6ff,rgba(255,255,255,.08))}
+.sc2-b{flex:1;min-width:0;display:flex;flex-direction:column;gap:8px}.sc2-t{font-size:14px;font-weight:700;color:var(--ink)}
+.sc2-b .seg{width:100%;display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))}.sc2-b .seg button{justify-content:center}
+.sc2-h{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.sc2-h b{font-size:14px}.sc2-h small{font-size:12px;color:var(--mut);font-weight:400}
+.sc2-h2{margin:16px 0 4px}
+html body #v-control .hbc{padding:14px 16px!important;background:light-dark(#fff,#16151d)!important;border:1px solid light-dark(#ebe6ff,rgba(255,255,255,.08));border-radius:16px}
+html body #v-control .hbc-h{margin-bottom:6px!important}
+html body #v-control .hbc-b{height:190px!important;gap:4px}
+html body #v-control .hb-w{background:none!important;box-shadow:none!important;border-radius:0!important}
+html body #v-control .hb i{max-width:26px;border-radius:7px 7px 3px 3px}
+html body #v-control .hb.off i{background:color-mix(in srgb,var(--c) 22%,transparent)!important}
+html body #v-control .hb.off .hb-v{opacity:.45}
+html body #v-control .hb-x{font-size:9.5px;opacity:.6}html body #v-control .hb-x.m{opacity:1;font-weight:600;color:var(--ink)}
+html body #v-control .hdb{gap:6px!important;margin-top:4px!important}
+html body #v-control .hd-r{grid-template-columns:40px minmax(0,1fr) 54px 92px!important;font-size:12px!important}
+html body #v-control .hd-l{font-weight:600;color:var(--ink)}
+html body #v-control .hd-t{height:16px!important;gap:2px}
+html body #v-control .hd-t i{border-radius:4px}
+html body #v-control .hd-ax .hd-t{height:auto!important}html body #v-control .hd-ax b{font-size:10px;font-weight:600;color:var(--mut);text-align:left}
+html body #v-control .hd-ax .hd-n,html body #v-control .hd-ax .hd-m{font-size:10.5px;color:var(--mut)}
+@media(max-width:900px){.sc2-top{grid-template-columns:1fr}.sc2-b .seg{grid-template-columns:repeat(2,minmax(0,1fr))}html body #v-control .hb-x:not(.m){visibility:hidden}html body #v-control .hd-r{grid-template-columns:30px minmax(0,1fr) 44px!important}}
 /* R735 dashboard view / campaign-type controls read as buttons: white pill, label, chevron (Audi: round grey icons did not look clickable) */
 html:not(#_):not(#_) .ib-t,html:not(#_):not(#_) #dTabs .ib-t,html:not(#_):not(#_) #dTabs .ib-t.on{height:36px;min-width:0;padding:0 10px 0 12px!important;border-radius:12px!important;background:#fff!important;border:1px solid #e3dcff!important;color:#4c35c9!important;box-shadow:0 1px 2px rgba(30,27,75,.06)!important;display:inline-flex;align-items:center;gap:6px;font:inherit;font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap;align-self:center}
 html:not(#_):not(#_) .ib-t:hover,html:not(#_):not(#_) #dTabs .ib-t:hover{background:#f5f2ff!important;border-color:#b9a8ff!important}
@@ -6864,10 +6887,11 @@ html[data-theme=dark]:not(#_):not(#_) .ib-t,html[data-theme=dark]:not(#_):not(#_
       </section>
       <section class="card" data-ctp="sch">
         <div class="sec-h"><span class="n"><svg class="vi"><use href="#i-clock"/></svg></span><h2>ตั้งเวลาเปิด-ปิดแอด</h2></div>
-        <div class="g2" style="align-items:end"><div><label class="f" for="schC">ใช้กับ</label><select class="inp" id="schC"></select></div>
-        <div class="seg" id="schP"><button data-p="all">เปิดตลอด</button><button data-p="night">ปิดตี 1-6</button><button data-p="admin">เวลาแอดมิน</button><button data-p="ai" class="on">AI แนะนำ</button></div></div>
-        <div class="hbc"><div class="hbc-h"><b>ผลลัพธ์และต้นทุนรายชั่วโมง</b><span class="hbc-lg"><span><i style="background:var(--ok)"></i>ต้นทุน/ผลลัพธ์ ต่ำ</span><span><i style="background:var(--warn)"></i>ปานกลาง</span><span><i style="background:var(--bad)"></i>ต้นทุน/ผลลัพธ์ สูง</span><span><i class="off"></i>ปิดอยู่</span></span></div>
-          <div class="hbc-c" id="hbc"></div><p class="xs mut" style="margin:6px 0 0">ความสูงแท่ง = จำนวนแชทเฉลี่ยต่อชั่วโมง · สี = ต้นทุนต่อผลลัพธ์ · แตะแท่งเพื่อเปิด/ปิดชั่วโมงนั้นทุกวัน</p></div>
+        <div class="sc2-top"><div class="sc2-s"><span class="rb2-n">1</span><div class="sc2-b"><label class="sc2-t" for="schC">เลือกแคมเปญ</label><select class="inp" id="schC"></select></div></div>
+        <div class="sc2-s"><span class="rb2-n">2</span><div class="sc2-b"><span class="sc2-t">เลือกรูปแบบเวลา</span><div class="seg" id="schP"><button data-p="all">เปิดตลอด</button><button data-p="night">ปิดตี 1-6</button><button data-p="admin">เวลาแอดมิน</button><button data-p="ai" class="on">AI แนะนำ</button></div></div></div></div>
+        <div class="hbc"><div class="hbc-h"><span class="sc2-h"><span class="rb2-n">3</span><b>ปรับรายชั่วโมง</b><small>แตะแท่งเพื่อเปิด/ปิดชั่วโมงนั้นทุกวัน</small></span><span class="hbc-lg"><span><i style="background:var(--ok)"></i>ต้นทุน/ผลลัพธ์ ต่ำ</span><span><i style="background:var(--warn)"></i>ปานกลาง</span><span><i style="background:var(--bad)"></i>ต้นทุน/ผลลัพธ์ สูง</span><span><i class="off"></i>ปิดอยู่</span></span></div>
+          <div class="hbc-c" id="hbc"></div><p class="xs mut" style="margin:6px 0 0">ความสูงแท่ง = จำนวนแชทเฉลี่ยต่อชั่วโมง · สี = ต้นทุนต่อผลลัพธ์ · แท่งจาง = ปิดอยู่</p></div>
+        <div class="sc2-h sc2-h2"><span class="rb2-n">4</span><b>ตรวจรายวัน</b><small>สีม่วง = เปิด · ปรับละเอียดรายวันได้ในตารางด้านล่าง</small></div>
         <div class="hdb" id="hdb"></div>
         <details class="hm-d"><summary>ตารางละเอียดรายวัน x รายชั่วโมง</summary><div class="scroll" style="margin-top:10px"><div class="hm" id="hm"></div></div></details>
         <div class="lg"><span><i style="background:var(--blue)"></i>เปิด</span><span><i style="background:var(--sf2)"></i>ปิด</span><span><i style="background:var(--ok)"></i>ต้นทุน/ผลลัพธ์ ต่ำ</span><span><i style="background:var(--warn)"></i>ปานกลาง</span><span><i style="background:var(--bad)"></i>ต้นทุน/ผลลัพธ์ สูง</span><span>แตะหรือลากบนช่องเพื่อเปิด/ปิด</span></div>
@@ -11997,8 +12021,8 @@ addEventListener('pointerup',()=>{if(drag!==null){drag=null;[...$('schP').childr
 function paint(c){SCH[+c.dataset.d][+c.dataset.h]=drag;c.classList.toggle('on',drag);renderHbc();}
 function renderHbc(){const qc=['var(--ok)','var(--warn)','var(--bad)','var(--bad)'];const mx=Math.max(...HMSG);
  $('hbc').innerHTML='<div class="hbc-y"><span>'+mx+'</span><span>'+Math.round(mx/2)+'</span><span>0</span></div><div class="hbc-b">'+HMSG.map((v,h)=>{const on=SCH.filter(r=>r[h]).length;const st=on===7?'on':on===0?'off':'part';const cpa=Math.round(25*HCPA[HQ[h]]);
-  return'<button type="button" class="hb '+st+'" data-h="'+h+'" style="--c:'+qc[HQ[h]]+'" title="'+String(h).padStart(2,'0')+':00 · แชท ~'+v+'/ชม. · ต้นทุน/ผลลัพธ์ ~'+cpa+' ฿ · เปิด '+on+'/7 วัน"><span class="hb-v num">'+v+'</span><span class="hb-w"><i style="height:'+Math.max(3,v/mx*100)+'%"></i></span><span class="hb-x num">'+(h%3===0?h:'')+'</span></button>';}).join('')+'</div>';
- const mxd=24;$('hdb').innerHTML=SCH.map((r,d)=>{const n=r.filter(Boolean).length;const res=r.reduce((a,on,h)=>a+(on?HMSG[h]:0),0);return'<div class="hd-r"><span class="hd-l">'+DAYS[d]+'</span><div class="hd-t">'+r.map(on=>'<i class="'+(on?'on':'')+'"></i>').join('')+'</div><span class="hd-n num">'+n+' ชม.</span><span class="hd-m num">~'+res+' แชท</span></div>';}).join('');}
+  return'<button type="button" class="hb '+st+'" data-h="'+h+'" style="--c:'+qc[HQ[h]]+'" title="'+String(h).padStart(2,'0')+':00 · แชท ~'+v+'/ชม. · ต้นทุน/ผลลัพธ์ ~'+cpa+' ฿ · เปิด '+on+'/7 วัน"><span class="hb-v num">'+v+'</span><span class="hb-w"><i style="height:'+Math.max(3,v/mx*100)+'%"></i></span><span class="hb-x num'+(h%3===0?' m':'')+'">'+String(h).padStart(2,'0')+'</span></button>';}).join('')+'</div>';
+ const mxd=24;$('hdb').innerHTML='<div class="hd-r hd-ax"><span></span><div class="hd-t">'+Array.from({length:24},(_,h)=>'<b>'+(h%3===0?String(h).padStart(2,'0'):'')+'</b>').join('')+'</div><span class="hd-n">เปิด</span><span class="hd-m">แชทโดยประมาณ</span></div>'+SCH.map((r,d)=>{const n=r.filter(Boolean).length;const res=r.reduce((a,on,h)=>a+(on?HMSG[h]:0),0);return'<div class="hd-r"><span class="hd-l">'+DAYS[d]+'</span><div class="hd-t">'+r.map(on=>'<i class="'+(on?'on':'')+'"></i>').join('')+'</div><span class="hd-n num">'+n+' ชม.</span><span class="hd-m num">~'+res+' แชท</span></div>';}).join('');}
 $('hbc').addEventListener('click',e=>{const b=e.target.closest('.hb');if(!b)return;const h=+b.dataset.h;const all=SCH.every(r=>r[h]);SCH.forEach(r=>{r[h]=!all;});[...$('schP').children].forEach(x=>x.classList.remove('on'));renderSch('custom');const hrs=SCH.flat().filter(Boolean).length;$('whySch').textContent='ปรับเอง · เปิด '+hrs+' จาก 168 ชั่วโมง/สัปดาห์ ระบบจะส่งคำสั่งเปิด-ปิดผ่าน MCP ตามตารางนี้';});
 $('schP').onclick=e=>{const b=e.target.closest('button');if(b)preset(b.dataset.p);};
 
