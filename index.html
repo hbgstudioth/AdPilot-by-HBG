@@ -3641,6 +3641,47 @@ html[data-theme=dark] .sp-b{background:#16151d;border-color:rgba(255,255,255,.1)
 .bc2-src{display:flex;align-items:center;gap:6px;margin:6px 0 2px;padding:6px 10px;border-radius:10px;background:#eefaf3;border:1px solid #cdebd9;font-size:12.5px;color:#2f6f4f}.bc2-src .vi{width:14px;height:14px;flex:none}.bc2-src b{color:#1f5a3d}.bgrp-z{opacity:.92}.bgrp-z .bgrp-h{color:#8a6d3b}.bc2-s{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:12.5px;color:#5b3fd6;font-weight:600}.bc2-s .vi{width:14px;height:14px}
 .bc2-k.bc2-k3{grid-template-columns:repeat(3,minmax(0,1fr))!important}.bc2-k3>div>span{white-space:nowrap;font-size:11.5px;letter-spacing:-.1px}
 .bc2-k b,.bc2-kx b{font-variant-numeric:tabular-nums}
+/* R720 purchases by creative popup */
+.pcr-btn{margin-left:auto;display:inline-flex;align-items:center;gap:5px;height:28px;padding:0 11px;border-radius:999px;border:1px solid #d8cffd;background:#f6f3ff;color:#5a3de0;font:inherit;font-size:11.5px;font-weight:600;cursor:pointer;transition:background .2s,border-color .2s,box-shadow .3s}
+.pcr-btn:hover{background:#ede7ff;border-color:#b9aaff;box-shadow:0 6px 16px -10px rgba(108,77,246,.6)}
+.wc.pcr-c{cursor:pointer;border-radius:8px;transition:background .2s}.wc.pcr-c:hover{background:color-mix(in srgb,#6c4df6 8%,transparent)}
+body.pcr-lock{overflow:hidden}
+.pcr-ov{position:fixed;inset:0;z-index:1200;display:grid;place-items:center;padding:16px;background:rgba(30,27,75,0);backdrop-filter:blur(0);transition:background .35s,backdrop-filter .35s}
+.pcr-ov[hidden]{display:none}.pcr-ov.in{background:rgba(30,27,75,.32);backdrop-filter:blur(4px)}
+.pcr-bx{width:min(760px,100%);max-height:calc(100vh - 32px);display:flex;flex-direction:column;background:#fff;border-radius:22px;box-shadow:0 40px 80px -30px rgba(30,20,90,.5);overflow:hidden;opacity:0;transform:translateY(14px);transition:opacity .45s cubic-bezier(.22,1,.36,1),transform .55s cubic-bezier(.22,1,.36,1)}
+.pcr-ov.in .pcr-bx{opacity:1;transform:none}
+.pcr-hd{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:18px 20px 10px}
+.pcr-hd h3{display:flex;align-items:center;gap:7px;margin:0;font-size:16px;color:#1e1b4b}.pcr-hd h3 .vi{color:#3f9a72}
+.pcr-hd p{margin:4px 0 0;font-size:12px;color:#7a7596}.pcr-hd p b{color:#1e1b4b}
+.pcr-x{width:32px;height:32px;border-radius:10px;border:0;background:#f4f2fb;color:#6e6a8f;display:grid;place-items:center;cursor:pointer}.pcr-x:hover{background:#ebe7f8}
+.pcr-fl{display:flex;flex-wrap:wrap;gap:8px 14px;padding:4px 20px 12px;border-bottom:1px solid #f0edfb}
+.pcr-sg{display:flex;flex-wrap:wrap;gap:4px;padding:3px;border-radius:12px;background:#f6f4fd}
+.pcr-sg button{height:28px;padding:0 11px;border-radius:9px;border:0;background:transparent;color:#4a4668;font:inherit;font-size:12px;cursor:pointer;transition:background .2s,color .2s}
+.pcr-sg button.on{background:#fff;color:#5a3de0;font-weight:600;box-shadow:0 2px 8px -4px rgba(60,40,150,.35)}
+.pcr-l{list-style:none;margin:0;padding:12px 14px 16px;overflow-y:auto;display:flex;flex-direction:column;gap:8px}
+.pcr-r{display:grid;grid-template-columns:30px 76px minmax(0,1fr) auto;align-items:center;gap:12px;padding:10px 12px;border-radius:16px;border:1px solid #eeeaf9;background:#fff;opacity:0;transform:translateY(8px);animation:pcrIn .6s cubic-bezier(.22,1,.36,1) var(--d,0ms) forwards}
+@keyframes pcrIn{to{opacity:1;transform:none}}
+.pcr-bx.re .pcr-r{animation-duration:.4s}
+.pcr-rk{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:700;color:#6e6a8f;background:#f1eff8}
+.pcr-t1{border-color:#f1dca2;background:linear-gradient(120deg,#fffaf0,#fff 60%)}.pcr-t1 .pcr-rk{background:linear-gradient(135deg,#f7d774,#e0a526);color:#fff}
+.pcr-t2{border-color:#dfe3ec}.pcr-t2 .pcr-rk{background:linear-gradient(135deg,#e3e7ef,#a9b1c2);color:#fff}
+.pcr-t3{border-color:#efd8c6}.pcr-t3 .pcr-rk{background:linear-gradient(135deg,#f0c39e,#c07a45);color:#fff}
+.pcr-im{position:relative;width:76px;height:76px;border-radius:12px;background:#efecf8 center/cover no-repeat;display:grid;place-items:center;overflow:hidden}
+.pcr-im em{color:#b3acd0}.pcr-pl{position:absolute;right:5px;bottom:5px;width:20px;height:20px;border-radius:50%;background:rgba(20,16,50,.55);color:#fff;display:grid;place-items:center}.pcr-pl .vi{width:10px;height:10px}
+.pcr-i{display:flex;flex-direction:column;gap:3px;min-width:0}
+.pcr-i>b{font-size:13px;color:#1e1b4b;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pcr-i>small{font-size:11px;color:#7a7596;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pcr-i>small em{font-style:normal;color:#6c4df6}
+.pcr-sx{display:flex;height:5px;border-radius:5px;overflow:hidden;background:#f1eff8;margin-top:3px;max-width:260px}.pcr-sx .f{background:#d0708a}.pcr-sx .m{background:#6c5ce7}
+.pcr-ag{display:flex;flex-wrap:wrap;gap:4px;font-size:10.5px;color:#6e6a8f;margin-top:2px}
+.pcr-ag>span{padding:1px 7px;border-radius:999px;background:#f6f4fd}.pcr-ag>span.on{background:#ece6ff;color:#5a3de0}.pcr-ag>span.sx{background:none;padding-left:0}
+.pcr-n{display:flex;flex-direction:column;align-items:flex-end;gap:1px;text-align:right;min-width:92px}
+.pcr-n>b{font-size:22px;line-height:1.1;color:#1f8a5b}.pcr-n small{font-size:11px;color:#6e6a8f}
+.pcr-lk{display:inline-flex;align-items:center;gap:3px;margin-top:4px;font-size:11px;color:#5a3de0;text-decoration:none}.pcr-lk:hover{text-decoration:underline}
+.pcr-no{padding:30px 20px;text-align:center;color:#7a7596;font-size:13px}
+.pcr-nt{margin:0;padding:0 20px 14px;font-size:11px;color:#9a95ad}
+@media(max-width:760px){.pcr-r{grid-template-columns:24px 56px minmax(0,1fr);gap:9px}.pcr-im{width:56px;height:56px}.pcr-n{grid-column:2/-1;flex-direction:row;align-items:baseline;gap:8px;justify-content:flex-start;min-width:0}.pcr-n>b{font-size:17px}.pcr-hd{padding:14px 14px 8px}.pcr-fl{padding:4px 14px 10px}.pcr-l{padding:10px}}
+@media(prefers-reduced-motion:reduce){.pcr-r{animation:none;opacity:1;transform:none}}
+
 .bc2-m{margin:0;font-size:12.5px;line-height:1.7;color:var(--mut)}.bc2-m b{color:var(--ink);font-weight:600}
 .bc2-more{border-top:1px solid var(--line);padding-top:8px}
 .bc2-more>summary{list-style:none;display:inline-flex;align-items:center;gap:4px;cursor:pointer;font-size:13px;font-weight:600;color:#5b3fd6;padding:4px 10px;border-radius:999px;background:color-mix(in srgb,#6c4df6 8%,var(--bg))}
@@ -9387,12 +9428,43 @@ function renderWho(){const el=$('who');if(!el)return;const blk=(t,ic,ix,unit)=>{
  let mx=0;DAGES.forEach((a,i)=>['F','M'].forEach(x=>{mx=Math.max(mx,GA[x].d[i][ix]);}));
  let top=null;DAGES.forEach((a,i)=>['F','M'].forEach(x=>{const v=GA[x].d[i][ix];if(v&&(!top||v>top[2]))top=[x,a,v];}));
  const sp=(x,i)=>GA[x].d[i][0],cp=(x,i)=>{const v=GA[x].d[i][ix];return v?mfmt('cpp',sp(x,i)/v,1):'';};
- return'<div class="wb"><div class="wb-h"><span class="wb-t">'+I(ic,'s')+t+'</span><b class="num">'+fm(T)+'</b><span class="xs mut">'+unit+'</span></div>'+
+ return'<div class="wb"><div class="wb-h"><span class="wb-t">'+I(ic,'s')+t+'</span><b class="num">'+fm(T)+'</b><span class="xs mut">'+unit+'</span>'+(ix===1&&T?'<button type="button" class="pcr-btn" data-pcr="" title="ดูว่าการซื้อเกิดจากครีเอทีฟไหน">'+I('image','s')+'ซื้อจากครีเอทีฟไหน</button>':'')+'</div>'+
  '<div class="wsx"><i style="flex:'+(F||0.0001)+';background:#d0708a"></i><i style="flex:'+(M||0.0001)+';background:#6c5ce7"></i>'+(U?'<i style="flex:'+U+';background:#94a3b8"></i>':'')+'</div>'+
  '<div class="wsl xs"><span><b style="color:#d0708a">หญิง '+fm(F)+'</b> '+(T?Math.round(F/T*100):0)+'%</span><span><b style="color:#6c5ce7">ชาย '+fm(M)+'</b> '+(T?Math.round(M/T*100):0)+'%</span>'+(U?'<span class="mut">ไม่ระบุ '+fm(U)+'</span>':'')+'</div>'+
- (T?'<div class="wag">'+DAGES.map((a,i)=>'<div class="wr"><span class="wa">'+a+'</span>'+['F','M'].map(x=>{const v=GA[x].d[i][ix];return'<div class="wc" title="'+GA[x].n+' '+a+': '+fm(v)+' '+unit+(v?' · ทุน '+cp(x,i)+'/'+unit:'')+'"><i style="width:'+(v&&mx?Math.max(v/mx*78,4):0)+'%;background:'+GA[x].c+'"></i><span class="num">'+(v?fm(v):'')+'</span></div>';}).join('')+'</div>').join('')+'</div>'+
+ (T?'<div class="wag">'+DAGES.map((a,i)=>'<div class="wr"><span class="wa">'+a+'</span>'+['F','M'].map(x=>{const v=GA[x].d[i][ix];return'<div class="wc'+(ix===1&&v?' pcr-c':'')+'"'+(ix===1&&v?' data-pcr="'+x+'|'+a+'" role="button" tabindex="0"':'')+' title="'+GA[x].n+' '+a+': '+fm(v)+' '+unit+(v?' · ทุน '+cp(x,i)+'/'+unit:'')+(ix===1&&v?' · กดดูครีเอทีฟที่ทำให้ซื้อ':'')+'"><i style="width:'+(v&&mx?Math.max(v/mx*78,4):0)+'%;background:'+GA[x].c+'"></i><span class="num">'+(v?fm(v):'')+'</span></div>';}).join('')+'</div>').join('')+'</div>'+
  (top?'<p class="wtop xs">'+I('spark','s')+'มากสุด: <b>'+GA[top[0]].n+' '+top[1]+'</b> '+fm(top[2])+' '+unit+' · ทุน '+cp(top[0],DAGES.indexOf(top[1]))+'/'+unit+'</p>':''):'<p class="xs mut wnone">ยังไม่มี'+t+'ในช่วงนี้</p>')+'</div>';};
  el.innerHTML=blk('การซื้อ','cart',1,'ครั้ง')+blk('การทัก (เริ่มแชท)','msg',2,'แชท');}
+/* R720 Audi: from the age/gender page, see which creatives the purchases came from (popup, ranked 1 2 3 with pictures). Uses per-ad age x gender purchase breakdown d.pg */
+const PCR={g:'',a:''};
+function pcrAge(a){a=String(a||'');return /^(55|65)/.test(a)?'55+':a;}
+function pcrData(){const R={},ads=(REAL&&REAL.ads)||[],S={};(REAL.adsets||[]).forEach(a=>S[a.id]=a);let tot=0,noBk=0;
+ ads.forEach(d=>{const pu=+d.pur||0;if(!pu)return;const pg=(d.pg||[]).filter(r=>r[2]>0);if(!pg.length){noBk+=pu;}
+  const seg=pg.filter(r=>(!PCR.g||r[0]===PCR.g)&&(!PCR.a||pcrAge(r[1])===PCR.a)).reduce((t,r)=>t+r[2],0);const n=PCR.g||PCR.a?seg:pu;if(!n)return;tot+=n;
+  const k=(adKeys(d)[0])||('a:'+d.id),o=R[k]||(R[k]={k,d,n:0,pu:0,sp:0,sets:new Set(),F:0,M:0,ages:{},on:0});o.n+=n;o.pu+=pu;o.sp+=+d.sp||0;if(d.aid)o.sets.add(d.aid);if(d.st==='ACTIVE')o.on=1;
+  pg.forEach(r=>{if(r[0]==='F'||r[0]==='M')o[r[0]]+=r[2];const ag=pcrAge(r[1]);o.ages[ag]=(o.ages[ag]||0)+r[2];});
+  if((+d.sp||0)>(+o.d.sp||0))o.d=d;});
+ const L=Object.values(R).sort((a,b)=>b.n-a.n||b.pu-a.pu);L.forEach(o=>{o.as=[...o.sets].map(i=>S[i]).filter(Boolean);});return{L,tot,noBk};}
+function pcrOpen(g,a){PCR.g=g||'';PCR.a=a||'';let m=document.getElementById('pcrM');if(!m){m=document.createElement('div');m.id='pcrM';m.className='pcr-ov';m.setAttribute('role','dialog');m.setAttribute('aria-modal','true');document.body.appendChild(m);
+  m.addEventListener('click',e=>{if(e.target===m||e.target.closest('.pcr-x')){pcrClose();return;}const c=e.target.closest('[data-pg]');if(c){PCR.g=c.dataset.pg;pcrDraw(1);return;}const ag=e.target.closest('[data-pa]');if(ag){PCR.a=ag.dataset.pa;pcrDraw(1);return;}});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.getElementById('pcrM')&&!document.getElementById('pcrM').hidden)pcrClose();});}
+ m.hidden=false;document.body.classList.add('pcr-lock');pcrDraw(0);requestAnimationFrame(()=>m.classList.add('in'));}
+function pcrClose(){const m=document.getElementById('pcrM');if(!m)return;m.classList.remove('in');document.body.classList.remove('pcr-lock');setTimeout(()=>{m.hidden=true;},320);}
+function pcrDraw(re){const m=document.getElementById('pcrM');if(!m)return;const D=pcrData(),GN={'':'ทุกเพศ',F:'หญิง',M:'ชาย'},rg=REAL.range?rgTxt(REAL.range):'';
+ const seg=(PCR.g?GN[PCR.g]:'')+(PCR.a?(PCR.g?' ':'อายุ ')+PCR.a:'')||'ทุกกลุ่ม';
+ const chip=(at,v,t,on)=>'<button type="button" '+at+'="'+v+'" class="'+(on?'on':'')+'">'+t+'</button>';
+ const row=(o,i)=>{const d=o.d,c=d.cr||{},img=c.img||'',isV=adIsV(d),u=c.s?'https://www.facebook.com/'+c.s:c.pv||c.ig||'',sh=D.tot?Math.round(o.n/D.tot*100):0,fm2=o.F+o.M,tag=o.as[0]?fxTag(o.as[0].n):'',cpp=o.pu?o.sp/o.pu:0;
+  const ages=DAGES.filter(a=>o.ages[a]).map(a=>'<span class="'+(PCR.a===a?'on':'')+'">'+a+' <b>'+o.ages[a]+'</b></span>').join('');
+  return'<li class="pcr-r'+(i<3?' pcr-t'+(i+1):'')+'" style="--d:'+(i*45)+'ms"><span class="pcr-rk">'+(i+1)+'</span>'+
+   '<span class="pcr-im"'+(img?' style="background-image:url(&quot;'+esc(img)+'&quot;)"':'')+'>'+(isV?'<i class="pcr-pl">'+I('play','s')+'</i>':'')+(img?'':'<em>'+I('image','s')+'</em>')+'</span>'+
+   '<span class="pcr-i"><b title="'+esc(d.n||'')+'">'+esc(d.n||'')+'</b><small>'+tag+(o.as[0]?esc(o.as[0].n):'')+(o.as.length>1?' <em>+'+(o.as.length-1)+' ชุด</em>':'')+'</small>'+
+   '<span class="pcr-sx">'+(fm2?'<i class="f" style="flex:'+(o.F||.0001)+'"></i><i class="m" style="flex:'+(o.M||.0001)+'"></i>':'')+'</span><span class="pcr-ag">'+(fm2?'<span class="sx"><b style="color:#d0708a">หญิง '+o.F+'</b> · <b style="color:#6c5ce7">ชาย '+o.M+'</b></span>':'')+ages+'</span></span>'+
+   '<span class="pcr-n"><b class="num">'+fm(o.n)+'</b><small>ครั้ง · '+sh+'%</small>'+(cpp?'<small class="mut">ทุน '+fm(cpp)+' ฿/ซื้อ</small>':'')+(u?'<a href="'+esc(u)+'" target="_blank" rel="noopener" class="pcr-lk">'+I('ext','s')+'ดูโพสต์</a>':'')+'</span></li>';};
+ m.innerHTML='<div class="pcr-bx'+(re?' re':'')+'"><div class="pcr-hd"><div><h3>'+I('cart','s')+'การซื้อเกิดจากครีเอทีฟไหน</h3><p>'+esc(seg)+(rg?' · '+esc(rg):'')+' · รวม <b>'+fm(D.tot)+'</b> ครั้ง จาก '+D.L.length+' ครีเอทีฟ</p></div><button type="button" class="pcr-x" aria-label="ปิด">'+I('x','s')+'</button></div>'+
+  '<div class="pcr-fl"><div class="pcr-sg">'+chip('data-pg','','ทุกเพศ',!PCR.g)+chip('data-pg','F','หญิง',PCR.g==='F')+chip('data-pg','M','ชาย',PCR.g==='M')+'</div><div class="pcr-sg">'+chip('data-pa','','ทุกอายุ',!PCR.a)+DAGES.map(a=>chip('data-pa',a,a,PCR.a===a)).join('')+'</div></div>'+
+  (D.L.length?'<ol class="pcr-l">'+D.L.map(row).join('')+'</ol>':'<p class="pcr-no">ไม่มีการซื้อจากกลุ่มนี้ในช่วงที่เลือก</p>')+
+  (D.noBk&&(PCR.g||PCR.a)?'<p class="pcr-nt">อีก '+fm(D.noBk)+' การซื้อ Meta ไม่ได้แยกเพศ/อายุให้ จึงไม่อยู่ในรายการกลุ่มนี้</p>':'')+'</div>';}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-pcr]');if(!b||b.closest('#pcrM'))return;const v=b.dataset.pcr||'';const [g,a]=v?v.split('|'):['',''];pcrOpen(g,a);});
+document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches&&e.target.matches('.pcr-c[data-pcr]')){e.preventDefault();e.target.click();}});
 function renderGA(){$('gaM').innerHTML=Object.keys(GAM).map(k=>'<button class="'+(k===GK?'on':'')+'" data-k="'+k+'">'+GAM[k][0]+'</button>').join('');
  const ratio=GAM[GK][1]===null;const share=ratio?0:GAM[GK][1];const G=['F','M','U'].map(x=>({x,g:GA[x],t:gsum(GA[x])}));const tot=G.reduce((a,o)=>a+o.t[share],0);
  const arc=(cx,cy,r,a0,a1)=>{const p=a=>[cx+r*Math.cos(a-Math.PI/2),cy+r*Math.sin(a-Math.PI/2)];const[x0,y0]=p(a0),[x1,y1]=p(a1);return'M'+x0.toFixed(2)+' '+y0.toFixed(2)+'A'+r+' '+r+' 0 '+(a1-a0>Math.PI?1:0)+' 1 '+x1.toFixed(2)+' '+y1.toFixed(2);};
