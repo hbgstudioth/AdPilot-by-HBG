@@ -13767,6 +13767,9 @@ html #v-dashboard>.dtabs.stuck{--sb:light-dark(#f4f2fb,#0c0b11);background:light
 #crBody .o3 .cr-dist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:28px}
 @media (max-width:860px){#crBody .o3 .cr-dist{grid-template-columns:1fr}}
 #crBody .vb{padding-bottom:50px}
+/* R728 time-of-day chart uses the card's height */
+html body #crBody .vb.vb-tl{height:300px!important;padding-bottom:34px}
+@media (max-width:700px){html body #crBody .vb.vb-tl{height:220px!important}}
 #crBody .vb>span em.pd{margin-top:31px;color:var(--blue-d);display:inline-flex;align-items:center;gap:2px}
 #crBody .vb>span em .vi{width:11px;height:11px}
 .cr-dr .fxn,.cr-tb .fxn{color:#fff}
@@ -14339,7 +14342,7 @@ function renderRep(D){const el=$('crBody');RP.D=D;
  const SB=[['≤ 5 นาที',0,3e5,'var(--blue)'],['5–15 นาที',3e5,9e5,'color-mix(in srgb,var(--blue) 75%,var(--bg))'],['15–60 นาที',9e5,36e5,'color-mix(in srgb,var(--blue) 50%,var(--bg))'],['1–4 ชม.',36e5,144e5,'color-mix(in srgb,var(--blue) 30%,var(--bg))'],['4–24 ชม.',144e5,864e5,'color-mix(in srgb,var(--bad) 55%,var(--bg))'],['> 1 วัน',864e5,Infinity,'var(--bad)']];
  h+='<div class="cr-g2"><section class="card"><div class="ch-h"><h2><svg class="vi"><use href="#i-clock"/></svg>ช่วงเวลาที่ลูกค้าทัก</h2><span class="seg sm" id="crHm"><button type="button" data-hm="h" class="'+(isH?'on':'')+'">รายชั่วโมง</button><button type="button" data-hm="wd" class="'+(isH?'':'on')+'">รายวัน</button></span><span class="seg sm" id="crHu"><button type="button" data-hu="room" class="'+(unitMsg?'':'on')+'">จำนวนแชท</button><button type="button" data-hu="msg" class="'+(unitMsg?'on':'')+'">จำนวนข้อความ</button></span></div>'+
   '<div class="pk">ช่วงที่ลูกค้าทักมากสุด <small>('+(unitMsg?'นับข้อความ':'นับแชท')+')</small> '+order.map(([v,i],k)=>'<span class="'+(k?'':'top')+'"><b>'+(isH?labs[i]+':00–'+String((i+1)%24).padStart(2,'0')+':00':labs[i])+'</b> '+fN(v)+' · '+(v/tot*100).toFixed(0)+'%</span>').join('')+'</div>'+
-  vbars(arr,labs,order.length?order[0][1]:-1,null,v=>(v/tot*100<1?'<1':(v/tot*100).toFixed(0))+'%')+'</section>'+
+  vbars(arr,labs,order.length?order[0][1]:-1,null,v=>(v/tot*100<1?'<1':(v/tot*100).toFixed(0))+'%').replace('class="vb"','class="vb vb-tl"')+'</section>'+
   '<section class="card"><div class="ch-h"><h2><svg class="vi"><use href="#i-bolt"/></svg>ความเร็วในการตอบ</h2></div><p class="xs mut">'+fN(cur.length)+' ครั้งที่ลูกค้าทักแล้วแอดมิน'+(RP.spAdm&&RP.spAdm!=='ไม่ระบุ'?esc(RP.spAdm):'')+'ตอบ · ค่ากลาง '+fmtDur(medOf(cur))+' · ไม่นับข้อความต้อนรับอัตโนมัติ</p>'+
   (adms.length?'<div class="spadm">'+['',...adms].map(k=>'<button type="button" data-sa="'+esc(k)+'" class="'+((RP.spAdm||'')===k?'on':'')+'" style="--ac:'+(k?admColor(k):'var(--blue)')+'">'+(k?'<i></i>'+esc(k):'ทุกคน')+' <small>'+(k?fmtDur(medOf(RT[k])):fN(RT[''].length))+'</small></button>').join('')+'</div>':'')+
   '<div class="cr-dist">'+SB.map(([l,lo,hi,col])=>{const n=cur.filter(v=>v>lo&&v<=hi||(lo===0&&v<=hi)).length;return'<div class="cr-dr'+(n?'':' z')+'"><span>'+l+'</span><span class="t"><i style="width:'+(n/nR*100)+'%;--c:'+col+'"></i></span><em>'+fN(n)+'<small>'+(n/nR*100).toFixed(0)+'%</small></em></div>';}).join('')+'</div></section></div>';
