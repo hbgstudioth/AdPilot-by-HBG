@@ -41,6 +41,17 @@ Deno.serve(async (req) => {
     if (len > MAX + 4096) return json({ error: "too large" }, 413);
     try { b = await req.json(); } catch { return json({ error: "bad json" }, 400); }
   }
+  // R721 hourly sync: list the account sets + range presets people opened in the last 3 days (only ones this token can see)
+  if (req.method === "GET" && url.searchParams.get("recent")) {
+    if (!tok) return json({ error: "token required" }, 400);
+    const mine = await accountsOf(tok);
+    if (!mine.size) return json({ error: "Facebook token not valid" }, 401);
+    const since3 = new Date(Date.now() - 3 * 864e5).toISOString(), since2h = new Date(Date.now() - 2 * 36e5).toISOString();
+    const { data, error } = await sb.from("ad_cache").select("ckey,accs,rk,pulled_at,read_at").or(`read_at.gt.${since3},pulled_at.gt.${since2h}`).limit(500);
+    if (error) return json({ error: error.message }, 500);
+    const rows = (data ?? []).filter((r: any) => (r.accs ?? []).every((a: string) => mine.has(String(a))));
+    return json({ rows });
+  }
   const accs = String(url.searchParams.get("accs") ?? b.accs ?? "").split(",").map((s) => s.trim()).filter((s) => /^\d+$/.test(s)).sort();
   const since = day(url.searchParams.get("since") ?? b.since), until = day(url.searchParams.get("until") ?? b.until);
   if (!tok || !accs.length || accs.length > 60 || !since || !until) return json({ error: "token, accs, since and until required" }, 400);
@@ -61,7 +72,20 @@ Deno.serve(async (req) => {
     const blob = typeof b.blob === "string" ? b.blob : "";
     if (!blob || blob.length > MAX || !/^[A-Za-z0-9+/=]+$/.test(blob.slice(0, 200))) return json({ error: "blob required" }, 400);
     const now = new Date().toISOString();
-    const { error } = await sb.from("ad_cache").upsert({ ckey, accs, since, until, blob, bytes: blob.length, pulled_at: now, read_at: now });
+    const RK = ["today", "yday", "7d", "14d", "30d", "tm", "lm", "custom"];
+    const rk = RK.includes(String(b.rk ?? "")) ? String(b.rk) : null;
+    const row: Record<string, unknown> = { ckey, accs, since, until, blob, bytes: blob.length, pulled_at: now };
+    if (rk) row.rk = rk;
+    let error: any = null;
+    if (b.sync) {
+      // the hourly sync must not count as someone opening the data (read_at drives which sets keep syncing)
+      const u = await sb.from("ad_cache").update(row).eq("ckey", ckey).select("ckey");
+      error = u.error;
+      if (!error && !(u.data ?? []).length) error = (await sb.from("ad_cache").insert({ ...row, read_at: "2000-01-01T00:00:00Z" })).error;
+    } else {
+      error = (await sb.from("ad_cache").upsert({ ...row, read_at: now })).error;
+      if (error && rk && /rk/.test(error.message ?? "")) { delete row.rk; error = (await sb.from("ad_cache").upsert({ ...row, read_at: now })).error; }
+    }
     if (error) return json({ error: error.message }, 500);
     return json({ ok: 1, t: now });
   }

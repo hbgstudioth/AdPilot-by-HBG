@@ -11,6 +11,8 @@ create table if not exists public.ad_cache (
   read_at   timestamptz not null default now()   -- last time someone opened it
 );
 create index if not exists ad_cache_read on public.ad_cache (read_at);
+-- R721 which date range preset the snapshot is for (7d, 14d, 30d, tm ...), used by the hourly sync. Safe to run again.
+alter table public.ad_cache add column if not exists rk text;
 
 -- Only the Edge Function (service role) reads and writes. No public access.
 alter table public.ad_cache enable row level security;

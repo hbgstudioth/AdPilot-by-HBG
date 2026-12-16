@@ -1,0 +1,29 @@
+name: AdPilot hourly sync
+# Pulls Meta ad data every hour for the account sets people opened recently and saves it to Supabase,
+# so AdPilot opens instantly. Needs the repository secret META_SYSTEM_TOKEN (see supabase/AD-SYNC-setup.md).
+on:
+  schedule:
+    - cron: "7 * * * *"
+  workflow_dispatch: {}
+concurrency:
+  group: adsync
+  cancel-in-progress: false
+permissions:
+  contents: read
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 55
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Install headless browser
+        run: |
+          npm i --no-save --no-audit --no-fund playwright@1.49.1
+          npx playwright install --with-deps chromium
+      - name: Sync
+        env:
+          META_SYSTEM_TOKEN: ${{ secrets.META_SYSTEM_TOKEN }}
+        run: node scripts/adsync/run.mjs
