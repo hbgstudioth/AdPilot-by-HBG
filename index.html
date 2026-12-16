@@ -3640,6 +3640,7 @@ html[data-theme=dark] .sp-b{background:#16151d;border-color:rgba(255,255,255,.1)
 /* R168 buy cards: headline first, details on demand */
 .bc2-src{display:flex;align-items:center;gap:6px;margin:6px 0 2px;padding:6px 10px;border-radius:10px;background:#eefaf3;border:1px solid #cdebd9;font-size:12.5px;color:#2f6f4f}.bc2-src .vi{width:14px;height:14px;flex:none}.bc2-src b{color:#1f5a3d}.bgrp-z{opacity:.92}.bgrp-z .bgrp-h{color:#8a6d3b}.bc2-s{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:12.5px;color:#5b3fd6;font-weight:600}.bc2-s .vi{width:14px;height:14px}
 .bc2-k.bc2-k3{grid-template-columns:repeat(3,minmax(0,1fr))!important}.bc2-k3>div>span{white-space:nowrap;font-size:11.5px;letter-spacing:-.1px}
+.bc2-k b,.bc2-kx b{font-variant-numeric:tabular-nums}
 .bc2-m{margin:0;font-size:12.5px;line-height:1.7;color:var(--mut)}.bc2-m b{color:var(--ink);font-weight:600}
 .bc2-more{border-top:1px solid var(--line);padding-top:8px}
 .bc2-more>summary{list-style:none;display:inline-flex;align-items:center;gap:4px;cursor:pointer;font-size:13px;font-weight:600;color:#5b3fd6;padding:4px 10px;border-radius:999px;background:color-mix(in srgb,#6c4df6 8%,var(--bg))}
@@ -9661,7 +9662,7 @@ function bc2Lay(){document.querySelectorAll('#v-dashboard .bcr2>.bc2:not([data-l
  const m=i.querySelector(':scope>.bc2-m');if(m)pw.appendChild(m);
  const k=i.querySelector(':scope>.bc2-k');if(k&&k.children.length>6){const x=document.createElement('div');x.className='bc2-k bc2-kx';[...k.children].slice(6).forEach(c=>x.appendChild(c));pw.appendChild(x);}
  const l=i.querySelector(':scope>.tr-lk');if(l)pw.appendChild(l);});}
-try{new MutationObserver(()=>{clearTimeout(bc2Lay.t);bc2Lay.t=setTimeout(bc2Lay,30);}).observe(document.getElementById('v-dashboard')||document.body,{childList:true,subtree:true});}catch(e){}
+/* R719 run in the observer microtask (before paint) so tiles never show in one place and jump to another, which restarted their entry motion */try{new MutationObserver(()=>{try{bc2Lay();}catch(e){}}).observe(document.getElementById('v-dashboard')||document.body,{childList:true,subtree:true});}catch(e){}
 /* R675 move the opened details block out of the right column so it can use the whole card width */
 document.addEventListener('toggle',e=>{const d=e.target;if(!d.classList||!d.classList.contains('bc2-more'))return;const art=d.closest('.bc2'),mb=d.querySelector(':scope>.bc2-mb');if(art&&mb)art.appendChild(mb);},true);
 function renderBuy(){try{renderHH();}catch(e){console.warn('hook hold',e);}requestAnimationFrame(()=>{try{buyFold();}catch(e){}});const ec=$('buyCr'),ea=$('buyAs');if(!ec||!ea)return;
