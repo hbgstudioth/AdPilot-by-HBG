@@ -9548,6 +9548,8 @@ if(REALON){const fx=(r,src)=>{if(src&&src.v3){r.v3=src.v3;r.tp=src.tp;r.vid=r.im
  ROWS.c.forEach(r=>lt(r,REAL.campaigns.find(x=>x.n===r.n)));
  ROWS.a.forEach(r=>lt(r,REAL.adsets.find(x=>x.n===r.n&&x.cid===cid(r.par))||REAL.adsets.find(x=>x.n===r.n)));
  ROWS.d.forEach(r=>{const as=REAL.adsets.filter(x=>x.n===r.par).map(x=>x.id);lt(r,REAL.ads.find(x=>x.n===r.n&&as.includes(x.aid))||REAL.ads.find(x=>x.n===r.n));});}
+/* R740 reach is not additive: campaign / ad set rows take Meta's own deduplicated reach instead of the sum of their ads, so Freq. matches Ads Manager */
+if(REALON)try{[['c','campaigns'],['a','adsets']].forEach(([l,k])=>ROWS[l].forEach(r=>{const s=r.id&&(REAL[k]||[]).find(x=>x.id===r.id);if(s&&+s.reach>0){r.reach=+s.reach;r.f=r.imp?r.imp/r.reach:0;}}));}catch(e){console.warn('reach fix',e);}
 /* R186 purchases in the last 7 days: ads from purchase dates when the window has no purchase count, then summed up */
 if(REALON){const W=REAL.win&&REAL.win[7];let a0,b0;if(W){a0=W[0];b0=W[1];}else{const b=new Date(REAL.pulled_at||Date.now());b.setHours(0,0,0,0);b.setDate(b.getDate()-1);const a=new Date(b);a.setDate(a.getDate()-6);a0=ymdL(a);b0=ymdL(b);}
  ROWS.d.forEach(r=>{if(r.pur7!=null)return;const ad=(REAL.ads||[]).find(x=>x.id===r.id);r.pur7=ad&&ad.pd?ad.pd.filter(x=>x[0]>=a0&&x[0]<=b0).reduce((t,x)=>t+(+x[1]||0),0):0;});
