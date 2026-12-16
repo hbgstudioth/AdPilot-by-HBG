@@ -13767,6 +13767,20 @@ html #v-dashboard>.dtabs.stuck{--sb:light-dark(#f4f2fb,#0c0b11);background:light
 #crBody .o3 .cr-dist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:28px}
 @media (max-width:860px){#crBody .o3 .cr-dist{grid-template-columns:1fr}}
 #crBody .vb{padding-bottom:50px}
+.adk-tg{cursor:pointer;border:0;font:inherit;background:color-mix(in srgb,var(--blue,#6c4df6) 10%,transparent);color:var(--blue-d,#4b33c4)}
+.adk-tg:hover{background:color-mix(in srgb,var(--blue,#6c4df6) 18%,transparent)}.adk-tg em{font-style:normal;opacity:.75}.adk-tg .vi{width:12px;height:12px}
+.adk-sum{font-size:12px;color:var(--mut);margin:6px 0 2px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}.adk-sum b{color:var(--ink)}.adk-sum .vi{width:13px;height:13px}
+.adk-l{display:flex;flex-direction:column;gap:8px}
+.adk-r{display:flex;align-items:center;gap:12px;padding:10px 12px;border:1px solid var(--line,#eee);border-radius:14px;background:var(--card,#fff)}
+.adk-n{flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:12px;font-weight:700;background:#f0ebff;color:#5b3fd6}
+.adk-r img,.adk-ph{flex:none;width:56px;height:56px;border-radius:10px;object-fit:cover;background:var(--sf);display:grid;place-items:center;color:var(--mut)}
+.adk-i{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}.adk-i b{font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.adk-i small{font-size:11.5px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.adk-t{display:flex;align-items:center;gap:4px}.adk-t .vi{width:11px;height:11px}
+.adk-f{flex:none;min-width:84px;text-align:right;display:flex;flex-direction:column;gap:1px}.adk-f b{font-size:18px;color:var(--ink)}.adk-f small{font-size:11px;color:var(--mut)}
+.adk-buy{display:flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;color:#1f7a5c;padding:8px 12px;border-radius:12px;background:#e9f7f0}
+.adk-nt{font-size:11px;color:var(--mut);margin-top:12px;line-height:1.5}
+@media (max-width:700px){.adk-r{flex-wrap:wrap}.adk-f{min-width:0;text-align:left;flex-direction:row;gap:8px;align-items:baseline;width:100%;padding-left:36px}}
+
 /* R728 time-of-day chart uses the card's height */
 html body #crBody .vb.vb-tl{height:300px!important;padding-bottom:34px}
 @media (max-width:700px){html body #crBody .vb.vb-tl{height:220px!important}}
@@ -14000,7 +14014,7 @@ async function send(){const cid=CH.sel,c=CH.convs[cid],inp=$('cxIn');if(!c||!inp
  if(ok){const t=new Date().toISOString();c.last={text:text||'[รูปภาพ]',fromPage:true,t};c.upd=t;renderList();setTimeout(()=>loadThread(cid,true),1500);}}
 
 /* ---------- report (R302: same layout and rules as the ONE dashboard's chat page, fed by the Graph API) ---------- */
-const RP={d:null,pg:'',data:{},busy:false,deep:10,hm:'h',hu:'room',payF:'all',custF:'all',spAdm:'',gapM:''};
+const RP={d:null,pg:'',data:{},busy:false,deep:10,hm:'h',hu:'room',payF:'all',custF:'all',spAdm:'',gapM:'',hv:(()=>{try{return localStorage.getItem('ap-cr-hv')||'pct';}catch(e){return'pct';}})()};
 const RFIELDS='id,updated_time,message_count,link,participants,messages.limit(100){from,created_time,message}';
 const PHONE_RE=/(?:\+?66|0)[689]\d{8}|0[2-7]\d{7}/;
 const fmtDur=ms=>{if(ms==null)return'-';const m=ms/6e4;return m<1?'<1 นาที':m<60?Math.round(m)+' นาที':m<60*48?(m/60).toFixed(1)+' ชม.':(m/1440).toFixed(1)+' วัน';};
@@ -14327,8 +14341,8 @@ function renderRep(D){const el=$('crBody');RP.D=D;
  const Dd=paidAll.filter(x=>!x.hot&&x.days!=null).map(x=>x.days).sort((p,q)=>p-q);
  const BR=[['วันเดียวกับที่ทัก',0,0],['1–3 วันถัดมา',1,3],['4–7 วันถัดมา',4,7],['8–30 วันถัดมา',8,30],['เกิน 30 วัน',31,1e9]],Bc=BR.map(([,lo,hi])=>Dd.filter(n=>n>=lo&&n<=hi).length);
  Object.assign(RP.K,{nPaid:paidAll.length,nT,Dd,BR,Bc});
- h+='<div class="cr-g2"><section class="card"><div class="ch-h"><h2><svg class="vi"><use href="#i-card"/></svg>ลูกค้าที่ซื้อแล้ว และใกล้จอง <small class="pill">'+paidAll.length+'</small></h2><div class="seg sm" id="crPayF">'+[['all','ทั้งหมด',paidAll.length],['buy','ซื้อแล้ว',nT],['wait','ใกล้จอง',paidAll.length-nT]].map(([k,l,n])=>'<button type="button" data-pf="'+k+'" class="'+(pf===k?'on':'')+'">'+l+' <small>'+n+'</small></button>').join('')+'</div></div><p class="xs mut">ซื้อแล้ว = ลูกค้าส่งสลิปโอนเงิน / แจ้งโอนแล้วเพจยืนยันยอด (ดูจากข้อความรอบรูป ไม่ใช้ AI) เท่านั้น · ใกล้จอง = แอดมินคุยเรื่องนัด/จอง แล้วลูกค้าตอบวันเวลาหรือตกลง แต่ยังไม่เจอสลิป · กด "ไม่ใช่การซื้อ" ถ้าระบบจับผิด <button type="button" class="lnk" data-skw>ตั้งคำที่ใช้จับของแต่ละเพจ</button></p>'+slipKwBox(C)+
-  '<div class="cr-list" data-noi18n>'+(paid.length?paid.map(x=>custRow(x.c,srcTag(crSrc(x.c).k)+(x.hot?' <span class="cx-tag w" title="'+esc(x.hot.why)+'">'+crI('clock')+' ใกล้จอง</span> <small class="mut">'+esc(x.hot.why)+'</small>':'')+(x.slip?' <button type="button" data-slipv="'+esc(x.c.id)+'" class="cx-tag '+(x.slip.lv==='maybe'?'w':'ok')+' sl-tg sl-v" title="'+esc(x.slip.why)+' · กดดูรูปสลิป">'+crI('card')+' '+SLIP_LV[x.slip.lv]+'</button> <button type="button" class="sl-x" data-slipx="'+esc(x.c.id)+'" title="กดถ้าไม่ใช่การซื้อ">ไม่ใช่การซื้อ</button>':'')+(x.amt?' <span class="cx-tag">฿'+esc(x.amt.replace(/\.00$/,''))+'</span>':'')+(x.days!=null?' <span class="cx-tag">'+crI('clock')+' '+(x.days?x.days+' วัน':'วันเดียวกัน')+'</span>':''))).join(''):'<p class="mut">'+(paidAll.length?'ไม่มีรายชื่อในกลุ่มนี้':'ยังไม่มีลูกค้าที่ซื้อแล้วหรือใกล้จองในช่วงนี้')+'</p>')+'</div></section>'+
+ h+='<div class="cr-g2"><section class="card"><div class="ch-h"><h2><svg class="vi"><use href="#i-card"/></svg>ลูกค้าที่ซื้อแล้ว และใกล้จอง <small class="pill">'+paidAll.length+'</small></h2><div class="seg sm" id="crPayF">'+[['all','ทั้งหมด',paidAll.length],['buy','ซื้อแล้ว',nT],['wait','ใกล้จอง',paidAll.length-nT]].map(([k,l,n])=>'<button type="button" data-pf="'+k+'" class="'+(pf===k?'on':'')+'">'+l+' <small>'+n+'</small></button>').join('')+'</div></div><p class="xs mut">ซื้อแล้ว = ลูกค้าส่งสลิปโอนเงิน / แจ้งโอนแล้วเพจยืนยันยอด (ดูจากข้อความรอบรูป ไม่ใช้ AI) เท่านั้น · ใกล้จอง = แอดมินคุยเรื่องนัด/จอง แล้วลูกค้าตอบวันเวลาหรือตกลง แต่ยังไม่เจอสลิป · กด "ไม่ใช่การซื้อ" ถ้าระบบจับผิด <button type="button" class="lnk" data-skw>ตั้งคำที่ใช้จับของแต่ละเพจ</button></p>'+slipKwBox(C)+adkSum(paidAll)+
+  '<div class="cr-list" data-noi18n>'+(paid.length?paid.map(x=>custRow(x.c,srcTag(crSrc(x.c).k)+adkTag(x)+(x.hot?' <span class="cx-tag w" title="'+esc(x.hot.why)+'">'+crI('clock')+' ใกล้จอง</span> <small class="mut">'+esc(x.hot.why)+'</small>':'')+(x.slip?' <button type="button" data-slipv="'+esc(x.c.id)+'" class="cx-tag '+(x.slip.lv==='maybe'?'w':'ok')+' sl-tg sl-v" title="'+esc(x.slip.why)+' · กดดูรูปสลิป">'+crI('card')+' '+SLIP_LV[x.slip.lv]+'</button> <button type="button" class="sl-x" data-slipx="'+esc(x.c.id)+'" title="กดถ้าไม่ใช่การซื้อ">ไม่ใช่การซื้อ</button>':'')+(x.amt?' <span class="cx-tag">฿'+esc(x.amt.replace(/\.00$/,''))+'</span>':'')+(x.days!=null?' <span class="cx-tag">'+crI('clock')+' '+(x.days?x.days+' วัน':'วันเดียวกัน')+'</span>':''))).join(''):'<p class="mut">'+(paidAll.length?'ไม่มีรายชื่อในกลุ่มนี้':'ยังไม่มีลูกค้าที่ซื้อแล้วหรือใกล้จองในช่วงนี้')+'</p>')+'</div></section>'+
   '<section class="card"><div class="ch-h"><h2><svg class="vi"><use href="#i-cart"/></svg>ลูกค้าใช้เวลากี่วันถึงตัดสินใจซื้อ</h2></div><p class="xs mut">นับจากทักครั้งแรก → ส่งสลิป · ทักวันนี้ ซื้อพรุ่งนี้ = 1 วันถัดมา</p>'+
   (Dd.length?'<div class="ds3"><div><small>เฉลี่ย</small><b>'+(Dd.reduce((t,n)=>t+n,0)/Dd.length).toFixed(1)+'</b><em>วัน</em></div><div><small>ส่วนใหญ่ (ค่ากลาง)</small><b>'+Dd[Dd.length>>1]+'</b><em>วัน</em></div><div><small>ซื้อภายใน 3 วัน</small><b>'+(Dd.filter(n=>n<=3).length/Dd.length*100).toFixed(0)+'%</b><em>'+Dd.filter(n=>n<=3).length+' จาก '+Dd.length+' คน</em></div></div>'+vbars(Bc,BR.map(b=>b[0]),-1,'var(--blue)'):'<p class="mut">ยังไม่มีลูกค้าที่ซื้อแล้วในช่วงนี้</p>')+'</section></div>';
  /* busy hours + reply speed */
@@ -14340,9 +14354,9 @@ function renderRep(D){const el=$('crBody');RP.D=D;
  const cur=RT[RP.spAdm||''],nR=cur.length||1,medOf=v=>{if(!v.length)return null;const x=v.slice().sort((p,q)=>p-q);return x[x.length>>1];};
  Object.assign(RP.K,{RT,adms});
  const SB=[['≤ 5 นาที',0,3e5,'var(--blue)'],['5–15 นาที',3e5,9e5,'color-mix(in srgb,var(--blue) 75%,var(--bg))'],['15–60 นาที',9e5,36e5,'color-mix(in srgb,var(--blue) 50%,var(--bg))'],['1–4 ชม.',36e5,144e5,'color-mix(in srgb,var(--blue) 30%,var(--bg))'],['4–24 ชม.',144e5,864e5,'color-mix(in srgb,var(--bad) 55%,var(--bg))'],['> 1 วัน',864e5,Infinity,'var(--bad)']];
- h+='<div class="cr-g2"><section class="card"><div class="ch-h"><h2><svg class="vi"><use href="#i-clock"/></svg>ช่วงเวลาที่ลูกค้าทัก</h2><span class="seg sm" id="crHm"><button type="button" data-hm="h" class="'+(isH?'on':'')+'">รายชั่วโมง</button><button type="button" data-hm="wd" class="'+(isH?'':'on')+'">รายวัน</button></span><span class="seg sm" id="crHu"><button type="button" data-hu="room" class="'+(unitMsg?'':'on')+'">จำนวนแชท</button><button type="button" data-hu="msg" class="'+(unitMsg?'on':'')+'">จำนวนข้อความ</button></span></div>'+
+ h+='<div class="cr-g2"><section class="card"><div class="ch-h"><h2><svg class="vi"><use href="#i-clock"/></svg>ช่วงเวลาที่ลูกค้าทัก</h2><span class="seg sm" id="crHm"><button type="button" data-hm="h" class="'+(isH?'on':'')+'">รายชั่วโมง</button><button type="button" data-hm="wd" class="'+(isH?'':'on')+'">รายวัน</button></span><span class="seg sm" id="crHu"><button type="button" data-hu="room" class="'+(unitMsg?'':'on')+'">จำนวนแชท</button><button type="button" data-hu="msg" class="'+(unitMsg?'on':'')+'">จำนวนข้อความ</button></span><span class="seg sm" id="crHv"><button type="button" data-hv="pct" class="'+(RP.hv==='num'?'':'on')+'">%</button><button type="button" data-hv="num" class="'+(RP.hv==='num'?'on':'')+'">จำนวน</button></span></div>'+
   '<div class="pk">ช่วงที่ลูกค้าทักมากสุด <small>('+(unitMsg?'นับข้อความ':'นับแชท')+')</small> '+order.map(([v,i],k)=>'<span class="'+(k?'':'top')+'"><b>'+(isH?labs[i]+':00–'+String((i+1)%24).padStart(2,'0')+':00':labs[i])+'</b> '+fN(v)+' · '+(v/tot*100).toFixed(0)+'%</span>').join('')+'</div>'+
-  vbars(arr,labs,order.length?order[0][1]:-1,null,v=>(v/tot*100<1?'<1':(v/tot*100).toFixed(0))+'%').replace('class="vb"','class="vb vb-tl"')+'</section>'+
+  vbars(arr,labs,order.length?order[0][1]:-1,null,RP.hv==='num'?v=>fN(v):v=>(v/tot*100<1?'<1':(v/tot*100).toFixed(0))+'%').replace('class="vb"','class="vb vb-tl"')+'</section>'+
   '<section class="card"><div class="ch-h"><h2><svg class="vi"><use href="#i-bolt"/></svg>ความเร็วในการตอบ</h2></div><p class="xs mut">'+fN(cur.length)+' ครั้งที่ลูกค้าทักแล้วแอดมิน'+(RP.spAdm&&RP.spAdm!=='ไม่ระบุ'?esc(RP.spAdm):'')+'ตอบ · ค่ากลาง '+fmtDur(medOf(cur))+' · ไม่นับข้อความต้อนรับอัตโนมัติ</p>'+
   (adms.length?'<div class="spadm">'+['',...adms].map(k=>'<button type="button" data-sa="'+esc(k)+'" class="'+((RP.spAdm||'')===k?'on':'')+'" style="--ac:'+(k?admColor(k):'var(--blue)')+'">'+(k?'<i></i>'+esc(k):'ทุกคน')+' <small>'+(k?fmtDur(medOf(RT[k])):fN(RT[''].length))+'</small></button>').join('')+'</div>':'')+
   '<div class="cr-dist">'+SB.map(([l,lo,hi,col])=>{const n=cur.filter(v=>v>lo&&v<=hi||(lo===0&&v<=hi)).length;return'<div class="cr-dr'+(n?'':' z')+'"><span>'+l+'</span><span class="t"><i style="width:'+(n/nR*100)+'%;--c:'+col+'"></i></span><em>'+fN(n)+'<small>'+(n/nR*100).toFixed(0)+'%</small></em></div>';}).join('')+'</div></section></div>';
@@ -15059,6 +15073,31 @@ function adDedupe(l){const A=l.slice().sort((a,b)=>T(a.ts)-T(b.ts)),o=[];A.forEa
 function adMeta(id){if(ADM[id])return Promise.resolve(ADM[id]);const t=tok();if(!t)return Promise.resolve(null);
  return ADMP[id]=ADMP[id]||gj(GV+id+'?'+qs({fields:'name,effective_status,campaign{name},adset{name},creative{thumbnail_url,image_url,title,body}',thumbnail_width:720,thumbnail_height:720,access_token:t})).then(j=>ADM[id]=j,()=>ADM[id]={err:1});}
 const adImg=(a,m)=>(m&&m.creative&&(m.creative.image_url||m.creative.thumbnail_url))||a.photo_url||'';
+/* R729 how many times a buyer clicked an ad into the chat before buying (per person, from Meta's ad referral), plus the ad's own
+   lifetime frequency from insights (an average over everyone who saw it: Meta never gives per-person impressions) */
+const ADF={},ADFP={};
+function adFreq(id){if(!id)return Promise.resolve(null);if(ADF[id])return Promise.resolve(ADF[id]);const t=tok();if(!t)return Promise.resolve(null);
+ return ADFP[id]=ADFP[id]||gj(GV+id+'/insights?'+qs({fields:'frequency,reach,impressions',date_preset:'maximum',access_token:t})).then(j=>ADF[id]=((j.data||[])[0])||{none:1},()=>ADF[id]={err:1});}
+const adkRe=()=>{clearTimeout(RMT);RMT=setTimeout(()=>{if(RP.D&&location.hash==='#chatrep')renderRep(RP.D);const m=$('crModal'),t=$('crmT');if(ADK.c&&m&&!m.hidden&&t&&t.textContent.includes('กดแอดเข้าแชท'))adkView(ADK.c,ADK.end,1);},500);};
+function adkWarm(ids){ids.forEach(id=>{if(!id)return;if(!ADF[id]&&!ADFP[id])adFreq(id).then(adkRe);if(!ADM[id]&&!ADMP[id])adMeta(id).then(adkRe);});}
+/* clicks up to the purchase (or all of them for a chat that is only close to booking), newest first */
+function buyClk(x){const L=crSrc(x.c).L||[],end=x.hot?Infinity:(x.last&&x.last.t||Infinity)+6e4;return L.filter(a=>T(a.ts)<=end);}
+const fqTxt=o=>o&&o.frequency?(+o.frequency).toFixed(1):'';
+function adkTag(x){const B=buyClk(x);if(!B.length)return'';const id=B[0].ad_id;adkWarm([id]);const f=fqTxt(ADF[id]);
+ return' <button type="button" class="cx-tag adk-tg" data-adclk="'+esc(x.c.id)+'" data-adend="'+(x.hot?0:x.last.t)+'" title="กดดูว่ากดจากแอดตัวไหนบ้าง">'+crI('target')+' กดแอด '+B.length+' ครั้ง'+(f?'<em> · ความถี่แอด '+f+'</em>':'')+'</button>';}
+function adkSum(P){const N=P.filter(x=>!x.hot).map(x=>buyClk(x).length).filter(n=>n);if(!N.length)return'';const S=N.slice().sort((a,b)=>a-b);
+ return'<p class="adk-sum">'+crI('target')+' คนซื้อที่กดแอดเข้ามา <b>'+N.length+'</b> คน · กดแอดเฉลี่ย <b>'+(N.reduce((t,n)=>t+n,0)/N.length).toFixed(1)+'</b> ครั้งก่อนซื้อ · ส่วนใหญ่ '+S[S.length>>1]+' ครั้ง · กดมากกว่า 1 ครั้ง '+N.filter(n=>n>1).length+' คน</p>';}
+const ADK={c:null,end:0};
+function adkView(c,end,again){ADK.c=c;ADK.end=end;const L=(crSrc(c).L||[]).slice().reverse(),B=L.filter(a=>!end||T(a.ts)<=end+6e4),A=end?L.length-B.length:0;
+ const ids=[...new Set(B.map(a=>a.ad_id).filter(Boolean))];if(!again)adkWarm(ids);
+ const thumb=(a,m)=>{const u=(m&&m.creative&&(m.creative.thumbnail_url||m.creative.image_url))||a.photo_url||'';return u&&/^https:\/\//.test(u)?'<img src="'+esc(u)+'" alt="" loading="lazy">':'<span class="adk-ph">'+crI('image')+'</span>';};
+ const rows=B.map((a,i)=>{const m=a.ad_id&&ADM[a.ad_id],f=a.ad_id&&ADF[a.ad_id],ld=a.ad_id&&!f;
+  return'<div class="adk-r"><em class="adk-n">'+(i+1)+'</em>'+thumb(a,m)+'<div class="adk-i"><b>'+esc(adNm(a,m))+'</b><small>'+(m&&m.campaign?esc(m.campaign.name)+(m.adset?' › '+esc(m.adset.name):''):(a.ad_id?'Ad ID '+esc(a.ad_id):'ไม่มี Ad ID'))+'</small>'+
+   '<small class="adk-t">'+crI('clock')+' กดเข้าแชท '+fmtWhen(T(a.ts))+'</small></div>'+
+   '<div class="adk-f">'+(f&&f.frequency?'<b>'+fqTxt(f)+'</b><small>ความถี่แอด</small><small>เข้าถึง '+fN(+f.reach||0)+' คน</small>':ld?'<small>กำลังโหลด...</small>':'<small>ไม่มีข้อมูลความถี่</small>')+'</div></div>';}).join('');
+ const sl=end?'<div class="adk-buy">'+crI('card')+' ส่งสลิป / ซื้อ '+fmtWhen(end)+(A?' · หลังซื้อกดแอดอีก '+A+' ครั้ง (ไม่นับ)':'')+'</div>':'';
+ modal('@target|กดแอดเข้าแชท '+B.length+' ครั้ง'+(end?' ก่อนซื้อ':''),esc(c.name||'')+(ids.length>1?' · จาก '+ids.length+' แอด':''),
+  '<div class="adk-l">'+(rows||'<p class="mut">ไม่พบการกดแอด</p>')+sl+'</div><p class="adk-nt">นับเฉพาะครั้งที่ลูกค้ากดแอดเข้ามาในแชท (Meta ส่งข้อมูลแอดมาทุกครั้งที่กด) ไม่นับครั้งที่เห็นแอดแต่ไม่กด · ความถี่แอด = จำนวนครั้งเฉลี่ยที่คนหนึ่งเห็นแอดนี้ตลอดอายุแอด เป็นค่าเฉลี่ยของทุกคน Meta ไม่เปิดเผยรายคน</p>');}
 const adNm=(a,m)=>(m&&m.name)||a.ad_title||'โฆษณา';
 /* R322 ad preview inside the conversation, at the moment the customer came in */
 function adInline(a,n,tot){const m=a.ad_id&&ADM[a.ad_id];if(a.ad_id&&!m)adMeta(a.ad_id).then(()=>renderMsgs());
@@ -15294,10 +15333,12 @@ document.addEventListener('click',async e=>{const t=e.target;let b;
  if(t.closest('[data-skw]')){RP.skw=!RP.skw;return rr();}
  if(t.closest('[data-skws]')){const bx=$('crSkw');if(!bx)return;const pg=bx.querySelector('[data-skwp]').value,sp=x=>x.split(/[,\n]/).map(w=>w.trim()).filter(w=>w.length>=2).slice(0,40);
   const a=sp(bx.querySelector('[data-skwa]').value),k=sp(bx.querySelector('[data-skwk]').value);if(a.length||k.length)SLIP_KW[pg]={a,k};else delete SLIP_KW[pg];try{localStorage.setItem('ap-slipkw',JSON.stringify(SLIP_KW));}catch(_){}SLIPV++;RP.skw=false;return rr();}
+ if((b=t.closest('[data-adclk]'))){e.preventDefault();e.stopPropagation();const c=(RP.D&&RP.D.convs||[]).find(z=>z.id===b.dataset.adclk);if(c)adkView(c,+b.dataset.adend||0);return;}
  if((b=t.closest('[data-slipv]'))){e.preventDefault();e.stopPropagation();const c=(RP.D&&RP.D.convs||[]).find(z=>z.id===b.dataset.slipv);if(c)slipView(c);return;}
  if((b=t.closest('[data-slipx]'))){e.preventDefault();e.stopPropagation();const id=b.dataset.slipx;apAsk({t:'ไม่นับห้องนี้เป็นการซื้อ?',s:'ระบบจะไม่นับรูป/ข้อความในห้องนี้เป็นสลิปอีก (บันทึกในเครื่องนี้)',ok:'ไม่นับเป็นการซื้อ'}).then(ok=>{if(!ok)return;SLIPX[id]=0;slipSave();rr();});return;}
  if((b=t.closest('#crHm [data-hm]'))){RP.hm=b.dataset.hm;return rr();}
  if((b=t.closest('#crHu [data-hu]'))){RP.hu=b.dataset.hu;return rr();}
+ if((b=t.closest('#crHv [data-hv]'))){RP.hv=b.dataset.hv;try{localStorage.setItem('ap-cr-hv',RP.hv);}catch(_){}return rr();}
  if((b=t.closest('#crBody [data-sa]'))){RP.spAdm=b.dataset.sa;return rr();}
  if((b=t.closest('#crCustF [data-cf]'))){RP.custF=b.dataset.cf;return rr();}
  if((b=t.closest('#crGapM [data-gm]'))){RP.gapM=b.dataset.gm;return rr();}
