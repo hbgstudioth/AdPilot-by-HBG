@@ -6504,6 +6504,10 @@ html:not(#_) body #crBody section.o6 .cr-tb{max-width:none;width:100%;margin-top
 html:not(#_) body #crBody section.o6 .cr-tb th:first-child,html:not(#_) body #crBody section.o6 .cr-tb td:first-child{width:150px;text-align:left}
 html:not(#_) body #crBody section.o6 .cr-tb th,html:not(#_) body #crBody section.o6 .cr-tb td{text-align:center}
 @media(max-width:700px){html:not(#_) body #crBody section.o6>.ds3{grid-template-columns:1fr!important}html:not(#_) body #crBody section.o6 .cr-tb{table-layout:auto;display:block;overflow-x:auto}}
+/* R743 stale report banner */
+.cr-stale{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--mut);background:light-dark(#f5f2ff,#1b1a23);border:1px solid light-dark(#e6e0ff,#2a2733);border-radius:12px;padding:8px 12px;margin-bottom:10px}
+.cr-stale b{color:#5b3fd6}.cr-st-dot{width:8px;height:8px;border-radius:50%;background:#6c4df6;animation:crStP 1.6s ease-in-out infinite}
+@keyframes crStP{50%{opacity:.35}}
 /* R735 dashboard view / campaign-type controls read as buttons: white pill, label, chevron (Audi: round grey icons did not look clickable) */
 html:not(#_):not(#_) .ib-t,html:not(#_):not(#_) #dTabs .ib-t,html:not(#_):not(#_) #dTabs .ib-t.on{height:36px;min-width:0;padding:0 10px 0 12px!important;border-radius:12px!important;background:#fff!important;border:1px solid #e3dcff!important;color:#4c35c9!important;box-shadow:0 1px 2px rgba(30,27,75,.06)!important;display:inline-flex;align-items:center;gap:6px;font:inherit;font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap;align-self:center}
 html:not(#_):not(#_) .ib-t:hover,html:not(#_):not(#_) #dTabs .ib-t:hover{background:#f5f2ff!important;border-color:#b9a8ff!important}
@@ -14282,7 +14286,7 @@ async function fetchRep(r){const K=r.since+'|'+r.until;const hit=RP.data[K];if(h
     L.forEach(x=>{if(!seen.has(x[0].id)){seen.add(x[0].id);rawB.push(x);GL[p.id]&&GL[p.id].add(x[0].id);}});LB[p.id]=bad||LO[p.id]==null||capHit.includes(p.name)?null:since;}));
    const more=await readAll(rawB,false);out.convs=convs.concat(more);ccSave(more,p=>LB[p.id]!=null?[LB[p.id],t0]:null);out.partial=out.convs.filter(c=>!c.full).length;}
   catch(er){console.warn('rep prev',er);}
-  out.pa=since;out.pend=false;out.t=Date.now();if(RP.data[K]===out&&RP.D===out&&location.hash==='#chatrep'&&!RP.busy){const y=scrollY;renderRep(out);scrollTo(0,y);}})();
+  out.pa=since;out.pend=false;out.t=Date.now();snapPut(K,P,out);if(RP.data[K]===out&&RP.D===out&&location.hash==='#chatrep'&&!RP.busy){const y=scrollY;renderRep(out);scrollTo(0,y);}})();
  return out;}
 function conv2(c,p){const cu=((c.participants&&c.participants.data)||[]).find(x=>x.id!==p.id)||{};avTok(cu.id,p.tok);
  const M=((c.messages&&c.messages.data)||[]).map(m=>({t:T(m.created_time),c:!(m.from&&m.from.id===p.id),text:m.message||''})).sort((x,y)=>x.t-y.t);
@@ -15002,7 +15006,20 @@ document.addEventListener('click',ev=>{const b=ev.target.closest('[data-upi]');i
 {const _ru=renderRep;renderRep=function(D){const r=_ru.apply(this,arguments);try{const el=$('crBody'),C=RP.C;if(el&&C&&C.length&&!el.querySelector('.cr-up')){el.insertAdjacentHTML('beforeend',upHTML(C,D.a,D.e));}}catch(err){console.warn('up',err);}return r;};}
 
 {const _rr=renderRep;renderRep=function(D){const r=_rr.apply(this,arguments);try{crTabsApply();}catch(e){console.warn(e);}return r;};}
+/* R743 the last finished report per range is kept on this device (chat list only; messages come from the per-chat cache), shown at once,
+   then refreshed in the background, so opening the report never waits on a 2-5 minute pull */
+const snapK=(K,P)=>'snap|'+K+'|'+P.map(p=>p.id).sort().join(',');
+async function snapPut(K,P,D){try{const L=D.convs.map(c=>({id:c.id,pid:c.pid,page:c.page,name:c.name,cid:c.cid,link:c.link,n:c.n,u:c.u,full:c.full,first:c.first,last:c.last}));
+ const db=await RPDB();db.transaction('c','readwrite').objectStore('c').put({t:D.t,a:D.a,e:D.e,pa:D.pa,since:D.since,L},snapK(K,P));}catch(e){console.warn('snap',e);}}
+async function snapGet(K,P){try{const db=await RPDB();const S=await new Promise(res=>{const r=db.transaction('c').objectStore('c').get(snapK(K,P));r.onsuccess=()=>res(r.result||null);r.onerror=()=>res(null);});if(!S||!S.L||!S.L.length)return null;
+ const M=await rcGet(S.L.map(c=>c.id)),tk={};P.forEach(p=>tk[p.id]=p.tok);const convs=S.L.filter(c=>tk[c.pid]).map(c=>{const k=M[c.id];return Object.assign({},c,{tok:tk[c.pid],msgs:k&&k.u===c.u?k.msgs:[],more:null,_adm:null});}).filter(c=>c.msgs.length);
+ return convs.length?{t:S.t,a:S.a,e:S.e,pa:S.pa,since:S.since,convs,errs:[],capHit:[],pend:false,partial:0,stale:1}:null;}catch(e){return null;}}
+function staleNote(D,on){const el=$('crBody');if(!el)return;let n=$('crStale');if(!n){n=document.createElement('div');n.id='crStale';n.className='cr-stale';el.prepend(n);}
+ n.innerHTML=on?'<span class="cr-st-dot"></span>แสดงข้อมูลเมื่อ '+fmtWhen(D.t)+' · กำลังอัปเดตเบื้องหลัง <b id="crStPct"></b>':'';n.hidden=!on;}
 async function report(force){if(RP.busy)return;if(!RP.d)RP.d=crInit();crRG();RP.busy=true;const el=$('crBody');const K=RP.d.since+'|'+RP.d.until;if(force)delete RP.data[K];
+ let st=null;if(!RP.data[K]&&!force){try{const P=await loadPages();st=await snapGet(K,P);if(st){renderRep(st);staleNote(st,1);}}catch(_){}}
+ if(st){RPG.t0=Date.now();RPG.f=0;RPG.end=0;clearInterval(RPG.tm);RPG.tm=setInterval(()=>{const b=$('crStPct');if(b)b.textContent=Math.floor(RPG.f*100)+'%';},1e3);
+  try{const D=await fetchRep(RP.d);if(location.hash==='#chatrep'&&RP.D===st){const y=scrollY;renderRep(D);scrollTo(0,y);}}catch(e){const b=$('crStale');if(b)b.innerHTML='แสดงข้อมูลเมื่อ '+fmtWhen(st.t)+' · อัปเดตไม่สำเร็จ ('+esc(e.message||String(e))+')';}finally{RP.busy=false;clearInterval(RPG.tm);}return;}
  if(!RP.data[K])el.innerHTML='<div class="card cr-load"><span id="crStep">กำลังดึงแชทจากทุกเพจเพื่อคำนวณรายงาน...</span><div class="cr-bar"><i id="crProg" style="width:2%"></i></div><div class="cr-pct" id="crPct"></div></div>';
  RPG.t0=Date.now();RPG.f=0;RPG.end=0;clearInterval(RPG.tm);RPG.tm=setInterval(tickProg,1e3);tickProg();
  try{const D=await fetchRep(RP.d);if(D.errs.length&&D.errs.length===(CH.pages||[]).length)throw D.errs[0][1];renderRep(D);}
