@@ -14030,7 +14030,9 @@ const MFIELDS='id,message,from,created_time,sticker,attachments{mime_type,name,i
 const SLIP_TAG='ซื้อแล้ว';
 const slipIds=()=>{try{return JSON.parse(localStorage.getItem('ap-slipids')||'{}')||{};}catch(e){return{};}},slipIdsSave=o=>{try{const k=Object.keys(o);if(k.length>4000)k.slice(0,k.length-4000).forEach(x=>delete o[x]);localStorage.setItem('ap-slipids',JSON.stringify(o));}catch(e){}};
 function slipMark(c){const r=crmOf(c);if(r.slipoff)return false;if(crmAdd(c,'tags',SLIP_TAG)){r.slipA=1;return true;}return false;}
-function slipApply(){const SM=slipIds();let ch=0;Object.values(CH.convs||{}).forEach(c=>{if(SM[c.id]&&!crmGet(c).slipoff&&!(crmGet(c).tags||[]).includes(SLIP_TAG)){if(slipMark(c))ch=1;}});if(ch)crmSave();}
+/* R752 one-time clean-up: auto "ซื้อแล้ว" tags and report slip ids written under the looser R750 picture-shape rule are dropped, then rebuilt with the corrected rule */
+function slipMig(){try{if(localStorage.getItem('ap-slipmig')==='4')return;let ch=0;Object.values(CU).forEach(r=>{if(r&&r.slipA&&r.tags&&r.tags.includes(SLIP_TAG)){r.tags=r.tags.filter(x=>x!==SLIP_TAG);delete r.slipA;ch=1;}});if(ch)crmSave();localStorage.removeItem('ap-slipids');localStorage.setItem('ap-slipmig','4');}catch(e){}}
+function slipApply(){slipMig();const SM=slipIds();let ch=0;Object.values(CH.convs||{}).forEach(c=>{if(SM[c.id]&&!crmGet(c).slipoff&&!(crmGet(c).tags||[]).includes(SLIP_TAG)){if(slipMark(c))ch=1;}});if(ch)crmSave();}
 function slipTag(c){const L=CH.msgs[c.id]||[];if(!L.length||crmGet(c).slipoff||(crmGet(c).tags||[]).includes(SLIP_TAG))return;
  const M=L.filter(m=>m&&m.created_time&&m.id).map(m=>rcMsg(m,T(m.created_time),c.pid)).sort((a,b)=>a.t-b.t);
  {const its=M.filter(m=>m.c&&m.img&&m.u&&QRS[m.id]===undefined);if(its.length)qrScan(its,()=>{try{const x=CH.convs[c.id];if(x)slipTag(x);}catch(_){}});}
@@ -14150,7 +14152,7 @@ const SLIP_ASK2=/ยอด(ชำระ|โอน)|ค่ามัดจำ|ม�
 /* customer asks about the picture (reference photo, review, ad) */
 const SLIP_QQ=/อะไร|ยังไง|อย่างไร|เท่า(ไร|ไหร่|ไร่)|กี่(บาท|วัน|ครั้ง)|(ไหม|มั้ย|หรอ|เหรอ|ป่าว|รึเปล่า)\s*(คะ|ค่ะ|ครับ|คับ|จ้า|นะ)*\s*[?]*\s*$|แบบนี้|อันนี้|คนนี้|รีวิว|ทรงนี้|[?？]\s*$/;
 const SLIP_NO=/ทรง(นี้|แบบนี้)|ประเมิน(ให้|เบื้องต้น)|ให้หมอ(ดู|ประเมิน)|หมอดู|ทำได้(ค่ะ|คะ|ครับ)|เคสนี้|ขอรูป(เพิ่ม|ด้าน)/;
-const SLIP_KW=(()=>{try{return JSON.parse(localStorage.getItem('ap-slipkw')||'{}')||{};}catch(e){return{};}})();let SLIPV=3;
+const SLIP_KW=(()=>{try{return JSON.parse(localStorage.getItem('ap-slipkw')||'{}')||{};}catch(e){return{};}})();let SLIPV=4;
 /* R751 Audi: catch every slip. Every Thai bank e-slip (and TrueMoney) carries the BOT slip-verification mini QR:
    00<len> 0006000001 01<len><bank code> 02<transaction ref> 5102TH 91<crc>. Customer pictures are read in the browser with jsQR (free, no AI);
    a picture with that QR is a real slip whatever the chat text says. Results are kept per message id (ap-qrslip): 'b<bank>' / 'tm' / '-' none / 'x' unreadable. */
@@ -14190,10 +14192,11 @@ function slipOf(c){if(SLIPX[c.id]===0)return null;if(c._slip!==undefined&&c._sli
    let askL=false;for(let j=i-1,k=0;j>=0&&k<3&&y.t-M[j].t<=3*864e5;j--){if(M[j].c||!(M[j].text||'').trim())continue;k++;if(isQ(M[j])){askL=true;break;}if((M[j].text||'').trim().length>15)break;}
    const ty=!ac&&askL&&rp&&rp.t-y.t<=36e5&&/^\s*(ขอบ(พระ)?คุณ|thank)/i.test(rp.text||'')&&!SLIP_NO.test(rp.text||'');
    /* R750 Audi: one standard for every page, never depending on a payment link: a phone-screenshot shaped picture (tall, like a bank app / payment-success screen) followed within 5 min by the customer asking to check it ("ช่วยเช็คได้มั้ยครับ") is a slip */
-   const ckS=y.img>=1.9&&!!near(i,1,5*6e4,z=>z.c&&/เช็ค|เช็ก|ตรวจสอบ|ได้รับ(ยัง|ไหม|มั้ย|หรือยัง)|เข้า(ยัง|ไหม|มั้ย|หรือยัง)/.test(z.text||''));
+   const ckS=y.img>=1.9&&!!ask&&!!near(i,1,5*6e4,z=>z.c&&/เช็ค|เช็ก|ตรวจสอบ|ได้รับ(ยัง|ไหม|มั้ย|หรือยัง)|เข้า(ยัง|ไหม|มั้ย|หรือยัง)/.test(z.text||''));
    const strong=!!(ac||cs||ty||ckS);let sc=(ac?3:0)+(ty?2:0)+(cs?3:0)+(ckS?2:0)+(ask?2:0)+(ck?1:0)+(y.img>=1.05?1:0)+(y.img>=1.5?1:0)-(no?3:0)-(pend?3:0)-(qq?3:0);
    /* R750 Audi: catching every slip comes first: a phone-screenshot shaped picture with no question around it and no "not paid yet" signal counts as a probable slip on its own */
-   const lv=strong&&sc>=4?'img':sc>=3&&!no&&!pend&&!qq&&(askL||cs||ck)?'maybe':y.img>=1.9&&!no&&!pend&&!qq?'maybe':null;if(!lv)continue;
+   /* R752 Audi showed selfies and ad screenshots counted as slips: the picture's shape alone never counts any more. A picture whose QR was read and is NOT a slip QR needs the customer or the page to say it was paid */
+   const qn=y.id&&QRS[y.id]==='-';const lv=qn?((ac||cs)&&sc>=4?'img':null):strong&&sc>=4?'img':sc>=3&&!no&&!pend&&!qq&&(askL||cs||ck)?'maybe':null;if(!lv)continue;
    const why=[ac&&'เพจยืนยันได้รับยอด/ลงคิว',ckS&&'ลูกค้าส่งภาพหน้าจอแล้วขอให้เช็ค',ty&&'เพจขอบคุณหลังได้รูป',cs&&'ลูกค้าบอกว่าโอนแล้ว',ask&&'เพจส่งช่องทางโอนก่อนหน้า',ck&&'ลูกค้าถามว่าเรียบร้อยไหม',y.img>=1.05&&'รูปทรงสลิป'].filter(Boolean).join(' + ');
    const o={t:y.t,lv,why:(lv==='img'?'ส่งรูปสลิป: ':'น่าจะเป็นสลิป: ')+why,sc};if(lv==='img'){r=o;break;}if(!best)best=o;}
   else if(isC(y)){const ac=near(i,1,864e5,z=>!z.c&&isA(z));if(ac){r={t:y.t,lv:'txt',why:'ลูกค้าบอกว่าโอนแล้ว + เพจยืนยันได้รับยอด'};break;}}}
