@@ -13977,7 +13977,7 @@ async function refreshInbox(more){const P=await loadPages();const errs=[];
 /* ---------- inbox ---------- */
 function convList(){const q=CH.q.trim().toLowerCase();return Object.values(CH.convs).filter(c=>(CH.pg==='all'||c.pid===CH.pg)&&fOk(c,CH.f)&&ownOk(c,CH.own)&&(!q||srch(c).includes(q))).sort((a,b)=>T(b.upd)-T(a.upd));}
 function waitTag(c){if(c.last.fromPage)return'';const w=Date.now()-T(c.last.t);return'<span class="cx-tag '+(w>36e5?'bad':w>SLA_M*6e4?'w':'w')+'">รอตอบ '+dur(w)+'</span>';}
-function renderList(){const L=convList(),el=$('chList');if(!el)return;
+function renderList(){try{slipApply();}catch(e){}const L=convList(),el=$('chList');if(!el)return;
  Object.values(CH.convs).forEach(scanLast);renderFl();renderPgs();
  const nb=$('chNb');const all=Object.values(CH.convs).filter(c=>!c.last.fromPage&&Date.now()-T(c.last.t)<864e5).length;if(nb){nb.textContent=all>99?'99+':all;nb.hidden=!all;}
  if(!L.length){el.innerHTML='<div class="cx-empty"><p>'+(Object.keys(CH.convs).length?'ไม่มีแชทที่ตรงกับตัวกรอง':'ยังไม่มีแชท')+'</p></div>';return;}
@@ -14024,7 +14024,17 @@ addEventListener('visibilitychange',()=>{if(!document.hidden&&location.hash==='#
 function startPoll(){stopPoll();CH.timer=setInterval(()=>{if(!document.hidden&&location.hash==='#chat'&&(!RT.ok||Date.now()-(CH.last||0)>6e4))inbox();},POLL);}
 function stopPoll(){clearInterval(CH.timer);CH.timer=0;}
 
-const MFIELDS='id,message,from,created_time,sticker,attachments{mime_type,name,image_data{url,preview_url},file_url,video_data{url}}';
+const MFIELDS='id,message,from,created_time,sticker,attachments{mime_type,name,image_data{url,preview_url,width,height},file_url,video_data{url}}';
+/* R749 Audi: a chat where the customer sent a payment slip gets the tag "ซื้อแล้ว" by itself (same slip rules as the chat report).
+   Checked when a chat is opened, and every chat the chat report found a slip in is tagged too. Removing the tag by hand keeps it off. */
+const SLIP_TAG='ซื้อแล้ว';
+const slipIds=()=>{try{return JSON.parse(localStorage.getItem('ap-slipids')||'{}')||{};}catch(e){return{};}},slipIdsSave=o=>{try{const k=Object.keys(o);if(k.length>4000)k.slice(0,k.length-4000).forEach(x=>delete o[x]);localStorage.setItem('ap-slipids',JSON.stringify(o));}catch(e){}};
+function slipMark(c){const r=crmOf(c);if(r.slipoff)return false;if(crmAdd(c,'tags',SLIP_TAG)){r.slipA=1;return true;}return false;}
+function slipApply(){const SM=slipIds();let ch=0;Object.values(CH.convs||{}).forEach(c=>{if(SM[c.id]&&!crmGet(c).slipoff&&!(crmGet(c).tags||[]).includes(SLIP_TAG)){if(slipMark(c))ch=1;}});if(ch)crmSave();}
+function slipTag(c){const L=CH.msgs[c.id]||[];if(!L.length||crmGet(c).slipoff||(crmGet(c).tags||[]).includes(SLIP_TAG))return;
+ const M=L.filter(m=>m&&m.created_time&&m.id).map(m=>rcMsg(m,T(m.created_time),c.pid)).sort((a,b)=>a.t-b.t);
+ if(!slipOf({id:c.id,pid:c.pid,msgs:M,last:M.length?M[M.length-1].t:0}))return;
+ if(slipMark(c)){const SM=slipIds();SM[c.id]=1;slipIdsSave(SM);renderList();renderInfo(true);}}
 async function loadThread(cid,quiet,older){const c=CH.convs[cid];if(!c)return;const p=pageOf(c.pid);const box=$('cxMsgs');
  if(!quiet&&!older&&box)box.innerHTML='<div class="cr-load">กำลังโหลดข้อความ...</div>';
  try{const url=older?CH.mnext[cid]:GV+cid+'/messages?'+qs({fields:MFIELDS,limit:100,access_token:p.tok});if(!url)return;const j=await gj(url);
@@ -14033,7 +14043,7 @@ async function loadThread(cid,quiet,older){const c=CH.convs[cid];if(!c)return;co
   if(older){CH.msgs[cid]=msgMerge(L,cur);CH.mnext[cid]=nx;}
   else{const have=cur.filter(m=>m.id),loc=cur.filter(m=>!m.id&&(m._pend||m._fail||(m._ok&&!L.some(x=>x.message===m.message&&x.from&&x.from.id===c.pid&&T(x.created_time)>=T(m.created_time)-12e4)))),gap=have.length&&L.length&&nx&&T(L[0].created_time)>T(have[have.length-1].created_time);
    if(have.length&&!gap){CH.msgs[cid]=msgMerge(have,L).concat(loc);if(!(cid in CH.mnext))CH.mnext[cid]=nx;}else{CH.msgs[cid]=L.concat(loc);CH.mnext[cid]=nx;}}
-  CH.selUpd=c.upd;if(CH.sel===cid)renderMsgs(older);{const h=introOf(c,CH.msgs[cid]);if(h)autoOwn(c,h);}if(!older&&CH.mnext[cid])autoOlder(cid);}
+  CH.selUpd=c.upd;if(CH.sel===cid)renderMsgs(older);{const h=introOf(c,CH.msgs[cid]);if(h)autoOwn(c,h);}try{slipTag(c);}catch(e){console.warn('slip tag',e);}if(!older&&CH.mnext[cid])autoOlder(cid);}
  catch(e){if(box&&!quiet)box.innerHTML=errBox(e,'thread');}}
 /* R450 older messages load by themselves back to 7 days; anything older loads one page per tap */
 const AUTO_BACK=7*864e5;
@@ -14420,7 +14430,7 @@ function renderRep(D){const el=$('crBody');RP.D=D;
  /* paid + days to decide */
  /* R630 ซื้อแล้ว = slip (or an order message); ใกล้จอง = admin talked about an appointment/booking and the customer answered with a day/time or agreed (or got a payment link) */
  const dGap=(f0,t0)=>{if(!f0||t0<f0)return null;const f=new Date(f0),o=new Date(t0);return Math.round((new Date(o.getFullYear(),o.getMonth(),o.getDate())-new Date(f.getFullYear(),f.getMonth(),f.getDate()))/864e5);};
- const paidAll=[];C.forEach(c=>{const sl=slipOf(c),om=c.msgs.filter(m=>!m.c&&ORDER.test(m.text)),o1=om.find(m=>m.t>=a&&m.t<e);
+ const paidAll=[];try{const SM=slipIds();let ch=0;C.forEach(c=>{if(slipOf(c)&&!SM[c.id]){SM[c.id]=1;ch=1;}});if(ch)slipIdsSave(SM);}catch(e){}C.forEach(c=>{const sl=slipOf(c),om=c.msgs.filter(m=>!m.c&&ORDER.test(m.text)),o1=om.find(m=>m.t>=a&&m.t<e);
   const amt=om.length?(om[om.length-1].text.match(/฿\s?([\d,]+(?:\.\d+)?)/)||om[om.length-1].text.match(/มูลค่า\s*฿?\s*([\d,]+(?:\.\d+)?)/)||[])[1]:null;
   if(sl&&sl.t>=a&&sl.t<e){paidAll.push({c,last:{t:sl.t},track:!!om.length,slip:sl,amt,days:dGap(c.first,sl.t)});return;}
   if(sl)return;const h=hotOf(c,a,e);if(h)paidAll.push({c,last:{t:h.t},hot:h,days:null});});
@@ -15410,7 +15420,7 @@ document.addEventListener('click',e=>{const t=e.target;let b;if(!t.closest)retur
  if(t.closest('#qeBack'))return qrPick();
  if(!c)return;
  if(t.closest('#cxUr')){const r=crmOf(c);if(r.ur)delete r.ur;else r.ur=1;$('cxUr').classList.toggle('on',!!r.ur);crmSave();return renderList();}
- if((b=t.closest('#cxI [data-cirm]'))){crmOf(c).tags.splice(+b.dataset.cirm,1);return crmCh(c);}
+ if((b=t.closest('#cxI [data-cirm]'))){const r0=crmOf(c),rmT=r0.tags[+b.dataset.cirm];if(rmT===SLIP_TAG)r0.slipoff=1;r0.tags.splice(+b.dataset.cirm,1);return crmCh(c);}
  if((b=t.closest('#cxI [data-ciadd]'))){crmAdd(c,'tags',b.dataset.ciadd);return crmCh(c);}
  if((b=t.closest('#cxI [data-cxphrm]'))){const r=crmOf(c);r.phm=(r.phm||[]).filter(x=>x!==b.dataset.cxphrm);return crmCh(c);}
  if((b=t.closest('#cxI [data-ciap]'))){const[a,id]=b.dataset.ciap.split('|'),r=crmOf(c);if(a==='del'){if(!confirm('ลบนัดนี้?'))return;r.appts=(r.appts||[]).filter(x=>x.id!==id);}else{const x=(r.appts||[]).find(x=>x.id===id);if(x)x.st=a;}return crmCh(c);}
