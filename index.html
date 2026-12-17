@@ -14033,6 +14033,7 @@ function slipMark(c){const r=crmOf(c);if(r.slipoff)return false;if(crmAdd(c,'tag
 function slipApply(){const SM=slipIds();let ch=0;Object.values(CH.convs||{}).forEach(c=>{if(SM[c.id]&&!crmGet(c).slipoff&&!(crmGet(c).tags||[]).includes(SLIP_TAG)){if(slipMark(c))ch=1;}});if(ch)crmSave();}
 function slipTag(c){const L=CH.msgs[c.id]||[];if(!L.length||crmGet(c).slipoff||(crmGet(c).tags||[]).includes(SLIP_TAG))return;
  const M=L.filter(m=>m&&m.created_time&&m.id).map(m=>rcMsg(m,T(m.created_time),c.pid)).sort((a,b)=>a.t-b.t);
+ {const its=M.filter(m=>m.c&&m.img&&m.u&&QRS[m.id]===undefined);if(its.length)qrScan(its,()=>{try{const x=CH.convs[c.id];if(x)slipTag(x);}catch(_){}});}
  if(!slipOf({id:c.id,pid:c.pid,msgs:M,last:M.length?M[M.length-1].t:0}))return;
  if(slipMark(c)){const SM=slipIds();SM[c.id]=1;slipIdsSave(SM);renderList();renderInfo(true);}}
 async function loadThread(cid,quiet,older){const c=CH.convs[cid];if(!c)return;const p=pageOf(c.pid);const box=$('cxMsgs');
@@ -14150,6 +14151,25 @@ const SLIP_ASK2=/ยอด(ชำระ|โอน)|ค่ามัดจำ|ม�
 const SLIP_QQ=/อะไร|ยังไง|อย่างไร|เท่า(ไร|ไหร่|ไร่)|กี่(บาท|วัน|ครั้ง)|(ไหม|มั้ย|หรอ|เหรอ|ป่าว|รึเปล่า)\s*(คะ|ค่ะ|ครับ|คับ|จ้า|นะ)*\s*[?]*\s*$|แบบนี้|อันนี้|คนนี้|รีวิว|ทรงนี้|[?？]\s*$/;
 const SLIP_NO=/ทรง(นี้|แบบนี้)|ประเมิน(ให้|เบื้องต้น)|ให้หมอ(ดู|ประเมิน)|หมอดู|ทำได้(ค่ะ|คะ|ครับ)|เคสนี้|ขอรูป(เพิ่ม|ด้าน)/;
 const SLIP_KW=(()=>{try{return JSON.parse(localStorage.getItem('ap-slipkw')||'{}')||{};}catch(e){return{};}})();let SLIPV=3;
+/* R751 Audi: catch every slip. Every Thai bank e-slip (and TrueMoney) carries the BOT slip-verification mini QR:
+   00<len> 0006000001 01<len><bank code> 02<transaction ref> 5102TH 91<crc>. Customer pictures are read in the browser with jsQR (free, no AI);
+   a picture with that QR is a real slip whatever the chat text says. Results are kept per message id (ap-qrslip): 'b<bank>' / 'tm' / '-' none / 'x' unreadable. */
+const SQK='ap-qrslip';let QRS=(()=>{try{return JSON.parse(localStorage.getItem(SQK)||'{}')||{};}catch(e){return{};}})();
+const qrSave=()=>{try{const k=Object.keys(QRS);if(k.length>8000)k.slice(0,k.length-8000).forEach(x=>delete QRS[x]);localStorage.setItem(SQK,JSON.stringify(QRS));}catch(e){}};
+const QRB={'002':'กรุงเทพ','004':'กสิกรไทย','006':'กรุงไทย','011':'ทีทีบี','014':'ไทยพาณิชย์','022':'ซีไอเอ็มบี','024':'ยูโอบี','025':'กรุงศรี','030':'ออมสิน','033':'อาคารสงเคราะห์','034':'ธ.ก.ส.','067':'ทิสโก้','069':'เกียรตินาคินภัทร','070':'ไอซีบีซี','071':'ไทยเครดิต','073':'แลนด์ แอนด์ เฮ้าส์','098':'SME D'};
+function qrParse(t){t=String(t||'');if(!/5102TH/.test(t))return'';const m=t.match(/^00\d\d0006000001(?:01(\d\d)(\d+))?/);if(m){const b=m[1]?m[2].slice(0,+m[1]):'';return'b'+b;}if(/^00\d\d000201010201/.test(t))return'tm';return'';}
+let JQP=null;const jqLoad=()=>JQP=JQP||new Promise((res,rej)=>{if(window.jsQR)return res(window.jsQR);const sc=document.createElement('script');sc.src='https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.min.js';sc.onload=()=>window.jsQR?res(window.jsQR):rej(new Error('jsqr'));sc.onerror=()=>{JQP=null;rej(new Error('jsqr'));};document.head.appendChild(sc);});
+const QRX={cors:0,ok:0};
+async function qrRead(url){const J=await jqLoad();const im=await new Promise((res,rej)=>{const i=new Image();i.crossOrigin='anonymous';i.referrerPolicy='no-referrer';const tm=setTimeout(()=>rej(new Error('timeout')),15e3);i.onload=()=>{clearTimeout(tm);res(i);};i.onerror=()=>{clearTimeout(tm);rej(new Error('img'));};i.src=url;});
+ const W=im.naturalWidth,H=im.naturalHeight;if(!W||!H)return'';const cv=document.createElement('canvas'),x=cv.getContext('2d',{willReadFrequently:true});
+ const one=(sx,sy,sw,sh,mx)=>{const k=Math.min(1,mx/Math.max(sw,sh));cv.width=Math.max(1,Math.round(sw*k));cv.height=Math.max(1,Math.round(sh*k));x.drawImage(im,sx,sy,sw,sh,0,0,cv.width,cv.height);const d=x.getImageData(0,0,cv.width,cv.height);const r=J(d.data,cv.width,cv.height,{inversionAttempts:'attemptBoth'});return r&&r.data||'';};
+ /* whole picture first, then the lower half (the slip QR sits near the bottom) and the upper half at a larger scale */
+ let t=one(0,0,W,H,1200);if(qrParse(t))return t;const t2=one(0,Math.round(H*.4),W,H-Math.round(H*.4),1200);if(qrParse(t2))return t2;const t3=one(0,0,W,Math.round(H*.6),1200);return qrParse(t3)?t3:(t||t2||t3);}
+const QRQ={busy:0,list:[],seen:new Set(),cb:new Set()};
+function qrScan(items,cb){if(QRX.cors>=4&&!QRX.ok)return;if(cb)QRQ.cb.add(cb);items.forEach(it=>{if(it&&it.id&&it.u&&QRS[it.id]===undefined&&!QRQ.seen.has(it.id)){QRQ.seen.add(it.id);QRQ.list.push(it);}});if(QRQ.busy||!QRQ.list.length)return;QRQ.busy=1;
+ let hit=0,n=0;const W=async()=>{while(QRQ.list.length){const it=QRQ.list.shift();try{const t=await qrRead(it.u);const v=qrParse(t);QRS[it.id]=v||'-';QRX.ok=1;if(v)hit=1;}catch(e){if(/Security|tainted|cross-origin/i.test(String(e&&(e.name+e.message))))QRX.cors++;QRS[it.id]=/img|timeout/.test(String(e&&e.message))?'x':'x';}
+  if(++n%25===0){qrSave();if(hit){hit=0;SLIPV++;QRQ.cb.forEach(f=>{try{f();}catch(_){}});}}if(QRX.cors>=4&&!QRX.ok){QRQ.list.length=0;break;}}};
+ Promise.all([W(),W(),W()]).finally(()=>{QRQ.busy=0;qrSave();if(hit){SLIPV++;QRQ.cb.forEach(f=>{try{f();}catch(_){}});}});}
 const kwRe=L=>{const w=(L||[]).map(x=>String(x).trim()).filter(x=>x.length>=2).map(x=>x.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'));return w.length?new RegExp(w.join('|'),'i'):null;};
 const KWC={};function slipKw(pid){const k=pid+'|'+SLIPV;if(KWC[k])return KWC[k];const A=[].concat((SLIP_KW['*']||{}).a||[],(SLIP_KW[pid]||{}).a||[]),Q=[].concat((SLIP_KW['*']||{}).k||[],(SLIP_KW[pid]||{}).k||[]);return KWC[k]={a:kwRe(A),k:kwRe(Q)};}
 function slipOf(c){if(SLIPX[c.id]===0)return null;if(c._slip!==undefined&&c._slipN===c.msgs.length&&c._slipV===SLIPV)return c._slip;const M=c.msgs;let r=null;const K=slipKw(c.pid);
@@ -14159,6 +14179,7 @@ function slipOf(c){if(SLIPX[c.id]===0)return null;if(c._slip!==undefined&&c._sli
  const reply=i=>{for(let j=i+1;j<M.length&&M[j].t-M[i].t<=864e5;j++)if(!M[j].c&&(M[j].text||'').trim())return M[j];return null;};
  let best=null;
  for(let i=0;i<M.length;i++){const y=M[i];if(!y.c)continue;
+  if(y.img&&y.id&&QRS[y.id]&&QRS[y.id]!=='-'&&QRS[y.id]!=='x'){const q=QRS[y.id];r={t:y.t,lv:'qr',why:'สลิปโอนเงิน'+(q==='tm'?' TrueMoney':q[0]==='b'&&QRB[q.slice(1)]?' ธ.'+QRB[q.slice(1)]:'')+' (อ่าน QR บนสลิปได้)'};break;}
   if(y.img){const ac=near(i,1,864e5,z=>!z.c&&isA(z)),cs=isC(y)||near(i,-1,30*6e4,z=>z.c&&isC(z))||near(i,1,30*6e4,z=>z.c&&isC(z)),
     ck=near(i,1,30*6e4,z=>z.c&&SLIP_C2.test(z.text||'')),ask=near(i,-1,3*864e5,z=>!z.c&&isQ(z)),rp=reply(i),no=rp&&SLIP_NO.test(rp.text||'')&&!isA(rp);
    /* page still asks for payment after this image (link/account sent, no confirmation first) = the image was not the payment */
@@ -14184,7 +14205,7 @@ function slipKwBox(C){if(!RP.skw)return'';const P={};C.forEach(c=>{if(c.pid&&!P[
   '<label>คำที่แอดมินใช้ยืนยันว่าได้รับเงิน / ลงคิวแล้ว<input data-skwa value="'+esc((v.a||[]).join(', '))+'" placeholder="เช่น รับโอนแล้วค่ะ, ล็อกคิวให้แล้ว"></label>'+
   '<label>คำที่เพจใช้ขอให้โอน / ส่งลิงก์ชำระ<input data-skwk value="'+esc((v.k||[]).join(', '))+'" placeholder="เช่น ชื่อบัญชี, ลิงก์จ่ายเงินของร้าน"></label>'+
   '<div class="cr-skw-b"><small class="mut">คั่นด้วยจุลภาค · ระบบมีคำพื้นฐานที่ใช้ได้ทุกเพจอยู่แล้ว ช่องนี้ใช้เพิ่มคำเฉพาะของเพจ · บันทึกในเครื่องนี้</small><button type="button" class="btn sm pri" data-skws>บันทึกและคำนวณใหม่</button></div></div>';}
-const SLIP_LV={img:'สลิปโอนเงิน',txt:'แจ้งโอน + เพจยืนยัน',maybe:'น่าจะเป็นสลิป',man:'ยืนยันเอง'};
+const SLIP_LV={qr:'สลิปจริง (อ่าน QR ได้)',img:'สลิปโอนเงิน',txt:'แจ้งโอน + เพจยืนยัน',maybe:'น่าจะเป็นสลิป',man:'ยืนยันเอง'};
 /* slip popup: images are not kept in the report (Meta image links expire), so fetch the messages around the slip time when asked */
 async function slipView(c){const sl=slipOf(c);let m=$('crSlip');if(!m){m=document.createElement('div');m.id='crSlip';m.className='cx-lb sl-pop';document.body.appendChild(m);
   m.addEventListener('click',ev=>{if(ev.target===m||ev.target.closest('[data-slc]')){m.hidden=true;m._c=null;}});}
@@ -14325,13 +14346,13 @@ function conv2(c,p){const cu=((c.participants&&c.participants.data)||[]).find(x=
 /* R326 report cache: messages per chat on this device (IndexedDB), refreshed only when the chat's updated_time changes */
 const RPDB=(()=>{let p;return()=>p=p||new Promise((res,rej)=>{const q=indexedDB.open('adpilot-rep',1);q.onupgradeneeded=()=>q.result.createObjectStore('c');q.onsuccess=()=>res(q.result);q.onerror=()=>rej(q.error);});})();
 async function rcGet(ids){try{const db=await RPDB();return await new Promise(res=>{const st=db.transaction('c').objectStore('c'),o={};let n=ids.length;if(!n)return res(o);ids.forEach(id=>{const r=st.get(id);r.onsuccess=()=>{if(r.result)o[id]=r.result;if(!--n)res(o);};r.onerror=()=>{if(!--n)res(o);};});});}catch(e){return{};}}
-async function rcPut(L){try{const db=await RPDB();const st=db.transaction('c','readwrite').objectStore('c');L.forEach(c=>{if(c.u)st.put({v:2,u:c.u,full:c.full,msgs:c.msgs.map(m=>{const o={t:m.t,c:m.c,text:String(m.text||'').slice(0,500)};if(m.img)o.img=m.img;return o;})},c.id);});}catch(e){}}
+async function rcPut(L){try{const db=await RPDB();const st=db.transaction('c','readwrite').objectStore('c');L.forEach(c=>{if(c.u)st.put({v:2,u:c.u,full:c.full,msgs:c.msgs.map(m=>{const o={t:m.t,c:m.c,text:String(m.text||'').slice(0,500)};if(m.img){o.img=m.img;if(m.id)o.id=m.id;if(m.u)o.u=m.u;}return o;})},c.id);});}catch(e){}}
 /* R625 keep image info (ratio h/w) so slips can be spotted without AI */
 function rcMsg(m,t,pid){const o={t,c:!(m.from&&m.from.id===pid),text:m.message||''};const A=(m.attachments&&m.attachments.data)||[];const im=A.find(x=>/^image\//.test(x.mime_type||'')||x.image_data);
- if(im){const d=im.image_data||{};o.img=d.width&&d.height?Math.round(d.height/d.width*100)/100:1;}return o;}
+ if(im){const d=im.image_data||{};o.img=d.width&&d.height?Math.round(d.height/d.width*100)/100:1;if(m.id)o.id=m.id;if(o.c&&(d.url||d.preview_url))o.u=d.url||d.preview_url;}return o;}
 /* newest first; stop at messages we already have, or (for long chats) once a page is older than the report window, max 20 pages */
 async function rcFetch(c,k,since){const pid=c.pid,have=k&&k.full&&k.msgs.length?k.msgs[k.msgs.length-1].t:null,got=[];
- let url=GV+c.id+'/messages?'+qs({fields:'from,created_time,message,attachments.limit(1){mime_type,image_data{width,height}}',limit:100,access_token:c.tok}),n=0,merged=false;
+ let url=GV+c.id+'/messages?'+qs({fields:'from,created_time,message,attachments.limit(1){mime_type,image_data{width,height,url}}',limit:100,access_token:c.tok}),n=0,merged=false;
  while(url&&n<20){const j=await gjT(url);n++;let old=false,inR=false;for(const m of(j.data||[])){const t=T(m.created_time);if(have!=null&&t<=have){old=true;break;}if(t>=since)inR=true;got.push(rcMsg(m,t,pid));}
   url=j.paging&&j.paging.next;if(old){merged=true;break;}if(!inR&&have==null&&n>=1&&url){break;}}
  c.msgs=(merged?k.msgs:[]).concat(got).sort((x,y)=>x.t-y.t);c.full=merged||!url;}
@@ -14405,7 +14426,7 @@ document.addEventListener('click',e=>{const p=e.target.closest&&e.target.closest
 $('crTabs').addEventListener('click',e=>{const b=e.target.closest('[data-crt]');if(!b)return;CRK=b.dataset.crt;try{localStorage.setItem('ap-crtab',CRK);}catch(_){}crTabsApply();const tb=$('crTabs');if(tb.classList.contains('stuck'))scrollTo({top:Math.max(0,tb.getBoundingClientRect().top+scrollY-(parseFloat(getComputedStyle(tb).top)||0)),behavior:'smooth'});window.dispatchEvent(new Event('resize'));});
 const crT=()=>{const t=document.querySelector('header.top');let v=8;if(t&&getComputedStyle(t).position==='sticky')v=(parseFloat(getComputedStyle(t).top)||0)+t.offsetHeight+8;document.documentElement.style.setProperty('--crT',v+'px');};crT();addEventListener('resize',crT);addEventListener('hashchange',()=>setTimeout(crT,50));try{new ResizeObserver(crT).observe(document.querySelector('header.top'));}catch(e){}
 addEventListener('scroll',()=>{const tb=$('crTabs');if(!tb||!tb.offsetParent)return;tb.classList.toggle('stuck',scrollY>0&&tb.getBoundingClientRect().top<=(parseFloat(getComputedStyle(tb).top)||0)+.5);},{passive:true});
-function renderRep(D){const el=$('crBody');RP.D=D;
+function renderRep(D){const el=$('crBody');RP.D=D;try{const its=[];(D.convs||D.C||[]).forEach(c=>(c.msgs||[]).forEach(m=>{if(m.c&&m.img&&m.id&&m.u)its.push(m);}));if(its.length)qrScan(its.slice(-1500),()=>{if(location.hash==='#chatrep'&&RP.D){const y=scrollY;renderRep(RP.D);scrollTo(0,y);}});}catch(e){console.warn('qr scan',e);}
  const pages=[...new Set(D.convs.map(c=>c.page))].sort();if(RP.pg&&!pages.includes(RP.pg))RP.pg='';
  const C=D.convs.filter(c=>!RP.pg||c.page===RP.pg),a=D.a,e=D.e,pa=D.pa;RP.C=C;
  const pp=$('crPages');if(pp)pp.innerHTML='<button type="button" data-pg="" class="'+(RP.pg?'':'on')+'">ทุกเพจ <small>'+pages.length+'</small></button>'+pages.map(p=>'<button type="button" data-pg="'+esc(p)+'" class="'+(p===RP.pg?'on':'')+'" style="--pc:'+colOf(p)+'"><i></i>'+esc(p)+' <small>'+fN(D.convs.filter(c=>c.page===p).length)+'</small></button>').join('');
