@@ -14149,7 +14149,7 @@ const SLIP_ASK2=/ยอด(ชำระ|โอน)|ค่ามัดจำ|ม�
 /* customer asks about the picture (reference photo, review, ad) */
 const SLIP_QQ=/อะไร|ยังไง|อย่างไร|เท่า(ไร|ไหร่|ไร่)|กี่(บาท|วัน|ครั้ง)|(ไหม|มั้ย|หรอ|เหรอ|ป่าว|รึเปล่า)\s*(คะ|ค่ะ|ครับ|คับ|จ้า|นะ)*\s*[?]*\s*$|แบบนี้|อันนี้|คนนี้|รีวิว|ทรงนี้|[?？]\s*$/;
 const SLIP_NO=/ทรง(นี้|แบบนี้)|ประเมิน(ให้|เบื้องต้น)|ให้หมอ(ดู|ประเมิน)|หมอดู|ทำได้(ค่ะ|คะ|ครับ)|เคสนี้|ขอรูป(เพิ่ม|ด้าน)/;
-const SLIP_KW=(()=>{try{return JSON.parse(localStorage.getItem('ap-slipkw')||'{}')||{};}catch(e){return{};}})();let SLIPV=2;
+const SLIP_KW=(()=>{try{return JSON.parse(localStorage.getItem('ap-slipkw')||'{}')||{};}catch(e){return{};}})();let SLIPV=3;
 const kwRe=L=>{const w=(L||[]).map(x=>String(x).trim()).filter(x=>x.length>=2).map(x=>x.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'));return w.length?new RegExp(w.join('|'),'i'):null;};
 const KWC={};function slipKw(pid){const k=pid+'|'+SLIPV;if(KWC[k])return KWC[k];const A=[].concat((SLIP_KW['*']||{}).a||[],(SLIP_KW[pid]||{}).a||[]),Q=[].concat((SLIP_KW['*']||{}).k||[],(SLIP_KW[pid]||{}).k||[]);return KWC[k]={a:kwRe(A),k:kwRe(Q)};}
 function slipOf(c){if(SLIPX[c.id]===0)return null;if(c._slip!==undefined&&c._slipN===c.msgs.length&&c._slipV===SLIPV)return c._slip;const M=c.msgs;let r=null;const K=slipKw(c.pid);
@@ -14168,9 +14168,12 @@ function slipOf(c){if(SLIPX[c.id]===0)return null;if(c._slip!==undefined&&c._sli
    /* the page's last few messages before the picture were about paying (not a normal question) */
    let askL=false;for(let j=i-1,k=0;j>=0&&k<3&&y.t-M[j].t<=3*864e5;j--){if(M[j].c||!(M[j].text||'').trim())continue;k++;if(isQ(M[j])){askL=true;break;}if((M[j].text||'').trim().length>15)break;}
    const ty=!ac&&askL&&rp&&rp.t-y.t<=36e5&&/^\s*(ขอบ(พระ)?คุณ|thank)/i.test(rp.text||'')&&!SLIP_NO.test(rp.text||'');
-   const strong=!!(ac||cs||ty);let sc=(ac?3:0)+(ty?2:0)+(cs?3:0)+(ask?2:0)+(ck?1:0)+(y.img>=1.05?1:0)+(y.img>=1.5?1:0)-(no?3:0)-(pend?3:0)-(qq?3:0);
-   const lv=strong&&sc>=4?'img':sc>=3&&!no&&!pend&&!qq&&(askL||cs||ck)?'maybe':null;if(!lv)continue;
-   const why=[ac&&'เพจยืนยันได้รับยอด/ลงคิว',ty&&'เพจขอบคุณหลังได้รูป',cs&&'ลูกค้าบอกว่าโอนแล้ว',ask&&'เพจส่งช่องทางโอนก่อนหน้า',ck&&'ลูกค้าถามว่าเรียบร้อยไหม',y.img>=1.05&&'รูปทรงสลิป'].filter(Boolean).join(' + ');
+   /* R750 Audi: one standard for every page, never depending on a payment link: a phone-screenshot shaped picture (tall, like a bank app / payment-success screen) followed within 5 min by the customer asking to check it ("ช่วยเช็คได้มั้ยครับ") is a slip */
+   const ckS=y.img>=1.9&&!!near(i,1,5*6e4,z=>z.c&&/เช็ค|เช็ก|ตรวจสอบ|ได้รับ(ยัง|ไหม|มั้ย|หรือยัง)|เข้า(ยัง|ไหม|มั้ย|หรือยัง)/.test(z.text||''));
+   const strong=!!(ac||cs||ty||ckS);let sc=(ac?3:0)+(ty?2:0)+(cs?3:0)+(ckS?2:0)+(ask?2:0)+(ck?1:0)+(y.img>=1.05?1:0)+(y.img>=1.5?1:0)-(no?3:0)-(pend?3:0)-(qq?3:0);
+   /* R750 Audi: catching every slip comes first: a phone-screenshot shaped picture with no question around it and no "not paid yet" signal counts as a probable slip on its own */
+   const lv=strong&&sc>=4?'img':sc>=3&&!no&&!pend&&!qq&&(askL||cs||ck)?'maybe':y.img>=1.9&&!no&&!pend&&!qq?'maybe':null;if(!lv)continue;
+   const why=[ac&&'เพจยืนยันได้รับยอด/ลงคิว',ckS&&'ลูกค้าส่งภาพหน้าจอแล้วขอให้เช็ค',ty&&'เพจขอบคุณหลังได้รูป',cs&&'ลูกค้าบอกว่าโอนแล้ว',ask&&'เพจส่งช่องทางโอนก่อนหน้า',ck&&'ลูกค้าถามว่าเรียบร้อยไหม',y.img>=1.05&&'รูปทรงสลิป'].filter(Boolean).join(' + ');
    const o={t:y.t,lv,why:(lv==='img'?'ส่งรูปสลิป: ':'น่าจะเป็นสลิป: ')+why,sc};if(lv==='img'){r=o;break;}if(!best)best=o;}
   else if(isC(y)){const ac=near(i,1,864e5,z=>!z.c&&isA(z));if(ac){r={t:y.t,lv:'txt',why:'ลูกค้าบอกว่าโอนแล้ว + เพจยืนยันได้รับยอด'};break;}}}
  if(!r)r=best;
