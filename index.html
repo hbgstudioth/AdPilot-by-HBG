@@ -14195,8 +14195,8 @@ function slipOf(c){if(SLIPX[c.id]===0)return null;if(c._slip!==undefined&&c._sli
    const ckS=y.img>=1.9&&!!ask&&!!near(i,1,5*6e4,z=>z.c&&/เช็ค|เช็ก|ตรวจสอบ|ได้รับ(ยัง|ไหม|มั้ย|หรือยัง)|เข้า(ยัง|ไหม|มั้ย|หรือยัง)/.test(z.text||''));
    const strong=!!(ac||cs||ty||ckS);let sc=(ac?3:0)+(ty?2:0)+(cs?3:0)+(ckS?2:0)+(ask?2:0)+(ck?1:0)+(y.img>=1.05?1:0)+(y.img>=1.5?1:0)-(no?3:0)-(pend?3:0)-(qq?3:0);
    /* R750 Audi: catching every slip comes first: a phone-screenshot shaped picture with no question around it and no "not paid yet" signal counts as a probable slip on its own */
-   /* R752 Audi showed selfies and ad screenshots counted as slips: the picture's shape alone never counts any more. A picture whose QR was read and is NOT a slip QR needs the customer or the page to say it was paid */
-   const qn=y.id&&QRS[y.id]==='-';const lv=qn?((ac||cs)&&sc>=4?'img':null):strong&&sc>=4?'img':sc>=3&&!no&&!pend&&!qq&&(askL||cs||ck)?'maybe':null;if(!lv)continue;
+   /* R752 Audi showed selfies and ad screenshots counted as slips: the picture's shape alone never counts any more. A picture with no slip QR (payment-gateway screens like Omise have none) still counts when the page asked for payment before or someone said it was paid */
+   const qn=y.id&&QRS[y.id]==='-';const lv=qn&&!(ac||cs||ask||askL)?null:strong&&sc>=4?'img':sc>=3&&!no&&!pend&&!qq&&(askL||cs||ck||ask&&y.img>=1.5)?'maybe':null;if(!lv)continue;
    const why=[ac&&'เพจยืนยันได้รับยอด/ลงคิว',ckS&&'ลูกค้าส่งภาพหน้าจอแล้วขอให้เช็ค',ty&&'เพจขอบคุณหลังได้รูป',cs&&'ลูกค้าบอกว่าโอนแล้ว',ask&&'เพจส่งช่องทางโอนก่อนหน้า',ck&&'ลูกค้าถามว่าเรียบร้อยไหม',y.img>=1.05&&'รูปทรงสลิป'].filter(Boolean).join(' + ');
    const o={t:y.t,lv,why:(lv==='img'?'ส่งรูปสลิป: ':'น่าจะเป็นสลิป: ')+why,sc};if(lv==='img'){r=o;break;}if(!best)best=o;}
   else if(isC(y)){const ac=near(i,1,864e5,z=>!z.c&&isA(z));if(ac){r={t:y.t,lv:'txt',why:'ลูกค้าบอกว่าโอนแล้ว + เพจยืนยันได้รับยอด'};break;}}}
