@@ -15290,7 +15290,7 @@ function teamMgr(){const L=teamList();
 /* R727 auto owner: read the admin's self-introduction in the page's own messages ("แอดมินแพรวค่ะ", "ดิฉันชื่อ...", "Admin Bee", "แพรวยินดีให้บริการ")
    and set that name as the chat's owner when the chat has none. A chat whose owner was removed by hand is never re-tagged. */
 const IN_W='ค่ะ|คะ|ค่า|คับ|ครับ|คร้าบ|นะ|จ้า|จ้ะ|ยินดี|ดูแล|รับ|ขอ|จะ|ได้|พร้อม|ให้|จาก|ประจำ|เอง|ที่|สวัสดี|เป็น|ผู้|ช่วย|ตอบ|แจ้ง|ส่ง|อยู่|กำลัง|คอย|เข้า|ค่ะ',
- IN_T='(?=\\s|'+IN_W+'|[!.,~)\\]:;"\'?\\-]|$)',
+ IN_T='(?=\\s|'+IN_W+'|[^\\u0E00-\\u0E7FA-Za-z0-9]|$)',/* R747 an emoji right after the name also ends it ("แอดมินซัน☀️") */
  IN_N='((?:[A-Za-z][A-Za-z.]{1,14})|(?:[ก-ฮเแโใไ][\\u0E00-\\u0E7F]{1,11}?))',
  IN_RX=[new RegExp('(?:แอดมิน|แอดมิ้น|แอ็ดมิน|แอด(?!มิ)|admin)\\s*(?:ชื่อ\\s*)?(?:น้อง|พี่)?\\s*'+IN_N+IN_T,'gi'),
   new RegExp('(?:ดิฉัน|ผม|หนู|ฉัน|เรา)\\s*ชื่อ\\s*(?:น้อง|พี่)?\\s*'+IN_N+IN_T,'g'),
@@ -15300,11 +15300,13 @@ const IN_W='ค่ะ|คะ|ค่า|คับ|ครับ|คร้าบ|�
  IN_SE=/^(team|page|here|will|is|are|can|the|online|reply|support|bot|system|chat|and|of|to|for|ka|kha|krub|khrab|na|please|thank|thanks|would|has|have|from|admin|ads?|staff|on|in|at|we|i|you)$/i;
 const inOk=n=>!!n&&n.length>=2&&n.length<=15&&!IN_SX.includes(n)&&!IN_SP.some(w=>n.startsWith(w))&&!IN_SE.test(n)&&!n.includes('ชื่อ');
 const inCut=n=>{const m=String(n).slice(2).match(new RegExp(IN_W));return m?String(n).slice(0,2+m.index):String(n);};
-function introName(t){t=String(t||'').slice(0,600);let best=null;
- IN_RX.forEach(rx=>{rx.lastIndex=0;let m;while((m=rx.exec(t))){const n=m[1].replace(/\.+$/,'');if(inOk(n)&&(!best||m.index<best.i))best={n,i:m.index};if(!m[0])rx.lastIndex++;}});
+/* R747 a word of the page's own name ("ONE Clinic : Surgery") is never an admin name */
+const IN_PG=/^(clinic|surgery|hospital|beauty|center|centre|official|studio|shop|group|thailand|bangkok|aesthetic|wellness|spa|skin|dental|one)$/i;
+function introName(t,pn){t=String(t||'').slice(0,600);let best=null;const pw=String(pn||'').toLowerCase().split(/[^a-z0-9\u0E00-\u0E7F]+/).filter(Boolean);
+ IN_RX.forEach(rx=>{rx.lastIndex=0;let m;while((m=rx.exec(t))){const n=m[1].replace(/\.+$/,'');if(inOk(n)&&!IN_PG.test(n)&&!pw.includes(n.toLowerCase())&&(!best||m.index<best.i))best={n,i:m.index};if(!m[0])rx.lastIndex++;}});
  if(!best)return'';const n=best.n;return/^[a-z]/i.test(n)?n[0].toUpperCase()+n.slice(1):n;}
 /* the newest page message that introduces someone wins (the admin who took over last) */
-function introOf(c,L){let h=null;(L||[]).forEach(m=>{if(m&&m.from&&m.from.id===c.pid&&m.message){const n=introName(m.message);if(n&&(!h||T(m.created_time)>=T(h.t)))h={n,t:m.created_time};}});return h&&h.n;}
+function introOf(c,L){let h=null;(L||[]).forEach(m=>{if(m&&m.from&&m.from.id===c.pid&&m.message){const n=introName(m.message,m.from.name);if(n&&(!h||T(m.created_time)>=T(h.t)))h={n,t:m.created_time};}});return h&&h.n;}
 /* an intro "แฮม" or "ham" lands on a team name that already holds it ("Ham", "HamNapat Somnuan") */
 /* spelling key: drops tone marks and silent letters, so พิ้ง / พิงค์ / พิ้งค์ meet */
 const inKey=n=>String(n).toLowerCase().replace(/[\u0E00-\u0E7F]\u0E4C/g,'').replace(/[\u0E48-\u0E4B\u0E47]/g,'').replace(/\s+/g,'');
@@ -15322,7 +15324,10 @@ async function ownScan(){if(OWS.on||!CH.metaDone)return;const C=Object.values(CH
   OWS.done++;};
  const Q=C.slice();try{await Promise.all([0,1].map(async()=>{while(Q.length)await one(Q.shift());}));}finally{OWS.on=false;ownRe();}}
 /* R731 auto tags saved before the stop-word fix ("พิ้งเป็นผู้") are trimmed and re-mapped to the team list */
-function ownFix(){const TL=[...new Set(teamLocal().concat(TEAMS))];let ch=0;Object.entries(OW).forEach(([k,o])=>{if(!o||!o.a)return;const raw=inCut(o.n),ky=inKey(raw);const n=TL.find(x=>x.toLowerCase()===raw.toLowerCase())||TL.find(x=>ky.length>=2&&(inKey(x)===ky||x.toLowerCase().split(/\s+/).some(w=>inKey(w)===ky)))||(raw!==o.n?inMap(raw):o.n);if(n===o.n)return;ch=1;o.n=n;const i=k.indexOf('|');metaPut(k.slice(0,i),k.slice(i+1),'owner',{n,a:1}).catch(()=>{});});if(ch)ownRe();}
+function ownFix(){const TL=[...new Set(teamLocal().concat(TEAMS))];let ch=0;Object.entries(OW).forEach(([k,o])=>{if(!o||!o.a)return;
+ /* R747 drop earlier auto tags that took a word of the page name ("Surgery"); the chat is scanned again for the real admin */
+ {const i=k.indexOf('|'),pid=k.slice(0,i);let pn='';try{pn=((CH.pages||[]).find(p=>p.id===pid)||{}).name||'';}catch(_){}const pw=String(pn).toLowerCase().split(/[^a-z0-9\u0E00-\u0E7F]+/).filter(Boolean);
+  if(IN_PG.test(o.n)||pw.includes(String(o.n).toLowerCase())){delete OW[k];ch=1;metaPut(pid,k.slice(i+1),'owner',null).catch(()=>{});try{const c=Object.values(CH.convs||{}).find(x=>okey(x.pid,x.cust.id||x.id)===k);if(c){const r=crmOf(c);delete r.ows;crmSave();}}catch(_){}return;}}const raw=inCut(o.n),ky=inKey(raw);const n=TL.find(x=>x.toLowerCase()===raw.toLowerCase())||TL.find(x=>ky.length>=2&&(inKey(x)===ky||x.toLowerCase().split(/\s+/).some(w=>inKey(w)===ky)))||(raw!==o.n?inMap(raw):o.n);if(n===o.n)return;ch=1;o.n=n;const i=k.indexOf('|');metaPut(k.slice(0,i),k.slice(i+1),'owner',{n,a:1}).catch(()=>{});});if(ch){ownRe();setTimeout(()=>{try{ownScan();}catch(_){}},1500);}}
 function ownNote(){const a=Object.values(OW).filter(o=>o&&o.a).length;
  return OWS.on?'กำลังหาชื่อแอดมินจากแชท '+OWS.done+'/'+OWS.tot:'ติดชื่อให้เองจากข้อความแนะนำตัวของแอดมิน'+(a?' · '+a+' แชท':'');}
 async function teamRename(a,b){const L=teamList().map(x=>x===a?b:x).filter((x,i,A)=>x&&A.indexOf(x)===i);await teamSave(L);
