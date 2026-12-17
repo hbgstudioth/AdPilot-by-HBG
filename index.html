@@ -6508,6 +6508,11 @@ html:not(#_) body #crBody section.o6 .cr-tb th,html:not(#_) body #crBody section
 .cr-stale{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--mut);background:light-dark(#f5f2ff,#1b1a23);border:1px solid light-dark(#e6e0ff,#2a2733);border-radius:12px;padding:8px 12px;margin-bottom:10px}
 .cr-stale b{color:#5b3fd6}.cr-st-dot{width:8px;height:8px;border-radius:50%;background:#6c4df6;animation:crStP 1.6s ease-in-out infinite}
 @keyframes crStP{50%{opacity:.35}}
+/* R748 customer panel: page name as a tinted pill in the page colour */
+html body .ci-h small.ci-sub{display:flex;flex-direction:column;align-items:center;gap:6px}
+html body .ci-pgp{display:inline-flex;align-items:center;gap:6px;max-width:100%;padding:4px 12px;border-radius:999px;background:color-mix(in srgb,var(--pc,#6c4df6) 14%,#fff);border:1px solid color-mix(in srgb,var(--pc,#6c4df6) 35%,#fff);color:color-mix(in srgb,var(--pc,#6c4df6) 75%,#1e1b4b);font-weight:600;font-size:12.5px;line-height:1.3;text-align:left}
+html body .ci-pgp i{width:7px;height:7px;border-radius:50%;background:var(--pc,#6c4df6);flex:none}
+html[data-theme="dark"] body .ci-pgp,html.dark body .ci-pgp{background:color-mix(in srgb,var(--pc,#6c4df6) 22%,#111017);color:#fff;border-color:color-mix(in srgb,var(--pc,#6c4df6) 45%,#111017)}
 /* R735 dashboard view / campaign-type controls read as buttons: white pill, label, chevron (Audi: round grey icons did not look clickable) */
 html:not(#_):not(#_) .ib-t,html:not(#_):not(#_) #dTabs .ib-t,html:not(#_):not(#_) #dTabs .ib-t.on{height:36px;min-width:0;padding:0 10px 0 12px!important;border-radius:12px!important;background:#fff!important;border:1px solid #e3dcff!important;color:#4c35c9!important;box-shadow:0 1px 2px rgba(30,27,75,.06)!important;display:inline-flex;align-items:center;gap:6px;font:inherit;font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap;align-self:center}
 html:not(#_):not(#_) .ib-t:hover,html:not(#_):not(#_) #dTabs .ib-t:hover{background:#f5f2ff!important;border-color:#b9a8ff!important}
@@ -15100,7 +15105,7 @@ function renderInfo(force){const el=$('cxI'),c=CH.convs[CH.sel];if(!el)return;if
  const w=c.last.fromPage?null:Date.now()-T(c.last.t);
  const card=(icn,t,body,extra)=>'<section class="ci-c"><h4>'+ic(icn,1)+'<span>'+t+'</span>'+(extra||'')+'</h4>'+body+'</section>';
  el.innerHTML='<button type="button" class="ibtn ci-x" id="cxInfX" aria-label="ปิดข้อมูลลูกค้า">'+ic('x')+'</button>'+
-  '<div class="ci-h">'+av(c.cust.name,c.cust.id)+'<b class="ci-n"><span>'+esc(c.cust.name)+'</span><button type="button" class="ci-cp" data-cxcp="'+esc(c.cust.name)+'" title="คัดลอกชื่อ">'+ic('copy',1)+'</button>'+(c.link?'<a class="ci-cp" href="https://business.facebook.com'+esc(c.link)+'" target="_blank" rel="noopener" title="เปิดแชทนี้ใน Meta Business Suite" aria-label="เปิดแชทนี้ใน Meta Business Suite">'+ic('ext',1)+'</a>':'')+'</b><small>Messenger · '+esc(p?p.name:'')+'</small>'+
+  '<div class="ci-h">'+av(c.cust.name,c.cust.id)+'<b class="ci-n"><span>'+esc(c.cust.name)+'</span><button type="button" class="ci-cp" data-cxcp="'+esc(c.cust.name)+'" title="คัดลอกชื่อ">'+ic('copy',1)+'</button>'+(c.link?'<a class="ci-cp" href="https://business.facebook.com'+esc(c.link)+'" target="_blank" rel="noopener" title="เปิดแชทนี้ใน Meta Business Suite" aria-label="เปิดแชทนี้ใน Meta Business Suite">'+ic('ext',1)+'</a>':'')+'</b><small class="ci-sub">Messenger'+(p?'<span class="ci-pgp" style="--pc:'+colOf(p.id)+'" title="เพจ"><i></i>'+esc(p.name)+'</span>':'')+'</small>'+
   '</div>'+
   '<div class="ci-st"><span><b>'+fN(ins)+'</b> ข้อความลูกค้า</span><span><b>'+fN(outs)+'</b> เพจตอบ</span><span>'+(w==null?'ตอบแล้ว':'รอตอบ <b class="'+(w>36e5?'bad':'w')+'">'+dur(w)+'</b>')+'</span></div>'+
   card('mega','ที่มาของแชท',srcCard(c))+
