@@ -42,19 +42,21 @@ const byKey = new Map(rows.map((r) => [r.ckey, r]));
 const G = new Map();
 const day3 = Date.now() - 3 * 864e5;
 for (const r of rows) {
-  if (!r.rk || r.rk === "custom" || !range(r.rk)) continue;
+  // R746 custom date ranges are synced too (their dates come from the cache key)
+  const cm = r.rk === "custom" ? String(r.ckey || "").match(/\|(\d{4}-\d{2}-\d{2})_(\d{4}-\d{2}-\d{2})$/) : null;
+  if (!r.rk || (r.rk === "custom" ? !cm || cm[1] > cm[2] || cm[2] > today() : !range(r.rk))) continue;
   const accs = (r.accs || []).map(String).sort();
-  const k = accs.join(",") + "|" + r.rk, rd = Date.parse(r.read_at) || 0;
-  const g = G.get(k) || { accs, rk: r.rk, read: 0 };
+  const k = accs.join(",") + "|" + (cm ? cm[1] + "_" + cm[2] : r.rk), rd = Date.parse(r.read_at) || 0;
+  const g = G.get(k) || { accs, rk: r.rk, read: 0, ...(cm ? { since: cm[1], until: cm[2] } : {}) };
   g.read = Math.max(g.read, rd);
   G.set(k, g);
 }
 const todo = [];
 for (const g of G.values()) {
   if (g.read < day3) continue;
-  const r = range(g.rk), ck = g.accs.join(",") + "|" + r.since + "_" + r.until, cur = byKey.get(ck);
+  const r = g.rk === "custom" ? { since: g.since, until: g.until } : range(g.rk), ck = g.accs.join(",") + "|" + r.since + "_" + r.until, cur = byKey.get(ck);
   const age = cur ? Date.now() - (Date.parse(cur.pulled_at) || 0) : Infinity;
-  const minAge = g.rk === "yday" || g.rk === "lm" ? 20 * 36e5 : 50 * 60e3; // finished days only need one pull a day
+  const minAge = g.rk === "yday" || g.rk === "lm" || (g.rk === "custom" && r.until < today()) ? 20 * 36e5 : 50 * 60e3; // finished days only need one pull a day
   if (age < minAge) continue;
   todo.push({ ...g, ...r });
 }
@@ -82,10 +84,10 @@ for (const [i, t] of run.entries()) {
   if (Date.now() > DEADLINE) { console.log("time is up, the rest wait for the next hour"); break; }
   const t0 = Date.now();
   const ctx = await browser.newContext({ timezoneId: "Asia/Bangkok", locale: "th-TH", viewport: { width: 1280, height: 800 } });
-  await ctx.addInitScript(({ tok, accs, rk }) => {
+  await ctx.addInitScript(({ tok, accs, rk, since, until }) => {
     window.__apSyncBot = { tok, accs };
-    try { localStorage.setItem("ap-range", JSON.stringify({ k: rk })); } catch (e) {}
-  }, { tok: TOK, accs: t.accs, rk: t.rk });
+    try { localStorage.setItem("ap-range", JSON.stringify(rk === "custom" ? { k: rk, since, until } : { k: rk })); } catch (e) {}
+  }, { tok: TOK, accs: t.accs, rk: t.rk, since: t.since, until: t.until });
   const page = await ctx.newPage();
   let out;
   try {
