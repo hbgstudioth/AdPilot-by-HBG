@@ -6516,6 +6516,8 @@ html[data-theme="dark"] body .ci-pgp,html.dark body .ci-pgp{background:color-mix
 /* R754 "ใช่ สลิปจริง" button next to a probable slip */
 html body .sl-ok{display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border-radius:999px;border:1px solid #9fd8b8;background:#eaf8f0;color:#1a7f4c;font:inherit;font-size:12px;font-weight:600;cursor:pointer}
 html body .sl-ok:hover{background:#d8f2e4}html body .sl-ok svg{width:13px;height:13px}
+/* R757 buyer loading note in the chat list */
+.cx-sld{margin:6px 8px;padding:7px 10px;border-radius:10px;background:var(--tint,#f5f2ff);color:var(--mut);font-size:11.5px}
 /* R735 dashboard view / campaign-type controls read as buttons: white pill, label, chevron (Audi: round grey icons did not look clickable) */
 html:not(#_):not(#_) .ib-t,html:not(#_):not(#_) #dTabs .ib-t,html:not(#_):not(#_) #dTabs .ib-t.on{height:36px;min-width:0;padding:0 10px 0 12px!important;border-radius:12px!important;background:#fff!important;border:1px solid #e3dcff!important;color:#4c35c9!important;box-shadow:0 1px 2px rgba(30,27,75,.06)!important;display:inline-flex;align-items:center;gap:6px;font:inherit;font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap;align-self:center}
 html:not(#_):not(#_) .ib-t:hover,html:not(#_):not(#_) #dTabs .ib-t:hover{background:#f5f2ff!important;border-color:#b9a8ff!important}
@@ -6933,7 +6935,7 @@ html[data-theme=dark]:not(#_):not(#_) .ib-t,html[data-theme=dark]:not(#_):not(#_
     <aside class="cx-l">
       <div class="cx-f">
         <div class="cxd-row" id="chPgs"></div>
-        <label class="pf-q cx-q"><svg class="vi s"><use href="#i-search"/></svg><input id="chQ" type="search" autocomplete="off" placeholder="ค้นหาชื่อลูกค้า ข้อความ หรือ Ad ID" aria-label="ค้นหาแชท"></label>
+        <label class="pf-q cx-q"><svg class="vi s"><use href="#i-search"/></svg><input id="chQ" type="search" autocomplete="off" placeholder="ค้นหาชื่อ ข้อความ แท็ก หรือ Ad ID (หลายคำคั่นด้วย ,)" aria-label="ค้นหาแชท"></label>
         <div class="cx-flw cxd-row" id="chFl"></div><div class="cx-fp" id="chFp" hidden></div>
       </div>
       <div class="cx-list" id="chList" data-noi18n></div>
@@ -13992,14 +13994,16 @@ async function refreshInbox(more){const P=await loadPages();const errs=[];
  CH.last=Date.now();CH.err=errs.length===P.length&&P.length?errs[0][1]:null;CH.pageErr=errs;return errs;}
 
 /* ---------- inbox ---------- */
-function convList(){const q=CH.q.trim().toLowerCase();return Object.values(CH.convs).filter(c=>(CH.pg==='all'||c.pid===CH.pg)&&fOk(c,CH.f)&&ownOk(c,CH.own)&&(!q||srch(c).includes(q))).sort((a,b)=>T(b.upd)-T(a.upd));}
+/* R757 Audi: search takes several values at once, comma separated, like the Performance search (any value matches) */
+const chTerms=q=>String(q||'').toLowerCase().split(',').map(t=>t.trim()).filter(Boolean);
+function convList(){const Q=chTerms(CH.q);return Object.values(CH.convs).filter(c=>(CH.pg==='all'||c.pid===CH.pg)&&fOk(c,CH.f)&&ownOk(c,CH.own)&&(!Q.length||(s=>Q.some(q=>s.includes(q)))(srch(c)))).sort((a,b)=>T(b.upd)-T(a.upd));}
 function waitTag(c){if(c.last.fromPage)return'';const w=Date.now()-T(c.last.t);return'<span class="cx-tag '+(w>36e5?'bad':w>SLA_M*6e4?'w':'w')+'">รอตอบ '+dur(w)+'</span>';}
 function renderList(){try{slipApply();}catch(e){}const L=convList(),el=$('chList');if(!el)return;
  Object.values(CH.convs).forEach(scanLast);renderFl();renderPgs();
  const nb=$('chNb');const all=Object.values(CH.convs).filter(c=>!c.last.fromPage&&Date.now()-T(c.last.t)<864e5).length;if(nb){nb.textContent=all>99?'99+':all;nb.hidden=!all;}
- if(!L.length){el.innerHTML='<div class="cx-empty"><p>'+(Object.keys(CH.convs).length?'ไม่มีแชทที่ตรงกับตัวกรอง':'ยังไม่มีแชท')+'</p></div>';return;}
+ if(!L.length){el.innerHTML='<div class="cx-empty"><p>'+(CH.slipLd?'กำลังดึงแชทคนที่ซื้อแล้ว '+CH.slipLd+' แชท...':Object.keys(CH.convs).length?'ไม่มีแชทที่ตรงกับตัวกรอง':'ยังไม่มีแชท')+'</p></div>';return;}
  const multi=(CH.pages||[]).length>1,d0=new Date().setHours(0,0,0,0);
- el.innerHTML=L.map(c=>{const p=pageOf(c.pid),r=crmGet(c),P=phs(c),tg=r.tags||[],a=nextAppt(c);let at='';
+ el.innerHTML=(CH.slipLd?'<div class="cx-sld">กำลังดึงแชทคนที่ซื้อแล้วที่ยังไม่อยู่ในรายการ อีก '+CH.slipLd+' แชท...</div>':'')+L.map(c=>{const p=pageOf(c.pid),r=crmGet(c),P=phs(c),tg=r.tags||[],a=nextAppt(c);let at='';
   if(a){const d=Math.round((new Date(a.at).setHours(0,0,0,0)-d0)/864e5);at='<span class="cx-tag ap">'+ic('clock',1)+(d===0?'นัดวันนี้ ':d===1?'นัดพรุ่งนี้ ':'นัด '+dayTxt(a.at)+' ')+hm(a.at)+'</span>';}
   return'<button type="button" class="cx-it'+(c.id===CH.sel?' on':'')+(c.unread||r.ur?' ur':'')+(c._new?' new':'')+'" data-cid="'+esc(c.id)+'">'+av(c.cust.name,c.cust.id)+
   '<span class="cx-m"><span class="cx-t"><b>'+esc(c.cust.name)+'</b>'+(r.ad||adOf(c)?'<i class="cx-pl ad" title="'+esc(adOf(c)?'ทักมาจากโฆษณา: '+(adOf(c).ad_title||adOf(c).ad_id||''):'ทักมาจากโฆษณา')+'">AD</i>':srcOf(c)==='org'?'<i class="cx-pl org" title="ทักเข้ามาเอง ไม่ได้มาจากโฆษณา">ORG</i>':'')+(P.length?'<i class="cx-pl tel" title="มีเบอร์โทร">TEL</i>':'')+'<small>'+ago(c.last.t)+'</small></span><span class="cx-s">'+(c.last.fromPage?'คุณ: ':'')+esc(c.last.text||'…')+'</span>'+
@@ -14050,11 +14054,26 @@ function slipMark(c){const r=crmOf(c);if(r.slipoff)return false;if(crmAdd(c,'tag
 /* R752 one-time clean-up: auto "ซื้อแล้ว" tags and report slip ids written under the looser R750 picture-shape rule are dropped, then rebuilt with the corrected rule */
 function slipMig(){try{if(localStorage.getItem('ap-slipmig')==='4')return;let ch=0;Object.values(CU).forEach(r=>{if(r&&r.slipA&&r.tags&&r.tags.includes(SLIP_TAG)){r.tags=r.tags.filter(x=>x!==SLIP_TAG);delete r.slipA;ch=1;}});if(ch)crmSave();localStorage.removeItem('ap-slipids');localStorage.setItem('ap-slipmig','4');}catch(e){}}
 function slipApply(){slipMig();const SM=slipIds();let ch=0;Object.values(CH.convs||{}).forEach(c=>{if(SM[c.id]&&!crmGet(c).slipoff&&!(crmGet(c).tags||[]).includes(SLIP_TAG)){if(slipMark(c))ch=1;}});if(ch)crmSave();}
+/* R757 Audi: searching "ซื้อแล้ว" (or the ซื้อแล้ว filter) shows every buyer at once, without "โหลดแชทเก่าเพิ่ม":
+   chats the chat report found a slip in but the inbox has not loaded yet are fetched by id (40 per call, per page) */
+const SLF=new Set();let SLD=0;
+function slipWant(){return CH.f==='paid'||chTerms(CH.q).some(q=>q&&SLIP_TAG.startsWith(q)&&q.length>=3);}
+async function slipLoad(){if(SLD||!slipWant())return;SLD=1;try{const SM=slipIds(),P=await loadPages(),pm={};P.forEach(p=>pm[p.id]=p);
+ const miss=Object.keys(SM).filter(id=>!CH.convs[id]&&!SLF.has(id));if(!miss.length)return;CH.slipLd=miss.length;renderList();
+ const by={},unk=[],add=(x,p)=>{if(x&&x.id){if(!CH.convs[x.id])CH.convs[x.id]=normConv(x,p);if(SM[x.id]!==p.id){SM[x.id]=p.id;SM._c=1;}return 1;}return 0;},tick=()=>{CH.slipLd=Math.max(0,miss.filter(id=>!CH.convs[id]&&!SLF.has(id)).length);renderList();};
+ miss.forEach(id=>{const p=pm[SM[id]];if(p)(by[p.id]=by[p.id]||[]).push(id);else unk.push(id);});
+ for(const pid in by){const p=pm[pid],L=by[pid];for(let i=0;i<L.length;i+=40){const ch=L.slice(i,i+40);
+  try{const j=await gj(GV+'?'+qs({ids:ch.join(','),fields:CFIELDS,access_token:p.tok}));ch.forEach(id=>{if(!add(j&&j[id],p))SLF.add(id);});}
+  catch(e){for(const id of ch){try{if(!add(await gj(GV+id+'?'+qs({fields:CFIELDS,access_token:p.tok})),p))SLF.add(id);}catch(_){SLF.add(id);}}}
+  tick();}}
+ for(let i=0;i<Math.min(unk.length,200);i++){const id=unk[i];let ok=0;for(const p of P){try{if(add(await gj(GV+id+'?'+qs({fields:CFIELDS,access_token:p.tok})),p)){ok=1;break;}}catch(_){}}if(!ok)SLF.add(id);if(i%8===7)tick();}
+ if(SM._c){delete SM._c;slipIdsSave(SM);}
+}catch(e){}finally{SLD=0;CH.slipLd=0;try{renderList();}catch(_){}}}
 function slipTag(c){const L=CH.msgs[c.id]||[];if(!L.length||crmGet(c).slipoff||(crmGet(c).tags||[]).includes(SLIP_TAG))return;
  const M=L.filter(m=>m&&m.created_time&&m.id).map(m=>rcMsg(m,T(m.created_time),c.pid)).sort((a,b)=>a.t-b.t);
  {const its=M.filter(m=>m.c&&m.img&&m.u&&QRS[m.id]===undefined);if(its.length)qrScan(its,()=>{try{const x=CH.convs[c.id];if(x)slipTag(x);}catch(_){}});}
  if(!slipOf({id:c.id,pid:c.pid,msgs:M,last:M.length?M[M.length-1].t:0}))return;
- if(slipMark(c)){const SM=slipIds();SM[c.id]=1;slipIdsSave(SM);renderList();renderInfo(true);}}
+ if(slipMark(c)){const SM=slipIds();SM[c.id]=c.pid||1;slipIdsSave(SM);renderList();renderInfo(true);}}
 async function loadThread(cid,quiet,older){const c=CH.convs[cid];if(!c)return;const p=pageOf(c.pid);const box=$('cxMsgs');
  if(!quiet&&!older&&box)box.innerHTML='<div class="cr-load">กำลังโหลดข้อความ...</div>';
  try{const url=older?CH.mnext[cid]:GV+cid+'/messages?'+qs({fields:MFIELDS,limit:100,access_token:p.tok});if(!url)return;const j=await gj(url);
@@ -14482,7 +14501,7 @@ function renderRep(D){const el=$('crBody');RP.D=D;try{const its=[];(D.convs||D.C
  /* paid + days to decide */
  /* R630 ซื้อแล้ว = slip (or an order message); ใกล้จอง = admin talked about an appointment/booking and the customer answered with a day/time or agreed (or got a payment link) */
  const dGap=(f0,t0)=>{if(!f0||t0<f0)return null;const f=new Date(f0),o=new Date(t0);return Math.round((new Date(o.getFullYear(),o.getMonth(),o.getDate())-new Date(f.getFullYear(),f.getMonth(),f.getDate()))/864e5);};
- const paidAll=[];try{const SM=slipIds();let ch=0;C.forEach(c=>{if(slipOf(c)&&!SM[c.id]){SM[c.id]=1;ch=1;}});if(ch)slipIdsSave(SM);}catch(e){}C.forEach(c=>{const sl=slipOf(c),om=c.msgs.filter(m=>!m.c&&ORDER.test(m.text)),o1=om.find(m=>m.t>=a&&m.t<e);
+ const paidAll=[];try{const SM=slipIds();let ch=0;C.forEach(c=>{if(slipOf(c)&&SM[c.id]!==c.pid){SM[c.id]=c.pid||1;ch=1;}});if(ch)slipIdsSave(SM);}catch(e){}C.forEach(c=>{const sl=slipOf(c),om=c.msgs.filter(m=>!m.c&&ORDER.test(m.text)),o1=om.find(m=>m.t>=a&&m.t<e);
   const amt=om.length?(om[om.length-1].text.match(/฿\s?([\d,]+(?:\.\d+)?)/)||om[om.length-1].text.match(/มูลค่า\s*฿?\s*([\d,]+(?:\.\d+)?)/)||[])[1]:null;
   if(sl&&sl.t>=a&&sl.t<e){paidAll.push({c,last:{t:sl.t},track:!!om.length,slip:sl,amt,days:dGap(c.first,sl.t)});return;}
   if(sl)return;const h=hotOf(c,a,e);if(h)paidAll.push({c,last:{t:h.t},hot:h,days:null});});
@@ -15140,8 +15159,8 @@ const tagCol=t=>(TGR[t]&&TGR[t].c)||colOf(t);
 const tagUse=()=>{const m={};Object.values(CU).forEach(r=>(r.tags||[]).forEach(t=>{m[t]=(m[t]||0)+1;}));return m;};
 const allTags=()=>{const m=tagUse();Object.keys(TGR).forEach(t=>{if(!(t in m))m[t]=0;});return Object.keys(m).sort((a,b)=>m[b]-m[a]||a.localeCompare(b,'th'));};
 const tagChip=(t,rm)=>'<span class="cx-ctag" style="--tc:'+tagCol(t)+'"'+(rm==null?' data-tagq="'+esc(t)+'"':'')+'>'+esc(t)+(rm!=null?'<button type="button" data-cirm="'+rm+'" aria-label="ลบแท็ก">×</button>':'')+'</span>';
-const CF=[['all','ทั้งหมด'],['wait','รอตอบ'],['unread','ยังไม่อ่าน'],['ad','จากโฆษณา'],['org','ออร์แกนิก'],['phone','มีเบอร์'],['tag','มีแท็ก'],['appt','มีนัด']];
-function fOk(c,f){if(f==='all')return true;const r=crmGet(c);return f==='wait'?!c.last.fromPage:f==='unread'?(c.unread>0||!!r.ur):f==='ad'?!!(r.ad||adOf(c)):f==='org'?srcOf(c)==='org':f==='phone'?phs(c).length>0:f==='tag'?!!(r.tags&&r.tags.length):f==='appt'?!!nextAppt(c):true;}
+const CF=[['all','ทั้งหมด'],['wait','รอตอบ'],['unread','ยังไม่อ่าน'],['ad','จากโฆษณา'],['org','ออร์แกนิก'],['paid','ซื้อแล้ว'],['phone','มีเบอร์'],['tag','มีแท็ก'],['appt','มีนัด']];
+function fOk(c,f){if(f==='all')return true;const r=crmGet(c);return f==='wait'?!c.last.fromPage:f==='unread'?(c.unread>0||!!r.ur):f==='ad'?!!(r.ad||adOf(c)):f==='org'?srcOf(c)==='org':f==='phone'?phs(c).length>0:f==='tag'?!!(r.tags&&r.tags.length):f==='appt'?!!nextAppt(c):f==='paid'?(crmGet(c).tags||[]).includes(SLIP_TAG):true;}
 function srch(c){const r=crmGet(c),A=(typeof ADR!=='undefined'&&ADR[c.pid]&&ADR[c.pid][c.cust.id])||[];return(c.cust.name+' '+c.last.text+' '+(r.tags||[]).join(' ')+' '+phs(c).join(' ')+' '+(r.note||'')+' '+A.map(x=>(x.ad_id||'')+' '+(x.ad_title||'')+' '+(x.post_id||'')).join(' ')+' '+(c.cust.id||'')).toLowerCase();}
 /* R327 filters: the 3 used most in one row, everything else (and owner) behind the Filter button */
 const CFP=['all','wait','unread'];
@@ -15430,7 +15449,7 @@ document.addEventListener('submit',e=>{if(e.target.id!=='adrF')return;e.preventD
 document.addEventListener('click',async e=>{const t=e.target;if(!t.closest)return;let b;
  if(t.closest('#chAdr'))return adrSetup();
  if((b=t.closest('#chPgs [data-pg]'))){CH.pg=b.dataset.pg;return renderList();}
- if((b=t.closest('#chFp [data-f]'))){CH.f=b.dataset.f;$('chFp').hidden=true;return renderList();}
+ if((b=t.closest('#chFp [data-f]'))){CH.f=b.dataset.f;$('chFp').hidden=true;renderList();return slipLoad();}
  if(t.closest('#chFb')){const fp=$('chFp');fp.hidden=!fp.hidden;if(!fp.hidden)renderFp();return renderFl();}
  if((b=t.closest('[data-fown]'))){CH.own=b.dataset.fown;const fp=$('chFp');if(fp)fp.hidden=true;return renderList();}
  if(t.closest('#cxOwn'))return ownPick();
@@ -15455,7 +15474,7 @@ document.addEventListener('click',async e=>{const t=e.target;if(!t.closest)retur
  document.addEventListener('scroll',e=>{if(e.target&&e.target.id==='chFl')fe();},true);addEventListener('resize',fe);setInterval(fe,1500);}
 const crmCh=c=>{crmSave();renderInfo(true);renderList();};
 document.addEventListener('click',e=>{const t=e.target;let b;if(!t.closest)return;const c=CH.convs[CH.sel];
- if((b=t.closest('#chList [data-tagq]'))){e.stopImmediatePropagation();const q=$('chQ');CH.q=b.dataset.tagq;if(q)q.value=CH.q;return renderList();}
+ if((b=t.closest('#chList [data-tagq]'))){e.stopImmediatePropagation();const q=$('chQ');CH.q=b.dataset.tagq;if(q)q.value=CH.q;renderList();return slipLoad();}
  if((b=t.closest('[data-lb]'))){e.preventDefault();return lightbox(b.dataset.lb);}
  if(t.closest('[data-lbx]')||t.id==='cxLb'){$('cxLb').hidden=true;return;}
  if(t.closest('#chCsv')){const u=URL.createObjectURL(new Blob(['﻿'+convCsv()],{type:'text/csv'}));const l=document.createElement('a');l.href=u;l.download='adpilot-chats-'+ymdIn(Date.now())+'.csv';l.click();setTimeout(()=>URL.revokeObjectURL(u),2e3);return;}
@@ -15496,7 +15515,7 @@ document.addEventListener('click',async e=>{const t=e.target;let b;
  if((b=t.closest&&t.closest('.cp-nm[data-cpn]'))){e.stopPropagation();const v=b.dataset.cpn;let ok=false;try{await navigator.clipboard.writeText(v);ok=true;}catch(_){const ta=document.createElement('textarea');ta.value=v;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();try{ok=document.execCommand('copy');}catch(__){}ta.remove();}
   if(ok){b.classList.add('ok');b.innerHTML='<svg class="vi"><use href="#i-check"/></svg>';b.title='คัดลอกแล้ว';clearTimeout(b._t);b._t=setTimeout(()=>{b.classList.remove('ok');b.innerHTML='<svg class="vi"><use href="#i-copy"/></svg>';b.title='คัดลอกชื่อ';},1400);}return;}
  if((b=t.closest('#chList [data-cid]'))){if(!CH.pages){CH.open=b.dataset.cid;const th=$('chThread');if(th)th.innerHTML='<div class="cr-load">กำลังโหลดข้อความ...</div>';$('cx').classList.add('open');return;}return openConv(b.dataset.cid);}
- if((b=t.closest('#chFl [data-f]'))){CH.f=b.dataset.f;renderList();const n=document.querySelector('#chFl [data-f="'+CH.f+'"]');if(n)n.scrollIntoView({block:'nearest',inline:'center'});return;}
+ if((b=t.closest('#chFl [data-f]'))){CH.f=b.dataset.f;renderList();slipLoad();const n=document.querySelector('#chFl [data-f="'+CH.f+'"]');if(n)n.scrollIntoView({block:'nearest',inline:'center'});return;}
  if(t.closest('#chRef'))return inbox();
  if(t.closest('#chMore')){t.closest('#chMore').disabled=true;await refreshInbox(true).catch(()=>{});return renderList();}
  if(t.closest('#cxBack')){$('cx').classList.remove('open');CH.sel=null;renderInfo();return renderList();}
@@ -15542,7 +15561,7 @@ document.addEventListener('click',async e=>{const t=e.target;let b;
  if(t.closest('[data-chperm]')){const ok=window.__askChatPerm&&await window.__askChatPerm();if(ok){CH.pages=null;RP.data={};if(location.hash==='#chat')inbox(true);else report(true);}return;}
  if((b=t.closest('[data-chretry]'))){CH.pages=null;return b.dataset.chretry==='report'?report(true):b.dataset.chretry==='thread'?loadThread(CH.sel):inbox(true);}});
 document.addEventListener('contextmenu',e=>{const b=e.target.closest('#cxQr [data-qr]');if(!b)return;e.preventDefault();qrEdit(+b.dataset.qr);});
-document.addEventListener('input',e=>{if(e.target.id==='chQ'){CH.q=e.target.value;renderList();}if(e.target.id==='cxIn'){const x=e.target;x.style.height='auto';x.style.height=Math.min(140,x.scrollHeight)+'px';}});
+document.addEventListener('input',e=>{if(e.target.id==='chQ'){CH.q=e.target.value;renderList();clearTimeout(CH.sqT);CH.sqT=setTimeout(slipLoad,400);}if(e.target.id==='cxIn'){const x=e.target;x.style.height='auto';x.style.height=Math.min(140,x.scrollHeight)+'px';}});
 document.addEventListener('change',e=>{if(e.target.matches&&e.target.matches('[data-skwp]')){RP.skwP=e.target.value;if(RP.D)renderRep(RP.D);return;}if(e.target.id==='crDeep'){RP.deep=+e.target.value;if(RP.D)renderRep(RP.D);}if(e.target.id==='cxTag')CH.tag=e.target.checked;});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('cxLb')&&!$('cxLb').hidden){$('cxLb').hidden=true;return;}if(e.key==='Escape'&&$('crModal'))$('crModal').hidden=true;if(e.target.id==='cxIn'&&e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();send();}});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&location.hash==='#chat')inbox();});
