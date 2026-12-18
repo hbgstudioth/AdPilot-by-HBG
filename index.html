@@ -6693,6 +6693,22 @@ html[data-theme="dark"] .te-ok>div.hl{background:rgba(31,158,138,.1);border-colo
 .rp-wk3 .wkp{font-size:10.5px;color:#c07a24}
 .rp-wk3 .wkc.tl{border-style:dashed;background:transparent}.rp-wk3 .wkc.tl .wkt b{color:var(--mut)}.rp-wk3 .wkc.tl .wkd{color:var(--mut)}.rp-wk3 .wkc.tl .wkb i{background:#b8b3cc}.rp-wk3 .wkc.tl .wkb i.em{background:var(--line)}
 html[data-theme=dark] .rp-wk3 .wkc.cur{background:#221d36;border-color:#3a3160}
+/* R789 report preview frame matches the app (soft lavender header, icon title, one 'บันทึก' menu) */
+.rp-mo .rp-mob{border-radius:24px;border:1px solid rgba(108,77,246,.18);box-shadow:0 40px 90px -40px rgba(30,27,75,.55);overflow:hidden}
+.rp-mo .rp-moh{padding:14px 20px;background:linear-gradient(180deg,#faf8ff,#f3efff);border-bottom:1px solid #e6e0ff}
+.rp-mot{display:flex;align-items:center;gap:12px;min-width:0}.rp-moi{width:38px;height:38px;border-radius:12px;background:#efebff;color:#6c4df6;display:grid;place-items:center;flex:none}.rp-moi svg{width:18px;height:18px}
+.rp-mo .rp-moh h3{font-size:16px;color:#1e1b4b}.rp-mo .rp-moh small{font-size:12.5px}
+.rp-mo .rp-btns{display:flex;align-items:center;gap:8px}
+.rp-mo .rp-btns .btn{border-radius:999px;min-height:38px;padding:0 16px;display:inline-flex;align-items:center;gap:7px}
+.rp-mo .rp-mox{border-radius:999px;background:#fff;border:1px solid #e6e0ff}
+.rp-svw{position:relative}.rp-svb{background:#fff!important;border:1px solid #d9d0ff!important;color:#4c35c9!important}.rp-svb .rp-svc{width:13px;height:13px;transition:transform .2s}.rp-svb[aria-expanded=true] .rp-svc{transform:rotate(180deg)}
+.rp-svm{position:absolute;right:0;top:calc(100% + 8px);z-index:20;min-width:250px;background:#fff;border:1px solid #e6e0ff;border-radius:16px;box-shadow:0 22px 50px -22px rgba(30,27,75,.45);padding:6px;display:grid;gap:2px}
+.rp-svm[hidden]{display:none}
+.rp-svm button{all:unset;cursor:pointer;display:flex;flex-direction:column;gap:1px;padding:9px 12px;border-radius:11px}.rp-svm button:hover,.rp-svm button:focus-visible{background:#f3efff}
+.rp-svm b{font-size:13.5px;color:#1e1b4b;font-weight:600}.rp-svm small{font-size:11.5px;color:var(--mut)}
+.rp-mo .rp-pvf{background:#f7f5ff;border-bottom:1px solid #e6e0ff;padding:9px 20px}
+.rp-mo .rp-mos{background:linear-gradient(180deg,#efecfa,#f6f4fc)}
+html[data-theme=dark] .rp-mo .rp-moh{background:#15131d;border-color:#2a2540}html[data-theme=dark] .rp-svm{background:#1b1a23;border-color:#2a2540}html[data-theme=dark] .rp-svm b{color:#eee}html[data-theme=dark] .rp-svb{background:#1b1a23!important;color:#cfc3ff!important}
 /* R735 dashboard view / campaign-type controls read as buttons: white pill, label, chevron (Audi: round grey icons did not look clickable) */
 html:not(#_):not(#_) .ib-t,html:not(#_):not(#_) #dTabs .ib-t,html:not(#_):not(#_) #dTabs .ib-t.on{height:36px;min-width:0;padding:0 10px 0 12px!important;border-radius:12px!important;background:#fff!important;border:1px solid #e3dcff!important;color:#4c35c9!important;box-shadow:0 1px 2px rgba(30,27,75,.06)!important;display:inline-flex;align-items:center;gap:6px;font:inherit;font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap;align-self:center}
 html:not(#_):not(#_) .ib-t:hover,html:not(#_):not(#_) #dTabs .ib-t:hover{background:#f5f2ff!important;border-color:#b9a8ff!important}
@@ -16970,7 +16986,30 @@ table.cd-tb th small.cd-id{display:block;font-size:10.5px;color:#8a87a8;font-wei
 .cv .cvf{border-top-color:rgba(108,77,246,.16)!important}
 .cv .cvf>div{border-left-color:rgba(108,77,246,.12)!important}
 .cv .cvf span{color:#8a86a8}
-.cv .cvf b{color:#1e1b4b}`;
+.cv .cvf b{color:#1e1b4b}
+/* R788 Audi: labels and card headers must be about as large as the numbers (one type scale for the whole report) + clearer highlights */
+.bh{font-size:19px;font-weight:700;margin-bottom:10px;display:flex;align-items:center;flex-wrap:wrap;gap:4px 0}
+.bh small{font-size:14px;margin-left:10px}
+.bhb{font-size:18px;padding:4px 14px}.bhb i{font-size:13px}
+.lb{font-size:16px;color:#3d3a5c;font-weight:600;margin-bottom:9px}
+.lb small{font-size:13.5px}
+.t thead th{font-size:15px;color:#3d3a5c}
+.t thead th small{font-size:13px}
+.t tbody th small,.t td small{font-size:13px}
+.t.wk thead th:first-child{font-size:17px}
+.t.wk small.wkx{font-size:13.5px!important}
+.t.wk small.wdf{font-size:14px}.t.wk small.wdf b{font-size:15px}
+.t .cur{background:#f1edff!important;font-weight:700;color:#1e1b4b}
+.t thead th.cur{color:#4c35c9!important}
+.t td.wow{background:#fff6ec!important}
+.hl{font-size:16px;padding:12px 18px}.hl .hlk{font-size:13px}
+.cmh,.cma{font-size:12.5px}
+.tag,.chip{font-size:13px}
+.kl{font-size:16px}
+.k small{font-size:14.5px}
+.nt{font-size:13.5px}
+.sh p{font-size:15px}
+`;
 function frameDoc(html){return`<!doctype html><html lang="th"><head><meta charset="utf-8"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet"><style>${CSS}${CSS_CD}</style></head><body>${html}<script>(function(){const tw=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),tn=[];while(tw.nextNode()){const n=tw.currentNode;if(n.nodeValue.includes(' · ')&&!n.parentNode.closest('style,script'))tn.push(n);}tn.forEach(t=>{const p=t.nodeValue.split(/\\s+·\\s+/),f=document.createDocumentFragment();p.forEach((x,k)=>{if(k){const d=document.createElement('i');d.className='dsep';f.appendChild(d);}f.appendChild(document.createTextNode(x));});t.parentNode.replaceChild(f,t);});const fitS=()=>{const PK=[];document.querySelectorAll('.s').forEach(s=>{const b=s.querySelector('.sbd')||s.querySelector('.dvt');if(!b)return;b.style.transform='';b.style.width='';const lim=b.classList.contains('dvt')?s.clientHeight-120:b.clientHeight;const hb=()=>{const t=b.getBoundingClientRect().top;let m=0;[...b.children].forEach(c=>{const r=c.getBoundingClientRect();if(r.height&&r.bottom-t>m)m=r.bottom-t;});return m;};const ok=k=>{b.style.width=(100/k)+'%';return hb()*k<=lim+1&&b.scrollWidth<=b.clientWidth+1;};/* R650 fix-guidance slides (.pds) share ONE scale: each slide's best fit is measured, then the smallest is used on every slide so text size matches across the deck */if(b.querySelector('.pds-w,.pds-il')){let lo=.62,hi=1.4;for(let n=0;n<9;n++){const m=(lo+hi)/2;if(ok(m))lo=m;else hi=m;}b.style.width='';PK.push([b,lo]);return;}if(hb()<=lim+1&&b.scrollWidth<=b.clientWidth+1){/* R785 Audi: executives find the numbers small, so every slide with spare room grows (up to 1.3x) and full slides shrink only as much as needed: all data stays, as large as it fits */if(b.classList.contains('dvt')||s.classList.contains('cv'))return;let lo=1,hi=b.querySelector('.pds')?1.4:1.3;for(let n=0;n<7;n++){const m=(lo+hi)/2;if(ok(m))lo=m;else hi=m;}if(lo<1.02){b.style.width='';return;}b.style.width=(100/lo)+'%';b.style.transformOrigin='top left';b.style.transform='scale('+lo+')';return;}let lo=.62,hi=1;for(let n=0;n<8;n++){const m=(lo+hi)/2;if(ok(m))lo=m;else hi=m;}b.style.width=(100/lo)+'%';b.style.transformOrigin='top left';b.style.transform='scale('+lo+')';});if(PK.length){const K=Math.min(...PK.map(x=>x[1]));PK.forEach(([b])=>{b.style.width=(100/K)+'%';b.style.transformOrigin='top left';b.style.transform='scale('+K+')';});}};window.__fit=(document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(()=>new Promise(r=>setTimeout(r,60))).then(fitS);})();<\/script></body></html>`;}
 /* ---------- view ---------- */
 let BUILT=null,RT=0;
@@ -17050,7 +17089,7 @@ function openPv(f,ext){const mo=el('rpMo');if(!window.__apLiq||(mo&&!mo.hidden))
  const iv=n&&setInterval(()=>{k=Math.min(n,k+Math.max(1,Math.ceil(n/12)));window.__apLiq.text(null,n?'หน้า '+k+' / '+n:'',n?30+k/n*60:null);if(k>=n)clearInterval(iv);},55);
  const go=()=>{if(d)return;d=1;clearInterval(iv);window.__pvLiq=1;try{openPv0(f,ext);}finally{setTimeout(()=>{const b=document.querySelector('#rpMo .rp-mob');if(b&&b.animate)b.animate([{opacity:0,transform:'translateY(12px)'},{opacity:1,transform:'none'}],{duration:900,easing:'cubic-bezier(.22,1,.36,1)',fill:'backwards'});window.__apLiq.fade({dur:700});},350);}};
  window.__apLiq.cover({t:'กำลังจัดหน้ารายงาน',s:n?'หน้า 0 / '+n:f&&f.t?String(f.t):'',pct:25}).then(()=>setTimeout(go,250));setTimeout(go,3200);}
-function openPv0(f,ext){EXT=ext||null;PVF=EXT?null:(f||null);let m=el('rpMo');if(!m){m=document.createElement('div');m.id='rpMo';m.className='rp-mo';m.hidden=true;m.innerHTML=`<div class="rp-mob" role="dialog" aria-modal="true" aria-label="พรีวิวรายงาน"><div class="rp-moh"><div><h3>พรีวิวรายงาน</h3><small id="rpMoM"></small></div><div class="rp-btns"><button type="button" class="btn pri rp-pbtn" data-rpp title="พรีเซนต์เต็มจอ (F5)"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 16v4M8 20h8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M10 8l5 2-5 2z" fill="currentColor"/></svg>พรีเซนต์</button><button type="button" class="btn sec" data-rpx="pptx">${I('dl','s')}ส่งออกสไลด์ (.pptx)</button><button type="button" class="btn pri" data-rpx="pdf">${I('dl','s')}ส่งออก PDF</button><button type="button" class="rp-mox" data-rpc0 aria-label="ปิดพรีวิว">${I('x','s')}</button></div></div><div class="rp-pvf" id="rpPvf" hidden></div><div class="rp-st" id="rpSt" hidden></div><div class="rp-mos"><div class="rp-in" id="rpIn" hidden></div><div class="rp-fw" id="rpFw"><iframe id="rpFrame" title="พรีวิวรายงาน" scrolling="no"></iframe></div></div></div>`;document.body.appendChild(m);}
+function openPv0(f,ext){EXT=ext||null;PVF=EXT?null:(f||null);let m=el('rpMo');if(!m){m=document.createElement('div');m.id='rpMo';m.className='rp-mo';m.hidden=true;m.innerHTML=`<div class="rp-mob" role="dialog" aria-modal="true" aria-label="พรีวิวรายงาน"><div class="rp-moh"><div class="rp-mot"><span class="rp-moi">${I('doc','s')}</span><div><h3>พรีวิวรายงาน</h3><small id="rpMoM"></small></div></div><div class="rp-btns"><button type="button" class="btn pri rp-pbtn" data-rpp title="พรีเซนต์เต็มจอ (F5)"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 16v4M8 20h8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M10 8l5 2-5 2z" fill="currentColor"/></svg>พรีเซนต์</button><span class="rp-svw"><button type="button" class="btn sec rp-svb" data-rpsv aria-haspopup="menu" aria-expanded="false">${I('dl','s')}บันทึก${I('chev','s rp-svc')}</button><span class="rp-svm" role="menu" hidden><button type="button" role="menuitem" data-rpx="pdf"><b>PDF</b><small>สำหรับส่งต่อ / พิมพ์</small></button><button type="button" role="menuitem" data-rpx="pptx"><b>สไลด์ PowerPoint (.pptx)</b><small>เปิดแก้ไขต่อได้</small></button></span></span><button type="button" class="rp-mox" data-rpc0 aria-label="ปิดพรีวิว">${I('x','s')}</button></div></div><div class="rp-pvf" id="rpPvf" hidden></div><div class="rp-st" id="rpSt" hidden></div><div class="rp-mos"><div class="rp-in" id="rpIn" hidden></div><div class="rp-fw" id="rpFw"><iframe id="rpFrame" title="พรีวิวรายงาน" scrolling="no"></iframe></div></div></div>`;document.body.appendChild(m);}
  if(!BB())render();m.hidden=false;document.documentElement.classList.add('rp-lock');const st=el('rpSt');if(st)st.hidden=true;pvIntro();loadPv();}
 /* R481 premium open motion: dialog rises in, a short "building" scene, then slides cascade in */
 const RMO=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;let PIT=0;
@@ -17111,8 +17150,10 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')closePv();});
 function fit(){const fw=el('rpFw'),fr=el('rpFrame');if(!fw||!fr)return;const k=Math.min(1,(fw.parentElement.clientWidth-34)/1280);fw.style.width=Math.floor(1280*k)+'px';let h=0;try{h=fr.contentDocument.body.scrollHeight;}catch(e){}fr.style.transform='scale('+k+')';fr.style.height=h+'px';fw.style.height=Math.ceil(h*k)+'px';}
 addEventListener('resize',()=>{clearTimeout(RT);RT=setTimeout(()=>{const m=el('rpMo');if(m&&!m.hidden)fit();},150);});
 const later=()=>{clearTimeout(RT);RT=setTimeout(render,350);};
+addEventListener('blur',()=>{const mn=document.querySelector('#rpMo .rp-svm');if(mn&&!mn.hidden){mn.hidden=true;const b=document.querySelector('#rpMo [data-rpsv]');if(b)b.setAttribute('aria-expanded','false');}});document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;const mn=document.querySelector('#rpMo .rp-svm');if(mn&&!mn.hidden){mn.hidden=true;e.stopImmediatePropagation();}},true);
 document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('[data-rpa]');if(a){const id=a.dataset.rpa;const X=data();if(ST.hid.includes(id))ST.hid=ST.hid.filter(x=>x!==id);else{if(X&&X.accs.length-ST.hid.length<=1){try{toast('ต้องเหลืออย่างน้อย 1 บัญชี');}catch(_){}return;}ST.hid.push(id);}save();el('rpPanel').innerHTML='';render();return;}
- const x=e.target.closest&&e.target.closest('[data-rpx]');if(x){exportAs(x.dataset.rpx,x);}});
+ const sv=e.target.closest&&e.target.closest('[data-rpsv]'),mn=document.querySelector('#rpMo .rp-svm');if(sv&&mn){const o=mn.hidden;mn.hidden=!o;sv.setAttribute('aria-expanded',String(o));return;}if(mn&&!mn.hidden&&!(e.target.closest&&e.target.closest('.rp-svm'))){mn.hidden=true;const b=document.querySelector('#rpMo [data-rpsv]');if(b)b.setAttribute('aria-expanded','false');}
+ const x=e.target.closest&&e.target.closest('[data-rpx]');if(x){if(mn){mn.hidden=true;}exportAs(x.dataset.rpx,document.querySelector('#rpMo [data-rpsv]')||x);}});
 document.addEventListener('change',e=>{const t=e.target;if(t.dataset.rps){ST.sec[t.dataset.rps]=t.checked?1:0;save();render();return;}if(t.dataset.rpc!==undefined){(t.dataset.rpcs!=null?bkS(t.dataset.rpcs):ST.case)[t.dataset.rpc]=t.value;save();later();return;}if(t.dataset.rpv){ST[t.dataset.rpv]=t.type==='number'?(t.value===''?'':+t.value):t.value;save();later();}});
 document.addEventListener('input',e=>{const t=e.target;if(t.dataset&&(t.dataset.rpv||t.dataset.rpc!==undefined)&&t.closest('#repBody')){if(t.dataset.rpv)ST[t.dataset.rpv]=t.type==='number'?(t.value===''?'':+t.value):t.value;else (t.dataset.rpcs!=null?bkS(t.dataset.rpcs):ST.case)[t.dataset.rpc]=t.value;save();later();}});
 /* R480 presentation topics */
