@@ -7534,6 +7534,8 @@ window.__avPic=function(){const a=document.getElementById('uAv');if(!a)return;le
 const OWNER_SENTINEL='owner.adpilot@gmail.com';/* local-only placeholder: the Facebook login above is the real gate */
 const APP_ID='1185369740732140',CFG='',V='v27.0',GR='https://graph.facebook.com/'+V+'/';
 const $g=id=>document.getElementById(id);let TOK=null,ME='',PROG=()=>{};const BOT=window.__apSyncBot&&window.__apSyncBot.tok&&Array.isArray(window.__apSyncBot.accs)?window.__apSyncBot:null;
+/* R783 Audi: every new visit (new browser session) starts at the account picker; reloads in the same session and account switches open straight away */
+if(!BOT){try{if(!sessionStorage.getItem('ap-sess')){sessionStorage.setItem('ap-sess','1');if(!sessionStorage.getItem('ap-swapto'))sessionStorage.setItem('ap-pick','1');}}catch(e){}}
 const st=(t,err)=>{if(GM.m){if(err)gmOff();else gmText(t);}const e=$g('fbgSt');e.className='st'+(err?' er':'');const ld=!err&&/^กำลัง/.test(t||'');try{gLiq(ld?t:null);}catch(_){}if(!ld){e.textContent=t;const su=e.parentNode&&e.parentNode.querySelector('.fb-steps');if(su)su.remove();const tp=$g('fbTip');if(tp){clearInterval(tp._t);tp.remove();}return;}
  const m=String(t).match(/(\d+)%/),pc=m?Math.min(100,+m[1]):null;
  /* R579 loading steps + rotating tips so the wait screen is not empty */
