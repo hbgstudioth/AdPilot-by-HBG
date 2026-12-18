@@ -14060,13 +14060,16 @@ const SLF=new Set();let SLD=0;
 function slipWant(){return CH.f==='paid'||chTerms(CH.q).some(q=>q&&SLIP_TAG.startsWith(q)&&q.length>=3);}
 async function slipLoad(){if(SLD||!slipWant())return;SLD=1;try{const SM=slipIds(),P=await loadPages(),pm={};P.forEach(p=>pm[p.id]=p);
  const miss=Object.keys(SM).filter(id=>!CH.convs[id]&&!SLF.has(id));if(!miss.length)return;CH.slipLd=miss.length;renderList();
- const by={},unk=[],add=(x,p)=>{if(x&&x.id){if(!CH.convs[x.id])CH.convs[x.id]=normConv(x,p);if(SM[x.id]!==p.id){SM[x.id]=p.id;SM._c=1;}return 1;}return 0;},tick=()=>{CH.slipLd=Math.max(0,miss.filter(id=>!CH.convs[id]&&!SLF.has(id)).length);renderList();};
- miss.forEach(id=>{const p=pm[SM[id]];if(p)(by[p.id]=by[p.id]||[]).push(id);else unk.push(id);});
- for(const pid in by){const p=pm[pid],L=by[pid];for(let i=0;i<L.length;i+=40){const ch=L.slice(i,i+40);
-  try{const j=await gj(GV+'?'+qs({ids:ch.join(','),fields:CFIELDS,access_token:p.tok}));ch.forEach(id=>{if(!add(j&&j[id],p))SLF.add(id);});}
-  catch(e){for(const id of ch){try{if(!add(await gj(GV+id+'?'+qs({fields:CFIELDS,access_token:p.tok})),p))SLF.add(id);}catch(_){SLF.add(id);}}}
-  tick();}}
- for(let i=0;i<Math.min(unk.length,200);i++){const id=unk[i];let ok=0;for(const p of P){try{if(add(await gj(GV+id+'?'+qs({fields:CFIELDS,access_token:p.tok})),p)){ok=1;break;}}catch(_){}}if(!ok)SLF.add(id);if(i%8===7)tick();}
+ /* R758: requests run 4 at a time with a time limit, and the list redraws at most every 1.5 s, so the page never stalls */
+ let rt=0;const add=(x,p)=>{if(x&&x.id){if(!CH.convs[x.id])CH.convs[x.id]=normConv(x,p);if(SM[x.id]!==p.id){SM[x.id]=p.id;SM._c=1;}return 1;}return 0;},
+  tick=()=>{CH.slipLd=Math.max(0,miss.filter(id=>!CH.convs[id]&&!SLF.has(id)).length);if(Date.now()-rt<1500)return;rt=Date.now();if(location.hash==='#chat')renderList();},
+  one=async(id,p)=>{try{return add(await gjT(GV+id+'?'+qs({fields:CFIELDS,access_token:p.tok})),p);}catch(_){return 0;}},
+  pool=async(jobs,n)=>{let i=0;await Promise.all(Array.from({length:Math.min(n,jobs.length)},async()=>{while(i<jobs.length){const f=jobs[i++];try{await f();}catch(_){}tick();}}));};
+ const by={},unk=[],J=[];miss.forEach(id=>{const p=pm[SM[id]];if(p)(by[p.id]=by[p.id]||[]).push(id);else unk.push(id);});
+ for(const pid in by){const p=pm[pid],L=by[pid];for(let i=0;i<L.length;i+=40){const ch=L.slice(i,i+40);J.push(async()=>{try{const j=await gjT(GV+'?'+qs({ids:ch.join(','),fields:CFIELDS,access_token:p.tok}));ch.forEach(id=>{if(!add(j&&j[id],p))SLF.add(id);});}catch(e){for(const id of ch)if(!await one(id,p))SLF.add(id);}});}}
+ unk.slice(0,150).forEach(id=>J.push(async()=>{const r=await Promise.all(P.map(p=>one(id,p)));if(!r.some(Boolean))SLF.add(id);}));
+ unk.slice(150).forEach(id=>SLF.add(id));
+ await pool(J,4);
  if(SM._c){delete SM._c;slipIdsSave(SM);}
 }catch(e){}finally{SLD=0;CH.slipLd=0;try{renderList();}catch(_){}}}
 function slipTag(c){const L=CH.msgs[c.id]||[];if(!L.length||crmGet(c).slipoff||(crmGet(c).tags||[]).includes(SLIP_TAG))return;
