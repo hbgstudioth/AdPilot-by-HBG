@@ -38,6 +38,11 @@ const res = await fetch(FN + "?recent=1", { headers: { "x-fb-token": TOK } });
 const j = await res.json().catch(() => ({}));
 if (!res.ok) { console.log("adcache list failed:", res.status, String(j.error || "").slice(0, 120)); process.exit(res.status === 404 ? 0 : 1); }
 const rows = j.rows || [];
+// R755 counts only (public log): how many ad accounts the system user can read, and how many saved sets it may sync
+try {
+  const g = await fetch("https://graph.facebook.com/v27.0/me/adaccounts?fields=account_id&limit=500&access_token=" + encodeURIComponent(TOK)).then((x) => x.json());
+  console.log(`system user can read ${Array.isArray(g.data) ? g.data.length : 0} ad account(s) · saved sets it can sync: ${rows.length}`);
+} catch (e) { console.log("could not count ad accounts"); }
 const byKey = new Map(rows.map((r) => [r.ckey, r]));
 const G = new Map();
 const day3 = Date.now() - 3 * 864e5;
