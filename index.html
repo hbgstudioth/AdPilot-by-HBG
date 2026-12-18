@@ -6647,6 +6647,31 @@ html[data-theme="dark"] #apWel2 .wl2-pill,html[data-theme="dark"] #apWel2 .wl2-s
 #fbg.apg-split #fbgBody{text-align:center;margin-top:18px}
 #fbg.apg-split #fbgBody .fbb{width:100%}
 #fbg.apg-split .bx .ft{justify-content:flex-start}
+/* R782 engagement overview + card chips */
+.te-ov{border:1px solid var(--line,#ece8fb);border-radius:20px;padding:14px 16px;margin:0 0 12px;background:linear-gradient(180deg,rgba(31,158,138,.05),transparent 70%)}
+.te-ovh{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:10px}.te-ovh b{font-size:14px}.te-ovh small{color:var(--mut,#8a86a8);font-size:11.5px}
+.te-ok{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+.te-ok>div{border:1px solid var(--line,#ece8fb);background:var(--card,#fff);border-radius:14px;padding:9px 11px;min-width:0}
+.te-ok>div.hl{background:#f2fbf8;border-color:#cdeee5}
+.te-ok span{display:flex;align-items:center;gap:5px;font-size:11.5px;color:var(--mut,#6b6790)}
+.te-ok span i{display:inline-flex;width:14px;height:14px;color:var(--xc)}.te-ok span i svg{width:100%;height:100%}
+.te-ok b{display:block;font-size:18px;font-weight:600;margin-top:2px}
+.te-ok small{display:block;font-size:11px;color:var(--mut,#8a86a8);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.te-mx{margin-top:12px}.te-mxh small{font-size:11.5px;color:var(--mut,#8a86a8)}
+.te-bar{display:flex;height:10px;border-radius:99px;overflow:hidden;background:#efedf7;margin:6px 0 6px}.te-bar i{display:block;height:100%}
+.te-lg{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:11.5px;color:var(--mut,#6b6790)}.te-lg span{display:inline-flex;align-items:center;gap:5px}.te-lg i{width:8px;height:8px;border-radius:50%}.te-lg b{color:var(--ink,#1e1b4b);font-weight:500}
+.te-best{list-style:none;margin:12px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.te-best li{display:flex;align-items:center;gap:9px;border:1px solid var(--line,#ece8fb);border-radius:14px;padding:7px 10px;min-width:0;background:var(--card,#fff)}
+.te-best li>i{flex:none;width:26px;height:26px;border-radius:8px;display:grid;place-items:center;color:var(--xc);background:color-mix(in srgb,var(--xc) 12%,transparent)}.te-best li>i svg{width:14px;height:14px}
+.te-best li span{flex:1;min-width:0}.te-best li small{display:block;font-size:10.5px;color:var(--mut,#8a86a8)}.te-best li b{display:block;font-size:12px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.te-best li em{font-style:normal;font-weight:600;font-size:14px;color:var(--xc)}.te-best li a{color:var(--mut,#8a86a8);display:inline-flex}
+.te-ix{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:8px 0 6px}
+.te-ix span{display:flex;flex-direction:column;align-items:flex-start;gap:1px;border:1px solid var(--line,#ece8fb);border-radius:12px;padding:6px 6px;color:var(--xc);min-width:0}
+.te-ix span svg{width:14px;height:14px}.te-ix b{font-size:14px;font-weight:600;color:var(--ink,#1e1b4b)}.te-ix small{font-size:10px;white-space:nowrap;color:var(--mut,#8a86a8)}
+.te-ix span.z{opacity:.45}
+@media (max-width:1100px){.te-ok{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:760px){.te-ok{grid-template-columns:repeat(2,minmax(0,1fr))}.te-best{grid-template-columns:1fr}}
+html[data-theme="dark"] .te-ok>div.hl{background:rgba(31,158,138,.1);border-color:rgba(31,158,138,.3)}html[data-theme="dark"] .te-bar{background:rgba(255,255,255,.08)}
 /* R735 dashboard view / campaign-type controls read as buttons: white pill, label, chevron (Audi: round grey icons did not look clickable) */
 html:not(#_):not(#_) .ib-t,html:not(#_):not(#_) #dTabs .ib-t,html:not(#_):not(#_) #dTabs .ib-t.on{height:36px;min-width:0;padding:0 10px 0 12px!important;border-radius:12px!important;background:#fff!important;border:1px solid #e3dcff!important;color:#4c35c9!important;box-shadow:0 1px 2px rgba(30,27,75,.06)!important;display:inline-flex;align-items:center;gap:6px;font:inherit;font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap;align-self:center}
 html:not(#_):not(#_) .ib-t:hover,html:not(#_):not(#_) #dTabs .ib-t:hover{background:#f5f2ff!important;border-color:#b9a8ff!important}
@@ -6968,7 +6993,7 @@ html[data-theme=dark]:not(#_):not(#_) .ib-t,html[data-theme=dark]:not(#_):not(#_
   <section class="card dcs" data-dt="chat" hidden style="--ic:#3a9aa3"><div class="ch-h"><h2><svg class="vi"><use href="#i-users"/></svg>ชุดโฆษณาที่ได้แชทมากสุด <small class="xs mut">10 อันดับ แยกตามกลุ่มเป้าหมาย</small></h2></div><div id="chatAs"></div></section>
   <section class="card dact" data-dt="act" hidden style="--ic:#1f9e8a"><div class="ch-h"><h2><svg class="vi"><use href="#i-bolt"/></svg>แอดที่เปิดอยู่ตอนนี้ <small class="xs mut">แยกตามประเภทแคมเปญ ดูจากรูปเป็นหลัก</small></h2><span class="xs mut" id="actRg"></span></div><div id="actBox"></div></section>
   <section class="card daw" data-dt="awn" hidden style="--ic:#6c4df6"><div class="ch-h"><h2><svg class="vi"><use href="#i-star"/></svg>10 ครีเอทีฟ AWN ที่ผลงานดีสุด <small class="xs mut cg-note">รวมตัวเดียวกันทุกชุดโฆษณา</small> <small class="xs mut" id="awnN"></small></h2><span class="xs mut" id="awnRg"></span></div><div id="awnHow"></div><div id="awnCr"></div></section>
-  <section class="card daw dte" data-dt="te" hidden style="--ic:#1f9e8a"><div class="ch-h"><h2><svg class="vi"><use href="#i-play"/></svg>10 ครีเอทีฟ TP + Engagement ที่ผลงานดีสุด <small class="xs mut cg-note">รวมตัวเดียวกันทุกชุดโฆษณา</small> <small class="xs mut" id="teN"></small></h2><span class="xs mut" id="teRg"></span></div><div id="teHow"></div><div id="teCr"></div></section>
+  <section class="card daw dte" data-dt="te" hidden style="--ic:#1f9e8a"><div class="ch-h"><h2><svg class="vi"><use href="#i-play"/></svg>10 ครีเอทีฟ TP + Engagement ที่ผลงานดีสุด <small class="xs mut cg-note">รวมตัวเดียวกันทุกชุดโฆษณา</small> <small class="xs mut" id="teN"></small></h2><span class="xs mut" id="teRg"></span></div><div id="teOv"></div><div id="teHow"></div><div id="teCr"></div></section>
   <nav class="dbn" data-dt="buy" aria-label="ไปยังส่วน"><span class="dbn-l">ไปที่</span><button type="button" data-bnv="dnm"><svg class="vi s"><use href="#i-tag"/></svg>สรุปตามชื่อ</button><button type="button" data-bnv="dbc"><svg class="vi s"><use href="#i-cart"/></svg>ครีเอทีฟที่ได้การซื้อ<b id="bnCr"></b></button><button type="button" data-bnv="dhh"><svg class="vi s"><use href="#i-chart"/></svg>Hook × Hold</button><button type="button" data-bnv="dbs"><svg class="vi s"><use href="#i-users"/></svg>ชุดโฆษณาที่ได้การซื้อ<b id="bnAs"></b></button></nav>
   <section class="card dnm" data-dt="buy" style="--ic:#c8933a"><div class="ch-h"><h2><svg class="vi"><use href="#i-tag"/></svg>สรุปตามชื่อในวงเล็บ <small class="xs mut" id="buyNmN"></small></h2><span class="xs mut">ชื่อไหนปิดการขายได้มากสุด</span></div><div id="buyNm"></div></section>
   <section class="card dbc" data-dt="buy" style="--ic:#3f9a72"><div class="ch-h"><h2><svg class="vi"><use href="#i-cart"/></svg>ครีเอทีฟ ที่ได้การซื้อ <small class="xs mut" id="buyN"></small></h2><span class="xs mut" id="buyRg"></span></div><div id="buyCr"></div></section>
@@ -7476,7 +7501,7 @@ var P=document.createElement('div');P.className='apg-lp';P.setAttribute('aria-hi
 P.innerHTML='<svg class="apg-lps" preserveAspectRatio="none"><defs><linearGradient id="aplG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8b6cff"/><stop offset=".55" stop-color="#5a3fe0"/><stop offset="1" stop-color="#2a1f8f"/></linearGradient><pattern id="aplD" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="11" cy="11" r="1" fill="rgba(255,255,255,.16)"/></pattern><clipPath id="aplC"><path id="aplK"/></clipPath></defs><path id="aplP" fill="url(#aplG)"/><g clip-path="url(#aplC)"><rect width="100%" height="100%" fill="url(#aplD)"/><circle class="o1" r="70" fill="rgba(255,255,255,.12)"/><circle class="o2" r="34" fill="rgba(255,255,255,.10)"/><circle class="o3" r="18" fill="rgba(255,255,255,.14)"/></g></svg>'
  +'<div class="apg-lt"><div class="apg-lb"><svg viewBox="0 0 24 24"><path d="M21.6 2.4 2.4 10.5l6.5 2.7z" fill="#fff"/><path d="M21.6 2.4 10.5 14l4.5 7.6z" fill="#e6e0ff"/><path d="M8.9 13.2l1.6.8-1.4 4.6z" fill="#c9bdff"/></svg><b>AdPilot</b></div><h2></h2><p></p><span class="apg-ll"></span></div>';
 bx.insertBefore(P,bx.firstChild);var sv=P.querySelector('svg'),pp=P.querySelector('#aplP'),pk=P.querySelector('#aplK'),lt=P.querySelector('.apg-lt'),o1=P.querySelector('.o1'),o2=P.querySelector('.o2'),o3=P.querySelector('.o3');
-var TX={L:['ยินดีต้อนรับ<br>สู่ AdPilot','ดูโฆษณาทุกบัญชีในที่เดียว ข้อมูลสดจาก Meta'],R:['อีกขั้นเดียว<br>พร้อมบินแล้ว','เชื่อมต่อ Facebook เพื่อเปิดข้อมูลโฆษณาของคุณ']};
+var TX={L:['ยินดีต้อนรับ<br>สู่ AdPilot','ดูโฆษณาทุกบัญชีในที่เดียว ข้อมูลสดจาก Meta'],R:['อีกขั้นเดียว<br>เชื่อมต่อ Facebook','เพื่อเปิดข้อมูลโฆษณาทุกบัญชีของคุณ แบบอ่านอย่างเดียว']};
 function amp(x){return Math.max(0,Math.min(1,x/.08))*Math.max(0,Math.min(1,(1-x)/.08));}
 function draw(){var W=P.clientWidth,H=P.clientHeight;if(!W||!H)return;sv.setAttribute('viewBox','0 0 '+W+' '+H);
  function pt(E,i,sg){var y=i/(N-1),x=E.x[i]+sg*.035*amp(E.x[i])*Math.sin(Math.PI*(y*1.25+.15));return[x*W,y*H];}
@@ -12007,6 +12032,22 @@ async function acCsv(){const L=acPick()||[];const q=v=>{const s=String(v==null?'
  const csv='﻿'+[H].concat(R).map(r=>r.map(q).join(',')).join('\r\n');if(await saveBlob(new Blob([csv],{type:'text/csv;charset=utf-8'}),acFn('csv')))toast('ดาวน์โหลด Excel (CSV) แล้ว '+L.length+' แอด',1);}
 document.addEventListener('click',e=>{const f=e.target.closest('[data-acf]');if(f&&f.closest('#actBox')){ACF=f.dataset.acf;renderAct();return;}const ac=e.target.closest('#actBox [data-aca]');if(ac){ACA=ac.dataset.aca;renderAct();return;}const ae=e.target.closest('#actBox [data-ace]');if(ae){const t=ae.dataset.ace;ACE[t]=!ACE[t];renderAct();if(!ACE[t]){const g=document.querySelector('#actBox .ac-g[data-act="'+t+'"]');if(g&&g.getBoundingClientRect().top<0)g.scrollIntoView({block:'start',behavior:'smooth'});}return;}if(e.target.closest('#actBox [data-acx]'))openActPreview();});
 document.addEventListener('input',e=>{if(e.target&&e.target.id==='actQ'){ACQ=e.target.value.trim();clearTimeout(acQOk.t);acQOk.t=setTimeout(()=>{const p=e.target.selectionStart;renderAct();const i=$('actQ');if(i){i.focus();try{i.setSelectionRange(p,p);}catch(x){}}},250);}});
+/* R782 Audi: TP + Engagement tab shows likes / comments / shares / saves on every card and an overview of all engagement in the range */
+const TEIC={rx:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 10v11H4a1 1 0 01-1-1v-9a1 1 0 011-1zM7 10l4-7a2.5 2.5 0 012.5 2.5V9h5.3a2 2 0 012 2.3l-1.4 8A2 2 0 0117.4 21H7"/></svg>',cm:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 01-11.6 7.1L4 20l1-4.6A8 8 0 1121 12z"/></svg>',sh:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 5l7 7-7 7v-4c-5 0-8.5 1.5-11 5 1-5 4-10 11-11z"/></svg>',sv:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12a1 1 0 011 1v17l-7-4.5L5 21V4a1 1 0 011-1z"/></svg>',ot:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 9l11 4-5 2-2 5z"/><path d="M5 3v3M2 6h3"/></svg>'};
+const TEIX=[['rx','ถูกใจ',TEIC.rx,'#6c4df6'],['cm','คอมเมนต์',TEIC.cm,'#1f9e8a'],['sh','แชร์',TEIC.sh,'#e0699a'],['sv','บันทึก',TEIC.sv,'#d98a1c']];
+function teOverview(L){const w=$('teOv');if(!w)return;if(!L.length){w.innerHTML='';return;}
+ const S=k=>L.reduce((t,o)=>t+(+o[k]||0),0),sp=S('sp'),imp=S('imp'),pe=S('pe'),tp=S('tp'),T={rx:S('rx'),cm:S('cm'),sh:S('sh'),sv:S('sv')};
+ const known=T.rx+T.cm+T.sh+T.sv,ot=Math.max(0,pe-known),tot=Math.max(pe,known)||1;
+ const seg=TEIX.map(x=>[x[1],T[x[0]],x[3]]).concat([['คลิก / ดูวิดีโอ / อื่นๆ',ot,'#b9b4d6']]).filter(x=>x[1]>0);
+ const best=(k,t)=>{const o=L.filter(x=>(x[k]||0)>0).sort((a,b)=>b[k]-a[k])[0];if(!o)return'';const c=o.cr||{},u=c.s?'https://www.facebook.com/'+c.s:c.pv||'';
+  return'<li style="--xc:'+TEIX.find(x=>x[0]===k)[3]+'"><i>'+TEIC[k]+'</i><span><small>'+t+'</small><b title="'+esc(o.n)+'">'+esc(o.n)+'</b></span><em class="num">'+fm(o[k])+'</em>'+(u?'<a href="'+esc(u)+'" target="_blank" rel="noopener" title="เปิดโพสต์">'+I('ext','s')+'</a>':'')+'</li>';};
+ const bl=[best('cm','คอมเมนต์มากสุด'),best('sh','แชร์มากสุด'),best('sv','บันทึกมากสุด'),best('rx','ถูกใจมากสุด')].filter(Boolean).join('');
+ w.innerHTML='<div class="te-ov"><div class="te-ovh"><b>ภาพรวมการมีส่วนร่วม</b><small>รวม '+L.length+' ครีเอทีฟ TP / Engagement ในช่วงที่เลือก</small></div>'
+  +'<div class="te-ok"><div class="hl"><span>การมีส่วนร่วมทั้งหมด</span><b class="num">'+fm(pe)+'</b><small>ทุน '+(pe?(sp/pe).toFixed(2)+' ฿ / ครั้ง':'-')+'</small></div>'
+  +TEIX.map(x=>'<div style="--xc:'+x[3]+'"><span><i>'+x[2]+'</i>'+x[1]+'</span><b class="num">'+fm(T[x[0]])+'</b><small>'+(T[x[0]]&&sp?'ทุน '+(sp/T[x[0]]).toFixed(2)+' ฿':'-')+'</small></div>').join('')
+  +'<div><span>ThruPlay</span><b class="num">'+fm(tp)+'</b><small>Engagement rate '+(imp?(pe/imp*100).toFixed(2)+'%':'-')+'</small></div></div>'
+  +'<div class="te-mx"><div class="te-mxh"><small>การมีส่วนร่วมแบ่งตามประเภท</small></div><div class="te-bar">'+seg.map(x=>'<i style="width:'+(x[1]/tot*100).toFixed(2)+'%;background:'+x[2]+'" title="'+x[0]+' '+fm(x[1])+'"></i>').join('')+'</div><div class="te-lg">'+seg.map(x=>'<span><i style="background:'+x[2]+'"></i>'+x[0]+' <b class="num">'+(x[1]/tot*100).toFixed(1)+'%</b></span>').join('')+'</div></div>'
+  +(bl?'<ul class="te-best">'+bl+'</ul>':'')+'</div>';}
 /* R730 sub-menu inside the AWN tab: top creatives of ThruPlay (TP) + Engagement post campaigns, scored on their own goals */
 const TEW=[['cpe','ต้นทุน/การมีส่วนร่วม',30,-1,'ได้การมีส่วนร่วมถูก'],['ctp','ต้นทุน/ThruPlay',25,-1,'ได้คนดูจบถูก'],['er','Engagement rate',20,1,'คนเห็นแล้วกดโต้ตอบเยอะ'],['hk','Hook rate',15,1,'หยุดนิ้วคนดูได้ดี'],['hd','Hold rate',10,1,'คนดูต่อจนจบดี']];
 const teTy=c=>{if(!c)return'';if(ctyOf(c)==='tp')return'tp';if(c.og==='POST_ENGAGEMENT'||(c.og!=='CONVERSATIONS'&&/POST\s*ENG|ENGAGE\s*POST|ENGAGEPOST/i.test(c.n||'')))return'eng';return'';};
@@ -12018,6 +12059,7 @@ function renderTeTop(){const ec=$('teCr'),eh=$('teHow');if(!ec)return;
  let L=Object.values(G).map(grp=>{grp.sort((x,y)=>(y.imp||0)-(x.imp||0));const r=grp[0],S=k=>grp.reduce((t,x)=>t+(+x[k]||0),0),c=r.cr||{},isV=crIsV(c,r.n),tys=[...new Set(grp.map(tyA))],
    o=Object.assign({},r,{grp,tys,sp:S('sp'),imp:S('imp'),reach:S('reach'),v3:S('v3'),tp:S('tp'),pe:S('pe'),rx:S('rx'),cm:S('cm'),sh:S('sh'),sv:S('sv'),clk:S('clk'),st:grp.some(x=>x.st==='ACTIVE')?'ACTIVE':r.st,isV});
   o.m={cpe:o.pe?o.sp/o.pe:null,ctp:isV&&o.tp?o.sp/o.tp:null,er:o.imp&&o.pe?o.pe/o.imp*100:null,hk:isV&&o.imp&&o.v3?o.v3/o.imp*100:null,hd:isV&&o.v3?(o.tp||0)/o.v3*100:null,cpm:o.imp?o.sp/o.imp*1000:null};return o;});
+ try{teOverview(L);}catch(e){console.warn('te ov',e);}
  const MIN=1000,ok=L.filter(o=>o.imp>=MIN),few=!ok.length&&L.length;if(ok.length)L=ok;
  awnScore(L,TEW);L.sort((a,b)=>b.sc-a.sc||(a.m.cpe||1e9)-(b.m.cpe||1e9));const top=L.slice(0,10);
  const avg=k=>{const V=L.map(o=>o.m[k]).filter(v=>v!=null);return V.length?V.reduce((a,b)=>a+b,0)/V.length:null;},AV={};['cpe','ctp','er','hk','hd','cpm'].forEach(k=>AV[k]=avg(k));
@@ -12030,11 +12072,11 @@ function renderTeTop(){const ec=$('teCr'),eh=$('teHow');if(!ec)return;
  window.__TEG=top;
  ec.innerHTML=top.length?(few?'<p class="xs mut aw-few">'+I('help','s')+'ทุกตัวแสดงผลไม่ถึง '+fm(MIN)+' ครั้ง คะแนนยังเชื่อได้ไม่มาก</p>':'')+'<div class="bcr2">'+top.map((a,i)=>{const c=a.cr||{},u=url(c),emb=embOf(c,300),M=a.m,scc=a.sc>=75?'g':a.sc>=50?'m':'l';
   const tg=a.tys.map(t=>TG[t]?'<i class="te-tg" style="--tc:'+TG[t][1]+'">'+TG[t][0]+'</i>':'').join('');
-  const eb=[['ถูกใจ',a.rx],['คอมเมนต์',a.cm],['แชร์',a.sh],['บันทึก',a.sv]].filter(x=>x[1]>0).map(x=>x[0]+' '+fm(x[1])).join(' · ');
+  const eb=TEIX.map(x=>'<span class="'+(a[x[0]]>0?'':'z')+'" title="'+x[1]+'" style="--xc:'+x[3]+'">'+x[2]+'<b class="num">'+fm(a[x[0]]||0)+'</b><small>'+x[1]+'</small></span>').join('');
   return'<article class="bc2 cc2 aw2" data-ad="'+esc(a.id)+'" title="แสดงผล '+fm(a.imp)+' ครั้ง"><span class="cc-rk">'+(i+1)+'</span>'+pvHtml(a.id,a.isV,emb,c.img,crVid(c,a.n),c.pv||u)+'<div class="bc2-i"><div class="bnm" title="'+esc(a.n)+'">'+st(a)+tg+esc(a.n)+'</div>'+(a.grp.length>1?'<button type="button" class="cg-btn" data-teg="'+i+'">'+I('users','s')+'รวม '+a.grp.length+' กลุ่มเป้าหมาย · ดูแยก'+I('arrow','s')+'</button>':'<small class="mut bsub" title="'+esc(asN(a.aid))+'">'+esc(asN(a.aid))+'</small><span class="rid" data-cp="'+esc(a.id)+'" title="กดเพื่อคัดลอก ID">Ad ID '+esc(a.id)+'</span>')+
   (a.good.length?'<div class="aw-gd">'+a.good.map(t=>'<span>'+I('check','s')+t+'</span>').join('')+'</div>':'')+
   '<div class="bc2-k"><div class="hl aw-sc '+scc+'"><span>คะแนน</span><b class="num">'+a.sc+'</b></div><div class="hl"><span>ทุน/มีส่วนร่วม</span><b class="num'+tc('cpe',M.cpe,1)+'">'+b2(M.cpe)+'</b></div><div><span>ทุน/ThruPlay</span><b class="num'+tc('ctp',M.ctp,1)+'">'+(M.ctp==null?(a.isV?'-':'ภาพ'):b2(M.ctp))+'</b></div><div><span>การมีส่วนร่วม</span><b class="num">'+fm(a.pe||0)+'</b></div><div><span>ThruPlay</span><b class="num">'+(a.isV?fm(a.tp||0):'ภาพ')+'</b></div><div><span>Engagement rate</span><b class="num'+tc('er',M.er)+'">'+(M.er==null?'-':M.er.toFixed(2)+'%')+'</b></div><div><span>Hook rate</span><b class="num'+tc('hk',M.hk)+'">'+(M.hk==null?'ภาพ':M.hk.toFixed(1)+'%')+'</b></div><div><span>Hold rate</span><b class="num'+tc('hd',M.hd)+'">'+(M.hd==null?'ภาพ':M.hd.toFixed(1)+'%')+'</b></div><div><span>ยอดใช้จ่าย</span><b class="num">'+fm(Math.round(a.sp))+' ฿</b></div></div>'+
-  (eb?'<p class="te-eb xs mut">'+eb+'</p>':'')+
+  '<div class="te-ix">'+eb+'</div>'+
   (u?'<a class="tr-lk" href="'+esc(u)+'" target="_blank" rel="noopener">'+I('ext','s')+'เปิดโพสต์บน Facebook</a>':'')+'</div></article>';}).join('')+'</div>':'<p class="bem">'+I('play','s')+'ช่วงนี้ยังไม่มีแคมเปญ ThruPlay หรือ Engagement post ที่ใช้งบ (ระบบดูจากเป้าหมายของชุดโฆษณา หรือชื่อแคมเปญที่มี TP / POST ENGAGEMENT)</p>';
  pvLoad(ec);}
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-teg]');if(!b)return;e.preventDefault();const g=(window.__TEG||[])[+b.dataset.teg];if(!g)return;const k=(window.__CG=window.__CG||[]).length;window.__CG.push(g);openCg(k);});
@@ -13675,7 +13717,7 @@ window.__apWelcome=function(name){const dk=new Date().toLocaleDateString('en-CA'
   if(RM){W.style.transition='opacity .3s';W.style.opacity=0;return setTimeout(fin,320);}
   A(q('.wl2-cd'),[{opacity:1,transform:'none'},{opacity:0,transform:'translateY(-10px) scale(.98)'}],{duration:450});
   A(q('.wl2-pill'),[{opacity:1},{opacity:0}],{duration:350});
-  const ty=q('.wl2-ty');ty.innerHTML='พร้อมบินแล้ว'.split('').map((c,i)=>'<span style="animation-delay:'+(i*45)+'ms">'+c+'</span>').join('');ty.classList.add('on');
+  const ty=q('.wl2-ty');ty.innerHTML=('ข้อมูลพร้อมแล้ว'.match(/.[\u0E31\u0E34-\u0E3A\u0E47-\u0E4E]*/g)||[]).map((c,i)=>'<span style="animation-delay:'+(i*45)+'ms">'+c+'</span>').join('');ty.classList.add('on');
   const ic=q('.wl2-ic'),lg=document.querySelector('#sb .logo i'),r0=ic.getBoundingClientRect(),r1=lg&&lg.offsetParent?lg.getBoundingClientRect():{left:24,top:24,width:32,height:32};
   const pl=document.createElement('div');pl.className='wl2-fly';pl.innerHTML=PL;document.body.appendChild(pl);
   const x0=r0.left+r0.width/2-14,y0=r0.top+r0.height/2-14,x1=r1.left+r1.width/2-14,y1=r1.top+r1.height/2-14;
