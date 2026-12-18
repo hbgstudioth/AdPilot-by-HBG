@@ -6565,6 +6565,12 @@ html body .cx-h #cxInf{width:32px;height:32px;min-width:32px;border-radius:999px
 .rj-cc{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.rj-cc span{font-size:11.5px;background:#fdf1f3;color:#a8263b;border-radius:999px;padding:2px 10px}.rj-cc b{font-weight:600}
 /* R765 fix tips */
 .rj-fix{margin:6px 0 2px;background:#eefaf4;border-radius:8px;padding:6px 9px}.rj-fix em{font-style:normal;font-size:10.5px;font-weight:600;color:#1f7a54}.rj-fix ul{margin:3px 0 0;padding-left:16px}.rj-fix li{font-size:11.5px;line-height:1.5;color:var(--ink)}
+/* R766 quick-reply bar balanced: one pill size, chips share the row evenly, 'ข้อความด่วน' and '+ เพิ่ม' as matching pills at both ends */
+html body .cx-qr{align-items:center;gap:6px}
+html body .cx-qr button{height:30px;padding:0 12px;font:400 12px/30px Prompt,sans-serif;border:1px solid var(--line);background:var(--bg);border-radius:999px;display:inline-flex;align-items:center;justify-content:center;box-shadow:none}
+html body .cx-qr button[data-qr]{flex:1 1 0;min-width:140px;max-width:220px;display:block;text-align:center}
+html body .cx-qr .pk{flex:none;border-color:transparent;background:var(--tint,#efebff);color:var(--acc,#6c4df6);font-weight:500;gap:5px}
+html body .cx-qr .x,html body .cx-qr #cxQrAdd{flex:none;border:1px dashed var(--line);color:var(--mut);padding:0 12px}
 /* R735 dashboard view / campaign-type controls read as buttons: white pill, label, chevron (Audi: round grey icons did not look clickable) */
 html:not(#_):not(#_) .ib-t,html:not(#_):not(#_) #dTabs .ib-t,html:not(#_):not(#_) #dTabs .ib-t.on{height:36px;min-width:0;padding:0 10px 0 12px!important;border-radius:12px!important;background:#fff!important;border:1px solid #e3dcff!important;color:#4c35c9!important;box-shadow:0 1px 2px rgba(30,27,75,.06)!important;display:inline-flex;align-items:center;gap:6px;font:inherit;font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap;align-self:center}
 html:not(#_):not(#_) .ib-t:hover,html:not(#_):not(#_) #dTabs .ib-t:hover{background:#f5f2ff!important;border-color:#b9a8ff!important}
