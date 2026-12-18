@@ -14368,7 +14368,7 @@ function slipOf(c){if(SLIPX[c.id]===0)return null;if(c._slip!==undefined&&c._sli
    const qn=y.id&&QRS[y.id]==='-';const lv=qn&&!(ac||cs||ask||askL)?null:strong&&sc>=4?'img':sc>=3&&!no&&!pend&&!qq&&(askL||cs||ck||ask&&y.img>=1.5)?'maybe':null;if(!lv)continue;
    const why=[ac&&'เพจยืนยันได้รับยอด/ลงคิว',ckS&&'ลูกค้าส่งภาพหน้าจอแล้วขอให้เช็ค',ty&&'เพจขอบคุณหลังได้รูป',cs&&'ลูกค้าบอกว่าโอนแล้ว',ask&&'เพจส่งช่องทางโอนก่อนหน้า',ck&&'ลูกค้าถามว่าเรียบร้อยไหม',y.img>=1.05&&'รูปทรงสลิป'].filter(Boolean).join(' + ');
    const o={t:y.t,lv,why:(lv==='img'?'ส่งรูปสลิป: ':'น่าจะเป็นสลิป: ')+why,sc};if(lv==='img'){r=o;break;}if(!best)best=o;}
-  else if(isC(y)){const ac=near(i,1,864e5,z=>!z.c&&isA(z));if(ac){r={t:y.t,lv:'txt',why:'ลูกค้าบอกว่าโอนแล้ว + เพจยืนยันได้รับยอด'};break;}}}
+  else if(isC(y)){const ac=near(i,1,864e5,z=>!z.c&&isA(z));if(ac){/* R767 Audi: a picture the customer sent within 10 min of saying they paid is the slip itself */const pi=near(i,-1,10*6e4,z=>z.c&&z.img)||near(i,1,10*6e4,z=>z.c&&z.img);r=pi?{t:pi.t,lv:'img',why:'ส่งรูปสลิป: ลูกค้าบอกว่าโอนแล้ว + เพจยืนยันได้รับยอด'}:{t:y.t,lv:'txt',why:'ลูกค้าบอกว่าโอนแล้ว + เพจยืนยันได้รับยอด'};break;}}}
  if(!r)r=best;
  /* R754 Audi confirmed a probable slip with "ใช่": it becomes a confirmed slip (green) */
  if(r&&SLIPX[c.id]===2&&r.lv==='maybe')r=Object.assign({},r,{lv:'ok',why:'แอดมินยืนยันว่าเป็นสลิป · '+r.why.replace(/^น่าจะเป็นสลิป: /,'')});
@@ -14379,6 +14379,7 @@ function slipKwBox(C){if(!RP.skw)return'';const P={};C.forEach(c=>{if(c.pid&&!P[
   '<label>คำที่แอดมินใช้ยืนยันว่าได้รับเงิน / ลงคิวแล้ว<input data-skwa value="'+esc((v.a||[]).join(', '))+'" placeholder="เช่น รับโอนแล้วค่ะ, ล็อกคิวให้แล้ว"></label>'+
   '<label>คำที่เพจใช้ขอให้โอน / ส่งลิงก์ชำระ<input data-skwk value="'+esc((v.k||[]).join(', '))+'" placeholder="เช่น ชื่อบัญชี, ลิงก์จ่ายเงินของร้าน"></label>'+
   '<div class="cr-skw-b"><small class="mut">คั่นด้วยจุลภาค · ระบบมีคำพื้นฐานที่ใช้ได้ทุกเพจอยู่แล้ว ช่องนี้ใช้เพิ่มคำเฉพาะของเพจ · บันทึกในเครื่องนี้</small><button type="button" class="btn sm pri" data-skws>บันทึกและคำนวณใหม่</button></div></div>';}
+SLIPV++;
 const SLIP_LV={ok:'สลิป (ยืนยันแล้ว)',qr:'สลิปจริง (อ่าน QR ได้)',img:'สลิปโอนเงิน',txt:'แจ้งโอน + เพจยืนยัน',maybe:'น่าจะเป็นสลิป',man:'ยืนยันเอง'};
 /* slip popup: images are not kept in the report (Meta image links expire), so fetch the messages around the slip time when asked */
 async function slipView(c){const sl=slipOf(c);let m=$('crSlip');if(!m){m=document.createElement('div');m.id='crSlip';m.className='cx-lb sl-pop';document.body.appendChild(m);
@@ -14395,9 +14396,11 @@ async function slipView(c){const sl=slipOf(c);let m=$('crSlip');if(!m){m=documen
    if(old||!D.length)break;url=j.paging&&j.paging.next;}}
  catch(er){put('<p class="mut">โหลดรูปไม่สำเร็จ: '+esc(er.message||'')+'</p><a class="btn sec sm" href="'+esc(c.link||'#')+'" target="_blank" rel="noopener">เปิดใน Meta</a>');return;}
  L.reverse();const pid=c.pid;
+ /* R767: when the slip time points at a text, the customer's picture closest to it (within 10 min) is shown as the slip too */
+ const hasIm=x=>((x.attachments||{}).data||[]).some(a=>a.image_data),tt=x=>new Date(x.created_time).getTime();let hitIm=null;{const ht=L.find(x=>Math.abs(tt(x)-t0)<1500);if(ht&&!hasIm(ht)){let bd=6e5;L.forEach(x=>{if(x.from&&x.from.id===pid||!hasIm(x))return;const d=Math.abs(tt(x)-t0);if(d<=bd){bd=d;hitIm=x;}});}}
  const imgs=L.reduce((k,x)=>k+(((x.attachments||{}).data||[]).some(a=>a.image_data)?1:0),0);
  if(!L.length){put('<p class="mut">ไม่พบข้อความช่วงที่ส่งสลิป (อาจถูกลบไปแล้ว)</p>');return;}
- put((imgs?'':'<p class="mut xs">ช่วงนี้ไม่มีรูป ลูกค้าแจ้งโอนเป็นข้อความ</p>')+L.map(x=>{const me=x.from&&x.from.id===pid,t=new Date(x.created_time).getTime(),hit=Math.abs(t-t0)<1500;
+ put((imgs?'':'<p class="mut xs">ช่วงนี้ไม่มีรูป ลูกค้าแจ้งโอนเป็นข้อความ</p>')+L.map(x=>{const me=x.from&&x.from.id===pid,t=new Date(x.created_time).getTime(),hit=Math.abs(t-t0)<1500||x===hitIm;
    const im=((x.attachments||{}).data||[]).filter(a=>a.image_data).map(a=>{const u=a.image_data.url||a.image_data.preview_url;return'<img src="'+esc(a.image_data.preview_url||u)+'" alt="รูปที่ส่ง" data-lb="'+esc(u)+'" referrerpolicy="no-referrer">';}).join('');
    if(!im&&!(x.message||'').trim())return'';
    return'<div class="sl-m'+(me?' me':'')+(hit?' hit':'')+'"><small>'+(me?'เพจ':'ลูกค้า')+' · '+new Date(t).toLocaleString('th-TH',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})+'</small>'+(x.message?'<p>'+esc(x.message)+'</p>':'')+im+'</div>';}).join(''));const h=m.querySelector('.sl-m.hit');if(h)h.scrollIntoView({block:'center'});}
