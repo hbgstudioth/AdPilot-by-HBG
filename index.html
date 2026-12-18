@@ -10841,7 +10841,7 @@ function rjSum(g){const why=Object.keys(g.why),lvJ=a=>[...new Set(a.filter(Boole
  else main={l:'Meta ไม่ได้ระบุเหตุผล',s:'เปิดดูใน Ads Manager',f:[]};
  const rest=cats.filter(c=>c.l!==main.l);
  return{no:!!(g.dis||cats.some(c=>/^เคยถูกปฏิเสธ/.test(c.l))),main,rest,cats,fix:main.unk?[RJUNK]:[main.f].concat(hint&&!main.guess&&RJGEN.test(main.l)?[hint.f]:[],cats.map(c=>c.f)),hint};}
-window.__rjSteps=L=>rjSteps(L);window.__rjDeck=()=>{if(!RJ.d){try{rjLoad();}catch(e){}return null;}return rjGV().map(g=>({g,s:rjSum(g)}));};window.__rjMode=()=>({m:RJR,t:rjRgT()});
+window.__rjSteps=L=>rjSteps(L);window.__rjDeck=()=>{if(!RJ.d){try{rjLoad();}catch(e){}return null;}return rjGV().map(g=>({g,s:rjSum(g)}));};window.__rjMode=()=>({m:RJR,t:rjRgT()});window.__rjSetMode=m=>{RJR=m==='rg'?'rg':'all';RJ.all=0;try{localStorage.setItem('ap-rjr',RJR);}catch(e){}rjBadge();if(DT==='rej')renderRej();};window.__rjCounts=()=>{if(!RJ.d)return null;const o=RJR,c={};RJR='all';c.all=rjGroups().length;RJR='rg';c.rg=rjGV().length;RJR=o;return c;};
 /* R772 Audi: show every rejected ad, or only ads that hit in the selected date range (by Meta's last status update); the report follows the same choice */
 let RJR=(()=>{try{return localStorage.getItem('ap-rjr')==='rg'?'rg':'all';}catch(e){return'all';}})();
 const rjRg=()=>{const r=(window.__REAL||{}).range;return r&&r.since?{s:r.since,u:r.until||r.since}:null;};
@@ -16729,7 +16729,10 @@ function rpXtra(){let h='';
   h+=`<div class="rp-xo"><div class="rp-xoh">${I('bolt','s')}<b>Creative ที่จะแก้</b><small>เลือกกลุ่มที่จะแสดง</small></div>${c?`<div class="rp-acc">${FXGL.map(([k,t,col])=>{const on=!!ST.fixG[k]&&c[k]>0;return`<button type="button" data-rpfg="${k}" class="${on?'on':''}" aria-pressed="${on}" style="--ac:${col}"${c[k]?'':' disabled'}><i></i>${t} <small>${c[k]}</small></button>`;}).join('')}</div><p class="xs mut">ครีเอทีฟ MSG ที่ปิดแล้วและควรแก้ หน้าละ 1 ชิ้น ตามช่วงวันที่ด้านบน</p>`:'<p class="xs mut">ยังไม่มีข้อมูลครีเอทีฟ โหลดข้อมูลบัญชีโฆษณาก่อน</p>'}</div>`;}
  if(ST.sec.chat){const f=window.__crDeckInfo?window.__crDeckInfo():{ok:0},L=window.__crSecs?window.__crSecs():[];
   h+=`<div class="rp-xo"><div class="rp-xoh">${I('msg','s')}<b>รายงานแชท</b><small>เลือกส่วนที่จะแสดง</small></div>${L.length?`<div class="rp-acc">${L.map(([k,t,on])=>`<button type="button" data-rpcx="${k}" class="${on?'on':''}" aria-pressed="${on}" style="--ac:#6c4df6"><i></i>${t}</button>`).join('')}</div>`:''}<p class="xs mut">${f.ok?`ใช้ข้อมูลแชท <b>${E(f.pg)}</b> · ${E(f.rg)} ตามที่โหลดไว้ในหน้ารายงานแชท`:'ยังไม่มีข้อมูลแชท <a href="#chatrep">เปิดหน้ารายงานแชท</a> ให้โหลดเสร็จก่อน แล้วกลับมาหน้านี้'}</p></div>`;}
+ if(ST.sec.rej&&window.__rjMode){const m=window.__rjMode(),c=window.__rjCounts&&window.__rjCounts();
+  h+=`<div class="rp-xo"><div class="rp-xoh">${I('alert','s')}<b>โฆษณาที่ถูกปฏิเสธ</b><small>เลือกช่วงที่จะแสดง</small></div><div class="rp-acc">${[['all','ทุกตัวที่โดน',c&&c.all],['rg','เฉพาะช่วง '+m.t,c&&c.rg]].map(([k,t,n])=>`<button type="button" data-rprj="${k}" class="${m.m===k?'on':''}" aria-pressed="${m.m===k}" style="--ac:#c23b4e"><i></i>${E(t)}${n!=null?` <small>${n}</small>`:''}</button>`).join('')}</div><p class="xs mut">ใช้ค่าเดียวกับแท็บโฆษณาที่ถูกปฏิเสธในแดชบอร์ด · นับจากวันที่ Meta เปลี่ยนสถานะโฆษณาล่าสุด</p></div>`;}
  return h;}
+document.addEventListener('click',e=>{const r=e.target.closest&&e.target.closest('#repBody [data-rprj]');if(r){e.preventDefault();if(window.__rjSetMode)window.__rjSetMode(r.dataset.rprj);render();}});
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('#repBody [data-rpfg],#repBody [data-rpcx]');if(!b)return;e.preventDefault();
  if(b.dataset.rpfg){const k=b.dataset.rpfg;ST.fixG[k]=ST.fixG[k]?0:1;save();}else if(window.__crSecToggle)window.__crSecToggle(b.dataset.rpcx);render();});
 function panel(X){const svs=[...new Set(X.C.map(c=>svOf(c.n)).filter(Boolean))],nOn=SECS.filter(([k])=>ST.sec[k]).length;
