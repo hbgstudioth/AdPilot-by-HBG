@@ -6543,6 +6543,20 @@ html body .cx-h #cxInf{width:32px;height:32px;min-width:32px;border-radius:999px
 .ci-act .ci-tg{margin-top:0;height:32px}.ci-mt{display:block;margin-top:10px;padding-top:8px;border-top:1px dashed var(--line)}
 .ci-more{max-height:84px;overflow:hidden;position:relative}.ci-more:not(.open)::after{content:'';position:absolute;left:0;right:0;bottom:0;height:34px;background:linear-gradient(transparent,var(--card,#fff))}.ci-more.open{max-height:none}
 .ci-mb{border:0;background:none;padding:4px 0 0;color:var(--acc,#6c4df6);font:500 11.5px Prompt,sans-serif;cursor:pointer}
+/* R762 rejected ads tab */
+#rejW{display:flex;flex-direction:column;gap:14px;grid-column:1/-1;min-width:0}
+.rj-top{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;padding:16px 18px}.rj-top>div:first-child{display:flex;flex-direction:column;gap:2px}.rj-top b{font-size:15px}.rj-top small{color:var(--mut);font-size:12px}
+.rj-tb{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.rj-tb .btn{height:32px;font-size:12.5px}
+.rj-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:12px}
+.rj-c{display:flex;gap:12px;padding:12px;border-left:3px solid #c23b4e}.rj-c.iss{border-left-color:#e0901a}
+.rj-im{position:relative;width:96px;height:96px;flex:none;border-radius:12px;overflow:hidden;background:var(--bg)}.rj-im img{width:100%;height:100%;object-fit:cover}
+.rj-st{position:absolute;left:6px;top:6px;font-size:10.5px;font-weight:600;color:#fff;background:#c23b4e;border-radius:999px;padding:1px 8px}.rj-c.iss .rj-st{background:#e0901a}
+.rj-b{min-width:0;flex:1;display:flex;flex-direction:column;gap:3px}.rj-b>b{font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.rj-b>small{font-size:11.5px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rj-why{background:#fdf1f3;border-radius:10px;padding:6px 9px;margin-top:3px}.rj-c.iss .rj-why{background:#fff8ec}.rj-why em{font-style:normal;font-size:10.5px;color:#c23b4e;font-weight:500}.rj-c.iss .rj-why em{color:#b4740f}.rj-why p{margin:2px 0 0;font-size:11.5px;line-height:1.45}
+.rj-m{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:11px;color:var(--mut);margin-top:4px}.rj-m a{color:var(--acc,#6c4df6);text-decoration:none}
+.rj-cp{border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:2px 9px;font:500 11px Prompt,sans-serif;color:var(--ink);cursor:pointer}
+.rj-emp{padding:22px;text-align:center;color:var(--mut);font-size:13px}.rj-emp.ok{color:#1f9e6a}.rj-note{color:var(--mut);font-size:11px}
+.dt-n.rj-n{background:#c23b4e}
 /* R735 dashboard view / campaign-type controls read as buttons: white pill, label, chevron (Audi: round grey icons did not look clickable) */
 html:not(#_):not(#_) .ib-t,html:not(#_):not(#_) #dTabs .ib-t,html:not(#_):not(#_) #dTabs .ib-t.on{height:36px;min-width:0;padding:0 10px 0 12px!important;border-radius:12px!important;background:#fff!important;border:1px solid #e3dcff!important;color:#4c35c9!important;box-shadow:0 1px 2px rgba(30,27,75,.06)!important;display:inline-flex;align-items:center;gap:6px;font:inherit;font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap;align-self:center}
 html:not(#_):not(#_) .ib-t:hover,html:not(#_):not(#_) #dTabs .ib-t:hover{background:#f5f2ff!important;border-color:#b9a8ff!important}
@@ -10068,7 +10082,7 @@ function bkApply(id,anim){if(!id){bkApply('buyAs');bkApply('chatAs');return;}con
 document.addEventListener('click',e=>{const box=e.target.closest('#buyAs,#chatAs');if(!box)return;const id=box.id;if(e.target.closest('[data-bkx]')){BKM[id]='';bkApply(id,1);return;}const c=e.target.closest('.bcat-i[data-bk]');if(!c)return;BKM[id]=BKM[id]===c.dataset.bk?'':c.dataset.bk;bkApply(id,1);});
 document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches&&e.target.matches('#buyAs .bcat-i[data-bk],#chatAs .bcat-i[data-bk]')){e.preventDefault();e.target.click();}});
 renderBuy();
-let DT='ov';try{const v=localStorage.getItem('ap-dtab');if(['ov','buy','chat','awn','te','fix','aud','plc','crf'].includes(v))DT=v;}catch(e){}
+let DT='ov';try{const v=localStorage.getItem('ap-dtab');if(['ov','buy','chat','awn','te','fix','aud','plc','crf','rej'].includes(v))DT=v;}catch(e){}
 
 
 /* R129 "already tried in another ad set": whole-account history (live) or the in-range ads (snapshot) */
@@ -10730,6 +10744,41 @@ document.addEventListener('change',e=>{if(e.target.id==='crfMin'){CRF_MIN=+e.tar
 document.addEventListener('toggle',e=>{if(e.target.classList&&e.target.classList.contains('crf-good'))CRF_OK=e.target.open;},true);
 {const _sd=setDT;setDT=function(k){const r=_sd.apply(this,arguments);/* R574: defer so init (saved tab = crf) never touches consts declared later */setTimeout(()=>{try{if(k==='crf'&&DT==='crf')renderCrf();crfBadge();}catch(e){console.warn('crf',e);}},0);return r;};}
 {const _dr=draw;draw=function(){const r=_dr.apply(this,arguments);try{crfBadge();if(DT==='crf')renderCrf();}catch(_){}return r;};}
+/* R762 Audi: ads Meta rejected (การแสดงโฆษณา "ถูกปฏิเสธ" / "มีปัญหา"), grouped by creative, so nobody puts the same creative up again.
+   Read live from Meta: act/ads with effective_status DISAPPROVED or WITH_ISSUES + ad_review_feedback (reason). Kept 3 h on this device. */
+const RJ={k:'',d:null,busy:0,err:'',t:0};
+const rjAccs=()=>{const S=window.__ACCSEL||[];if(S.length)return S.map(x=>String(x).replace(/^act_/,''));if(window.__ACCF)return[String(window.__ACCF).replace(/^act_/,'')];const a=window.__REAL&&window.__REAL.account;if(a&&a.id&&a.id!=='__all')return[String(a.id).replace(/^act_/,'')];return(window.__ACCTS||[]).map(x=>String(x.id).replace(/^act_/,'')).filter(x=>x&&x!=='__all');};
+async function rjLoad(force){const A=rjAccs();if(!A.length||!window.__apGraph||!__apGraph.on())return;const k=A.join(','),K='ap-rej-'+k;
+ if(!force&&RJ.k===k&&RJ.d&&Date.now()-RJ.t<3*36e5)return;
+ if(!force){try{const c=JSON.parse(localStorage.getItem(K)||'null');if(c&&Date.now()-c.t<3*36e5){RJ.k=k;RJ.d=c.d;RJ.t=c.t;RJ.err='';rjBadge();if(DT==='rej')renderRej();return;}}catch(e){}}
+ if(RJ.busy)return;RJ.busy=1;RJ.err='';if(DT==='rej')renderRej();const out=[],bad=[];
+ await Promise.all(A.map(async a=>{try{const L=await __apGraph.get('act_'+a+'/ads',{fields:'id,name,effective_status,updated_time,created_time,ad_review_feedback,campaign{name},adset{name},creative{id,object_story_id,effective_object_story_id,thumbnail_url,video_id,title,body}',filtering:JSON.stringify([{field:'effective_status',operator:'IN',value:['DISAPPROVED','WITH_ISSUES']}]),limit:200});
+  (Array.isArray(L)?L:(L&&L.data)||[]).forEach(x=>{const f=x.ad_review_feedback||{},g=Object.assign({},f.global||{}),pl=f.placement_specific||{};Object.values(pl).forEach(o=>Object.assign(g,o||{}));const c=x.creative||{};
+   out.push({id:x.id,n:x.name||'',st:x.effective_status,u:x.updated_time||x.created_time,acc:a,cp:(x.campaign||{}).name||'',as:(x.adset||{}).name||'',why:Object.entries(g).map(([k2,v])=>({k:k2,v:String(v||'')})),
+    s:c.effective_object_story_id||c.object_story_id||'',th:c.thumbnail_url||'',vid:c.video_id||'',cr:c.id||'',b:String(c.body||'').slice(0,160)});});}catch(e){bad.push(a);console.warn('rej',a,e);}}));
+ RJ.busy=0;if(bad.length===A.length&&A.length){RJ.err='ดึงข้อมูลจาก Meta ไม่สำเร็จ ลองกดดึงใหม่';if(DT==='rej')renderRej();return;}
+ RJ.k=k;RJ.d=out;RJ.t=Date.now();try{localStorage.setItem(K,JSON.stringify({t:RJ.t,d:out}));}catch(e){}rjBadge();if(DT==='rej')renderRej();}
+function rjGroups(){const G={};(RJ.d||[]).forEach(x=>{const m=String(x.n).match(/id\.?\s*(\d{10,})/i),k=x.s?'s:'+x.s:m?'p:'+m[1]:x.cr?'c:'+x.cr:'a:'+x.id;const g=G[k]=G[k]||{k,ads:[],why:{},th:'',s:x.s,pid:x.s?String(x.s).split('_').pop():m?m[1]:'',dis:0,iss:0,u:''};
+ g.ads.push(x);if(!g.th&&x.th)g.th=x.th;x.why.forEach(w=>g.why[w.v]=1);if(x.st==='DISAPPROVED')g.dis++;else g.iss++;if(!g.u||x.u>g.u)g.u=x.u;});
+ return Object.values(G).sort((a,b)=>(b.dis-a.dis)||String(b.u).localeCompare(String(a.u)));}
+function rjBadge(){const b=$('dtRjN');if(!b)return;const n=RJ.d?rjGroups().filter(g=>g.dis).length:0;b.textContent=n||'';b.hidden=!n;}
+function renderRej(){const w=$('rejW');if(!w)return;const e=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ if(!RJ.d){w.innerHTML='<div class="card rj-emp">'+(RJ.err?e(RJ.err)+' <button type="button" class="btn sec" data-rjre>ดึงใหม่</button>':'กำลังดึงรายการโฆษณาที่ถูกปฏิเสธจาก Meta...')+'</div>';if(!RJ.busy&&!RJ.err)rjLoad();return;}
+ const G=rjGroups(),nd=G.filter(g=>g.dis).length,ni=G.length-nd,dt=t=>{const d=new Date(t);return isNaN(d)?'':d.toLocaleDateString('th-TH',{day:'numeric',month:'short',year:'2-digit'});};
+ const ids=G.filter(g=>g.dis&&g.pid).map(g=>g.pid);
+ w.innerHTML='<div class="card rj-top"><div><b>ครีเอทีฟที่ Meta ปฏิเสธ '+nd+' ตัว</b>'+(ni?'<small>และมีปัญหา (ยังไม่ปฏิเสธ) '+ni+' ตัว</small>':'')+'<small>ห้ามนำครีเอทีฟเหล่านี้ไปขึ้นซ้ำ โดนปฏิเสธบ่อยทำให้บัญชีโฆษณามีความเสี่ยงถูกจำกัด</small></div><div class="rj-tb">'+(ids.length?'<button type="button" class="btn sec" data-crfcp="'+e(ids.join('\n'))+'">คัดลอก Post ID ทั้งหมด</button>':'')+'<button type="button" class="btn sec" data-rjre>ดึงใหม่</button><small>อัปเดต '+new Date(RJ.t).toLocaleTimeString('th-TH',{hour:'2-digit',minute:'2-digit'})+' น.</small></div></div>'+
+  (G.length?'<div class="rj-g">'+G.map(g=>{const a=g.ads[0],why=Object.keys(g.why);return'<div class="card rj-c'+(g.dis?' dis':' iss')+'"><div class="rj-im">'+(g.th?'<img src="'+e(g.th)+'" alt="" loading="lazy" referrerpolicy="no-referrer">':'')+'<span class="rj-st">'+(g.dis?'ถูกปฏิเสธ':'มีปัญหา')+'</span></div>'+
+   '<div class="rj-b"><b title="'+e(a.n)+'">'+e(a.n)+'</b><small>'+e(a.cp)+(a.as?' › '+e(a.as):'')+'</small>'+
+   (why.length?'<div class="rj-why"><em>เหตุผลจาก Meta</em>'+why.slice(0,3).map(x=>'<p>'+e(x)+'</p>').join('')+'</div>':'<div class="rj-why"><em>Meta ไม่ได้ระบุเหตุผล</em></div>')+
+   '<div class="rj-m"><span>'+g.ads.length+' โฆษณา · ล่าสุด '+dt(g.u)+'</span>'+(g.pid?'<button type="button" class="rj-cp" data-crfcp="'+e(g.pid)+'">Post ID '+e(g.pid)+'</button>':'')+'<a href="https://adsmanager.facebook.com/adsmanager/manage/ads?act='+e(a.acc)+'&selected_ad_ids='+e(a.id)+'" target="_blank" rel="noopener">Ads Manager ›</a></div></div></div>';}).join('')+'</div>'
+   :'<div class="card rj-emp ok">ไม่มีโฆษณาที่ถูกปฏิเสธในบัญชีนี้</div>')+
+  '<small class="rj-note">ดึงเฉพาะโฆษณาที่ยังอยู่ในบัญชี (ไม่นับโฆษณาที่ลบหรือเก็บเข้าคลังไปแล้ว)</small>';}
+{const tb=$('dTabs'),ty=$('dType');if(tb){const b=document.createElement('button');b.type='button';b.setAttribute('role','tab');b.dataset.dt='rej';b.innerHTML=I('alert','s')+'โฆษณาที่ถูกปฏิเสธ<span class="dt-n rj-n" id="dtRjN" hidden></span>';ty?tb.insertBefore(b,ty):tb.appendChild(b);}
+ const g=document.querySelector('#v-dashboard .dgrid');if(g){const w=document.createElement('div');w.id='rejW';w.className='rej-w';w.dataset.dt='rej';w.hidden=true;g.appendChild(w);}}
+document.addEventListener('click',e=>{if(e.target.closest('[data-rjre]')){RJ.d=RJ.d&&RJ.err?null:RJ.d;rjLoad(true);}});
+{const _sd=setDT;setDT=function(k){const r=_sd.apply(this,arguments);setTimeout(()=>{try{if(k==='rej'&&DT==='rej')renderRej();}catch(e){console.warn('rej',e);}},0);return r;};}
+{const _dr=draw;draw=function(){const r=_dr.apply(this,arguments);setTimeout(()=>{try{if(RJ.k!==rjAccs().join(',')){RJ.d=null;RJ.t=0;}rjLoad();if(DT==='rej')renderRej();}catch(_){}},1500);return r;};}
+
 
 /* R700 Comments tab: what customers comment on the ads that ran, grouped into topics, each topic split into the kinds of comments with real examples.
    Loads only when the tab is opened (Page tokens, not the ad account quota), top 30 ad posts by spend, cached 1 hour */
