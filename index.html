@@ -6518,6 +6518,17 @@ html body .sl-ok{display:inline-flex;align-items:center;gap:4px;padding:3px 10px
 html body .sl-ok:hover{background:#d8f2e4}html body .sl-ok svg{width:13px;height:13px}
 /* R757 buyer loading note in the chat list */
 .cx-sld{margin:6px 8px;padding:7px 10px;border-radius:10px;background:var(--tint,#f5f2ff);color:var(--mut);font-size:11.5px}
+/* R760 lead stage pill, order button and Meta card */
+.cxs-w{position:relative;display:inline-flex}.cxs-b{display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 10px;border-radius:999px;border:1.5px solid color-mix(in srgb,var(--sc) 55%,transparent);background:color-mix(in srgb,var(--sc) 9%,#fff);color:var(--sc);font:500 12px Prompt,sans-serif;cursor:pointer;white-space:nowrap}
+.cxs-b i,.cxs-m i,.cpo-st i{width:8px;height:8px;border-radius:50%;background:var(--sc);flex:none}.cxs-b .vi{width:12px;height:12px}
+.cxs-m{position:absolute;top:36px;right:0;z-index:40;width:250px;background:var(--card,#fff);border:1px solid var(--line,#ece8fb);border-radius:14px;box-shadow:0 12px 32px rgba(40,20,120,.16);padding:6px}
+.cxs-m [data-stg]{display:flex;gap:9px;align-items:center;width:100%;padding:8px;border:0;background:none;border-radius:10px;text-align:left;cursor:pointer;font-family:inherit;color:inherit}.cxs-m [data-stg]:hover{background:var(--tint,#f5f2ff)}.cxs-m [data-stg].on{background:color-mix(in srgb,var(--sc) 12%,transparent)}
+.cxs-m b{display:block;font-size:12.5px;font-weight:500}.cxs-m small{display:block;font-size:11px;color:var(--mut)}.cxs-f{border-top:1px solid var(--line,#ece8fb);margin-top:4px;padding:6px 8px 2px}
+.cx-ordb{font:600 15px Prompt,sans-serif;color:var(--acc,#6c4df6)}
+.cpo-n{font-size:12px;line-height:1.5;background:#fff8ec;border:1px solid #f3dcb0;border-radius:10px;padding:8px 10px}.cpo-n.off{background:var(--tint,#f5f2ff);border-color:var(--line,#e6e0ff)}
+.cpo-st{display:flex;justify-content:space-between;align-items:center;font-size:12px;margin-bottom:6px}.cpo-st b{display:inline-flex;align-items:center;gap:6px;color:var(--sc);font-weight:500}
+.cpo-o{display:flex;align-items:center;gap:8px;padding:6px 0;border-top:1px solid var(--line,#f0edfb)}.cpo-o span{flex:1;display:flex;flex-direction:column}.cpo-o small{font-size:11px;color:var(--mut)}.cpo-o em{font-style:normal;font-size:11px;color:var(--mut)}.cpo-o.sent em{color:#1f9e6a}.cpo-o.err em{color:#c23b4e}
+.cpo-sd{height:26px;padding:0 10px;font-size:11.5px}.cpo-lk{border:0;background:none;padding:0;color:var(--acc,#6c4df6);font:inherit;cursor:pointer;text-decoration:underline}
 /* R735 dashboard view / campaign-type controls read as buttons: white pill, label, chevron (Audi: round grey icons did not look clickable) */
 html:not(#_):not(#_) .ib-t,html:not(#_):not(#_) #dTabs .ib-t,html:not(#_):not(#_) #dTabs .ib-t.on{height:36px;min-width:0;padding:0 10px 0 12px!important;border-radius:12px!important;background:#fff!important;border:1px solid #e3dcff!important;color:#4c35c9!important;box-shadow:0 1px 2px rgba(30,27,75,.06)!important;display:inline-flex;align-items:center;gap:6px;font:inherit;font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap;align-self:center}
 html:not(#_):not(#_) .ib-t:hover,html:not(#_):not(#_) #dTabs .ib-t:hover{background:#f5f2ff!important;border-color:#b9a8ff!important}
@@ -14136,12 +14147,12 @@ function openConv(cid){const c=CH.convs[cid];if(!c)return;if(CH.sel!==cid){ATT.s
  $('cx').classList.add('open');$('cx').classList.toggle('inf',infOn());
  $('chThread').innerHTML='<div class="cx-h"><button type="button" class="ibtn cx-back" id="cxBack" aria-label="กลับไปรายการแชท"><svg class="vi"><use href="#i-chev"/></svg></button>'+av(c.cust.name,c.cust.id)+
   '<span class="cx-m" data-noi18n><b>'+esc(c.cust.name)+'</b><small>'+esc(p?p.name:'')+' · '+fN(c.n)+' ข้อความ</small></span>'+
-  '<button type="button" class="cx-ownb'+(ownerOf(c)?' on':'')+'" id="cxOwn" title="ผู้รับผิดชอบแชทนี้">'+(ownerOf(c)?ownAv(ownerOf(c))+'<span>'+esc(ownerOf(c))+'</span>':ic('users',1)+'<span>รับเคส</span>')+'</button>'+
+  '<span class="cxs-w" id="cxStgW">'+stgBtn(c)+'</span><button type="button" class="cx-ownb'+(ownerOf(c)?' on':'')+'" id="cxOwn" title="ผู้รับผิดชอบแชทนี้">'+(ownerOf(c)?ownAv(ownerOf(c))+'<span>'+esc(ownerOf(c))+'</span>':ic('users',1)+'<span>รับเคส</span>')+'</button>'+
   '<button type="button" class="cx-urb'+(crmGet(c).ur?' on':'')+'" id="cxUr" title="ทำให้แชทนี้กลับเป็นยังไม่อ่าน ไว้กลับมาตอบทีหลัง"><i></i><span>ยังไม่อ่าน</span></button>'+
   '<button type="button" class="ibtn'+(infOn()?' on':'')+'" id="cxInf" title="ข้อมูลลูกค้า แท็ก นัด ยอดเงิน" aria-label="ข้อมูลลูกค้า">'+ic('users')+'</button>'+
   '</div>'+
   '<div class="cx-mw"><div class="cx-msgs" id="cxMsgs" data-noi18n></div><button type="button" class="cx-dn" id="cxDn" hidden aria-label="ไปข้อความล่าสุด">'+ic('chev')+'</button></div><div class="cx-win" id="cxWin"></div><div class="cx-qr" id="cxQr" data-noi18n></div><div class="cx-as" id="cxAs" hidden></div>'+
-  '<div class="cx-cmp"><button type="button" class="ibtn cx-atb" id="cxAtt" title="แนบรูป (สูงสุด 4 รูป)" aria-label="แนบรูป">'+ic('image')+'</button><input type="file" id="cxFile" accept="image/jpeg,image/png,image/gif,image/webp" multiple hidden><textarea class="inp" id="cxIn" rows="1" placeholder="พิมพ์ข้อความตอบกลับ" title="Enter = ส่ง · Shift+Enter = ขึ้นบรรทัดใหม่" aria-label="ข้อความตอบกลับ"></textarea><button type="button" class="btn pri" id="cxSend"><svg class="vi"><use href="#i-send"/></svg>ส่ง</button></div>'+
+  '<div class="cx-cmp"><button type="button" class="ibtn cx-atb" id="cxAtt" title="แนบรูป (สูงสุด 4 รูป)" aria-label="แนบรูป">'+ic('image')+'</button><input type="file" id="cxFile" accept="image/jpeg,image/png,image/gif,image/webp" multiple hidden><button type="button" class="ibtn cx-ordb" id="cxOrd" title="สร้างคำสั่งซื้อ (ส่งยอดซื้อให้ Meta)" aria-label="สร้างคำสั่งซื้อ">฿</button><textarea class="inp" id="cxIn" rows="1" placeholder="พิมพ์ข้อความตอบกลับ" title="Enter = ส่ง · Shift+Enter = ขึ้นบรรทัดใหม่" aria-label="ข้อความตอบกลับ"></textarea><button type="button" class="btn pri" id="cxSend"><svg class="vi"><use href="#i-send"/></svg>ส่ง</button></div>'+
   '<div class="cx-hint">Enter ส่ง · Shift+Enter ขึ้นบรรทัดใหม่ · วางรูปจากคลิปบอร์ดได้</div>';
  CH.tag=false;renderQR();renderAtt();renderList();renderInfo(true);if(CH.msgs[cid]){renderMsgs();loadThread(cid,true);}else loadThread(cid);}
 async function send(){const cid=CH.sel,c=CH.convs[cid],inp=$('cxIn');if(!c||!inp)return;const text=(inp.value||'').trim(),imgs=ATT.splice(0);if(!text&&!imgs.length)return;renderAtt();const p=pageOf(c.pid);
@@ -15206,6 +15217,7 @@ function renderInfo(force){const el=$('cxI'),c=CH.convs[CH.sel];if(!el)return;if
   card('clock','นัดหมาย',(ap.length?ap.map(a=>'<div class="ci-ap '+a.st+'"><span class="ci-d"><b>'+dayTxt(a.at)+'</b><small>'+hm(a.at)+' น.</small></span><span class="ci-w">'+esc(a.w||'นัดหมาย')+(a.st!=='up'?'<small>'+(a.st==='done'?'มาแล้ว':'ยกเลิก')+'</small>':'')+'</span>'+
     (a.st==='up'?'<button type="button" class="ci-cp" data-ciap="done|'+a.id+'" title="ลูกค้ามาแล้ว">'+ic('check',1)+'</button><button type="button" class="ci-cp" data-ciap="cancel|'+a.id+'" title="ยกเลิกนัด">'+ic('x',1)+'</button>':'<button type="button" class="ci-cp" data-ciap="del|'+a.id+'" title="ลบ">'+ic('trash',1)+'</button>')+'</div>').join(''):'<small class="ci-sm">ยังไม่มีนัด</small>')+
    '<form class="ci-add ci-g" data-ciform="ap"><input class="inp" type="date" name="d" value="'+ymdIn(Date.now()+864e5)+'" required><input class="inp" type="time" name="t" value="10:00"><input class="inp ci-full" name="w" placeholder="นัดเรื่องอะไร"><button class="btn sec ci-full" type="submit">'+ic('plus',1)+'เพิ่มนัด</button></form>')+
+  card('check','ระยะลูกค้าและคำสั่งซื้อ (Meta)',cpCard(c))+
   card('card','การชำระเงิน',(pays.length?pays.map(x=>{const b=bankOf(x.bank);return'<div class="ci-py"><i style="--bk:'+b[2]+'">'+esc(b[1])+'</i><span><b>'+baht(x.amt)+'</b><small>'+dayTxt(x.at)+(x.n?' · '+esc(x.n):'')+'</small></span><button type="button" class="ci-cp" data-cipydel="'+x.id+'" title="ลบ">'+ic('trash',1)+'</button></div>';}).join(''):'<small class="ci-sm">ยังไม่มีรายการ</small>')+
    '<form class="ci-add ci-g" data-ciform="py"><input class="inp" type="number" name="a" min="0" step="0.01" placeholder="ยอดเงิน" required><select class="inp" name="b">'+BANKS.map(b=>'<option value="'+b[0]+'">'+esc(b[1])+'</option>').join('')+'</select><input class="inp" type="date" name="d" value="'+ymdIn(Date.now())+'"><input class="inp" name="n" placeholder="หมายเหตุ (ไม่บังคับ)"><button class="btn sec ci-full" type="submit">'+ic('plus',1)+'บันทึกยอด</button></form>',pays.length?'<em>รวม '+baht(tot)+'</em>':'')+
   card('edit','บันทึก','<textarea class="inp ci-note" id="cxNote" rows="3" placeholder="จดรายละเอียดลูกค้า ความสนใจ ที่อยู่...">'+esc(r.note||'')+'</textarea><small class="ci-sv" id="cxNoteS"></small>')+
@@ -15483,6 +15495,57 @@ document.addEventListener('click',async e=>{const t=e.target;if(!t.closest)retur
  document.addEventListener('wheel',e=>{const f=e.target.closest&&e.target.closest('#chFl');if(!f||Math.abs(e.deltaY)<=Math.abs(e.deltaX)||f.scrollWidth<=f.clientWidth)return;e.preventDefault();f.scrollLeft+=e.deltaY;},{passive:false});
  document.addEventListener('scroll',e=>{if(e.target&&e.target.id==='chFl')fe();},true);addEventListener('resize',fe);setInterval(fe,1500);}
 const crmCh=c=>{crmSave();renderInfo(true);renderList();};
+/* R760 Audi: lead stage (มาใหม่ / มีคุณสมบัติ / สร้างคอนเวอร์ชันแล้ว) and "สร้างคำสั่งซื้อ" in the chat box, like Meta's inbox.
+   Saved on this device. When a dataset is set for the Page, the event also goes to Meta (Conversions API for Business Messaging)
+   through the Supabase Edge Function capi-send, after a confirm each time. Meta uses it for ad results and learning; the customer sees nothing. */
+const STG=[['new','มาใหม่','#3b82f6','LeadSubmitted'],['qual','มีคุณสมบัติ','#e0901a','QualifiedLead'],['conv','สร้างคอนเวอร์ชันแล้ว','#1f9e6a','Purchase']];
+const CPK='ap-capi',cpGet=()=>{try{return JSON.parse(localStorage.getItem(CPK)||'{}')||{};}catch(e){return{};}},cpSet=o=>{try{localStorage.setItem(CPK,JSON.stringify(o));}catch(e){}};
+const cpFn=()=>{const b=adrBase();return b?b.replace(/\/functions\/v1\/.*$/,'')+'/functions/v1/capi-send':'';};
+const cpOn=c=>!!((cpGet().ds||{})[c.pid]&&cpFn());
+const stgOf=c=>{const r=crmGet(c);return r.stg||((r.tags||[]).includes(SLIP_TAG)?'conv':'new');};
+const stgBtn=c=>{const s=STG.find(x=>x[0]===stgOf(c))||STG[0];return'<button type="button" class="cxs-b" id="cxStg" style="--sc:'+s[2]+'" title="ระยะข้อมูลลูกค้า (แบบเดียวกับ Meta)"><i></i><span>'+s[1]+'</span>'+ic('chev',1)+'</button>';};
+function hdrStg(c){const w=$('cxStgW');if(w&&CH.sel===c.id)w.innerHTML=stgBtn(c);}
+async function cpSend(c,ev,o){const C=cpGet(),ds=(C.ds||{})[c.pid],p=pageOf(c.pid),fn=cpFn();if(!ds||!fn||!p)return{err:'ยังไม่ได้ตั้งค่า'};if(!c.cust.id)return{err:'ไม่พบรหัสลูกค้า'};
+ const b={page_id:c.pid,dataset_id:ds,psid:c.cust.id,event_name:ev,event_id:o.id,event_time:Math.floor((o.t||Date.now())/1000)};if(o.v)Object.assign(b,{value:+o.v,currency:'THB'});if(C.test)b.test_event_code=C.test;
+ try{const r=await fetch(fn,{method:'POST',headers:{'content-type':'application/json','x-page-token':p.tok},body:JSON.stringify(b)});const j=await r.json().catch(()=>({}));if(!r.ok||j.error)return{err:String(j.error||('HTTP '+r.status))};return{ok:1};}
+ catch(e){return{err:'เชื่อมต่อ capi-send ไม่ได้ (ยังไม่ได้ Deploy?)'};}}
+function cpLog(c,o){const r=crmOf(c);(r.cpl=r.cpl||[]).push(o);if(r.cpl.length>30)r.cpl=r.cpl.slice(-30);crmSave();}
+async function stgSet(c,k){const r=crmOf(c);if(k==='conv')return ordNew(c);r.stg=k;r.stgT=Date.now();crmSave();hdrStg(c);renderInfo(true);
+ const s=STG.find(x=>x[0]===k);if(!cpOn(c)){toast('บันทึกระยะ "'+s[1]+'" แล้ว (ยังไม่ได้ตั้งค่าส่งเข้า Meta)',1);return;}
+ const ok=await apAsk({t:'ส่งระยะ "'+s[1]+'" ให้ Meta ด้วยไหม',s:'Meta จะได้รับเหตุการณ์ '+s[3]+' ของลูกค้าคนนี้ ใช้นับผลและเรียนรู้ของโฆษณา ลูกค้าไม่เห็นอะไรในแชท',ok:'ยืนยันและส่ง'});
+ if(!ok){toast('บันทึกระยะในเครื่องแล้ว ไม่ได้ส่งให้ Meta',1);return;}
+ const res=await cpSend(c,s[3],{id:'stg_'+c.id+'_'+k});cpLog(c,{t:Date.now(),e:s[3],st:res.ok?'ok':'err',m:res.err||''});renderInfo(true);toast(res.ok?'ส่งให้ Meta แล้ว':'ส่งไม่สำเร็จ: '+res.err,res.ok);}
+async function ordNew(c){const on=cpOn(c),pg=pageOf(c.pid);
+ const v=await apAsk({t:'สร้างคำสั่งซื้อ',s:c.cust.name+(pg?' · '+pg.name:''),f:[{k:'s',l:'บริการ / สินค้า',ph:'ชื่อบริการที่ลูกค้าซื้อ'},{k:'a',l:'ยอดเงิน (บาท)',ph:'ยอดที่ลูกค้าจ่ายจริง',req:1}],
+  html:on?'<div class="cpo-n">กดยืนยันแล้ว ระบบจะส่งเหตุการณ์ <b>Purchase</b> พร้อมยอดเงินให้ Meta ส่งแล้วแก้ย้อนหลังไม่ได้ ลูกค้าไม่เห็นอะไรในแชท</div>':'<div class="cpo-n off">เพจนี้ยังไม่ได้ตั้งค่าส่งเข้า Meta คำสั่งซื้อจะบันทึกในเครื่องก่อน แล้วกดส่งย้อนหลังได้เมื่อตั้งค่าเสร็จ</div>',ok:on?'ยืนยันและส่งให้ Meta':'บันทึกคำสั่งซื้อ'});
+ if(!v)return;const amt=+String(v.a||'').replace(/[^\d.]/g,'');if(!(amt>0)){toast('ใส่ยอดเงินมากกว่า 0');return;}
+ const r=crmOf(c),id='ord_'+uid(),sv=(v.s||'').trim();(r.ords=r.ords||[]).push({id,v:amt,s:sv,t:Date.now(),st:'local'});(r.pays=r.pays||[]).push({id,amt,bank:'',at:Date.now(),n:'คำสั่งซื้อ'+(sv?' · '+sv:'')});
+ r.stg='conv';r.stgT=Date.now();crmAdd(c,'tags',SLIP_TAG);crmCh(c);hdrStg(c);if(on)ordSend(c,id);else toast('บันทึกคำสั่งซื้อแล้ว',1);}
+async function ordSend(c,id){const r=crmOf(c),o=(r.ords||[]).find(x=>x.id===id);if(!o)return;
+ if(!cpOn(c)){toast('เพจนี้ยังไม่ได้ตั้งค่าส่งเข้า Meta');return cpSetup();}
+ o.st='busy';renderInfo(true);const res=await cpSend(c,'Purchase',{id:o.id,v:o.v,t:Date.now()});o.st=res.ok?'sent':'err';o.m=res.err||'';o.at=Date.now();crmSave();renderInfo(true);toast(res.ok?'ส่งคำสั่งซื้อให้ Meta แล้ว':'ส่งไม่สำเร็จ: '+res.err,res.ok);}
+async function cpSetup(){let P=[];try{P=await loadPages();}catch(e){}const C=cpGet(),ds=C.ds||{};
+ const v=await apAsk({t:'ตั้งค่าส่งข้อมูลแชทเข้า Meta',s:'ใส่ Dataset ID (Pixel ID) ที่เชื่อมกับแต่ละเพจใน Events Manager เว้นว่าง = ไม่ส่งของเพจนั้น',
+  html:'<div class="cpo-n">ส่งผ่าน Supabase Edge Function <b>capi-send</b> ใช้โทเค็นที่คุณใส่ไว้ใน Secret ของ Supabase เอง ดูขั้นตอนใน supabase/CAPI-setup.md</div>',
+  f:P.map(p=>({k:'p'+p.id,l:p.name,v:ds[p.id]||'',ph:'Dataset ID ของเพจนี้ (ตัวเลข)'})).concat([{k:'test',l:'Test event code (ไม่บังคับ)',v:C.test||'',ph:'รหัสทดสอบจาก Events Manager ใช้ตอนลองส่ง'}]),ok:'บันทึก'});
+ if(!v)return;const n={};P.forEach(p=>{const x=String(v['p'+p.id]||'').replace(/\D/g,'');if(x)n[p.id]=x;});cpSet({ds:n,test:String(v.test||'').trim()});toast('บันทึกการตั้งค่าแล้ว',1);const c=CH.convs[CH.sel];if(c)renderInfo(true);}
+function cpCard(c){const r=crmGet(c),O=(r.ords||[]).slice().sort((a,b)=>b.t-a.t),s=STG.find(x=>x[0]===stgOf(c))||STG[0],L=(r.cpl||[]).slice(-1)[0],on=cpOn(c);
+ const stT={local:'ยังไม่ส่ง',busy:'กำลังส่ง...',sent:'ส่งให้ Meta แล้ว',err:'ส่งไม่สำเร็จ'};
+ return'<div class="cpo-st"><span>ระยะลูกค้า</span><b style="--sc:'+s[2]+'"><i></i>'+s[1]+'</b></div>'+
+  (O.length?O.map(o=>'<div class="cpo-o '+o.st+'"><span><b>'+baht(o.v)+'</b><small>'+dayTxt(o.t)+(o.s?' · '+esc(o.s):'')+'</small></span><em title="'+esc(o.m||'')+'">'+stT[o.st||'local']+'</em>'+(o.st==='local'||o.st==='err'?'<button type="button" class="btn sec cpo-sd" data-cpsend="'+o.id+'">ส่งให้ Meta</button>':'')+'</div>').join(''):'<small class="ci-sm">ยังไม่มีคำสั่งซื้อ กดปุ่ม ฿ ในช่องพิมพ์เพื่อสร้าง</small>')+
+  (L?'<small class="ci-sm">ส่งระยะล่าสุด: '+esc(L.e)+' · '+(L.st==='ok'?'สำเร็จ':'ไม่สำเร็จ')+' · '+dayTxt(L.t)+'</small>':'')+
+  '<small class="ci-sm">'+(on?'เพจนี้ส่งข้อมูลเข้า Meta แล้ว · ':'เพจนี้ยังไม่ได้ตั้งค่าส่งเข้า Meta · ')+'<button type="button" class="cpo-lk" data-cpset>ตั้งค่า</button></small>';}
+document.addEventListener('click',e=>{const t=e.target;let b;
+ if(t.closest('[data-cpset]')){e.preventDefault();return cpSetup();}
+ const c=CH.convs[CH.sel];
+ if((b=t.closest('[data-cpsend]'))&&c){e.preventDefault();return ordSend(c,b.dataset.cpsend);}
+ if(t.closest('#cxOrd')&&c){e.preventDefault();return ordNew(c);}
+ if((b=t.closest('.cxs-m [data-stg]'))&&c){e.preventDefault();const m=t.closest('.cxs-m');m&&m.remove();return stgSet(c,b.dataset.stg);}
+ const om=document.querySelector('.cxs-m');
+ if(t.closest('#cxStg')&&c){e.preventDefault();if(om){om.remove();return;}const w=$('cxStgW');if(!w)return;const cur=stgOf(c);
+  w.insertAdjacentHTML('beforeend','<div class="cxs-m" role="menu">'+STG.map(x=>'<button type="button" data-stg="'+x[0]+'" class="'+(x[0]===cur?'on':'')+'" style="--sc:'+x[2]+'"><i></i><span><b>'+x[1]+'</b><small>'+(x[0]==='new'?'ทักมาใหม่ หรือเพิ่งคุย':x[0]==='qual'?'สนใจจริง ถามราคา/คิว':'ซื้อหรือจองแล้ว (สร้างคำสั่งซื้อ)')+'</small></span></button>').join('')+'<div class="cxs-f"><button type="button" class="cpo-lk" data-cpset>ตั้งค่าส่งเข้า Meta</button></div></div>');return;}
+ if(om&&!t.closest('.cxs-m'))om.remove();},true);
+
 document.addEventListener('click',e=>{const t=e.target;let b;if(!t.closest)return;const c=CH.convs[CH.sel];
  if((b=t.closest('#chList [data-tagq]'))){e.stopImmediatePropagation();const q=$('chQ');CH.q=b.dataset.tagq;if(q)q.value=CH.q;renderList();return slipLoad();}
  if((b=t.closest('[data-lb]'))){e.preventDefault();return lightbox(b.dataset.lb);}
