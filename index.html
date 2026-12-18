@@ -6582,6 +6582,8 @@ html body .pq-c.pq-rj{border:2px solid #c23b4e;box-shadow:0 0 0 4px rgba(194,59,
 .rj-sub{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:2px 0 10px}.rj-sub .chf{margin-left:0}.rj-sub small{font-size:12px;color:var(--mut)}.rj-g>.rj-hid{display:none!important}.rj-mr[hidden]{display:none}.rj-mr{display:block;margin:10px auto 0;border:1px solid var(--line,#e6e3f3);background:#fff;color:var(--ink,#1e1b4b);font:inherit;font-size:12.5px;font-weight:600;border-radius:999px;padding:7px 18px;cursor:pointer}.rj-mr:hover{border-color:#6c4df6;color:#6c4df6}
 /* R772 period toggle */
 .rj-sub .rj-per .chf-b{font-weight:500}
+/* R776 chat sub-section preview */
+.rp-cxw{display:inline-flex;align-items:center;gap:2px}.rp-cxw .rp-cxv{width:26px;height:26px;margin:0}
 /* R735 dashboard view / campaign-type controls read as buttons: white pill, label, chevron (Audi: round grey icons did not look clickable) */
 html:not(#_):not(#_) .ib-t,html:not(#_):not(#_) #dTabs .ib-t,html:not(#_):not(#_) #dTabs .ib-t.on{height:36px;min-width:0;padding:0 10px 0 12px!important;border-radius:12px!important;background:#fff!important;border:1px solid #e3dcff!important;color:#4c35c9!important;box-shadow:0 1px 2px rgba(30,27,75,.06)!important;display:inline-flex;align-items:center;gap:6px;font:inherit;font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap;align-self:center}
 html:not(#_):not(#_) .ib-t:hover,html:not(#_):not(#_) #dTabs .ib-t:hover{background:#f5f2ff!important;border-color:#b9a8ff!important}
@@ -16247,7 +16249,7 @@ const WAWN=[['Ads Spent',w=>B(w.sp),w=>w.sp,0],['Impressions',w=>F(w.imp),w=>w.i
 function build(){const X=data();if(!X)return null;PG=0;
  const acn=X.A.length===1?X.A[0].n:X.A.length===X.accs.length&&X.multi?'รวม '+X.A.length+' บัญชี':X.A.map(a=>a.n).join(' + ');
  CUR={acn,rg:dR(X.since,X.until)+' '+yr(X.until)};
- let SK='cv',TPC=null;const out={L:[],push(h){this.L.push({k:SK,h,tp:TPC});}},T=mt(sumC(X.C)),PV=dsum(X,X.C,X.ps,X.pe),pv=PV&&mt(PV),nd=X.nd;
+ let SK='cv',TPC=null,SUB=null;const out={L:[],push(h){this.L.push({k:SK,h,tp:TPC,sub:SUB});}},T=mt(sumC(X.C)),PV=dsum(X,X.C,X.ps,X.pe),pv=PV&&mt(PV),nd=X.nd;
  const msgC=X.C.filter(c=>tyOf(c)==='msg'),awC=X.C.filter(c=>tyOf(c)==='aware'),otC=X.C.filter(c=>!['msg','aware'].includes(tyOf(c)));
  const accC=a=>X.C.filter(c=>X.aid(c)===a.id),accD=a=>X.D.filter(d=>X.aid(d)===a.id);
  const W=weeks(X),hasD=X.C.some(c=>(X.cd[c.id]||[]).length);
@@ -16554,12 +16556,12 @@ function build(){const X=data();if(!X)return null;PG=0;
   out.push(divider(sn,'โฆษณาที่ถูกปฏิเสธ',`ครีเอทีฟที่ Meta ปฏิเสธ ${dis.length} ชิ้น${iss?` · มีปัญหา ${iss} ชิ้น`:''} · ${(window.__rjMode&&window.__rjMode().m==='rg')?'เฉพาะที่โดนในช่วง '+window.__rjMode().t:'ทุกตัวที่โดนและยังอยู่ในบัญชี'} · ห้ามนำไปขึ้นซ้ำ เพื่อไม่ให้บัญชีโฆษณาเสี่ยงถูกจำกัด`,Object.entries(CC).sort((a,b)=>b[1]-a[1]).map(([l,n])=>`${E(l)} ${n} ชิ้น`)));
   for(let i=0;i<D.length;i+=6){const P=D.slice(i,i+6);out.push(slide(`SECTION ${pad(sn)} · โฆษณาที่ถูกปฏิเสธ`,'โฆษณาที่ถูกปฏิเสธ · สาเหตุและวิธีแก้'+(D.length>6?` (${i/6+1}/${Math.ceil(D.length/6)})`:''),'สาเหตุหลักของแต่ละชิ้น · ป้าย \"วิเคราะห์จากเนื้อหาโฆษณา\" = Meta แจ้งเหตุผลไว้กว้างๆ จึงระบุสาเหตุจากชื่อและข้อความโฆษณา',`<div class="rjs">${P.map(({g,s})=>{const a=g.ads[0],fx=window.__rjSteps(s.fix).slice(0,3);return`<div class="rjs-c${g.dis?'':' is'}"><div class="rjs-im">${g.th?`<img src="${E(g.th)}" alt="" referrerpolicy="no-referrer">`:''}<span>${g.dis?'ถูกปฏิเสธ':'มีปัญหา'}</span></div><div class="rjs-b"><b class="rjs-n">${E(a.n)}</b><div class="rjs-r">${s.main.guess?'<i>วิเคราะห์จากเนื้อหาโฆษณา</i>':''}${E(s.main.l)}</div><small>${E(s.main.s)}</small>${s.no?'<div class="rjs-no">ห้ามเปิดหรือคัดลอกโฆษณาตัวเดิม</div>':''}${fx.length?`<ol>${fx.map(f=>`<li>${E(f)}</li>`).join('')}</ol>`:''}${g.pid?`<small class="rjs-id">Post ID ${E(g.pid)}</small>`:''}</div></div>`;}).join('')}</div>`));}}}
  /* R-fixrep: chat report sections (from the chat report page), renumbered into this report */
- SK='chat';if(ST.sec.chat&&window.__crDeckGet){const D=window.__crDeckGet();if(D&&D.P)D.P.filter(x=>x.k!=='cv').forEach(x=>{let h=x.h;if(/^<section class="s dv"/.test(h)){sn++;h=h.replace(/SECTION<b>\d+<\/b>/,'SECTION<b>'+pad(sn)+'</b>');}out.push(h);});}
+ SK='chat';if(ST.sec.chat&&window.__crDeckGet){const D=window.__crDeckGet();if(D&&D.P)D.P.filter(x=>x.k!=='cv').forEach(x=>{SUB=x.k;let h=x.h;if(/^<section class="s dv"/.test(h)){sn++;h=h.replace(/SECTION<b>\d+<\/b>/,'SECTION<b>'+pad(sn)+'</b>');}out.push(h);});SUB=null;}
  /* R441 order: summary first, services before accounts, closed-ad list as appendix; renumber sections and pages */
  const ORD=['cv'].concat(ordL().flatMap(k=>k==='svc'?['svc','acc']:[k])),L=ORD.flatMap(k=>out.L.filter(x=>x.k===k)).concat(out.L.filter(x=>!ORD.includes(x.k)));
  const SM={};let nx=0;const sec=o=>SM[o]||(SM[o]=String(++nx).padStart(2,'0'));
  const H=L.map((x,i)=>x.h.replace(/SECTION<b>(\d+)<\/b>/g,(m,o)=>'SECTION<b>'+sec(o)+'</b>').replace(/SECTION (\d+) ·/g,(m,o)=>'SECTION '+sec(o)+' ·').replace(/<span>\d+<\/span><\/footer>/,'<span>'+(i+1)+'</span></footer>'));
- return{html:H.join(''),n:L.length,X,acn,P:L.map((x,i)=>({k:x.k,tp:x.tp,h:H[i]}))};}
+ return{html:H.join(''),n:L.length,X,acn,P:L.map((x,i)=>({k:x.k,tp:x.tp,sub:x.sub,h:H[i]}))};}
 const pad=n=>String(n).padStart(2,'0');
 const cwl=n=>{try{const R=window.__REAL||{},M=['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'],f=d=>d.getDate()+' '+M[d.getMonth()],p=new Date(R.pulled_at||Date.now());p.setHours(0,0,0,0);
  if(n==='lt')return`<small class="cpd">ถึง ${f(p)}</small>`;const w=R.win&&R.win[n];let a,b;if(w){a=new Date(w[0]+'T00:00:00');b=new Date(w[1]+'T00:00:00');}else{b=new Date(p);b.setDate(b.getDate()-1);a=new Date(b);a.setDate(a.getDate()-(n-1));}return`<small class="cpd">${f(a)} – ${f(b)}</small>`;}catch(e){return'';}};
@@ -16739,10 +16741,11 @@ function rpXtra(){let h='';
  if(ST.sec.fix){const c=window.__fixCount?window.__fixCount():null;
   h+=`<div class="rp-xo"><div class="rp-xoh">${I('bolt','s')}<b>Creative ที่จะแก้</b><small>เลือกกลุ่มที่จะแสดง</small></div>${c?`<div class="rp-acc">${FXGL.map(([k,t,col])=>{const on=!!ST.fixG[k]&&c[k]>0;return`<button type="button" data-rpfg="${k}" class="${on?'on':''}" aria-pressed="${on}" style="--ac:${col}"${c[k]?'':' disabled'}><i></i>${t} <small>${c[k]}</small></button>`;}).join('')}</div><p class="xs mut">ครีเอทีฟ MSG ที่ปิดแล้วและควรแก้ หน้าละ 1 ชิ้น ตามช่วงวันที่ด้านบน</p>`:'<p class="xs mut">ยังไม่มีข้อมูลครีเอทีฟ โหลดข้อมูลบัญชีโฆษณาก่อน</p>'}</div>`;}
  if(ST.sec.chat){const f=window.__crDeckInfo?window.__crDeckInfo():{ok:0},L=window.__crSecs?window.__crSecs():[];
-  h+=`<div class="rp-xo"><div class="rp-xoh">${I('msg','s')}<b>รายงานแชท</b><small>เลือกส่วนที่จะแสดง</small></div>${L.length?`<div class="rp-acc">${L.map(([k,t,on])=>`<button type="button" data-rpcx="${k}" class="${on?'on':''}" aria-pressed="${on}" style="--ac:#6c4df6"><i></i>${t}</button>`).join('')}</div>`:''}<p class="xs mut">${f.ok?`ใช้ข้อมูลแชท <b>${E(f.pg)}</b> · ${E(f.rg)} ตามที่โหลดไว้ในหน้ารายงานแชท`:'ยังไม่มีข้อมูลแชท <a href="#chatrep">เปิดหน้ารายงานแชท</a> ให้โหลดเสร็จก่อน แล้วกลับมาหน้านี้'}</p></div>`;}
+  h+=`<div class="rp-xo"><div class="rp-xoh">${I('msg','s')}<b>รายงานแชท</b><small>เลือกส่วนที่จะแสดง</small></div>${L.length?`<div class="rp-acc">${L.map(([k,t,on])=>`<span class="rp-cxw"><button type="button" data-rpcx="${k}" class="${on?'on':''}" aria-pressed="${on}" style="--ac:#6c4df6"><i></i>${t}</button>${on&&f.ok?`<button type="button" class="rp-sv rp-cxv" data-rpcxv="${k}" data-t="${t}" title="พรีวิวส่วนนี้" aria-label="พรีวิว ${t}">${I('eye','s')}</button>`:''}</span>`).join('')}</div>`:''}<p class="xs mut">${f.ok?`ใช้ข้อมูลแชท <b>${E(f.pg)}</b> · ${E(f.rg)} ตามที่โหลดไว้ในหน้ารายงานแชท`:'ยังไม่มีข้อมูลแชท <a href="#chatrep">เปิดหน้ารายงานแชท</a> ให้โหลดเสร็จก่อน แล้วกลับมาหน้านี้'}</p></div>`;}
  if(ST.sec.rej&&window.__rjMode){const m=window.__rjMode(),c=window.__rjCounts&&window.__rjCounts();
   h+=`<div class="rp-xo"><div class="rp-xoh">${I('alert','s')}<b>โฆษณาที่ถูกปฏิเสธ</b><small>เลือกช่วงที่จะแสดง</small></div><div class="rp-acc">${[['all','ทุกตัวที่โดน',c&&c.all],['rg','เฉพาะช่วง '+m.t,c&&c.rg]].map(([k,t,n])=>`<button type="button" data-rprj="${k}" class="${m.m===k?'on':''}" aria-pressed="${m.m===k}" style="--ac:#c23b4e"><i></i>${E(t)}${n!=null?` <small>${n}</small>`:''}</button>`).join('')}</div><p class="xs mut">ใช้ค่าเดียวกับแท็บโฆษณาที่ถูกปฏิเสธในแดชบอร์ด · นับจากวันที่ Meta เปลี่ยนสถานะโฆษณาล่าสุด</p></div>`;}
  return h;}
+document.addEventListener('click',e=>{const v=e.target.closest&&e.target.closest('#repBody [data-rpcxv]');if(v){e.preventDefault();e.stopPropagation();openPv({k:'chat',sub:v.dataset.rpcxv,t:'รายงานแชท · '+v.dataset.t});}},true);
 document.addEventListener('click',e=>{const r=e.target.closest&&e.target.closest('#repBody [data-rprj]');if(r){e.preventDefault();if(window.__rjSetMode)window.__rjSetMode(r.dataset.rprj);render();}});
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('#repBody [data-rpfg],#repBody [data-rpcx]');if(!b)return;e.preventDefault();
  if(b.dataset.rpfg){const k=b.dataset.rpfg;ST.fixG[k]=ST.fixG[k]?0:1;save();}else if(window.__crSecToggle)window.__crSecToggle(b.dataset.rpcx);render();});
@@ -16768,7 +16771,7 @@ function render(){const v=el('repBody');if(!v)return;const X=data();
 let PVF=null;
 /* R660 an outside deck (chat report) can use this same preview, motion, presenter and export */
 let EXT=null;const BB=()=>EXT||BUILT;
-function pvSel(){if(EXT||!PVF||!BUILT.P)return null;const L=BUILT.P.filter(x=>PVF.tp!=null?x.tp===PVF.tp:(x.k===PVF.k||PVF.k==='svc'&&x.k==='acc'));return L;}
+function pvSel(){if(EXT||!PVF||!BUILT.P)return null;const L=BUILT.P.filter(x=>PVF.tp!=null?x.tp===PVF.tp:PVF.sub?(x.k===PVF.k&&x.sub===PVF.sub):(x.k===PVF.k||PVF.k==='svc'&&x.k==='acc'));return L;}
 function loadPv(){const BT=BB();if(!BT)return;const fr=el('rpFrame');if(!fr)return;const L=pvSel(),bar=el('rpPvf');
  el('rpMoM').textContent=(L?L.length+' จาก '+BT.n:BT.n)+' หน้า · '+BT.acn+' · '+(EXT?EXT.rg:CUR.rg);
  if(bar){bar.hidden=!L;if(L)bar.innerHTML=`<span>${I('eye','s')}พรีวิวเฉพาะส่วน: <b>${E(PVF.t||'')}</b> · ${L.length?L.length+' หน้า · ส่งออก / พรีเซนต์จะใช้เฉพาะส่วนนี้':'ยังไม่มีหน้าในส่วนนี้'}</span><button type="button" class="btn sec sm" data-rpo>ดูรายงานทั้งหมด</button>`;}
