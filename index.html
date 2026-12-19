@@ -12076,8 +12076,8 @@ document.addEventListener('input',e=>{if(e.target.id!=='pqQ')return;const t=e.ta
 /* R811 Audi: ad names made from the template keep "id.xxx" until someone types the post ID. One button writes id.<post ID> into the ad name in Meta (asks once, then confirm) */
 function pqIdName(n,pid){n=String(n||'');const m=n.match(/\bid\.([^\s\]\-–]*)/i);if(!m||!pid||m[1]===String(pid))return null;return n.slice(0,m.index)+'id.'+pid+n.slice(m.index+m[0].length);}
 function pqFixH(x){const nn=pqIdName(x.a.n,x.pid);if(!nn)return'';const m=String(x.a.n).match(/\bid\.([^\s\]\-–]*)/i);
- /* R812 Audi: a name that already carries a real ID needs no "should be" box; only a quiet line with an edit link */
- if(/^\d{6,}$/.test(m[1]))return'<div class="pq-fix lite" data-pqfw="'+esc(x.a.id)+'"><span class="pq-fxl">ID ในชื่อแอดไม่ตรงกับโพสต์นี้</span><button type="button" class="pq-lk" data-pqfix="'+esc(x.a.id)+'">แก้ชื่อแอด</button></div>';
+ /* R813: a real ID in the name is usually the post the ad was first made from; Meta makes a new post when the ad is edited, so it is not wrong. Show nothing */
+ if(/^\d{6,}$/.test(m[1]))return'';
  return'<div class="pq-fix" data-pqfw="'+esc(x.a.id)+'"><div class="pq-fxt">'+I('edit','s')+'<span>ชื่อแอดยังไม่มี ID โพสต์ (<code>'+esc(m[0])+'</code>)</span></div><button type="button" class="btn pri sm" data-pqfix="'+esc(x.a.id)+'">ใส่ ID โพสต์ในชื่อแอด</button></div>';}
 document.addEventListener('click',async e=>{const no=e.target.closest('[data-pqfno]');if(no){const w=no.closest('.pq-fix');if(w){w.classList.remove('ask');w.querySelector('.pq-fxc')?.remove();}return;}
  const b=e.target.closest('[data-pqfix],[data-pqfok]');if(!b)return;if(b.dataset.pqfok)b.closest('.pq-fix')?.querySelector('.pq-fxe')?.remove();e.preventDefault();const id=b.dataset.pqfix||b.dataset.pqfok,x=pqAll().find(y=>String(y.a.id)===String(id)),w=b.closest('.pq-fix');if(!x||!w)return;const nn=pqIdName(x.a.n,x.pid);if(!nn){w.remove();return;}
