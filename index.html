@@ -6826,6 +6826,11 @@ html:not(#_) #fbg .as-acts .as-del{position:static;margin:0;opacity:1;width:24px
 /* R830 Audi: Business list in the picker could not scroll (grid row grew to content, then got clipped). Each pane scrolls on its own */
 html:not(#_) #fbg .as-secall .fbl.grp>.fbg-sd,html:not(#_) #fbg .as-secall .fbl.grp .fbg-bl{max-height:min(calc(100vh - 300px),520px);overflow-y:auto;overscroll-behavior:contain;min-height:0}
 @media(max-width:760px){html:not(#_) #fbg .as-secall .fbl.grp>.fbg-sd{max-height:none;overflow-y:hidden}}
+/* R831 Audi: pinned / recent = one long row each, scroll left-right when many */
+html:not(#_) #fbg .as-two{grid-template-columns:minmax(0,1fr)!important}
+html:not(#_) #fbg .as-chips{flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;scroll-behavior:smooth;scrollbar-width:thin;scrollbar-color:#d9d0ff transparent;padding-bottom:6px;overscroll-behavior-x:contain}
+html:not(#_) #fbg .as-chips::-webkit-scrollbar{height:6px}html:not(#_) #fbg .as-chips::-webkit-scrollbar-thumb{background:#d9d0ff;border-radius:3px}
+html:not(#_) #fbg .as-chip{flex:none;max-width:none;white-space:nowrap}
 /* R735 dashboard view / campaign-type controls read as buttons: white pill, label, chevron (Audi: round grey icons did not look clickable) */
 html:not(#_):not(#_) .ib-t,html:not(#_):not(#_) #dTabs .ib-t,html:not(#_):not(#_) #dTabs .ib-t.on{height:36px;min-width:0;padding:0 10px 0 12px!important;border-radius:12px!important;background:#fff!important;border:1px solid #e3dcff!important;color:#4c35c9!important;box-shadow:0 1px 2px rgba(30,27,75,.06)!important;display:inline-flex;align-items:center;gap:6px;font:inherit;font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap;align-self:center}
 html:not(#_):not(#_) .ib-t:hover,html:not(#_):not(#_) #dTabs .ib-t:hover{background:#f5f2ff!important;border-color:#b9a8ff!important}
@@ -8463,7 +8468,7 @@ function picker(L,pre){asEd=null;{const fb=$g('fbg'),bd=$g('fbgBody');if(window.
  if(window.__asRgOff)document.removeEventListener('pointerdown',window.__asRgOff);window.__asRgOff=e=>{const B=$g('asRg');if(B&&!B.contains(e.target)){const P=B.querySelector('.as-rgp');if(P&&!P.hidden){P.hidden=true;B.classList.remove('open');}}};document.addEventListener('pointerdown',window.__asRgOff);
  $g('fbgGo').onclick=()=>openC(L.filter(a=>sel.has(a.account_id)));
  const byIds=ids=>L.filter(a=>ids.includes(a.account_id));
- function drawTop(){const T=$g('asTop');if(!T)return;const S=asSets().map(x=>({...x,C:byIds(x.ids)})).filter(x=>x.C.length),P=asPins().filter(id=>L.some(a=>a.account_id===id)),R=asRecs().map(x=>({...x,C:byIds(x.ids)})).filter(x=>x.C.length).slice(0,5);
+ function drawTop(){const T=$g('asTop');if(!T)return;const S=asSets().map(x=>({...x,C:byIds(x.ids)})).filter(x=>x.C.length),P=asPins().filter(id=>L.some(a=>a.account_id===id)),R=asRecs().map(x=>({...x,C:byIds(x.ids)})).filter(x=>x.C.length).slice(0,12);
   const dots=C=>'<span class="as-dots">'+C.slice(0,5).map(a=>'<i style="background:'+asCol(a.account_id)+'">'+esc(asIni(a.name))+'</i>').join('')+(C.length>5?'<i class="more">+'+(C.length-5)+'</i>':'')+'</span>';
   const chip=(ids,n,sub,ic,col,dk)=>'<button type="button" class="as-chip"'+(dk?' data-dgk="'+esc(dk)+'"':'')+' data-aso="'+esc(ids.join(','))+'"><i style="background:'+col+'">'+ic+'</i><span><b>'+esc(n)+'</b><small>'+esc(sub)+'</small></span></button>';
   let h='<section class="as-sec"><div class="as-sh">'+AS_I.set+'<b>ชุดบัญชีของฉัน</b><small>กดครั้งเดียวเปิดทุกบัญชีในชุด'+(S.length>1?' · ลากเพื่อสลับลำดับ':'')+'</small></div><div class="as-sets" data-dgl="sets">'+S.map(x=>'<div class="as-set'+(asEd&&asEd.id===x.id?' as-eding':'')+'" data-dgk="'+esc(x.id)+'" data-aso="'+esc(x.C.map(a=>a.account_id).join(','))+'" role="button" tabindex="0"><b>'+esc(x.n)+'</b><small>'+x.C.length+' บัญชี'+(x.u?' · เปิดล่าสุด '+asAgo(x.u):'')+'</small>'+dots(x.C)+'<span class="as-go">'+AS_I.go+'</span><span class="as-acts"><button type="button" class="as-edb" data-ased="'+esc(x.id)+'" title="เพิ่มหรือลดบัญชีในชุดนี้">'+AS_I.ed+'แก้ไข</button><button type="button" class="as-del" data-asdel="'+esc(x.id)+'" title="ลบชุดนี้" aria-label="ลบชุด">'+AS_I.x+'</button></span></div>').join('')+'<div class="as-set as-add" role="button" tabindex="0" data-asadd>'+AS_I.plus+'<span><b>สร้างชุดใหม่</b><small>ติ๊กบัญชีด้านล่าง แล้วกด "บันทึกเป็นชุด"</small></span></div></div></section>';
@@ -17681,4 +17686,7 @@ window.__billRoute=()=>{draw();if(!DATA&&!ST.busy&&window.__apGraph&&window.__ap
  let q=0;const go=()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;try{paint();}catch(e){}});};
  const st=()=>{const t=document.getElementById('dTabs');if(!t)return setTimeout(st,500);paint();new MutationObserver(go).observe(t,{subtree:true,childList:true,attributes:true,attributeFilter:['class'],characterData:true});};st();
 }catch(e){console.warn('R825',e);}})();
+</script>
+<script>/* R831 mouse wheel scrolls the one-row pinned / recent lists sideways */
+document.addEventListener('wheel',e=>{const c=e.target.closest&&e.target.closest('#fbg .as-chips');if(!c||e.shiftKey||Math.abs(e.deltaX)>Math.abs(e.deltaY))return;const mx=c.scrollWidth-c.clientWidth;if(mx<2)return;const l=c.scrollLeft;if((e.deltaY<0&&l<=0)||(e.deltaY>0&&l>=mx-1))return;e.preventDefault();c.scrollLeft=l+e.deltaY;},{passive:false});
 </script>
