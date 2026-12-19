@@ -1859,40 +1859,64 @@ html{scroll-behavior:auto}
 .btg-l{display:flex!important;align-items:center;justify-content:space-between;gap:6px}.btg-cp{display:inline-flex;align-items:center;gap:3px;font:inherit;font-size:10.5px;font-weight:700;color:var(--cc,#6c4df6);background:var(--card,#fff);border:1px solid color-mix(in srgb,var(--cc,#6c4df6) 35%,transparent);border-radius:999px;padding:1px 8px;cursor:pointer}.btg-cp:hover{background:var(--cc,#6c4df6);color:#fff}.btg-cp .vi{width:11px;height:11px}
 .dgrid>.dact{grid-column:1/-1}.ac-sum{display:grid;grid-template-columns:auto 1fr;gap:10px 18px;align-items:center;margin-bottom:12px}.ac-tot{display:flex;flex-direction:column;padding:10px 18px;border-radius:14px;background:linear-gradient(135deg,#1f9e8a,#3a9aa3);color:#fff}.ac-tot b{font-size:34px;line-height:1;font-weight:800}.ac-tot span{font-size:12px;opacity:.9}.ac-tys{display:flex;flex-wrap:wrap;gap:6px}.ac-tys button{font:inherit;font-size:12.5px;display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--card,#fff);color:var(--ink);cursor:pointer}.ac-tys button i{width:9px;height:9px;border-radius:50%;background:var(--tc)}.ac-tys button b{font-weight:800}.ac-tys button.on{background:var(--tc,#1e1b4b);border-color:var(--tc,#1e1b4b);color:#fff}.ac-tys button.on i{background:#fff}.ac-accs{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px}.ac-accs span{font-size:11.5px;display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border-radius:999px;background:var(--sf)}.ac-tools{grid-column:1/-1;display:flex;gap:8px;align-items:center;flex-wrap:wrap}.ac-q{flex:1;min-width:220px;display:flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:12px;padding:0 10px;background:var(--card,#fff)}.ac-q input{flex:1;border:0;background:none;font:inherit;padding:9px 0;color:var(--ink);outline:none}.ac-ex{display:inline-flex;align-items:center;gap:6px}.ac-note{display:flex;align-items:center;gap:6px;font-size:12px;padding:8px 12px;border-radius:10px;background:color-mix(in srgb,#d9822b 12%,transparent);margin:0 0 12px}
 .dgrid>.dbpl{grid-column:1/-1}
-.bpl-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
-.bpl-w{overflow-x:auto;-webkit-overflow-scrolling:touch}
-.bpl-t{width:100%;min-width:720px;border-collapse:collapse;font-size:14px}
-.bpl-t th,.bpl-t td{padding:10px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle;white-space:normal}
-.bpl-t thead th{font-size:12.5px;font-weight:500;color:var(--mut);white-space:nowrap}
-.bpl-t .num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
-.bpl-t td small{display:block;font-size:11.5px;color:var(--mut);font-weight:400;margin-top:2px}
-.bpl-t td.bpl-acc small{display:inline;margin:0}
-.bpl-t tbody th{font-weight:600;white-space:nowrap}
-.bpl-x{display:inline-flex;align-items:center;gap:6px;border:0;background:none;font:inherit;color:inherit;cursor:pointer;padding:2px 4px;margin-left:-4px;border-radius:8px}
+.bpl-wrap{max-width:1180px}
+.bpl-sum{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:14px}
+.bpl-k{border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:light-dark(#fff,rgba(255,255,255,.03));display:flex;flex-direction:column;gap:2px;min-width:0}
+.bpl-k>span{font-size:12.5px;color:var(--mut)}
+.bpl-k>b{font-size:22px;font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
+.bpl-k>small{font-size:12px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bpl-k.lo>b{color:light-dark(#b26a00,#f0b45a)}.bpl-k.hi>b{color:light-dark(#c0392b,#ff8a7a)}.bpl-k.ok>b{color:light-dark(#16865a,#4cc38a)}
+.bpl-kn>div{display:flex;flex-wrap:wrap;gap:6px 12px;margin-top:6px}
+.bpl-kn em{font-style:normal;font-size:13px;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.bpl-kn em i{width:9px;height:9px;border-radius:50%;background:var(--c)}
+.bpl-kn em b{font-weight:700}
+.ok{--c:light-dark(#16865a,#4cc38a)}.lo{--c:light-dark(#d98a0b,#f0b45a)}.hi{--c:light-dark(#d64534,#ff8a7a)}.na{--c:light-dark(#b8b4cc,#5d5872)}
+.bpl-tool{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+.bpl-lg{margin-left:auto;display:flex;gap:14px;font-size:12px;color:var(--mut)}
+.bpl-lg span{display:inline-flex;align-items:center;gap:6px}
+.bpl-lg i.f{width:16px;height:8px;border-radius:4px;background:light-dark(#9a8cf0,#7d6cf0)}
+.bpl-lg i.m{width:2px;height:12px;background:var(--ink)}
+.bpl-list{border-top:1px solid var(--line)}
+.bpl-row{display:grid;grid-template-columns:minmax(150px,1.1fr) 170px minmax(170px,1.6fr) 120px 150px;gap:14px;align-items:center;padding:12px 4px;border-bottom:1px solid var(--line)}
+.bpl-hd{font-size:12.5px;color:var(--mut);padding-top:10px;padding-bottom:8px}
+.bpl-hd .r,.bpl-cc{text-align:right}
+.bpl-x{display:flex;align-items:center;gap:8px;border:0;background:none;font:inherit;color:inherit;cursor:pointer;padding:4px 6px;margin-left:-6px;border-radius:9px;text-align:left;min-width:0}
 .bpl-x:hover{background:light-dark(#f3f0ff,rgba(255,255,255,.06))}
-.bpl-x svg{width:13px;height:13px;color:var(--mut);transform:rotate(-90deg);transition:transform .2s}
+.bpl-x svg{width:13px;height:13px;flex:none;color:var(--mut);transform:rotate(-90deg);transition:transform .2s}
 .bpl-x[aria-expanded=true] svg{transform:none}
-.bpl-r.nk .bpl-x b{color:var(--mut);font-weight:500}
-.bpl-sub th,.bpl-sub td{padding-top:6px;padding-bottom:6px;font-size:13px;color:var(--mut)}
-.bpl-sub th span{font-weight:500;padding-left:22px}
+.bpl-x span{display:flex;flex-direction:column;min-width:0}
+.bpl-x b{font-size:15px;font-weight:700}
+.bpl-x small{font-size:12px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bpl-row.nk .bpl-x b{color:var(--mut);font-weight:500}
 .bpl-in{display:inline-flex;align-items:center;gap:6px}
-.bpl-in input{width:112px;text-align:right;padding:6px 9px;font-variant-numeric:tabular-nums}
+#bplBox .bpl-in input{width:112px;text-align:right;padding:6px 9px;font-variant-numeric:tabular-nums;border:1.5px solid light-dark(#c9c2ec,#4a4560)!important;border-radius:10px;background:light-dark(#fff,#1c1b24)!important;box-shadow:none!important;outline:0;transition:border-color .15s,box-shadow .15s}
+#bplBox .bpl-in input:hover{border-color:light-dark(#a99be8,#6b6390)!important}
+#bplBox .bpl-in input:focus{border-color:#6c4df6!important;box-shadow:0 0 0 3px light-dark(rgba(108,77,246,.16),rgba(140,120,255,.25))!important}
+#bplBox .bpl-in input::placeholder{color:light-dark(#a8a4c0,#6f6a85)}
 .bpl-in span{font-size:12px;color:var(--mut);white-space:nowrap}
-.bpl-d{font-weight:600;white-space:nowrap}
-.bpl-d.lo{color:light-dark(#b26a00,#f0b45a)}
-.bpl-d.hi{color:light-dark(#c0392b,#ff8a7a)}
-.bpl-d.ok{color:light-dark(#16865a,#4cc38a)}
-.bpl-own td{background:light-dark(#faf9ff,rgba(255,255,255,.03));padding:8px 14px}
-.bpl-own ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
-.bpl-own li{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;font-size:13px}
-.bpl-own li span small{display:block;color:var(--mut);font-size:11.5px}
-.bpl-own li b{white-space:nowrap}
-.bpl-own .bm{font-style:normal;font-size:10.5px;font-weight:700;padding:2px 6px;border-radius:6px;background:light-dark(#efebff,rgba(140,120,255,.18));color:light-dark(#5b3fd6,#c4b5ff)}
-.bpl-own .bm.abo{background:light-dark(#e6f5f2,rgba(31,158,138,.2));color:light-dark(#1f7a6c,#7fd9c8)}
-.bpl-tot th,.bpl-tot td{border-bottom:0;border-top:2px solid var(--line);font-weight:600}
-.bpl-nt{margin-top:10px;line-height:1.55}
-.bpl-am{display:none}
-@media (max-width:600px){.bpl-t{font-size:13px;min-width:0}.bpl-t th,.bpl-t td{padding:8px 6px}.bpl-t th:nth-child(2),.bpl-t td:nth-child(2){display:none}.bpl-am{display:block;font-size:11px;font-weight:400;color:var(--mut);white-space:normal;max-width:110px;margin-top:2px}.bpl-sub th span{padding-left:4px}.bpl-in input{width:84px}.bpl-in span{display:none}.bpl-t thead th{white-space:normal}.bpl-tot td.num small{display:none}.bpl-t thead th:nth-child(4){font-size:0}.bpl-t thead th:nth-child(4)::after{content:'ตั้งไว้ /วัน';font-size:12px}.bpl-own li{grid-template-columns:auto 1fr}.bpl-own li b{grid-column:2}}
+.bpl-pc small,.bpl-cc small{display:block;font-size:11.5px;color:var(--mut);margin-top:3px;white-space:nowrap}
+.bpl-bar0{position:relative;height:12px;border-radius:6px;background:light-dark(#efedf7,rgba(255,255,255,.07))}
+.bpl-bar0 i{position:absolute;left:0;top:0;bottom:0;border-radius:6px;background:var(--c);transition:width .25s}
+.bpl-bar0 u{position:absolute;top:-4px;bottom:-4px;width:2px;margin-left:-1px;background:var(--ink);border-radius:1px}
+.bpl-bar0.na i{opacity:.5}
+.bpl-bl{display:block;font-size:11.5px;color:var(--mut);margin-top:5px;white-space:nowrap}
+.bpl-cc b{font-size:15px;font-weight:700;white-space:nowrap}
+.bpl-chip{display:inline-flex;flex-direction:column;padding:4px 10px;border-radius:10px;background:color-mix(in srgb,var(--c) 13%,transparent);white-space:nowrap}
+.bpl-chip b{font-size:14.5px;font-weight:700;color:var(--c)}
+.bpl-chip small{font-size:11.5px;color:var(--c);opacity:.9}
+.bpl-chip.na{background:none;padding-left:0;color:var(--mut);font-size:12.5px}
+.bpl-det{padding:6px 10px 12px 30px;border-bottom:1px solid var(--line);background:light-dark(#faf9ff,rgba(255,255,255,.03))}
+.bpl-accs{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;margin:6px 0 8px}
+.bpl-accs small{color:var(--mut)}.bpl-accs b{margin-left:8px}
+.bpl-det ul{list-style:none;margin:0;padding:0;display:grid;gap:6px;max-width:760px}
+.bpl-det li{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;font-size:13px}
+.bpl-det li span small{display:block;color:var(--mut);font-size:11.5px}
+.bpl-det li b{white-space:nowrap}
+.bpl-det .bm{font-style:normal;font-size:10.5px;font-weight:700;padding:2px 6px;border-radius:6px;background:light-dark(#efebff,rgba(140,120,255,.18));color:light-dark(#5b3fd6,#c4b5ff)}
+.bpl-det .bm.abo{background:light-dark(#e6f5f2,rgba(31,158,138,.2));color:light-dark(#1f7a6c,#7fd9c8)}
+.bpl-nt{margin-top:10px;line-height:1.55}.bpl-n{font-variant-numeric:tabular-nums}
+@media (max-width:900px){.bpl-sum{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:700px){.bpl-hd{display:none}.bpl-row{grid-template-columns:1fr auto;grid-template-areas:"n c" "p d" "b b";gap:8px 10px}.bpl-x{grid-area:n}.bpl-pc{grid-area:p}.bpl-bc{grid-area:b}.bpl-cc{grid-area:c}.bpl-dc{grid-area:d;text-align:right}.bpl-k>b{font-size:18px}#bplBox .bpl-in input{width:100px}.bpl-lg{margin-left:0;width:100%}.bpl-det{padding-left:12px}}
 .ac-g{margin-bottom:16px}.ac-gh{display:flex;align-items:center;gap:8px;padding:8px 12px;border-radius:10px;background:color-mix(in srgb,var(--tc) 12%,transparent);border-left:4px solid var(--tc);margin-bottom:10px}.ac-gh i{width:10px;height:10px;border-radius:50%;background:var(--tc)}.ac-gh b{font-size:14px}.ac-gh span{font-size:12px;opacity:.7}.ac-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px}.ac-c{border:1px solid var(--line);border-top:3px solid var(--tc);border-radius:14px;overflow:hidden;background:var(--card,#fff);display:flex;flex-direction:column}#actBox .ac-c .fx-mt.ac-im{aspect-ratio:1/1!important;border-radius:0!important;min-height:0!important;height:auto!important;flex:none!important;align-self:stretch!important}.ac-no{position:absolute;left:8px;top:8px;z-index:2;background:rgba(30,27,75,.85);color:#fff;font-size:11px;font-weight:700;border-radius:999px;padding:1px 8px}.ac-b{padding:8px 10px 10px;display:flex;flex-direction:column;gap:2px;min-width:0}.ac-n{font-weight:700;font-size:13px;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.ac-s,.ac-cp,.ac-ac{font-size:11px;opacity:.75;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ac-ac{display:flex;align-items:center;gap:3px}.ac-m{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:11.5px;margin-top:4px}.ac-m b{font-weight:700}.ac-m .z{opacity:.6;font-style:italic}.ac-d{font-size:10.5px;opacity:.6}
 @media (max-width:600px){.ac-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.ac-sum{grid-template-columns:1fr}.ac-tot{flex-direction:row;align-items:baseline;gap:8px}.ac-n{font-size:12px}}
 .btg{margin:6px 0 4px;padding:6px 8px;border-radius:8px;background:color-mix(in srgb,var(--cc,#6c4df6) 7%,var(--bg2,#faf9ff));border:1px solid color-mix(in srgb,var(--cc,#6c4df6) 22%,transparent)}.btg.z{background:transparent;border-style:dashed}.btg-l{display:block;font-size:10.5px;font-weight:700;color:var(--cc,#6c4df6);margin-bottom:3px}.btg-c{display:flex;flex-wrap:wrap;gap:3px}.btg-c span{font-size:11px;font-weight:600;padding:1px 7px;border-radius:6px;background:var(--card,#fff);border:1px solid color-mix(in srgb,var(--cc,#6c4df6) 30%,transparent)}.btg-c i{font-size:11px;opacity:.7}.btg-m{display:block;font-size:10.5px;opacity:.75;margin-top:3px}
@@ -7262,7 +7286,7 @@ html[data-theme=dark]:not(#_):not(#_) .ib-t,html[data-theme=dark]:not(#_):not(#_
   <section class="card dcc" data-dt="chat" hidden style="--ic:#6c4df6"><div class="ch-h"><h2><svg class="vi"><use href="#i-msg"/></svg>10 ครีเอทีฟ ที่ได้แชทมากสุด <small class="xs mut cg-note">รวมตัวเดียวกันทุกชุดโฆษณา</small> <small class="xs mut" id="chatN"></small></h2><span class="xs mut" id="chatRg"></span></div><div id="chatCr"></div></section>
   <section class="card dcs" data-dt="chat" hidden style="--ic:#3a9aa3"><div class="ch-h"><h2><svg class="vi"><use href="#i-users"/></svg>ชุดโฆษณาที่ได้แชทมากสุด <small class="xs mut">10 อันดับ แยกตามกลุ่มเป้าหมาย</small></h2></div><div id="chatAs"></div></section>
   <section class="card dact" data-dt="act" hidden style="--ic:#1f9e8a"><div class="ch-h"><h2><svg class="vi"><use href="#i-bolt"/></svg>แอดที่เปิดอยู่ตอนนี้ <small class="xs mut">แยกตามประเภทแคมเปญ ดูจากรูปเป็นหลัก</small></h2><span class="xs mut" id="actRg"></span></div><div id="actBox"></div></section>
-  <section class="card dbpl" data-dt="bpl" hidden style="--ic:#c8933a"><div class="ch-h"><h2><svg class="vi"><use href="#i-wallet"/></svg>งบตามแผน vs งบที่ตั้งไว้ใน Meta <small class="xs mut">ต่อบริการ ต่อวัน</small></h2><span class="xs mut" id="bplRg"></span></div><div id="bplBox"></div></section>
+  <section class="card dbpl" data-dt="bpl" hidden style="--ic:#c8933a"><div class="ch-h"><h2><svg class="vi"><use href="#i-wallet"/></svg>งบตามแผน เทียบกับงบที่ตั้งไว้ใน Meta <small class="xs mut">ต่อบริการ ต่อวัน</small></h2><span class="xs mut" id="bplRg"></span></div><div id="bplBox"></div></section>
   <section class="card daw" data-dt="awn" hidden style="--ic:#6c4df6"><div class="ch-h"><h2><svg class="vi"><use href="#i-star"/></svg>10 ครีเอทีฟ AWN ที่ผลงานดีสุด <small class="xs mut cg-note">รวมตัวเดียวกันทุกชุดโฆษณา</small> <small class="xs mut" id="awnN"></small></h2><span class="xs mut" id="awnRg"></span></div><div id="awnHow"></div><div id="awnCr"></div></section>
   <section class="card daw dte" data-dt="te" hidden style="--ic:#1f9e8a"><div class="ch-h"><h2><svg class="vi"><use href="#i-play"/></svg>10 ครีเอทีฟ TP + Engagement ที่ผลงานดีสุด <small class="xs mut cg-note">รวมตัวเดียวกันทุกชุดโฆษณา</small> <small class="xs mut" id="teN"></small></h2><span class="xs mut" id="teRg"></span></div><div id="teOv"></div><div id="teHow"></div><div id="teCr"></div></section>
   <nav class="dbn" data-dt="buy" aria-label="ไปยังส่วน"><span class="dbn-l">ไปที่</span><button type="button" data-bnv="dnm"><svg class="vi s"><use href="#i-tag"/></svg>สรุปตามชื่อ</button><button type="button" data-bnv="dbc"><svg class="vi s"><use href="#i-cart"/></svg>ครีเอทีฟที่ได้การซื้อ<b id="bnCr"></b></button><button type="button" data-bnv="dhh"><svg class="vi s"><use href="#i-chart"/></svg>Hook × Hold</button><button type="button" data-bnv="dbs"><svg class="vi s"><use href="#i-users"/></svg>ชุดโฆษณาที่ได้การซื้อ<b id="bnAs"></b></button></nav>
@@ -12388,36 +12412,49 @@ function bplData(){if(typeof REALON==='undefined'||!REALON||!REAL||!REAL.campaig
   const add=(amt,life,n,lv)=>{if(!(amt>0))return;if(life)o.life+=amt;else{o.cur+=amt;q.cur+=amt;}o.own.push({n,lv,amt,life,acc:q.n});};
   if(c.bud>0||c.lb>0)add(c.bud||c.lb,!(c.bud>0),c.n,'CBO');else sets.forEach(a=>add(a.bud||a.lb,!(a.bud>0)&&a.lb>0,a.n,'ABO'));});
  const P=bplGet(),L=Object.values(S).filter(o=>o.k?(o.cur>0||o.life>0||+P[o.k]>0):(o.cur>0||o.life>0));L.forEach(o=>{o.plan=+P[o.k]>0?+P[o.k]:0;o.accL=Object.values(o.acc).filter(a=>a.cur>0);if(!o.accL.length)o.accL=Object.values(o.acc);});
- L.sort((a,b)=>(!a.k)-(!b.k)||Math.max(b.plan,b.cur)-Math.max(a.plan,a.cur)||a.k.localeCompare(b.k));return L;}
+ L.sort((a,b)=>(!a.k)-(!b.k)||b.cur-a.cur||a.k.localeCompare(b.k));return L;}
 const bplM=v=>(v<0?'-':v>0?'+':'')+fm(Math.abs(v))+' ฿';
-function bplDiff(o){if(!o.plan)return'<span class="xs mut">ยังไม่ใส่แผน</span>';const d=o.cur-o.plan,tol=Math.max(1,o.plan*0.05),c=Math.abs(d)<=tol?'ok':d<0?'lo':'hi';
- return'<b class="bpl-d '+c+' num">'+bplM(d)+'</b><small>'+(c==='ok'?(Math.round(d)?'ใกล้เคียงแผน ('+(d<0?'ต่ำกว่า':'เกิน')+' '+(Math.abs(d)/o.plan*100).toFixed(1)+'%)':'ตรงแผน'):c==='lo'?'ต่ำกว่าแผน '+Math.round(-d/o.plan*100)+'%':'เกินแผน '+Math.round(d/o.plan*100)+'%')+'</small>';}
-function bplTot(L){const P=L.filter(o=>o.plan>0),pl=P.reduce((t,o)=>t+o.plan,0),cur=L.reduce((t,o)=>t+o.cur,0),cp=P.reduce((t,o)=>t+o.cur,0),d=cp-pl;
- return{pl,cur,d,un:L.length-P.length,h:'<th>รวม</th><td></td><td class="num"><b>'+(pl?fm(pl)+' ฿':'-')+'</b>'+(pl?'<small>เดือนละ ~'+fm(pl*30)+' ฿</small>':'')+'</td><td class="num"><b>'+fm(cur)+' ฿</b><small>เดือนละ ~'+fm(cur*30)+' ฿</small></td><td>'+(pl?bplDiff({plan:pl,cur:cp}):'')+'</td>'};}
-function bplIn(o){const v=o.plan?(BPLU==='month'?o.plan*30:o.plan):0;return'<label class="bpl-in"><input class="inp" type="text" inputmode="numeric" autocomplete="off" data-bplk="'+esc(o.k)+'" value="'+(v?fm(v):'')+'" placeholder="ใส่งบ" aria-label="งบตามแผนของ '+esc(o.k)+' '+(BPLU==='month'?'ต่อเดือน':'ต่อวัน')+'"><span>฿/'+(BPLU==='month'?'เดือน':'วัน')+'</span></label>'+(o.plan&&BPLU==='month'?'<small>วันละ '+fm(o.plan)+' ฿</small>':'');}
+/* R846 easier to read: summary tiles on top, one line per service with a bar (filled = set in Meta, line = plan) */
+function bplSt(o){if(!o.plan)return'na';const d=o.cur-o.plan;return Math.abs(d)<=Math.max(1,o.plan*0.05)?'ok':d<0?'lo':'hi';}
+const BPLS={ok:'ตามแผน',lo:'ต่ำกว่าแผน',hi:'เกินแผน',na:'ยังไม่ใส่แผน'};
+function bplDiff(o){const c=bplSt(o);if(c==='na')return'<span class="bpl-chip na">ยังไม่ใส่แผน</span>';const d=o.cur-o.plan;
+ return'<span class="bpl-chip '+c+'"><b class="bpl-n">'+(Math.round(d)?bplM(d):'0 ฿')+'</b><small>'+BPLS[c]+(Math.round(d)?(c==='ok'?' ('+(d<0?'-':'+')+Math.round(Math.abs(d)/o.plan*100)+'%)':' '+Math.round(Math.abs(d)/o.plan*100)+'%'):'')+'</small></span>';}
+function bplBar(o){const c=bplSt(o);if(c==='na')return'<div class="bpl-bar0 na"><i style="width:100%"></i></div><small class="bpl-bl">ใส่แผนเพื่อเทียบ</small>';
+ const p=o.cur/o.plan,w=Math.min(p,1.5)/1.5*100;return'<div class="bpl-bar0 '+c+'"><i style="width:'+w.toFixed(1)+'%"></i><u style="left:66.667%" title="แผน"></u></div><small class="bpl-bl">ใช้ '+Math.round(p*100)+'% ของแผน</small>';}
+function bplSum(L){const P=L.filter(o=>o.plan>0),pl=P.reduce((t,o)=>t+o.plan,0),cur=L.reduce((t,o)=>t+o.cur,0),cp=P.reduce((t,o)=>t+o.cur,0),d=cp-pl,n={ok:0,lo:0,hi:0,na:0};L.filter(o=>o.k).forEach(o=>n[bplSt(o)]++);
+ const c=pl?bplSt({plan:pl,cur:cp}):'na';
+ return'<div class="bpl-k"><span>แผนรวม /วัน</span><b class="bpl-n">'+(pl?fm(pl)+' ฿':'-')+'</b><small>'+(pl?'เดือนละ ~'+fm(pl*30)+' ฿':'ยังไม่ได้ใส่แผน')+'</small></div>'+
+  '<div class="bpl-k"><span>ตั้งไว้ใน Meta /วัน</span><b class="bpl-n">'+fm(cur)+' ฿</b><small>เดือนละ ~'+fm(cur*30)+' ฿</small></div>'+
+  '<div class="bpl-k '+c+'"><span>ขาด / เกิน รวม</span><b class="bpl-n">'+(pl?bplM(d):'-')+'</b><small>'+(pl?BPLS[c]+(Math.round(d)?' '+Math.round(Math.abs(d)/pl*100)+'%':'')+(n.na?' · ไม่นับบริการที่ยังไม่ใส่แผน':''):'ใส่แผนในช่องด้านล่าง')+'</small></div>'+
+  '<div class="bpl-k bpl-kn"><span>สถานะบริการ</span><div>'+['hi','lo','ok','na'].filter(k=>n[k]).map(k=>'<em class="'+k+'"><i></i>'+BPLS[k]+' <b>'+n[k]+'</b></em>').join('')+'</div></div>';}
+function bplIn(o){const v=o.plan?(BPLU==='month'?o.plan*30:o.plan):0;return'<label class="bpl-in"><input class="inp" type="text" inputmode="numeric" autocomplete="off" data-bplk="'+esc(o.k)+'" value="'+(v?fm(v):'')+'" placeholder="ใส่แผน" aria-label="งบตามแผนของ '+esc(o.k)+' '+(BPLU==='month'?'ต่อเดือน':'ต่อวัน')+'"><span>฿/'+(BPLU==='month'?'เดือน':'วัน')+'</span></label>'+(BPLU==='month'?'<small class="bpl-pd">'+(o.plan?'วันละ '+fm(o.plan)+' ฿':'&nbsp;')+'</small>':'');}
 function renderBpl(){const box=$('bplBox');if(!box)return;const L=bplData();if(!L){box.innerHTML='<p class="xs mut">ยังไม่มีข้อมูลจริง</p>';return;}
- const rg=$('bplRg');if(rg)rg.textContent='งบที่ตั้งไว้ = ณ ตอนดึงข้อมูล '+(REAL.pulled_at?new Date(REAL.pulled_at).toLocaleString('th-TH',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}):'');
+ const rg=$('bplRg');if(rg)rg.textContent='งบที่ตั้งไว้ ณ ตอนดึงข้อมูล '+(REAL.pulled_at?new Date(REAL.pulled_at).toLocaleString('th-TH',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}):'');
  if(!L.length){box.innerHTML='<p class="mut">ยังไม่มีแคมเปญที่เปิดอยู่ และยังไม่มีบริการให้ใส่แผน</p>';return;}
- const named=L.some(o=>o.k);const op=new Set((box.__op||[]));
- const row=o=>{const multi=o.accL.length>1,id=esc(o.k);
-  const accTxt=multi?'รวม '+o.accL.length+' บัญชี':o.accL[0]?esc(o.accL[0].n)+' <small class="mut">('+esc(o.accL[0].id)+')</small>':'-';
-  let h='<tr class="bpl-r'+(o.k?'':' nk')+'" data-bplr="'+id+'"><th><button type="button" class="bpl-x" data-bplx="'+id+'" aria-expanded="'+op.has(o.k)+'" title="ดูแคมเปญ / ชุดโฆษณาที่นับงบ">'+I('chev','s')+'<b>'+(o.k?id:'ไม่ระบุบริการ')+'</b></button><small class="bpl-am">'+(multi?'รวม '+o.accL.length+' บัญชี':o.accL[0]?esc(o.accL[0].n):'')+'</small></th><td class="bpl-acc">'+accTxt+'</td><td>'+(o.k?bplIn(o):'<span class="xs mut">ตั้งชื่อแคมเปญ [เพจ][บริการ]</span>')+'</td><td class="num"><b>'+fm(o.cur)+' ฿</b>'+(o.life?'<small>+ งบตลอดอายุ '+fm(o.life)+' ฿</small>':'')+'</td><td class="bpl-dc">'+(o.k?bplDiff(o):'')+'</td></tr>';
-  if(multi)h+=o.accL.map(a=>'<tr class="bpl-sub"><th><span>↳ '+id+'</span><small class="bpl-am">'+esc(a.n)+'</small></th><td class="bpl-acc">'+esc(a.n)+' <small class="mut">('+esc(a.id)+')</small></td><td></td><td class="num">'+fm(a.cur)+' ฿</td><td></td></tr>').join('');
-  h+='<tr class="bpl-own" data-bplo="'+id+'"'+(op.has(o.k)?'':' hidden')+'><td colspan="5">'+(o.own.length?'<ul>'+o.own.sort((a,b)=>b.amt-a.amt).map(w=>'<li><i class="bm '+w.lv.toLowerCase()+'">'+w.lv+'</i><span>'+esc(w.n)+'<small>'+esc(w.acc)+'</small></span><b class="num">'+fm(w.amt)+' ฿'+(w.life?' ตลอดอายุ':'/วัน')+'</b></li>').join('')+'</ul>':'<p class="xs mut">ไม่มีแคมเปญของบริการนี้ที่เปิดอยู่ตอนนี้</p>')+'</td></tr>';return h;};
- const T=bplTot(L);
- box.innerHTML='<div class="bpl-bar"><span class="xs mut">กรอกงบตามแผนเป็น</span><div class="seg" role="group" aria-label="หน่วยของงบตามแผน"><button type="button" data-bplu="day" class="'+(BPLU==='day'?'on':'')+'" aria-pressed="'+(BPLU==='day')+'">ต่อวัน</button><button type="button" data-bplu="month" class="'+(BPLU==='month'?'on':'')+'" aria-pressed="'+(BPLU==='month')+'">ต่อเดือน (÷30)</button></div></div>'+
-  '<div class="bpl-w"><table class="bpl-t"><thead><tr><th>บริการ</th><th>บัญชีแอด</th><th>งบตามแผน</th><th class="num">ตั้งไว้ใน Meta ตอนนี้ /วัน</th><th>ขาด / เกิน</th></tr></thead><tbody>'+L.map(row).join('')+'</tbody><tfoot><tr class="bpl-tot">'+T.h+'</tr></tfoot></table></div>'+
-  '<p class="xs mut bpl-nt">'+(named?'':'ยังแยกบริการไม่ได้ ตั้งชื่อแคมเปญแบบ <b>[เพจ][บริการ] ...</b> เช่น [SKN][LIFT] แล้วแอปจะรวมให้เอง · ')+'แยกบริการจากวงเล็บที่ 2 ของชื่อแคมเปญ · ตั้งไว้ตอนนี้ = งบรายวันของแคมเปญ CBO และชุดโฆษณา ABO ที่เปิดอยู่ (ไม่นับงบตลอดอายุ) · ต่างจากแผนไม่เกิน 5% ขึ้นสีเขียว'+(T.un&&T.pl?' · ช่องขาด/เกินในแถวรวม นับเฉพาะบริการที่ใส่แผนแล้ว':'')+' · แผนที่กรอกเก็บไว้ในเครื่องนี้</p>';}
+ const named=L.some(o=>o.k),op=new Set(box.__op||[]);
+ const row=o=>{const id=esc(o.k),multi=o.accL.length>1,acc=multi?o.accL.length+' บัญชี':o.accL[0]?esc(o.accL[0].n):'',on=op.has(o.k);
+  const det='<div class="bpl-det"'+(on?'':' hidden')+' data-bplo="'+id+'">'+(multi?'<div class="bpl-accs">'+o.accL.map(a=>'<span>'+esc(a.n)+' <small>('+esc(a.id)+')</small><b class="bpl-n">'+fm(a.cur)+' ฿</b></span>').join('')+'</div>':o.accL[0]?'<div class="bpl-accs"><span>'+esc(o.accL[0].n)+' <small>('+esc(o.accL[0].id)+')</small></span></div>':'')+
+   (o.own.length?'<ul>'+o.own.slice().sort((a,b)=>b.amt-a.amt).map(w=>'<li><i class="bm '+w.lv.toLowerCase()+'">'+w.lv+'</i><span>'+esc(w.n)+'<small>'+esc(w.acc)+'</small></span><b class="bpl-n">'+fm(w.amt)+' ฿'+(w.life?' ตลอดอายุ':'/วัน')+'</b></li>').join('')+'</ul>':'<p class="xs mut">ไม่มีแคมเปญของบริการนี้ที่เปิดอยู่ตอนนี้</p>')+'</div>';
+  return'<div class="bpl-row'+(o.k?'':' nk')+'" data-bplr="'+id+'"><button type="button" class="bpl-x" data-bplx="'+id+'" aria-expanded="'+on+'" title="ดูบัญชีและแคมเปญที่นับงบ">'+I('chev','s')+'<span><b>'+(o.k?id:'ไม่ระบุบริการ')+'</b><small>'+acc+'</small></span></button>'+
+   '<div class="bpl-pc">'+(o.k?bplIn(o):'<small class="mut">ตั้งชื่อแคมเปญ [เพจ][บริการ] เพื่อใส่แผน</small>')+'</div>'+
+   '<div class="bpl-bc">'+(o.k?bplBar(o):'')+'</div>'+
+   '<div class="bpl-cc"><b class="bpl-n">'+fm(o.cur)+' ฿</b>'+(o.life?'<small>+ ตลอดอายุ '+fm(o.life)+' ฿</small>':'')+'</div>'+
+   '<div class="bpl-dc">'+(o.k?bplDiff(o):'')+'</div></div>'+det;};
+ box.innerHTML='<div class="bpl-wrap"><div class="bpl-sum" id="bplSum">'+bplSum(L)+'</div>'+
+  '<div class="bpl-tool"><span class="xs mut">กรอกแผนเป็น</span><div class="seg" role="group" aria-label="หน่วยของงบตามแผน"><button type="button" data-bplu="day" class="'+(BPLU==='day'?'on':'')+'" aria-pressed="'+(BPLU==='day')+'">ต่อวัน</button><button type="button" data-bplu="month" class="'+(BPLU==='month'?'on':'')+'" aria-pressed="'+(BPLU==='month')+'">ต่อเดือน (÷30)</button></div>'+
+  '<span class="bpl-lg"><span><i class="f"></i>ตั้งไว้ใน Meta</span><span><i class="m"></i>เส้นแผน</span></span></div>'+
+  '<div class="bpl-list"><div class="bpl-row bpl-hd"><span>บริการ</span><span>แผน</span><span>เทียบกับแผน</span><span class="r">ตั้งไว้ /วัน</span><span>ขาด / เกิน</span></div>'+L.map(row).join('')+'</div>'+
+  '<p class="xs mut bpl-nt">'+(named?'':'ยังแยกบริการไม่ได้ ตั้งชื่อแคมเปญแบบ <b>[เพจ][บริการ] ...</b> เช่น [SKN][LIFT] แล้วแอปจะรวมให้เอง · ')+'บริการ = วงเล็บที่ 2 ของชื่อแคมเปญ · ตั้งไว้ = งบรายวันของแคมเปญ CBO และชุดโฆษณา ABO ที่เปิดอยู่ (ไม่นับงบตลอดอายุ) · ต่างจากแผนไม่เกิน 5% = ตามแผน · กดชื่อบริการเพื่อดูบัญชีและแคมเปญ · แผนเก็บไว้ในเครื่องนี้</p></div>';}
 function bplNum(v){const n=parseFloat(String(v||'').replace(/[^\d.]/g,''));return isFinite(n)&&n>0?n:0;}
 function bplUpd(inp){const k=inp.dataset.bplk,P=bplGet(),n=bplNum(inp.value),d=BPLU==='month'?n/30:n;if(d>0)P[k]=Math.round(d*100)/100;else delete P[k];bplSave(P);
- const L=bplData()||[],o=L.find(x=>x.k===k),box=$('bplBox');if(!box)return;const tr=box.querySelector('tr[data-bplr="'+CSS.escape(k)+'"]');
- if(tr&&o){const dc=tr.querySelector('.bpl-dc');if(dc)dc.innerHTML=bplDiff(o);const lb=inp.closest('td');const sm=lb&&lb.querySelector(':scope>small');if(sm)sm.remove();if(lb&&o.plan&&BPLU==='month')lb.insertAdjacentHTML('beforeend','<small>วันละ '+fm(o.plan)+' ฿</small>');}
- const ft=box.querySelector('tr.bpl-tot');if(ft)ft.innerHTML=bplTot(L).h;}
+ const L=bplData()||[],o=L.find(x=>x.k===k),box=$('bplBox');if(!box)return;const r=box.querySelector('.bpl-row[data-bplr="'+CSS.escape(k)+'"]');
+ if(r&&o){const dc=r.querySelector('.bpl-dc');if(dc)dc.innerHTML=bplDiff(o);const bc=r.querySelector('.bpl-bc');if(bc)bc.innerHTML=bplBar(o);const sm=r.querySelector('.bpl-pd');if(sm)sm.innerHTML=o.plan?'วันละ '+fm(o.plan)+' ฿':'&nbsp;';}
+ const s=$('bplSum');if(s)s.innerHTML=bplSum(L);}
 document.addEventListener('input',e=>{const t=e.target;if(t&&t.matches&&t.matches('#bplBox [data-bplk]'))bplUpd(t);});
 document.addEventListener('change',e=>{const t=e.target;if(t&&t.matches&&t.matches('#bplBox [data-bplk]')){const n=bplNum(t.value);t.value=n?fm(n):'';}});
 document.addEventListener('keydown',e=>{const t=e.target;if(e.key==='Enter'&&t&&t.matches&&t.matches('#bplBox [data-bplk]')){e.preventDefault();const A=[...document.querySelectorAll('#bplBox [data-bplk]')],i=A.indexOf(t);(A[i+1]||t).focus();if(!A[i+1])t.blur();}});
 document.addEventListener('click',e=>{const u=e.target.closest&&e.target.closest('#bplBox [data-bplu]');if(u){BPLU=u.dataset.bplu;try{localStorage.setItem(BPL_U,BPLU);}catch(_){}renderBpl();return;}
- const x=e.target.closest&&e.target.closest('#bplBox [data-bplx]');if(x){const k=x.dataset.bplx,box=$('bplBox'),r=box.querySelector('tr[data-bplo="'+CSS.escape(k)+'"]');if(!r)return;r.hidden=!r.hidden;x.setAttribute('aria-expanded',!r.hidden);const S=new Set(box.__op||[]);if(r.hidden)S.delete(k);else S.add(k);box.__op=[...S];}});
+ const x=e.target.closest&&e.target.closest('#bplBox [data-bplx]');if(x){const k=x.dataset.bplx,box=$('bplBox'),r=box.querySelector('.bpl-det[data-bplo="'+CSS.escape(k)+'"]');if(!r)return;r.hidden=!r.hidden;x.setAttribute('aria-expanded',!r.hidden);const S=new Set(box.__op||[]);if(r.hidden)S.delete(k);else S.add(k);box.__op=[...S];}});
 function renderAct(){const box=$('actBox');if(!box)return;const D=actList();if(!D){box.innerHTML='<p class="xs mut">ยังไม่มีข้อมูลจริง</p>';return;}
  const n=$('dtActN');if(n)n.textContent=D.L.length||'';const rg=$('actRg');if(rg)rg.textContent='ตัวเลขใต้รูป = ยอดช่วง '+rgTxt(REAL.range);
  const accs=[...new Set(D.L.map(x=>x.a.acc).filter(Boolean))];if(ACA&&!accs.includes(ACA))ACA='';const DA=D.L.filter(x=>!ACA||x.a.acc===ACA),cnt=t=>DA.filter(x=>x.ty===t).length;if(ACF!=='all'&&!cnt(ACF))ACF='all';
