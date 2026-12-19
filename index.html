@@ -6831,6 +6831,41 @@ html:not(#_) #fbg .as-two{grid-template-columns:minmax(0,1fr)!important}
 html:not(#_) #fbg .as-chips{flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;scroll-behavior:smooth;scrollbar-width:thin;scrollbar-color:#d9d0ff transparent;padding-bottom:6px;overscroll-behavior-x:contain}
 html:not(#_) #fbg .as-chips::-webkit-scrollbar{height:6px}html:not(#_) #fbg .as-chips::-webkit-scrollbar-thumb{background:#d9d0ff;border-radius:3px}
 html:not(#_) #fbg .as-chip{flex:none;max-width:none;white-space:nowrap}
+/* R832 account-set map */
+#fbg .am-sw{margin-left:auto;display:inline-flex;gap:2px;padding:2px;border-radius:10px;background:#f3f0ff;border:1px solid #e6e0ff}
+#fbg .am-sw button{border:0;background:transparent;font:600 12px Prompt,sans-serif;color:#6e6a8f;padding:4px 12px;border-radius:8px;cursor:pointer}
+#fbg .am-sw button.on{background:#fff;color:#4c35c9;box-shadow:0 1px 3px rgba(76,53,201,.15)}
+#fbg .as-sh{display:flex;align-items:center;gap:8px}
+#fbg .am-map{position:relative;border-radius:18px;overflow:hidden;border:1px solid #e6e0ff;background:#eef0ff;margin-top:4px}
+#fbg .am-map svg{display:block;width:100%;height:auto;max-height:min(46vh,420px)}
+#fbg .am-gr line{stroke:#dfdaf9;stroke-width:1;stroke-dasharray:2 6}
+#fbg .am-wv{fill:none;stroke:#d6d0fb;stroke-width:1.4;stroke-linecap:round;opacity:.8}
+#fbg .am-co{fill:none;stroke:#dcd5ff;stroke-width:10;opacity:.55}#fbg .am-ld{fill:#fffaf2;stroke:#d8cdfa;stroke-width:2.2}
+#fbg .am-lk{fill:#e4e6ff;stroke:#d3ccfa}#fbg .am-tr{fill:#bfe6d2}#fbg .am-mt{fill:#e9e1ff;stroke:#cbbff7;stroke-width:1.2}
+#fbg .am-rn{font:500 13px Prompt,sans-serif;fill:#b4aad8;letter-spacing:.3em}
+#fbg .am-rt{fill:none;stroke:#6c4df6;stroke-width:2.6;stroke-dasharray:7 9;stroke-linecap:round;animation:amFl 1.4s linear infinite}
+@keyframes amFl{to{stroke-dashoffset:-32}}
+#fbg .am-c{cursor:pointer;outline:none}#fbg .am-pn{transition:transform .6s cubic-bezier(.22,1,.36,1);transform-box:fill-box;transform-origin:50% 100%}
+#fbg .am-c:hover .am-pn,#fbg .am-c:focus-visible .am-pn{transform:translateY(-4px)}
+#fbg .am-hl{fill:#6c4df6;opacity:0}#fbg .am-c.on .am-hl{animation:amHl 2.6s ease-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes amHl{0%{transform:scale(.6);opacity:.25}100%{transform:scale(1.4);opacity:0}}
+#fbg .am-lb{fill:#fff;stroke:#e3dcff;transition:fill .4s,stroke .4s}#fbg .am-c:hover .am-lb{stroke:#b9a8ff}#fbg .am-c.on .am-lb{fill:#6c4df6;stroke:#6c4df6}
+#fbg .am-t1{font:600 15px Prompt,sans-serif;fill:#1e1b4b}#fbg .am-t2{font:400 12px Prompt,sans-serif;fill:#7a7596}#fbg .am-c.on .am-t1{fill:#fff}#fbg .am-c.on .am-t2{fill:#e3dcff}
+#fbg .am-home rect{fill:#fff;stroke:#cbbff7}#fbg .am-home text{font:600 12px Prompt,sans-serif;fill:#4c35c9}
+#fbg .am-pl{offset-rotate:auto;offset-distance:0%}#fbg .am-pl.fly{animation:amGo 1.3s cubic-bezier(.5,.05,.3,1) forwards}@keyframes amGo{to{offset-distance:100%}}
+#fbg .am-more{position:absolute;left:12px;bottom:10px;font-size:11.5px;color:#6e6a8f;background:rgba(255,255,255,.85);border:1px solid #ece7ff;border-radius:10px;padding:4px 10px}
+#fbg .am-cp{display:grid;grid-template-columns:minmax(0,1.4fr) auto auto;gap:16px;align-items:center;margin-top:10px;padding:10px 12px 10px 14px;border-radius:16px;background:#faf9ff;border:1px solid #ece7ff}
+#fbg .am-ds{min-width:0}#fbg .am-ds small,#fbg .am-mt2 small{display:block;font-size:11px;color:#7a7596}#fbg .am-ds b{display:block;font-size:16px;color:#1e1b4b;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#fbg .am-ac{display:flex;gap:4px;flex-wrap:wrap;margin-top:4px}#fbg .am-ac i{font-style:normal;font-size:11px;border:1px solid #e6e0ff;border-radius:999px;padding:1px 8px;color:#4c35c9;background:#fff;white-space:nowrap}
+#fbg .am-mt2{display:flex;gap:16px}#fbg .am-mt2 b{font-size:13.5px;color:#1e1b4b;white-space:nowrap}
+#fbg .am-bt{display:flex;align-items:center;gap:6px}
+#fbg .am-ed{display:inline-flex;align-items:center;gap:5px;height:38px;padding:0 12px;border:1px solid #e6e0ff;border-radius:11px;background:#fff;color:#4c35c9;font:600 12.5px Prompt,sans-serif;cursor:pointer}
+#fbg .am-ed svg,#fbg .am-dl svg,#fbg .am-go svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#fbg .am-dl{width:38px;height:38px;border:1px solid #e6e0ff;border-radius:11px;background:#fff;color:#a9a4bd;display:grid;place-items:center;cursor:pointer}#fbg .am-dl:hover{color:#c23b4e;border-color:#f3c9d1;background:#fdecee}
+#fbg .am-go{display:inline-flex;align-items:center;gap:8px;height:42px;padding:0 20px;border:0;border-radius:13px;background:linear-gradient(135deg,#7b5cff,#5a3de0);color:#fff;font:600 14px Prompt,sans-serif;cursor:pointer;box-shadow:0 8px 20px rgba(108,77,246,.3)}
+#fbg .am-go.busy{opacity:.7;cursor:progress}
+@media(max-width:760px){#fbg .am-cp{grid-template-columns:1fr}#fbg .am-bt{justify-content:flex-end}}
+@media(prefers-reduced-motion:reduce){#fbg .am-rt,#fbg .am-c.on .am-hl{animation:none}}
 /* R735 dashboard view / campaign-type controls read as buttons: white pill, label, chevron (Audi: round grey icons did not look clickable) */
 html:not(#_):not(#_) .ib-t,html:not(#_):not(#_) #dTabs .ib-t,html:not(#_):not(#_) #dTabs .ib-t.on{height:36px;min-width:0;padding:0 10px 0 12px!important;border-radius:12px!important;background:#fff!important;border:1px solid #e3dcff!important;color:#4c35c9!important;box-shadow:0 1px 2px rgba(30,27,75,.06)!important;display:inline-flex;align-items:center;gap:6px;font:inherit;font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap;align-self:center}
 html:not(#_):not(#_) .ib-t:hover,html:not(#_):not(#_) #dTabs .ib-t:hover{background:#f5f2ff!important;border-color:#b9a8ff!important}
@@ -8468,10 +8503,33 @@ function picker(L,pre){asEd=null;{const fb=$g('fbg'),bd=$g('fbgBody');if(window.
  if(window.__asRgOff)document.removeEventListener('pointerdown',window.__asRgOff);window.__asRgOff=e=>{const B=$g('asRg');if(B&&!B.contains(e.target)){const P=B.querySelector('.as-rgp');if(P&&!P.hidden){P.hidden=true;B.classList.remove('open');}}};document.addEventListener('pointerdown',window.__asRgOff);
  $g('fbgGo').onclick=()=>openC(L.filter(a=>sel.has(a.account_id)));
  const byIds=ids=>L.filter(a=>ids.includes(a.account_id));
+ /* R832 Audi: account sets as cities on an imaginary map (default view); card view kept behind a switch */
+ const asVw=()=>{try{return localStorage.getItem('ap-asvw')||'map';}catch(e){return'map';}};
+ const amSw=v=>'<span class="am-sw" role="group" aria-label="มุมมองชุดบัญชี"><button type="button" data-amvw="map" class="'+(v==='map'?'on':'')+'">แผนที่</button><button type="button" data-amvw="card" class="'+(v==='card'?'on':'')+'">การ์ด</button></span>';
+ const AM_SL=[[215,135],[560,100],[680,228],[900,282],[330,238],[455,398],[965,372],[150,232],[735,120],[845,372],[300,92],[520,232],[895,104]],AM_H=[640,474];
+ const AM_BG='<rect width="1100" height="520" fill="#eef0ff"/><g class="am-gr">'+[1,2,3,4,5,6,7,8,9,10].map(i=>'<line x1="'+i*100+'" y1="0" x2="'+i*100+'" y2="520"/>').join('')+[1,2,3,4,5].map(i=>'<line x1="0" y1="'+i*100+'" x2="1100" y2="'+i*100+'"/>').join('')+'</g><rect width="1100" height="520" fill="url(#amWv)"/>'
+  +['M90 120c40-60 150-70 210-40s90 10 120 50 10 110-40 140-60 80-130 70-150-40-170-100 -20-80 10-120z','M470 70c60-40 170-30 230 10s70 80 40 120-10 90-70 110-150 10-200-30-70-110-40-160 10-30 40-50z','M800 230c50-40 150-40 200 10s30 120-30 160-140 40-190 0-40-120 20-170z','M380 360c40-20 110-20 140 10s10 80-40 100-100 10-120-20 -10-70 20-90z','M860 90c20-15 60-12 70 8s-10 40-35 42-50-30-35-50z'].map(d=>'<path class="am-co" d="'+d+'"/><path class="am-ld" d="'+d+'"/>').join('')
+  +'<path class="am-ld" d="M640 400c14-10 40-8 46 6s-8 26-26 26-32-20-20-32z"/><ellipse class="am-lk" cx="600" cy="175" rx="30" ry="15"/>'
+  +[[120,262],[134,268],[300,190],[314,196],[620,150],[634,156],[860,330],[874,336],[420,430],[436,436],[700,300]].map(([x,y])=>'<path class="am-tr" d="M'+x+' '+y+'l6 -12 6 12z"/>').join('')
+  +[[370,180,1],[395,188,.8],[520,290,.9],[815,405,.8]].map(([x,y,k])=>'<path class="am-mt" d="M'+x+' '+y+'l'+14*k+' '+(-22*k)+' '+14*k+' '+22*k+'z"/>').join('')
+  +'<text class="am-rn" x="170" y="312">ดินแดนตะวันตก</text><text class="am-rn" x="545" y="318">ที่ราบกลาง</text>'
+  +'<g transform="translate(1048 470)"><circle r="26" fill="#fff" stroke="#e3dcff"/><path d="M0 -22l5 22-5 22-5-22z" fill="#efebff" stroke="#cbbff7"/><path d="M0 -22l5 22h-10z" fill="#6c4df6"/></g>';
+ let amSel=null;
+ const amRoute=c=>{const sx=AM_H[0],sy=AM_H[1]-18,tx=c[0],ty=c[1]-30,cx=(sx+tx)/2+(tx<sx?-90:90),cy=Math.min(sy,ty)-60;return'M'+sx+' '+sy+' Q'+cx+' '+cy+' '+tx+' '+ty;};
+ function amHtml(S){const T=S.slice(0,AM_SL.length);if(!amSel||!T.some(x=>x.id===amSel))amSel=T[0].id;const k=T.findIndex(x=>x.id===amSel),cur=T[k],d=amRoute(AM_SL[k]);
+  const city=(x,i)=>{const [cx,cy]=AM_SL[i],nm=x.n.length>16?x.n.slice(0,15)+'…':x.n,w=Math.max(96,nm.length*12.5+30),on=x.id===amSel;return'<g class="am-c'+(on?' on':'')+'" data-amc="'+esc(x.id)+'" transform="translate('+cx+' '+cy+')" tabindex="0" role="button" aria-label="'+esc(x.n)+'"><title>'+esc(x.n)+' · '+x.C.length+' บัญชี</title><circle class="am-hl" r="30"/><g class="am-pn"><ellipse cy="2" rx="9" ry="3" fill="#1e1b4b" opacity=".12"/><path d="M0 0s-11-12-11-20a11 11 0 0 1 22 0c0 8-11 20-11 20z" fill="#6c4df6"/><circle cy="-20" r="4.2" fill="#fff"/></g><g transform="translate('+(-w/2)+' 10)"><rect class="am-lb" width="'+w+'" height="44" rx="12"/><text class="am-t1" x="'+w/2+'" y="20" text-anchor="middle">'+esc(nm)+'</text><text class="am-t2" x="'+w/2+'" y="36" text-anchor="middle">'+x.C.length+' บัญชี</text></g></g>';};
+  return'<section class="as-sec am"><div class="as-sh">'+AS_I.set+'<b>เลือกเมืองปลายทาง</b><small>เมือง = ชุดบัญชี · แตะเมืองแล้วกดออกเดินทาง (แตะสองครั้งเพื่อไปทันที)</small>'+amSw('map')+'</div>'
+   +'<div class="am-map"><svg viewBox="0 0 1100 520" preserveAspectRatio="xMidYMid meet"><defs><pattern id="amWv" width="120" height="60" patternUnits="userSpaceOnUse"><path class="am-wv" d="M10 30q10-8 20 0t20 0"/><path class="am-wv" d="M70 55q10-8 20 0t20 0"/></pattern></defs>'+AM_BG
+   +'<path class="am-rt" d="'+d+'"/>'+T.map(city).join('')+'<g transform="translate('+AM_H[0]+' '+AM_H[1]+')" class="am-home"><rect x="-62" y="-16" width="124" height="30" rx="15"/><text y="4" text-anchor="middle">สนามบิน AdPilot</text></g>'
+   +'<g class="am-pl" style="offset-path:path(\''+d+'\')"><path d="M14 -12 -14 0l8 3 3 9z" fill="#6c4df6"/><path d="M-6 3 14-12-3 12z" fill="#a996ff"/></g></svg>'
+   +(S.length>AM_SL.length?'<span class="am-more">อีก '+(S.length-AM_SL.length)+' ชุด ดูได้ในมุมมองการ์ด</span>':'')+'</div>'
+   +'<div class="am-cp"><div class="am-ds"><small>ปลายทาง</small><b>'+esc(cur.n)+'</b><span class="am-ac">'+cur.C.slice(0,6).map(a=>'<i>'+esc(a.name)+'</i>').join('')+(cur.C.length>6?'<i>+'+(cur.C.length-6)+'</i>':'')+'</span></div>'
+   +'<div class="am-mt2"><div><small>จำนวนบัญชี</small><b>'+cur.C.length+' บัญชี</b></div><div><small>ไปล่าสุด</small><b>'+(cur.u?asAgo(cur.u):'ยังไม่เคยไป')+'</b></div></div>'
+   +'<div class="am-bt"><button type="button" class="am-ed" data-ased="'+esc(cur.id)+'">'+AS_I.ed+'แก้ไขเมือง</button><button type="button" class="am-dl" data-asdel="'+esc(cur.id)+'" title="ลบชุดนี้" aria-label="ลบชุด">'+AS_I.x+'</button><button type="button" class="am-go" data-amgo>'+AS_I.go+'ออกเดินทาง</button></div></div></section>';}
  function drawTop(){const T=$g('asTop');if(!T)return;const S=asSets().map(x=>({...x,C:byIds(x.ids)})).filter(x=>x.C.length),P=asPins().filter(id=>L.some(a=>a.account_id===id)),R=asRecs().map(x=>({...x,C:byIds(x.ids)})).filter(x=>x.C.length).slice(0,12);
   const dots=C=>'<span class="as-dots">'+C.slice(0,5).map(a=>'<i style="background:'+asCol(a.account_id)+'">'+esc(asIni(a.name))+'</i>').join('')+(C.length>5?'<i class="more">+'+(C.length-5)+'</i>':'')+'</span>';
   const chip=(ids,n,sub,ic,col,dk)=>'<button type="button" class="as-chip"'+(dk?' data-dgk="'+esc(dk)+'"':'')+' data-aso="'+esc(ids.join(','))+'"><i style="background:'+col+'">'+ic+'</i><span><b>'+esc(n)+'</b><small>'+esc(sub)+'</small></span></button>';
-  let h='<section class="as-sec"><div class="as-sh">'+AS_I.set+'<b>ชุดบัญชีของฉัน</b><small>กดครั้งเดียวเปิดทุกบัญชีในชุด'+(S.length>1?' · ลากเพื่อสลับลำดับ':'')+'</small></div><div class="as-sets" data-dgl="sets">'+S.map(x=>'<div class="as-set'+(asEd&&asEd.id===x.id?' as-eding':'')+'" data-dgk="'+esc(x.id)+'" data-aso="'+esc(x.C.map(a=>a.account_id).join(','))+'" role="button" tabindex="0"><b>'+esc(x.n)+'</b><small>'+x.C.length+' บัญชี'+(x.u?' · เปิดล่าสุด '+asAgo(x.u):'')+'</small>'+dots(x.C)+'<span class="as-go">'+AS_I.go+'</span><span class="as-acts"><button type="button" class="as-edb" data-ased="'+esc(x.id)+'" title="เพิ่มหรือลดบัญชีในชุดนี้">'+AS_I.ed+'แก้ไข</button><button type="button" class="as-del" data-asdel="'+esc(x.id)+'" title="ลบชุดนี้" aria-label="ลบชุด">'+AS_I.x+'</button></span></div>').join('')+'<div class="as-set as-add" role="button" tabindex="0" data-asadd>'+AS_I.plus+'<span><b>สร้างชุดใหม่</b><small>ติ๊กบัญชีด้านล่าง แล้วกด "บันทึกเป็นชุด"</small></span></div></div></section>';
+  let h=(asVw()==='map'&&S.length)?amHtml(S):'<section class="as-sec"><div class="as-sh">'+AS_I.set+'<b>ชุดบัญชีของฉัน</b><small>กดครั้งเดียวเปิดทุกบัญชีในชุด'+(S.length>1?' · ลากเพื่อสลับลำดับ':'')+'</small>'+(S.length?amSw('card'):'')+'</div><div class="as-sets" data-dgl="sets">'+S.map(x=>'<div class="as-set'+(asEd&&asEd.id===x.id?' as-eding':'')+'" data-dgk="'+esc(x.id)+'" data-aso="'+esc(x.C.map(a=>a.account_id).join(','))+'" role="button" tabindex="0"><b>'+esc(x.n)+'</b><small>'+x.C.length+' บัญชี'+(x.u?' · เปิดล่าสุด '+asAgo(x.u):'')+'</small>'+dots(x.C)+'<span class="as-go">'+AS_I.go+'</span><span class="as-acts"><button type="button" class="as-edb" data-ased="'+esc(x.id)+'" title="เพิ่มหรือลดบัญชีในชุดนี้">'+AS_I.ed+'แก้ไข</button><button type="button" class="as-del" data-asdel="'+esc(x.id)+'" title="ลบชุดนี้" aria-label="ลบชุด">'+AS_I.x+'</button></span></div>').join('')+'<div class="as-set as-add" role="button" tabindex="0" data-asadd>'+AS_I.plus+'<span><b>สร้างชุดใหม่</b><small>ติ๊กบัญชีด้านล่าง แล้วกด "บันทึกเป็นชุด"</small></span></div></div></section>';
   if(P.length||R.length)h+='<div class="as-two">'+(P.length?'<div class="as-sec"><div class="as-sh">'+AS_I.star+'<b>ปักหมุด</b></div><div class="as-chips" data-dgl="pins">'+P.map(id=>{const a=L.find(x=>x.account_id===id);return chip([id],a.name,'act_'+id,esc(asIni(a.name)),asCol(id),id);}).join('')+'</div></div>':'')+(R.length?'<div class="as-sec"><div class="as-sh">'+AS_I.clock+'<b>ใช้ล่าสุด</b></div><div class="as-chips">'+R.map(x=>chip(x.C.map(a=>a.account_id),x.C.length>1?asName(x.C.map(a=>a.account_id)):x.C[0].name,(x.C.length>1?x.C.length+' บัญชี · ':'')+asAgo(x.t),x.C.length>1?AS_I.set:esc(asIni(x.C[0].name)),asCol(x.C.length>1?asKey(x.C.map(a=>a.account_id)):x.C[0].account_id))).join('')+'</div></div>':'')+'</div>';
   T.innerHTML=h;const ah=$g('asAllH');if(ah)ah.innerHTML=AS_I.all+'<b>บัญชีทั้งหมด ('+L.length+')</b><small>ติ๊กเลือกบัญชีเอง หรือกดดาวเพื่อปักหมุด</small>';}
  window.__asDrawTop=drawTop;drawTop();
@@ -8493,16 +8551,22 @@ function picker(L,pre){asEd=null;{const fb=$g('fbg'),bd=$g('fbgBody');if(window.
  const dgEnd=e=>{if(!dg||(e&&e.pointerId!==dg.id))return;clearTimeout(dg.tm);const d=dg;dg=null;if(!d.on)return;dgT=Date.now();
   const c=d.c;c.classList.remove('as-drag');c.classList.add('as-drop');c.style.transform='';
   setTimeout(()=>{c.classList.remove('as-drop');},420);d.box.classList.remove('as-dging');document.body.classList.remove('as-dgbody');dgSave(d.lst,d.box);};
- $g('asTop').addEventListener('pointerdown',e=>{if(dg||e.button>0||e.target.closest('.as-del,.as-edb'))return;const c=e.target.closest('[data-dgk]');if(!c)return;const box=c.parentNode;if(box.querySelectorAll('[data-dgk]').length<2)return;
+ $g('asTop').addEventListener('pointerdown',e=>{if(dg||e.button>0||e.target.closest('.as-del,.as-edb,.am'))return;const c=e.target.closest('[data-dgk]');if(!c)return;const box=c.parentNode;if(box.querySelectorAll('[data-dgk]').length<2)return;
   dg={c,box,lst:box.dataset.dgl,x:e.clientX,y:e.clientY,id:e.pointerId,on:0,lt:0,touch:e.pointerType!=='mouse'};
   if(dg.touch)dg.tm=setTimeout(()=>{if(dg&&!dg.on){dgBegin();if(navigator.vibrate)try{navigator.vibrate(8);}catch(_){}}},300);});
  if(window.__asDgOff)window.__asDgOff();window.addEventListener('pointermove',dgMove,{passive:false});window.addEventListener('pointerup',dgEnd);window.addEventListener('pointercancel',dgEnd);window.__asDgOff=()=>{window.removeEventListener('pointermove',dgMove);window.removeEventListener('pointerup',dgEnd);window.removeEventListener('pointercancel',dgEnd);};
  $g('asTop').addEventListener('touchmove',e=>{if(dg&&dg.on)e.preventDefault();},{passive:false});
  $g('asTop').addEventListener('contextmenu',e=>{if(dg||e.target.closest('[data-dgk]')&&e.pointerType!=='mouse'&&matchMedia('(pointer:coarse)').matches)e.preventDefault();});
- $g('asTop').onclick=e=>{if(Date.now()-dgT<400){e.preventDefault();e.stopPropagation();return;}const ed=e.target.closest('[data-ased]');if(ed){e.stopPropagation();asEdit(ed.dataset.ased);return;}const d=e.target.closest('[data-asdel]');if(d){if(asEd&&asEd.id===d.dataset.asdel)asEdEnd(0);e.stopPropagation();LS.set('ap-accsets',asSets().filter(x=>x.id!==d.dataset.asdel));drawTop();return;}
+ $g('asTop').onclick=e=>{if(Date.now()-dgT<400){e.preventDefault();e.stopPropagation();return;}const vw=e.target.closest('[data-amvw]');if(vw){try{localStorage.setItem('ap-asvw',vw.dataset.amvw);}catch(_){}drawTop();return;}
+  const amc=e.target.closest('[data-amc]');if(amc){const id=amc.dataset.amc;if(id===amSel&&e.detail>=2){amFly();return;}amSel=id;drawTop();return;}
+  if(e.target.closest('[data-amgo]')){amFly();return;}
+  const ed=e.target.closest('[data-ased]');if(ed){e.stopPropagation();asEdit(ed.dataset.ased);return;}const d=e.target.closest('[data-asdel]');if(d){if(asEd&&asEd.id===d.dataset.asdel)asEdEnd(0);e.stopPropagation();LS.set('ap-accsets',asSets().filter(x=>x.id!==d.dataset.asdel));drawTop();return;}
   if(e.target.closest('[data-asadd]')){const q=$g('fbgQ');if(q)q.focus();const sv=$g('asSave');if(sv&&!sv.hidden)sv.click();return;}
   const o=e.target.closest('[data-aso]');if(!o)return;const ids=o.dataset.aso.split(','),k=asKey(ids);LS.set('ap-accsets',asSets().map(x=>asKey(x.ids)===k?{...x,u:Date.now()}:x));o.classList.add('busy');openC(byIds(ids));};
- $g('asTop').onkeydown=e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches('[data-aso],[data-asadd]')){e.preventDefault();e.target.click();}};
+ function amFly(){const S=asSets(),x=S.find(z=>z.id===amSel);if(!x)return;const C=byIds(x.ids);if(!C.length)return;const T=$g('asTop'),pl=T&&T.querySelector('.am-pl'),g=$g('asTop').querySelector('[data-amgo]');if(g){g.disabled=true;g.classList.add('busy');}
+  LS.set('ap-accsets',S.map(z=>z.id===x.id?{...z,u:Date.now()}:z));const done=()=>openC(C);
+  if(!pl||matchMedia('(prefers-reduced-motion: reduce)').matches){done();return;}pl.classList.add('fly');setTimeout(done,1250);}
+ $g('asTop').onkeydown=e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches('[data-amc]')){e.preventDefault();const id=e.target.dataset.amc;if(id===amSel)amFly();else{amSel=id;drawTop();const n=$g('asTop').querySelector('[data-amc="'+id+'"]');if(n)n.focus();}return;}if((e.key==='Enter'||e.key===' ')&&e.target.matches('[data-aso],[data-asadd]')){e.preventDefault();e.target.click();}};
  const nw=$g('asNew'),nm=$g('asNm');$g('asSave').onclick=()=>{nw.hidden=false;nw.classList.remove('ed');$g('asNwT').textContent='';$g('asOk').textContent='บันทึกชุด';nm.value='';nm.focus();};$g('asCn').onclick=()=>{if(asEd){asEdEnd(1);return;}nw.hidden=true;};
  /* R829 Audi: edit a saved set (add / remove accounts, rename). Ticks in the list below become the set's accounts until saved or cancelled */
  const asEdit=id=>{const x=asSets().find(z=>z.id===id);if(!x)return;if(!asEd)asEd={id,prev:[...sel]};else asEd.id=id;sel.clear();x.ids.forEach(i=>{if(L.some(a=>a.account_id===i))sel.add(i);});picker.cb='__sel';$g('fbgQ').value='';
