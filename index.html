@@ -8691,6 +8691,30 @@ if(!BOT){const s=document.createElement('script');s.async=true;s.defer=true;s.cr
 boot();
 })();
 </script>
+<style id="pkWide">/* R841 account picker on wide screens: use the full width, map left, recent + all accounts right, no page scroll */
+@media (min-width:1600px) and (min-height:700px){
+html #fbg .bx.wide{width:min(2400px,calc(100vw - 32px));height:calc(100vh - 24px);max-height:none;padding:12px 22px 10px!important}
+html #fbg .bx.wide .lo{width:30px!important;height:30px!important;margin:0 auto 2px!important}
+html #fbg .bx.wide h1{font-size:17px!important}
+html #fbg .bx.wide>p{margin:0 0 8px!important;font-size:11.5px!important}
+html #fbg .bx.wide>#fbgBody{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(440px,1fr);grid-template-rows:auto minmax(0,1fr) auto auto;column-gap:16px;row-gap:10px;overflow:hidden;margin:0;padding:0}
+html #fbg .bx.wide #asTop{display:contents}
+html #fbg .bx.wide #asTop>.as-sec:first-child{grid-column:1;grid-row:1/-1;min-height:0;overflow:auto;margin:0;display:flex;flex-direction:column}
+html #fbg .bx.wide #asTop>.as-two,html #fbg .bx.wide #asTop>.as-sec:not(:first-child){grid-column:2;grid-row:1;margin:0;grid-template-columns:none!important;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:10px}
+html #fbg .bx.wide #asTop .as-chips{flex-wrap:wrap;overflow:visible}
+html #fbg .bx.wide #asTop>.as-two>.as-sec{margin:0}
+html #fbg .bx.wide #asTop .am-map{flex:1 1 auto;min-height:0;display:flex;align-items:center;justify-content:center}
+html #fbg .bx.wide #asTop .am-map svg{max-height:calc(100vh - 300px);height:100%}
+html #fbg .bx.wide .as-secall{grid-column:2;grid-row:2;min-height:0;margin:0;display:flex;flex-direction:column}
+html #fbg .bx.wide .as-secall .fbl{flex:1 1 auto;min-height:0}
+html:not(#_) #fbg .bx.wide .as-secall .fbl.grp{height:100%!important;max-height:none!important;min-height:0}
+html:not(#_) #fbg .bx.wide .as-secall .fbl.grp>.fbg-sd,html:not(#_) #fbg .bx.wide .as-secall .fbl.grp .fbg-bl{max-height:none}
+html #fbg .bx.wide .as-secall .fbq{margin:0 0 8px;max-width:none}
+html #fbg .bx.wide #asNew{grid-column:2;grid-row:3;margin:0}
+html #fbg .bx.wide .as-ft{grid-column:2;grid-row:4;position:static;margin:0;padding:4px 0 0;background:none}
+html #fbg .bx.wide>.ft{margin-top:4px}
+}
+</style>
 <style id="gxCss">
 /* R-slip3 per-Page slip words */
 #v-chatrep .cr-skw{display:grid;gap:8px;margin:8px 0 10px;padding:12px;border-radius:12px;background:light-dark(rgba(108,77,246,.06),rgba(108,77,246,.12));border:1px solid light-dark(rgba(108,77,246,.18),rgba(160,140,255,.25))}
