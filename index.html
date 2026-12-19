@@ -6823,6 +6823,9 @@ html:not(#_) #fbg .as-acts .as-del{position:static;margin:0;opacity:1;width:24px
 #fbg .as-nwt{display:none}#fbg .as-new.ed{max-width:760px;border-color:#6c4df6;background:#fff}
 #fbg .as-new.ed .as-nwt{display:flex;align-items:center;gap:8px;color:#4c35c9;flex:none}#fbg .as-nwt span{display:flex;flex-direction:column;align-items:flex-start;text-align:left;line-height:1.25}#fbg .as-nwt b{font-size:13px}#fbg .as-nwt small{font-size:11px;color:#7a7596;font-weight:400}
 #fbg .as-ok:disabled{opacity:.45;cursor:not-allowed}
+/* R830 Audi: Business list in the picker could not scroll (grid row grew to content, then got clipped). Each pane scrolls on its own */
+html:not(#_) #fbg .as-secall .fbl.grp>.fbg-sd,html:not(#_) #fbg .as-secall .fbl.grp .fbg-bl{max-height:min(calc(100vh - 300px),520px);overflow-y:auto;overscroll-behavior:contain;min-height:0}
+@media(max-width:760px){html:not(#_) #fbg .as-secall .fbl.grp>.fbg-sd{max-height:none;overflow-y:hidden}}
 /* R735 dashboard view / campaign-type controls read as buttons: white pill, label, chevron (Audi: round grey icons did not look clickable) */
 html:not(#_):not(#_) .ib-t,html:not(#_):not(#_) #dTabs .ib-t,html:not(#_):not(#_) #dTabs .ib-t.on{height:36px;min-width:0;padding:0 10px 0 12px!important;border-radius:12px!important;background:#fff!important;border:1px solid #e3dcff!important;color:#4c35c9!important;box-shadow:0 1px 2px rgba(30,27,75,.06)!important;display:inline-flex;align-items:center;gap:6px;font:inherit;font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap;align-self:center}
 html:not(#_):not(#_) .ib-t:hover,html:not(#_):not(#_) #dTabs .ib-t:hover{background:#f5f2ff!important;border-color:#b9a8ff!important}
