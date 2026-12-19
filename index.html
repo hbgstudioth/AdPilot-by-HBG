@@ -6866,6 +6866,27 @@ html:not(#_) #fbg .as-chip{flex:none;max-width:none;white-space:nowrap}
 #fbg .am-go.busy{opacity:.7;cursor:progress}
 @media(max-width:760px){#fbg .am-cp{grid-template-columns:1fr}#fbg .am-bt{justify-content:flex-end}}
 @media(prefers-reduced-motion:reduce){#fbg .am-rt,#fbg .am-c.on .am-hl{animation:none}}
+/* R833 map life */
+#fbg .am-life{pointer-events:none}
+#fbg .am-wvs path{fill:none;stroke:#c9c1fb;stroke-width:1.8;stroke-linecap:round;animation:amWv 6s ease-in-out infinite;transform-box:fill-box}
+#fbg .am-wvs path:nth-child(2n){animation-delay:-3s}@keyframes amWv{50%{transform:translateX(8px);opacity:.5}}
+#fbg .am-boat>g{animation:amBob 4.5s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}#fbg .am-boat.b2>g{animation-delay:-2s}
+@keyframes amBob{50%{transform:translateY(-2px) rotate(-3deg)}}
+#fbg .am-wk{fill:none;stroke:#c9c1fb;stroke-width:1.4;stroke-linecap:round}
+#fbg .am-fj{animation:amJump 7s cubic-bezier(.4,0,.6,1) infinite;opacity:0}#fbg .am-fish.f2 .am-fj{animation-delay:-3.5s}
+@keyframes amJump{0%,62%{transform:translate(-10px,8px) rotate(-40deg);opacity:0}66%{opacity:1}74%{transform:translate(0,-14px) rotate(0)}82%{transform:translate(10px,8px) rotate(40deg);opacity:1}86%,100%{opacity:0;transform:translate(10px,8px) rotate(40deg)}}
+#fbg .am-spl{fill:none;stroke:#b9cbff;stroke-width:1.4;stroke-linecap:round;opacity:0;animation:amSpl 7s infinite}#fbg .am-fish.f2 .am-spl{animation-delay:-3.5s}
+@keyframes amSpl{0%,80%{opacity:0}84%{opacity:1}96%,100%{opacity:0}}
+#fbg .am-spout{animation:amSp 5s ease-out infinite;transform-box:fill-box;transform-origin:50% 100%}@keyframes amSp{0%,70%{transform:scaleY(0);opacity:0}78%{transform:scaleY(1);opacity:1}95%,100%{opacity:0}}
+#fbg .am-rain path{stroke:#b5acdf;stroke-width:1.4;stroke-linecap:round;animation:amRn 1.6s linear infinite}#fbg .am-rain path:nth-child(2n){animation-delay:-.8s}
+@keyframes amRn{0%{transform:translateY(-3px);opacity:0}30%{opacity:1}100%{transform:translateY(6px);opacity:0}}
+#fbg .am-bolt{opacity:0;animation:amBl 6s infinite}@keyframes amBl{0%,88%,94%,100%{opacity:0}90%,92%{opacity:1}}
+#fbg .am-birds>g{animation:amBd 26s linear infinite}#fbg .am-birds path{fill:none;stroke:#7a7596;stroke-width:1.5;stroke-linecap:round}
+@keyframes amBd{0%{transform:translateX(-60px)}50%{transform:translate(80px,-6px)}100%{transform:translateX(220px);opacity:0}}
+#fbg .am-jet{animation:amJt 34s linear infinite}@keyframes amJt{0%{transform:translateX(-80px)}100%{transform:translateX(1200px)}}
+#fbg .am-jt{stroke:#cbbff7;stroke-width:1.6;stroke-dasharray:4 5;fill:none}
+#fbg .am-arm{animation:amHi 2.4s ease-in-out infinite;transform-box:fill-box;transform-origin:0 100%}@keyframes amHi{50%{transform:rotate(-30deg)}}
+@media(prefers-reduced-motion:reduce){#fbg .am-life *{animation:none!important}#fbg .am-fj{opacity:1}}
 /* R735 dashboard view / campaign-type controls read as buttons: white pill, label, chevron (Audi: round grey icons did not look clickable) */
 html:not(#_):not(#_) .ib-t,html:not(#_):not(#_) #dTabs .ib-t,html:not(#_):not(#_) #dTabs .ib-t.on{height:36px;min-width:0;padding:0 10px 0 12px!important;border-radius:12px!important;background:#fff!important;border:1px solid #e3dcff!important;color:#4c35c9!important;box-shadow:0 1px 2px rgba(30,27,75,.06)!important;display:inline-flex;align-items:center;gap:6px;font:inherit;font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap;align-self:center}
 html:not(#_):not(#_) .ib-t:hover,html:not(#_):not(#_) #dTabs .ib-t:hover{background:#f5f2ff!important;border-color:#b9a8ff!important}
@@ -8514,13 +8535,30 @@ function picker(L,pre){asEd=null;{const fb=$g('fbg'),bd=$g('fbgBody');if(window.
   +[[370,180,1],[395,188,.8],[520,290,.9],[815,405,.8]].map(([x,y,k])=>'<path class="am-mt" d="M'+x+' '+y+'l'+14*k+' '+(-22*k)+' '+14*k+' '+22*k+'z"/>').join('')
   +'<text class="am-rn" x="170" y="312">ดินแดนตะวันตก</text><text class="am-rn" x="545" y="318">ที่ราบกลาง</text>'
   +'<g transform="translate(1048 470)"><circle r="26" fill="#fff" stroke="#e3dcff"/><path d="M0 -22l5 22-5 22-5-22z" fill="#efebff" stroke="#cbbff7"/><path d="M0 -22l5 22h-10z" fill="#6c4df6"/></g>';
+
+ /* R833 Audi: a little life on the map (sea, weather, animals, people, traffic). Few items, slow, CI colours */
+ const AM_LIFE='<g class="am-life">'
+  +'<g class="am-wvs"><path d="M40 300q12-9 24 0t24 0t24 0"/><path d="M700 470q12-9 24 0t24 0"/><path d="M1000 160q12-9 24 0t24 0"/><path d="M300 30q12-9 24 0t24 0"/><path d="M180 480q12-9 24 0t24 0t24 0"/></g>'
+  +'<g class="am-boat" transform="translate(262 438)"><g><path d="M-22 0h44l-8 10h-28z" fill="#8b6cff"/><path d="M0 -2v-30" stroke="#6c4df6" stroke-width="2"/><path d="M2 -30l18 26h-18z" fill="#fff" stroke="#cbbff7"/><path d="M-2 -26l-14 22h14z" fill="#efebff" stroke="#cbbff7"/><path d="M-30 14q8-5 16 0t16 0t16 0t16 0" class="am-wk"/></g></g>'
+  +'<g class="am-boat b2" transform="translate(1030 215) scale(.7)"><g><path d="M-22 0h44l-8 10h-28z" fill="#f0a48a"/><path d="M0 -2v-26" stroke="#c2512a" stroke-width="2"/><path d="M2 -26l16 22h-16z" fill="#fff" stroke="#f3c9b8"/><path d="M-30 14q8-5 16 0t16 0t16 0t16 0" class="am-wk"/></g></g>'
+  +'<g class="am-fish" transform="translate(745 418)"><g class="am-fj"><path d="M-9 0q9-8 18 0q-9 8-18 0z" fill="#f2a25c"/><path d="M-9 0l-6-5v10z" fill="#f2a25c"/><circle cx="5" cy="-1" r="1.2" fill="#1e1b4b"/></g><path class="am-spl" d="M-14 12q4-6 8 0M6 12q4-6 8 0"/></g>'
+  +'<g class="am-fish f2" transform="translate(58 360) scale(.85)"><g class="am-fj"><path d="M-9 0q9-8 18 0q-9 8-18 0z" fill="#7fc8e8"/><path d="M-9 0l-6-5v10z" fill="#7fc8e8"/><circle cx="5" cy="-1" r="1.2" fill="#1e1b4b"/></g><path class="am-spl" d="M-14 12q4-6 8 0M6 12q4-6 8 0"/></g>'
+  +'<g transform="translate(92 462)"><path d="M-30 6q0-20 30-20q26 0 30 16l10-8v18l-10-6q-6 10-30 10q-30 0-30-10z" fill="#9fb3f5"/><circle cx="14" cy="-2" r="1.6" fill="#1e1b4b"/><g class="am-spout"><path d="M0 -16q-2-10-8-14M0 -16q2-10 8-14M0 -16v-14" stroke="#b9cbff" stroke-width="2" fill="none" stroke-linecap="round"/></g></g>'
+  +'<g class="am-storm" transform="translate(990 52)"><path d="M-34 8a14 14 0 0 1 6-24a18 18 0 0 1 32-6a14 14 0 0 1 24 10a11 11 0 0 1-2 20z" fill="#d9d3f3" stroke="#c4bce9"/><path class="am-bolt" d="M2 10l-8 14h7l-5 14 14-19h-7l5-9z" fill="#ffd25a"/><g class="am-rain"><path d="M-22 16l-4 10M-10 18l-4 10M14 16l-4 10M24 14l-4 10"/></g></g>'
+  +'<g class="am-birds" transform="translate(360 56)"><g><path d="M0 0q5-5 10 0q5-5 10 0"/><path d="M18 -10q4-4 8 0q4-4 8 0"/><path d="M-14 -8q4-4 8 0q4-4 8 0"/></g></g>'
+  +'<g class="am-jet"><g transform="translate(0 26)"><path d="M-70 0h56" class="am-jt"/><path d="M0 0l-14-5-2 5 2 5zM-8 0l-6-9h-3l3 9-3 9h3z" fill="#a996ff"/></g></g>'
+  +'<g class="am-ppl" transform="translate(160 300)"><g><circle cy="-13" r="3" fill="#f2a25c"/><path d="M0 -10v9M0 -1l-3 7M0 -1l3 7M-4 -7l8 0" stroke="#6c4df6" stroke-width="2" stroke-linecap="round"/></g><g transform="translate(12 0)" class="am-wave1"><circle cy="-13" r="3" fill="#f6c6a0"/><path d="M0 -10v9M0 -1l-3 7M0 -1l3 7M0 -8l-4 2" stroke="#1f9e6a" stroke-width="2" stroke-linecap="round"/><path class="am-arm" d="M0 -8l5 -6" stroke="#1f9e6a" stroke-width="2" stroke-linecap="round"/></g></g>'
+  +'<g class="am-ppl" transform="translate(712 300)"><circle cy="-13" r="3" fill="#f6c6a0"/><path d="M0 -10v9M0 -1l-3 7M0 -1l3 7M-4 -7l8 0" stroke="#e07b39" stroke-width="2" stroke-linecap="round"/><path d="M8 6h14v-6h-14z" fill="#fff" stroke="#cbbff7"/><path d="M8 0l7-6 7 6" fill="#efebff" stroke="#cbbff7"/></g>'
+  +'<g class="am-deer" transform="translate(112 212)"><path d="M-12 0q0-8 10-8h10l4-8 3 1-2 7q4 1 4 6v2h-3v8h-2v-7h-12v7h-2v-7l-4 0v7h-2z" fill="#c9a27a"/><path d="M8 -16l-3-6M8 -16l3-6M5 -19l-3-2M11 -19l3-2" stroke="#a7825c" stroke-width="1.4" stroke-linecap="round"/></g>'
+  +'<g class="am-ele" transform="translate(880 420) scale(.9)"><path d="M-18 4q0-16 18-16q16 0 18 12q6 2 6 10v10h-3v-8q-2 0-3 2v6h-4v-6h-18v6h-4v-6q-4 0-4-4v6h-4z" fill="#b8b2d9"/><circle cx="10" cy="-4" r="1.3" fill="#1e1b4b"/></g>'
+  +'</g>';
  let amSel=null;
  const amRoute=c=>{const sx=AM_H[0],sy=AM_H[1]-18,tx=c[0],ty=c[1]-30,cx=(sx+tx)/2+(tx<sx?-90:90),cy=Math.min(sy,ty)-60;return'M'+sx+' '+sy+' Q'+cx+' '+cy+' '+tx+' '+ty;};
  function amHtml(S){const T=S.slice(0,AM_SL.length);if(!amSel||!T.some(x=>x.id===amSel))amSel=T[0].id;const k=T.findIndex(x=>x.id===amSel),cur=T[k],d=amRoute(AM_SL[k]);
   const city=(x,i)=>{const [cx,cy]=AM_SL[i],nm=x.n.length>16?x.n.slice(0,15)+'…':x.n,w=Math.max(96,nm.length*12.5+30),on=x.id===amSel;return'<g class="am-c'+(on?' on':'')+'" data-amc="'+esc(x.id)+'" transform="translate('+cx+' '+cy+')" tabindex="0" role="button" aria-label="'+esc(x.n)+'"><title>'+esc(x.n)+' · '+x.C.length+' บัญชี</title><circle class="am-hl" r="30"/><g class="am-pn"><ellipse cy="2" rx="9" ry="3" fill="#1e1b4b" opacity=".12"/><path d="M0 0s-11-12-11-20a11 11 0 0 1 22 0c0 8-11 20-11 20z" fill="#6c4df6"/><circle cy="-20" r="4.2" fill="#fff"/></g><g transform="translate('+(-w/2)+' 10)"><rect class="am-lb" width="'+w+'" height="44" rx="12"/><text class="am-t1" x="'+w/2+'" y="20" text-anchor="middle">'+esc(nm)+'</text><text class="am-t2" x="'+w/2+'" y="36" text-anchor="middle">'+x.C.length+' บัญชี</text></g></g>';};
   return'<section class="as-sec am"><div class="as-sh">'+AS_I.set+'<b>เลือกเมืองปลายทาง</b><small>เมือง = ชุดบัญชี · แตะเมืองแล้วกดออกเดินทาง (แตะสองครั้งเพื่อไปทันที)</small>'+amSw('map')+'</div>'
    +'<div class="am-map"><svg viewBox="0 0 1100 520" preserveAspectRatio="xMidYMid meet"><defs><pattern id="amWv" width="120" height="60" patternUnits="userSpaceOnUse"><path class="am-wv" d="M10 30q10-8 20 0t20 0"/><path class="am-wv" d="M70 55q10-8 20 0t20 0"/></pattern></defs>'+AM_BG
-   +'<path class="am-rt" d="'+d+'"/>'+T.map(city).join('')+'<g transform="translate('+AM_H[0]+' '+AM_H[1]+')" class="am-home"><rect x="-62" y="-16" width="124" height="30" rx="15"/><text y="4" text-anchor="middle">สนามบิน AdPilot</text></g>'
+   +AM_LIFE+'<path class="am-rt" d="'+d+'"/>'+T.map(city).join('')+'<g transform="translate('+AM_H[0]+' '+AM_H[1]+')" class="am-home"><rect x="-62" y="-16" width="124" height="30" rx="15"/><text y="4" text-anchor="middle">สนามบิน AdPilot</text></g>'
    +'<g class="am-pl" style="offset-path:path(\''+d+'\')"><path d="M14 -12 -14 0l8 3 3 9z" fill="#6c4df6"/><path d="M-6 3 14-12-3 12z" fill="#a996ff"/></g></svg>'
    +(S.length>AM_SL.length?'<span class="am-more">อีก '+(S.length-AM_SL.length)+' ชุด ดูได้ในมุมมองการ์ด</span>':'')+'</div>'
    +'<div class="am-cp"><div class="am-ds"><small>ปลายทาง</small><b>'+esc(cur.n)+'</b><span class="am-ac">'+cur.C.slice(0,6).map(a=>'<i>'+esc(a.name)+'</i>').join('')+(cur.C.length>6?'<i>+'+(cur.C.length-6)+'</i>':'')+'</span></div>'
