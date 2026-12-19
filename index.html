@@ -12079,11 +12079,11 @@ document.addEventListener('input',e=>{if(e.target.id!=='pqQ')return;const t=e.ta
 /* R816 Audi: one place to see every ad whose name has id.xxx or the wrong post ID */
 function pqBad(A){return A.filter(x=>x.pid&&pqIdName(x.a.n,x.pid)).sort((x,y)=>((y.a.st==='ACTIVE')-(x.a.st==='ACTIVE'))||((+y.a.sp||0)-(+x.a.sp||0)));}
 function pqBadH(A){const L=pqBad(A);if(!L.length)return'<div class="pq-bad ok">'+I('check','s')+'<span>ชื่อแอดทุกตัวมี ID โพสต์ตรงกับโพสต์ที่แอดใช้อยู่</span></div>';
- const on=L.filter(x=>x.a.st==='ACTIVE').length,xx=L.filter(x=>!/^\d{6,}$/.test((String(x.a.n).match(/\bid\.([^\s\]\-–]*)/i)||[])[1]||'')).length;
+ const on=L.filter(x=>x.a.st==='ACTIVE').length,xx=L.filter(x=>!/^\d{6,}$/.test((String(x.a.n).match(/\bid\.(?:\s*(?=\d)|)([^\s\]\-–]*)/i)||[])[1]||'')).length;
  return'<div class="pq-bad">'+I('edit','s')+'<div><b>ชื่อแอดที่ ID โพสต์ผิด '+L.length+' แอด</b><small>เปิดอยู่ '+on+' · ยังเป็น id.xxx '+xx+' · ID ไม่ตรงโพสต์ '+(L.length-xx)+'</small></div><button type="button" class="btn pri sm" data-pqbad="1">ดูทั้งหมด</button></div>';}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-pqbad]');if(!b)return;e.preventDefault();const L=pqBad(pqAll());if(!L.length)return;const q=$('pqQ');q.value=L.map(x=>x.a.id).join(', ');q.style.height='auto';q.style.height=Math.min(160,q.scrollHeight)+'px';renderPq();});
-function pqIdName(n,pid){n=String(n||'');const m=n.match(/\bid\.([^\s\]\-–]*)/i);if(!m||!pid||m[1]===String(pid))return null;return n.slice(0,m.index)+'id.'+pid+n.slice(m.index+m[0].length);}
-function pqFixH(x){const nn=pqIdName(x.a.n,x.pid);if(!nn)return'';const m=String(x.a.n).match(/\bid\.([^\s\]\-–]*)/i);
+function pqIdName(n,pid){n=String(n||'');const m=n.match(/\bid\.(?:\s*(?=\d)|)([^\s\]\-–]*)/i);if(!m||!pid||m[1]===String(pid))return null;return n.slice(0,m.index)+'id.'+pid+n.slice(m.index+m[0].length);}
+function pqFixH(x){const nn=pqIdName(x.a.n,x.pid);if(!nn)return'';const m=String(x.a.n).match(/\bid\.(?:\s*(?=\d)|)([^\s\]\-–]*)/i);
  /* R815 Audi: a different real ID in the name is a real mistake (each draft-built ad gets its own post) -> same orange box as id.xxx */
  if(/^\d{6,}$/.test(m[1]))return'<div class="pq-fix" data-pqfw="'+esc(x.a.id)+'"><div class="pq-fxt">'+I('edit','s')+'<span>ID ในชื่อแอด <code>'+esc(m[0])+'</code> ไม่ตรงกับโพสต์ที่แอดใช้อยู่ ควรเป็น <code>id.'+esc(x.pid)+'</code></span></div><button type="button" class="btn pri sm" data-pqfix="'+esc(x.a.id)+'">แก้ ID ในชื่อแอด</button></div>';
  return'<div class="pq-fix" data-pqfw="'+esc(x.a.id)+'"><div class="pq-fxt">'+I('edit','s')+'<span>ชื่อแอดยังไม่มี ID โพสต์ (<code>'+esc(m[0])+'</code>)</span></div><button type="button" class="btn pri sm" data-pqfix="'+esc(x.a.id)+'">ใส่ ID โพสต์ในชื่อแอด</button></div>';}
