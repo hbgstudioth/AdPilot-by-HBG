@@ -1014,7 +1014,7 @@ label.f{font-size:12px;margin-bottom:4px}
 .step .why:not(.open)::after{content:"";position:absolute;right:0;bottom:0;width:40%;height:1.5em;background:linear-gradient(90deg,transparent,var(--t2))}
 /* --- motion --- */
 .bgfx{background:var(--pg)}
-.bgfx::before{content:"";position:absolute;inset:-2px;background-image:radial-gradient(color-mix(in srgb,var(--nv) 13%,transparent) 1px,transparent 1.2px);background-size:22px 22px;-webkit-mask-image:radial-gradient(ellipse 70% 60% at 50% 0%,#000 20%,transparent 75%);mask-image:radial-gradient(ellipse 70% 60% at 50% 0%,#000 20%,transparent 75%);animation:gridDrift 40s linear infinite}
+.bgfx::before{content:"";position:absolute;inset:-2px;background-image:radial-gradient(color-mix(in srgb,var(--nv) 13%,transparent) 1px,transparent 1.2px);background-size:22px 22px;-webkit-mask-image:radial-gradient(ellipse 70% 60% at 50% 0%,#000 20%,transparent 75%);mask-image:radial-gradient(ellipse 70% 60% at 50% 0%,#000 20%,transparent 75%);animation:none}/* R865 the dotted grid no longer drifts: moving its background repainted the whole screen (and every blurred glass card on top) about 60 times a second */
 @keyframes gridDrift{to{background-position:22px 22px}}
 .bgfx i{opacity:.28!important;filter:blur(10px)}
 .bgfx i:nth-child(1){background:radial-gradient(circle,color-mix(in srgb,#6c5ce7 30%,transparent),transparent 65%)!important}
@@ -9080,7 +9080,7 @@ const decH=dec.map((x,k)=>k%3===0?pot(x):k%3===1?bench(x):lamp(x)).join('');
  var AMFLY=0;
  function amFly(){const S=asSets(),x=S.find(z=>z.id===amSel);if(!x)return;const C=byIds(x.ids);if(!C.length)return;const T=$g('asTop'),sv=T&&T.querySelector('svg.ah'),u=sv&&sv.querySelector('.am-c.on'),pl=sv&&sv.querySelector('.ah-scn'),g=$g('asTop').querySelector('[data-amgo]');if(g){g.disabled=true;g.classList.add('busy');}
   LS.set('ap-accsets',S.map(z=>z.id===x.id?{...z,u:Date.now()}:z));const done=()=>openC(C);
-  /* R865 Ham: zooming the SVG group made Chrome repaint the whole vector scene every frame and it flickered in the real app.
+  /* R866 Ham: zooming the SVG group made Chrome repaint the whole vector scene every frame and it flickered in the real app.
     Zoom the <svg> element itself instead (one GPU layer), and hold back spend redraws while the zoom runs. */
   if(!sv||matchMedia('(prefers-reduced-motion: reduce)').matches){done();return;}AMFLY=1;const sr=sv.getBoundingClientRect(),ur=u?u.getBoundingClientRect():sr;sv.style.transformOrigin=(ur.left+ur.width/2-sr.left).toFixed(1)+'px '+(ur.top+ur.height*.62-sr.top).toFixed(1)+'px';u&&u.classList.add('go');sv.getBoundingClientRect();sv.classList.add('zoom');setTimeout(()=>{AMFLY=0;done();},1050);}
  $g('asTop').onkeydown=e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches('[data-amc]')){e.preventDefault();const id=e.target.dataset.amc;if(id===amSel)amFly();else{amSel=id;drawTop();const n=$g('asTop').querySelector('[data-amc="'+id+'"]');if(n)n.focus();}return;}if((e.key==='Enter'||e.key===' ')&&e.target.matches('[data-aso],[data-asadd]')){e.preventDefault();e.target.click();}};
@@ -11347,7 +11347,7 @@ function renderCpAl(){let w=$('cpAlW');const bar=document.querySelector('#v-perf
 /* R526 laser highlight on table rows that match the over-target alert (ads, and the ad sets / campaigns holding them) */
 function cpMark(){try{const {L}=cpOver(),M=L.filter(x=>x.on||R518CP.only==='all'),ids=new Set(M.map(x=>x.d.id||x.d.n)),cn=new Set(M.map(x=>x.c)),an=new Set(M.filter(x=>x.a).map(x=>akey(x.a))),rs=pfRows();
  document.querySelectorAll('#perf tbody tr[data-i],#v-performance .pfc[data-i]').forEach(tr=>{const r=rs[+tr.dataset.i];let hit=false;if(r){if(LV==='d')hit=ids.has(r.id||r.n);else if(LV==='a')hit=an.has(akey(r));else hit=cn.has(r.n);}
-  tr.classList.toggle('cp-ov',hit);});const t=$('perf');if(t){const w=t.offsetWidth;if(w)t.style.setProperty('--trw',w+'px');else if(!cpMark.rt){cpMark.rt=1;setTimeout(()=>{cpMark.rt=0;cpMark();},400);}}}catch(e){}}
+  tr.classList.toggle('cp-ov',hit);});const t=$('perf');if(t){const w=t.offsetWidth;if(w)t.style.setProperty('--trw',w+'px');else if(!cpMark.rt){cpMark.rt=1;/* R865 table hidden (another page is open): wait for a page change instead of re-checking every 0.4 s forever */const go=()=>{cpMark.rt=0;removeEventListener('hashchange',hc);cpMark();},hc=()=>setTimeout(go,80);if(t.offsetParent===null)addEventListener('hashchange',hc);else setTimeout(go,400);}}}catch(e){}}
 {const _rp=renderPerf;renderPerf=function(){const r=_rp.apply(this,arguments);requestAnimationFrame(cpMark);return r;};const _ra=renderCpAl;renderCpAl=function(){const r=_ra.apply(this,arguments);requestAnimationFrame(cpMark);return r;};}
 function cpGo(id){const x=cpOver().L.find(y=>(y.d.id||y.d.n)===id);if(!x)return;const d=x.d;
  SELX.c.clear();SELX.a.clear();SELX.d.clear();if(x.c)SELX.c.add(x.c);if(x.a)SELX.a.add(akey(x.a));PTY='all';PST='all';SORT=null;LV='d';try{if(PQ&&$('pfQ')){$('pfQ').value='';qRun();}}catch(e){}
@@ -18338,7 +18338,7 @@ window.__billRoute=()=>{draw();if(!DATA&&!ST.busy&&window.__apGraph&&window.__ap
    bar.addEventListener('click',e=>{const b=e.target.closest('[data-dg]');if(!b)return;const g=b.dataset.dg,G=GR.find(x=>x[0]===g);const tabs=[...t.querySelectorAll(':scope>[data-dt]')];const want=last[g]&&tabs.find(x=>x.dataset.dt===last[g])||tabs.find(x=>gOf(x.dataset.dt)===g);if(want)want.click();});}
   const tabs=[...t.querySelectorAll(':scope>[data-dt]')];tabs.forEach(b=>{b.dataset.dgk=gOf(b.dataset.dt);});
   const on=tabs.find(b=>b.classList.contains('on'))||tabs[0];const cg=on?gOf(on.dataset.dt):'ov';if(on)last[cg]=on.dataset.dt;
-  GR.forEach(g=>t.classList.toggle('dg-'+g[0],g[0]===cg));t.classList.add('dg-on');
+  GR.forEach(g=>{if(t.classList.contains('dg-'+g[0])!==(g[0]===cg))t.classList.toggle('dg-'+g[0],g[0]===cg);});if(!t.classList.contains('dg-on'))t.classList.add('dg-on');/* R865 classList.add always rewrites the class attribute, which fired this observer again: the page repainted every frame and kept the CPU busy */
   const num=g=>tabs.filter(b=>b.dataset.dgk===g).reduce((n,b)=>{const x=b.querySelector('.dt-n,.dt-b,b,.bdg');const v=x?parseInt((x.textContent||'').replace(/\D/g,'')):0;return n+(g==='fix'&&v?v:0);},0);
   const H=GR.filter(g=>tabs.some(b=>b.dataset.dgk===g[0])).map(g=>{const n=num(g[0]);return'<button type="button" role="tab" data-dg="'+g[0]+'" aria-selected="'+(g[0]===cg)+'" class="'+(g[0]===cg?'on':'')+'">'+ic(g[2])+'<span>'+g[1]+'</span>'+(n?'<b>'+n+'</b>':'')+'</button>';}).join('');
   if(bar.dataset.h!==H){bar.innerHTML=H;bar.dataset.h=H;}}
