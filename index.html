@@ -6946,6 +6946,45 @@ html:not(#_) #fbg .as-chip{flex:none;max-width:none;white-space:nowrap}
 #fbg .am-jt{stroke:#cbbff7;stroke-width:1.6;stroke-dasharray:4 5;fill:none}
 #fbg .am-arm{animation:amHi 2.4s ease-in-out infinite;transform-box:fill-box;transform-origin:0 100%}@keyframes amHi{50%{transform:rotate(-30deg)}}
 @media(prefers-reduced-motion:reduce){#fbg .am-life *{animation:none!important}#fbg .am-fj{opacity:1}}
+/* R847 shophouse row (replaces the city map) */
+#fbg .ah-map{background:linear-gradient(#e9e6ff 50%,#e6e2f8 50%)}
+#fbg .ah .am-lb{filter:drop-shadow(0 2px 3px rgba(76,53,201,.12))}#fbg .ah .ah-blb{fill:#2b2150;stroke:#ff6fae}#fbg .ah .ah-isbar .am-t1{fill:#ffd5e8}#fbg .ah .ah-isbar .am-t2{fill:#c9b8ff}#fbg .ah .ah-isbar.on .am-lb{fill:#ff3d8f;stroke:#ff3d8f}#fbg .ah .ah-isbar.on .am-t1{fill:#fff}#fbg .ah .ah-isbar.on .am-t2{fill:#ffe0ee}
+#fbg .ah .am-t1{font-size:14px}#fbg .ah .am-t2{font-size:11px}
+#fbg .ah-sel{fill:none;stroke:#6c4df6;stroke-width:3;opacity:0;transition:opacity .4s}#fbg .am-c:hover .ah-sel{opacity:.35}#fbg .am-c.on .ah-sel{opacity:1;animation:ahSel 2.4s ease-in-out infinite}@keyframes ahSel{50%{stroke-width:5;stroke:#a996ff}}
+#fbg .ah-isbar .ah-sel{stroke:#ff3d8f}
+#fbg .ah-svc{font:700 9px Prompt,sans-serif;letter-spacing:.2em;fill:#7a6fb0}#fbg .ah-rc{font:600 6.5px Prompt,sans-serif;letter-spacing:.15em;fill:#a39cc4}#fbg .ah-dj{font:700 9px Prompt,sans-serif;fill:#c9b8ff}
+#fbg .ah-rent{font:600 12px Prompt,sans-serif;fill:#c25454}#fbg .ah-emp{font:500 13px Prompt,sans-serif;fill:#b4aad8}
+#fbg .ah-neon{font:700 13px Prompt,sans-serif;letter-spacing:.12em;fill:#ff6fae;filter:drop-shadow(0 0 3px #ff6fae);animation:ahNeon 5s infinite}@keyframes ahNeon{0%,40%,44%,48%,100%{opacity:1}42%,46%{opacity:.35}}
+#fbg .ah-birds path{fill:none;stroke:#9a8fc9;stroke-width:1.5;stroke-linecap:round}#fbg .ah-birds>g{animation:ahBd 30s linear infinite}@keyframes ahBd{0%{transform:translateX(-200px)}100%{transform:translateX(900px)}}
+#fbg .ah-cl{animation:ahCl 60s linear infinite}@keyframes ahCl{0%,100%{transform:translateX(0)}50%{transform:translateX(60px)}}
+#fbg .ah-sun{animation:ahSun 6s ease-in-out infinite;transform-box:fill-box;transform-origin:center}@keyframes ahSun{50%{transform:scale(1.08)}}
+#fbg .ah-wk .ah-l1{animation:ahL .7s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 0}#fbg .ah-wk .ah-l2{animation:ahL .7s ease-in-out infinite alternate-reverse;transform-box:fill-box;transform-origin:50% 0}@keyframes ahL{from{transform:rotate(22deg)}to{transform:rotate(-22deg)}}
+#fbg .ah-wk{animation:ahStep .35s ease-in-out infinite alternate}@keyframes ahStep{to{transform:translateY(-1.2px)}}
+#fbg .ah-walk{animation:ahWalk 40s linear infinite}#fbg .ah-walk.rv{animation-name:ahWalkR}@keyframes ahWalk{from{transform:translateX(-60px)}to{transform:translateX(var(--d))}}@keyframes ahWalkR{from{transform:translateX(var(--d))}to{transform:translateX(-60px)}}
+#fbg .ah-car{animation:ahWalkR 16s linear infinite;animation-delay:-6s}
+#fbg .ah-pace{animation:ahPace 9s ease-in-out infinite}@keyframes ahPace{0%,8%{transform:translateX(0)}42%,58%{transform:translateX(-40px)}92%,100%{transform:translateX(0)}}
+#fbg .ah-treat .ah-arm{animation:ahTr 2.2s ease-in-out infinite;transform-box:fill-box;transform-origin:0 100%}@keyframes ahTr{50%{transform:rotate(-14deg) translateY(-1px)}}
+#fbg .ah-zap{animation:ahZap 2.2s infinite}@keyframes ahZap{0%,40%,100%{opacity:.25}50%,60%{opacity:1;fill:#ff6fae}}
+#fbg .ah-ecg{stroke-dasharray:30;animation:ahEcg 2s linear infinite}@keyframes ahEcg{from{stroke-dashoffset:30}to{stroke-dashoffset:-30}}
+#fbg .ah-nod{animation:ahNod 4s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}@keyframes ahNod{50%{transform:rotate(-3deg)}}
+#fbg .ah-sit{animation:ahSit 3s ease-in-out infinite}@keyframes ahSit{50%{transform:translateY(-1px)}}#fbg .ah-ph{animation:ahPh 3s infinite}@keyframes ahPh{0%,60%{fill:#1e1b4b}70%,90%{fill:#7fe3ff}}
+#fbg .ah-glow{animation:ahGlw 5s ease-in-out infinite}@keyframes ahGlw{50%{opacity:.2}}
+#fbg .ah-sway{animation:ahSw 5s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}@keyframes ahSw{50%{transform:rotate(3deg)}}
+#fbg .ah-ring{animation:ahRg 3s ease-in-out infinite}@keyframes ahRg{50%{stroke:#fff}}
+#fbg .ah-str circle{animation:ahTw 1.6s ease-in-out infinite}@keyframes ahTw{50%{opacity:.25}}
+#fbg .ah-bm{opacity:.18;transform-box:view-box;animation:ahBm 3s ease-in-out infinite alternate}#fbg .ah-bm.b2{animation-delay:-1.5s}@keyframes ahBm{0%{opacity:.08}100%{opacity:.3}}
+#fbg .ah-disco>*{animation:ahDs 4s linear infinite;transform-box:fill-box;transform-origin:center}@keyframes ahDs{to{transform:rotate(360deg)}}
+#fbg .ah-spin{animation:ahTw .8s infinite}
+#fbg .ah-dance{animation:ahDn .9s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 100%}#fbg .ah-dance.d2{animation-delay:-.3s}#fbg .ah-dance.d3{animation-delay:-.6s}@keyframes ahDn{from{transform:translateY(0) rotate(-5deg)}to{transform:translateY(-3px) rotate(5deg)}}
+#fbg .ah-dance .ah-arm{animation:ahUp .45s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:0 100%}@keyframes ahUp{to{transform:rotate(-120deg)}}
+#fbg .ah-bob{animation:ahSit .5s ease-in-out infinite alternate}
+#fbg .ah-shake .ah-arm{animation:ahSh .25s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:0 100%}@keyframes ahSh{from{transform:rotate(-40deg)}to{transform:rotate(-70deg) translateY(-2px)}}
+#fbg .ah-pulse{animation:ahGlw 2s ease-in-out infinite}
+#fbg .ah-talk{animation:ahTk 4s ease-in-out infinite;transform-box:fill-box;transform-origin:80% 100%}@keyframes ahTk{0%,15%,85%,100%{opacity:0;transform:scale(.6)}25%,75%{opacity:1;transform:scale(1)}}
+#fbg .ah-in{animation:ahIn 7s ease-in-out infinite;opacity:0}@keyframes ahIn{0%{transform:translateX(-90px);opacity:0}8%{opacity:1}60%{transform:translateX(0);opacity:1}75%{transform:translate(0,-10px) scale(.85);opacity:0}100%{opacity:0}}
+#fbg .ah-scn{transition:transform 1s cubic-bezier(.5,.05,.3,1)}#fbg .ah-scn.zoom{transform:scale(2.6)}
+@media(max-width:760px){#fbg .ah-map{overflow-x:auto}#fbg .ah-map svg.ah{min-width:860px;max-height:none}}
+@media(prefers-reduced-motion:reduce){#fbg .ah *{animation:none!important;transition:none!important}#fbg .ah-in{opacity:0}#fbg .ah-walk{display:none}}
 /* R834 rename sets inline */
 #fbg .as-nm{display:flex;align-items:center;gap:6px;min-width:0}#fbg .as-nm b{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #fbg .as-set .as-nm b{font-size:13px;font-weight:600;color:#1e1b4b}
@@ -8606,32 +8645,105 @@ function picker(L,pre){asEd=null;/* R842 reload while picking stays on the picke
  const byIds=ids=>L.filter(a=>ids.includes(a.account_id));
  /* R832 Audi: account sets as cities on an imaginary map (default view); card view kept behind a switch */
  const asVw=()=>{try{return localStorage.getItem('ap-asvw')||'map';}catch(e){return'map';}};
- const amSw=v=>'<span class="am-sw" role="group" aria-label="มุมมองชุดบัญชี"><button type="button" data-amvw="map" class="'+(v==='map'?'on':'')+'">แผนที่</button><button type="button" data-amvw="card" class="'+(v==='card'?'on':'')+'">การ์ด</button></span>';
- const AM_SL=[[215,135],[560,100],[680,228],[900,282],[330,238],[455,398],[965,372],[150,232],[735,120],[845,372],[300,92],[520,232],[895,104]],AM_H=[640,474];
- const AM_BG='<rect width="1100" height="520" fill="#eef0ff"/><g class="am-gr">'+[1,2,3,4,5,6,7,8,9,10].map(i=>'<line x1="'+i*100+'" y1="0" x2="'+i*100+'" y2="520"/>').join('')+[1,2,3,4,5].map(i=>'<line x1="0" y1="'+i*100+'" x2="1100" y2="'+i*100+'"/>').join('')+'</g><rect width="1100" height="520" fill="url(#amWv)"/>'
-  +['M90 120c40-60 150-70 210-40s90 10 120 50 10 110-40 140-60 80-130 70-150-40-170-100 -20-80 10-120z','M470 70c60-40 170-30 230 10s70 80 40 120-10 90-70 110-150 10-200-30-70-110-40-160 10-30 40-50z','M800 230c50-40 150-40 200 10s30 120-30 160-140 40-190 0-40-120 20-170z','M380 360c40-20 110-20 140 10s10 80-40 100-100 10-120-20 -10-70 20-90z','M860 90c20-15 60-12 70 8s-10 40-35 42-50-30-35-50z'].map(d=>'<path class="am-co" d="'+d+'"/><path class="am-ld" d="'+d+'"/>').join('')
-  +'<path class="am-ld" d="M640 400c14-10 40-8 46 6s-8 26-26 26-32-20-20-32z"/><ellipse class="am-lk" cx="600" cy="175" rx="30" ry="15"/>'
-  +[[120,262],[134,268],[300,190],[314,196],[620,150],[634,156],[860,330],[874,336],[420,430],[436,436],[700,300]].map(([x,y])=>'<path class="am-tr" d="M'+x+' '+y+'l6 -12 6 12z"/>').join('')
-  +[[370,180,1],[395,188,.8],[520,290,.9],[815,405,.8]].map(([x,y,k])=>'<path class="am-mt" d="M'+x+' '+y+'l'+14*k+' '+(-22*k)+' '+14*k+' '+22*k+'z"/>').join('')
-  +'<text class="am-rn" x="170" y="312">ดินแดนตะวันตก</text><text class="am-rn" x="545" y="318">ที่ราบกลาง</text>'
-  +'<g transform="translate(1048 470)"><circle r="26" fill="#fff" stroke="#e3dcff"/><path d="M0 -22l5 22-5 22-5-22z" fill="#efebff" stroke="#cbbff7"/><path d="M0 -22l5 22h-10z" fill="#6c4df6"/></g>';
-
- /* R833 Audi: a little life on the map (sea, weather, animals, people, traffic). Few items, slow, CI colours */
- const AM_LIFE='<g class="am-life">'
-  +'<g class="am-wvs"><path d="M40 300q12-9 24 0t24 0t24 0"/><path d="M700 470q12-9 24 0t24 0"/><path d="M1000 160q12-9 24 0t24 0"/><path d="M300 30q12-9 24 0t24 0"/><path d="M180 480q12-9 24 0t24 0t24 0"/></g>'
-  +'<g class="am-boat" transform="translate(262 438)"><g><path d="M-22 0h44l-8 10h-28z" fill="#8b6cff"/><path d="M0 -2v-30" stroke="#6c4df6" stroke-width="2"/><path d="M2 -30l18 26h-18z" fill="#fff" stroke="#cbbff7"/><path d="M-2 -26l-14 22h14z" fill="#efebff" stroke="#cbbff7"/><path d="M-30 14q8-5 16 0t16 0t16 0t16 0" class="am-wk"/></g></g>'
-  +'<g class="am-boat b2" transform="translate(1030 215) scale(.7)"><g><path d="M-22 0h44l-8 10h-28z" fill="#f0a48a"/><path d="M0 -2v-26" stroke="#c2512a" stroke-width="2"/><path d="M2 -26l16 22h-16z" fill="#fff" stroke="#f3c9b8"/><path d="M-30 14q8-5 16 0t16 0t16 0t16 0" class="am-wk"/></g></g>'
-  +'<g class="am-fish" transform="translate(745 418)"><g class="am-fj"><path d="M-9 0q9-8 18 0q-9 8-18 0z" fill="#f2a25c"/><path d="M-9 0l-6-5v10z" fill="#f2a25c"/><circle cx="5" cy="-1" r="1.2" fill="#1e1b4b"/></g><path class="am-spl" d="M-14 12q4-6 8 0M6 12q4-6 8 0"/></g>'
-  +'<g class="am-fish f2" transform="translate(58 360) scale(.85)"><g class="am-fj"><path d="M-9 0q9-8 18 0q-9 8-18 0z" fill="#7fc8e8"/><path d="M-9 0l-6-5v10z" fill="#7fc8e8"/><circle cx="5" cy="-1" r="1.2" fill="#1e1b4b"/></g><path class="am-spl" d="M-14 12q4-6 8 0M6 12q4-6 8 0"/></g>'
-  +'<g transform="translate(92 462)"><path d="M-30 6q0-20 30-20q26 0 30 16l10-8v18l-10-6q-6 10-30 10q-30 0-30-10z" fill="#9fb3f5"/><circle cx="14" cy="-2" r="1.6" fill="#1e1b4b"/><g class="am-spout"><path d="M0 -16q-2-10-8-14M0 -16q2-10 8-14M0 -16v-14" stroke="#b9cbff" stroke-width="2" fill="none" stroke-linecap="round"/></g></g>'
-  +'<g class="am-storm" transform="translate(990 52)"><path d="M-34 8a14 14 0 0 1 6-24a18 18 0 0 1 32-6a14 14 0 0 1 24 10a11 11 0 0 1-2 20z" fill="#d9d3f3" stroke="#c4bce9"/><path class="am-bolt" d="M2 10l-8 14h7l-5 14 14-19h-7l5-9z" fill="#ffd25a"/><g class="am-rain"><path d="M-22 16l-4 10M-10 18l-4 10M14 16l-4 10M24 14l-4 10"/></g></g>'
-  +'<g class="am-birds" transform="translate(360 56)"><g><path d="M0 0q5-5 10 0q5-5 10 0"/><path d="M18 -10q4-4 8 0q4-4 8 0"/><path d="M-14 -8q4-4 8 0q4-4 8 0"/></g></g>'
-  +'<g class="am-jet"><g transform="translate(0 26)"><path d="M-70 0h56" class="am-jt"/><path d="M0 0l-14-5-2 5 2 5zM-8 0l-6-9h-3l3 9-3 9h3z" fill="#a996ff"/></g></g>'
-  +'<g class="am-ppl" transform="translate(160 300)"><g><circle cy="-13" r="3" fill="#f2a25c"/><path d="M0 -10v9M0 -1l-3 7M0 -1l3 7M-4 -7l8 0" stroke="#6c4df6" stroke-width="2" stroke-linecap="round"/></g><g transform="translate(12 0)" class="am-wave1"><circle cy="-13" r="3" fill="#f6c6a0"/><path d="M0 -10v9M0 -1l-3 7M0 -1l3 7M0 -8l-4 2" stroke="#1f9e6a" stroke-width="2" stroke-linecap="round"/><path class="am-arm" d="M0 -8l5 -6" stroke="#1f9e6a" stroke-width="2" stroke-linecap="round"/></g></g>'
-  +'<g class="am-ppl" transform="translate(712 300)"><circle cy="-13" r="3" fill="#f6c6a0"/><path d="M0 -10v9M0 -1l-3 7M0 -1l3 7M-4 -7l8 0" stroke="#e07b39" stroke-width="2" stroke-linecap="round"/><path d="M8 6h14v-6h-14z" fill="#fff" stroke="#cbbff7"/><path d="M8 0l7-6 7 6" fill="#efebff" stroke="#cbbff7"/></g>'
-  +'<g class="am-deer" transform="translate(112 212)"><path d="M-12 0q0-8 10-8h10l4-8 3 1-2 7q4 1 4 6v2h-3v8h-2v-7h-12v7h-2v-7l-4 0v7h-2z" fill="#c9a27a"/><path d="M8 -16l-3-6M8 -16l3-6M5 -19l-3-2M11 -19l3-2" stroke="#a7825c" stroke-width="1.4" stroke-linecap="round"/></g>'
-  +'<g class="am-ele" transform="translate(880 420) scale(.9)"><path d="M-18 4q0-16 18-16q16 0 18 12q6 2 6 10v10h-3v-8q-2 0-3 2v6h-4v-6h-18v6h-4v-6q-4 0-4-4v6h-4z" fill="#b8b2d9"/><circle cx="10" cy="-4" r="1.3" fill="#1e1b4b"/></g>'
-  +'</g>';
+ const amSw=v=>'<span class="am-sw" role="group" aria-label="มุมมองชุดบัญชี"><button type="button" data-amvw="map" class="'+(v==='map'?'on':'')+'">ตึกแถว</button><button type="button" data-amvw="card" class="'+(v==='card'?'on':'')+'">การ์ด</button></span>';
+ /* R847 Ham: account sets as a row of cut-away shophouses (default view): every set is a beauty clinic, DOT is a pub & bar. Doctors, nurses and customers move inside, people walk the street. Card view kept behind a switch */
+ const AM_N=12,AH_W=150,AH_H=520,AH_PAL=[['#f3eeff','#e4dafe','#c9b8ff'],['#eaf7f1','#d3efe1','#8fd3b1'],['#fff2ea','#fbdccb','#f2a884'],['#ebf3ff','#d6e5ff','#9dbcf5'],['#fdeef4','#f8d6e4','#ef9fbf'],['#fff8e4','#f6e8ba','#e8c565']];
+ const ahBar=x=>/(^|[^a-z])dot([^a-z]|$)/i.test(x.n);
+ /* a person, feet at (x,y). o: sk skin, hr hair, sh top, pt legs, k kind (doc|nur|cus), w walking, st sitting, f facing left, c extra class, it held item */
+ const ahP=(x,y,o)=>{const sk=o.sk||'#f6c6a0',hr=o.hr||'#3b2a4a',sh=o.sh||'#8b6cff',pt=o.pt||'#4c3f7a';let b='';
+  if(o.st)b+='<path d="M-3 -12h9v11M1 -12h8v11" stroke="'+pt+'" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>';
+  else b+='<g class="ah-lg"><path class="ah-l1" d="M-2.2 -12v11.5" stroke="'+pt+'" stroke-width="3.2" stroke-linecap="round"/><path class="ah-l2" d="M2.2 -12v11.5" stroke="'+pt+'" stroke-width="3.2" stroke-linecap="round"/></g>';
+  if(o.k==='doc')b+='<rect x="-7" y="-27" width="14" height="17" rx="5" fill="#fff" stroke="#d9d2f5"/><path d="M0 -26v15" stroke="#d9d2f5"/><rect x="-3" y="-26" width="6" height="6" rx="2" fill="'+sh+'"/><path d="M-3 -25q-2 7 3 9q5-2 3-9" fill="none" stroke="#4c3f7a" stroke-width="1"/>';
+  else if(o.k==='nur')b+='<rect x="-6.5" y="-26" width="13" height="15" rx="5" fill="'+sh+'"/><path d="M-6 -14h12" stroke="#fff" stroke-width="1.2" opacity=".6"/>';
+  else b+='<rect x="-6" y="-26" width="12" height="15" rx="5" fill="'+sh+'"/>';
+  b+='<g class="ah-arm"><path d="M5 -23l3 8" stroke="'+(o.k==='doc'?'#fff':sh)+'" stroke-width="3" stroke-linecap="round"/>'+(o.it||'')+'</g><circle cy="-31" r="5" fill="'+sk+'"/><path d="M-5.2 -31.5a5.2 5.2 0 0 1 10.4 0q-3-2-6-1.5q-3 .5-4.4 1.5z" fill="'+hr+'"/>'+(o.long?'<path d="M-5 -32q-1.5 6 .5 9M5 -32q1.5 6-.5 9" stroke="'+hr+'" stroke-width="2.4" fill="none" stroke-linecap="round"/>':'')+(o.k==='nur'?'<path d="M-4 -35.5h8v-2.6q-4-1.6-8 0z" fill="#fff" stroke="#f0c4d6" stroke-width=".8"/><path d="M0 -37.3v1.6M-.8 -36.5h1.6" stroke="#e5528c" stroke-width=".7"/>':'');
+  return'<g transform="translate('+x+' '+y+')"><g class="'+(o.w?'ah-wk ':'')+(o.c||'')+'"'+(o.d?' style="animation-delay:'+o.d+'s"':'')+'><g'+(o.f?' transform="scale(-1 1)"':'')+'>'+b+'</g></g></g>';};
+ const ahPlant=(x,y,s)=>'<g transform="translate('+x+' '+y+') scale('+(s||1)+')"><path d="M-6 0h12l-2 -10h-8z" fill="#fff" stroke="#d9d2f5"/><g class="ah-sway"><path d="M0 -10q-10-8-6-20M0 -10q9-6 7-18M0 -10q-1-10 1-24" stroke="#5fb98c" stroke-width="2" fill="none"/><ellipse cx="-6" cy="-29" rx="4" ry="6.5" fill="#8fd3b1"/><ellipse cx="7" cy="-27" rx="4" ry="6.5" fill="#8fd3b1"/><ellipse cx="1" cy="-34" rx="3.5" ry="6" fill="#5fb98c"/></g></g>';
+ const ahLamp=(x,y,on)=>'<g transform="translate('+x+' '+y+')"><path d="M0 0v8" stroke="#b9aee0"/><path d="M-7 14h14l-3 -6h-8z" fill="'+(on||'#6c4df6')+'"/><path class="ah-glow" d="M-7 14h14l16 44h-46z" fill="#fff6c9" opacity=".35"/></g>';
+ /* beauty clinic: upstairs treatment room, downstairs lobby */
+ const ahClinic=(w,p,i)=>{const o=(w-AH_W)/2,F=(s,v)=>'<g transform="translate('+(o+s)+' 0)">'+v+'</g>',sk=['#f6c6a0','#e8b48c','#f3d3b8'][i%3];
+  return'<rect y="150" width="'+w+'" height="140" fill="'+p[0]+'"/><rect y="262" width="'+w+'" height="28" fill="'+p[1]+'"/>'
+   +'<rect y="300" width="'+w+'" height="140" fill="'+p[0]+'"/><rect y="412" width="'+w+'" height="28" fill="'+p[1]+'"/>'
+   +F(0,'<g><rect x="12" y="166" width="30" height="38" rx="4" fill="#e7f3ff" stroke="#fff" stroke-width="3"/><path d="M27 168v34M14 185h26" stroke="#fff" stroke-width="2"/>'
+    +'<circle cx="118" cy="186" r="15" fill="#fff" stroke="'+p[2]+'" stroke-width="2.5" class="ah-ring"/><circle cx="118" cy="186" r="10" fill="#f4fbff"/><path d="M114 181q4-3 8 0" stroke="#d6ecff" stroke-width="2" fill="none"/>'
+    +'<text x="82" y="176" text-anchor="middle" class="ah-svc">GLOW</text><path d="M68 181h28" stroke="'+p[2]+'" stroke-width="1.5"/>'
+    +ahLamp(70,150)
+    +(i%2?''+'<rect x="44" y="248" width="62" height="6" rx="3" fill="#fff" stroke="#d9d2f5"/><path d="M50 254v36M100 254v36" stroke="#c9bff0" stroke-width="2.4"/><rect x="62" y="236" width="20" height="12" rx="2" fill="#4c35c9"/><path d="M58 248h28" stroke="#4c35c9" stroke-width="2"/><rect x="88" y="240" width="9" height="8" rx="2" fill="'+p[2]+'"/>'
+    +'<path d="M18 290v-20h14M40 290v-20" stroke="#c9bff0" stroke-width="2.4" fill="none"/>'+ahP(26,270,{st:1,sh:['#ff6fae','#f2a25c','#1f9e6a'][i%3],pt:'#4c3f7a',long:1,c:'ah-sit',f:0})
+    +ahP(118,270,{k:'doc',sh:p[2],hr:'#2b2140',st:1,f:1,c:'ah-nod'})+'<path d="M108 290v-20h18v20" stroke="#c9bff0" stroke-width="2.4" fill="none"/>'
+    +'<g class="ah-talk"><rect x="90" y="208" width="22" height="13" rx="6" fill="#fff" stroke="#d9d2f5"/><circle cx="96" cy="214.5" r="1.3" fill="#a996ff"/><circle cx="101" cy="214.5" r="1.3" fill="#a996ff"/><circle cx="106" cy="214.5" r="1.3" fill="#a996ff"/></g>'
+    +ahP(70,290,{k:'nur',sh:'#f7b9d0',pt:'#f7b9d0',hr:'#3b2a4a',long:1,w:1,c:'ah-pace',f:1,it:'<rect x="6" y="-17" width="6" height="8" rx="1" fill="#fff" stroke="#d9d2f5"/>'}):''+'<rect x="38" y="252" width="66" height="8" rx="4" fill="#fff" stroke="#d9d2f5"/><path d="M38 254q-8-12 4-14h10v12z" fill="#fff" stroke="#d9d2f5"/><path d="M48 260v24M96 260v24" stroke="#c9bff0" stroke-width="2.4"/>'
+    +'<g class="ah-pat"><circle cx="46" cy="243" r="5" fill="'+sk+'"/><path d="M42 239a5 5 0 0 1 8 -1" stroke="#fff" stroke-width="3" fill="none"/><rect x="52" y="243" width="40" height="9" rx="4.5" fill="#fff" stroke="#efc6d8"/><rect x="52" y="243" width="22" height="9" rx="4.5" fill="#f7b9d0"/></g>'
+    +'<path d="M18 290v-46" stroke="#c9bff0" stroke-width="2"/><rect x="10" y="236" width="20" height="14" rx="3" fill="#fff" stroke="#d9d2f5"/><path class="ah-ecg" d="M12 244h4l2-4 3 8 2-4h5" stroke="#1f9e6a" stroke-width="1.3" fill="none"/>'
+    +ahP(32,290,{k:'doc',sh:p[2],hr:'#2b2140',c:'ah-treat',it:'<g class="ah-dev"><path d="M8 -15l6 -5" stroke="#6c4df6" stroke-width="2.4" stroke-linecap="round"/><circle class="ah-zap" cx="15" cy="-21" r="2.6" fill="#a996ff"/></g>'})
+    +ahP(118,290,{k:'nur',sh:'#f7b9d0',pt:'#f7b9d0',hr:'#3b2a4a',long:1,w:1,c:'ah-pace',f:1,it:'<rect x="6" y="-17" width="6" height="8" rx="1" fill="#fff" stroke="#d9d2f5"/>'})
+    )+'</g>')
+   +F(0,'<g>'+ahLamp(40,300)+ahLamp(108,300,'#a996ff')
+    +'<rect x="10" y="318" width="50" height="4" rx="2" fill="#fff" stroke="#d9d2f5"/><rect x="10" y="338" width="50" height="4" rx="2" fill="#fff" stroke="#d9d2f5"/>'
+    +[[14,'#f7b9d0'],[21,'#c9b8ff'],[28,'#8fd3b1'],[36,'#fbdccb'],[44,'#f7b9d0'],[52,'#9dbcf5']].map(([x,c],k)=>'<rect x="'+x+'" y="'+(k%2?309:311)+'" width="5" height="'+(k%2?9:7)+'" rx="1.5" fill="'+c+'"/><rect x="'+(x+1)+'" y="'+(k%2?331:329)+'" width="4" height="'+(k%2?7:9)+'" rx="1.5" fill="'+c+'"/>').join('')
+    +ahP(34,418,{k:'nur',sh:'#9fd8c0',pt:'#9fd8c0',long:1,c:'ah-nod'})
+    +'<rect x="10" y="406" width="52" height="34" rx="4" fill="#fff" stroke="#d9d2f5"/><rect x="10" y="406" width="52" height="6" rx="3" fill="'+p[2]+'"/><text x="36" y="430" text-anchor="middle" class="ah-rc">WELCOME</text>'
+    +'<rect x="76" y="320" width="34" height="46" rx="17" fill="#f4fbff" stroke="'+p[2]+'" stroke-width="2"/><path d="M84 332q6-6 12-2" stroke="#d6ecff" stroke-width="2.4" fill="none"/>'
+    +'<rect x="84" y="420" width="50" height="12" rx="5" fill="'+p[2]+'"/><rect x="84" y="408" width="50" height="14" rx="5" fill="'+p[2]+'" opacity=".55"/><path d="M88 432v8M130 432v8" stroke="#b9aee0" stroke-width="2"/>'
+    +ahP(102,420,{st:1,sh:['#f2a25c','#6c4df6','#1f9e6a'][i%3],pt:'#4c3f7a',long:i%2,hr:'#2b2140',c:'ah-sit',it:'<rect class="ah-ph" x="5" y="-21" width="5" height="8" rx="1" fill="#1e1b4b"/>'})
+    +ahPlant(128,440,.9)+'</g>');};
+ /* DOT: pub & bar. Upstairs lounge with DJ and dancers, downstairs bar counter */
+ const ahBarU=w=>{const o=(w-AH_W)/2,F=v=>'<g transform="translate('+o+' 0)">'+v+'</g>';
+  return'<rect y="150" width="'+w+'" height="140" fill="#2b2150"/><rect y="300" width="'+w+'" height="140" fill="#33275e"/><rect y="270" width="'+w+'" height="20" fill="#231a45"/><rect y="422" width="'+w+'" height="18" fill="#2a1f4d"/>'
+   +'<g class="ah-str">'+Array.from({length:Math.ceil(w/12)},(_,k)=>'<circle cx="'+(6+k*12)+'" cy="'+(158+(k%2)*4)+'" r="2" fill="'+['#ffd25a','#ff6fae','#7fe3ff','#a996ff'][k%4]+'" style="animation-delay:'+(-k*.3).toFixed(1)+'s"/>').join('')+'</g>'
+   +F('<path class="ah-bm b1" d="M75 168l-50 122h40z" fill="#ff6fae"/><path class="ah-bm b2" d="M75 168l55 122h-38z" fill="#7fe3ff"/><path d="M75 150v10" stroke="#9a8fc9"/><g class="ah-disco" transform="translate(75 168)"><circle r="9" fill="#d9d2f5"/><path d="M-9 0h18M0 -9v18M-6 -6l12 12M6 -6l-12 12" stroke="#fff" stroke-width=".8"/><circle cx="-3" cy="-3" r="2" fill="#fff"/></g>'
+    +'<rect x="98" y="256" width="44" height="34" rx="4" fill="#4c35c9"/><rect x="102" y="252" width="36" height="6" rx="2" fill="#1e1b4b"/><circle cx="110" cy="255" r="2.5" fill="#7fe3ff" class="ah-spin"/><circle cx="130" cy="255" r="2.5" fill="#ff6fae" class="ah-spin"/><text x="120" y="278" text-anchor="middle" class="ah-dj">DJ</text>'
+    +ahP(120,256,{sh:'#1e1b4b',pt:'#1e1b4b',hr:'#ffd25a',c:'ah-bob',it:'<path d="M-8 -34q8-8 16 0" stroke="#ff6fae" stroke-width="2" fill="none"/>'})
+    +ahP(30,290,{sh:'#ff6fae',pt:'#1e1b4b',long:1,c:'ah-dance'})+ahP(56,290,{sh:'#7fe3ff',pt:'#4c3f7a',hr:'#1e1b4b',c:'ah-dance d2',f:1})+ahP(80,290,{sh:'#ffd25a',pt:'#1e1b4b',hr:'#6b3b2a',long:1,c:'ah-dance d3'}))
+   +F('<text x="75" y="324" text-anchor="middle" class="ah-neon">PUB &amp; BAR</text>'
+    +'<rect x="10" y="338" width="130" height="3" fill="#7a4b2a"/><rect x="10" y="362" width="130" height="3" fill="#7a4b2a"/>'
+    +Array.from({length:14},(_,k)=>{const x=14+k*9,c=['#7fe3ff','#ff6fae','#ffd25a','#8fd3b1','#c9b8ff'][k%5],h=k%3?14:18;return'<path d="M'+x+' '+(338-h)+'h4v'+h+'h-4z" fill="'+c+'" opacity=".9"/><path d="M'+(x+1)+' '+(362-h+2)+'h3v'+(h-2)+'h-3z" fill="'+c+'" opacity=".75"/>';}).join('')
+    +ahP(52,402,{sh:'#1e1b4b',pt:'#1e1b4b',hr:'#2b2140',c:'ah-shake',it:'<rect x="6" y="-25" width="5" height="10" rx="2" fill="#d9d2f5"/>'})
+    +'<rect x="8" y="396" width="96" height="44" rx="3" fill="#7a4b2a"/><rect x="6" y="392" width="100" height="6" rx="3" fill="#a46a3e"/><path d="M12 408h88" stroke="#ffd25a" stroke-width="1.5" opacity=".5"/>'
+    +'<path d="M30 386h6l-1 6h-4z" fill="#ffd25a" opacity=".85"/><path d="M71 384h8l-4 5zM75 389v3M72 392h6" stroke="#ff6fae" stroke-width="1.2" fill="#ff6fae" fill-opacity=".4"/>'
+    +'<path d="M120 412v28M112 412h16" stroke="#a46a3e" stroke-width="3"/>'+ahP(120,412,{st:1,sh:'#8b6cff',pt:'#4c3f7a',hr:'#2b2140',c:'ah-bob',f:1,it:'<path d="M8 -18h5l-1 5h-3z" fill="#ffd25a"/>'}))
+   +'<rect y="300" width="'+w+'" height="140" fill="url(#ahPurple)" opacity=".25" class="ah-pulse"/>';};
+ /* a closed unit to fill the row */
+ const ahShut=(w,k)=>'<rect y="150" width="'+w+'" height="140" fill="#efecf9"/><rect y="300" width="'+w+'" height="140" fill="#e9e6f6"/>'
+  +'<rect x="'+(w/2-34)+'" y="170" width="68" height="70" rx="4" fill="#dfe9fb" stroke="#fff" stroke-width="4"/><path d="M'+(w/2-30)+' 174h28v62h-28zM'+(w/2+2)+' 174h28v62h-28z" fill="#f6efe2" opacity=".9"/>'
+  +'<rect x="8" y="306" width="'+(w-16)+'" height="134" fill="#d9d4ec"/>'+Array.from({length:16},(_,j)=>'<path d="M8 '+(312+j*8)+'h'+(w-16)+'" stroke="#c7c0e3" stroke-width="1.4"/>').join('')
+  +(k%2?'<g transform="translate('+(w/2)+' 372)"><rect x="-30" y="-13" width="60" height="26" rx="4" fill="#fff" stroke="#e6a0a0"/><text y="5" text-anchor="middle" class="ah-rent">ให้เช่า</text></g>':'');
+ const ahTree=x=>'<g transform="translate('+x+' 452)"><path d="M0 0v-26" stroke="#a7825c" stroke-width="4"/><g class="ah-sway"><circle cy="-36" r="15" fill="#bfe6d2"/><circle cx="-9" cy="-28" r="9" fill="#a8dcc1"/><circle cx="9" cy="-30" r="10" fill="#cdeedd"/></g></g>';
+ const ahLight=x=>'<g transform="translate('+x+' 452)"><path d="M0 0v-62q0-6 8-6h6" stroke="#9a8fc9" stroke-width="2.4" fill="none"/><rect x="12" y="-71" width="10" height="5" rx="2" fill="#6c4df6"/></g>';
+ function ahScene(T,sel){const n=T.length,M=40,fill=Math.max(0,5-n),L0=Math.floor(fill/2),slots=[...Array(L0).fill(null),...T,...Array(fill-L0).fill(null)],ns=slots.length,VW=Math.max(1100,ns*AH_W+2*M),w=Math.min(200,Math.floor((VW-2*M)/ns)),X0=(VW-ns*w)/2,X1=X0+ns*w;
+  let h='<defs><linearGradient id="ahSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9e6ff"/><stop offset="1" stop-color="#f6f4ff"/></linearGradient><linearGradient id="ahGl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".0"/><stop offset=".45" stop-color="#fff" stop-opacity=".22"/><stop offset=".55" stop-color="#fff" stop-opacity=".0"/></linearGradient><radialGradient id="ahPurple"><stop offset="0" stop-color="#ff6fae"/><stop offset="1" stop-color="#6c4df6" stop-opacity="0"/></radialGradient></defs>'
+   +'<g class="ah-scn"><rect width="'+VW+'" height="'+AH_H+'" fill="url(#ahSky)"/><circle cx="'+(VW-120)+'" cy="58" r="26" fill="#fff3c4" class="ah-sun"/>'
+   +'<g class="ah-sky">'+[[120,50,1],[VW*.45,34,.8],[VW*.75,70,.9]].map(([x,y,s],k)=>'<g transform="translate('+x+' '+y+') scale('+s+')"><g class="ah-cl" style="animation-delay:'+(-k*14)+'s"><path d="M-30 8a12 12 0 0 1 6-20a16 16 0 0 1 28-6a12 12 0 0 1 20 8a10 10 0 0 1-2 18z" fill="#fff" opacity=".9"/></g></g>').join('')
+   +'<g class="ah-birds" transform="translate('+(VW*.3)+' 40)"><g><path d="M0 0q5-5 10 0q5-5 10 0"/><path d="M18 -10q4-4 8 0q4-4 8 0"/></g></g></g>'
+   +'<g fill="#e3defa">'+Array.from({length:Math.ceil(VW/70)},(_,k)=>{const hh=[130,190,160,220,150,200][k%6];return'<rect x="'+(k*70-10)+'" y="'+(450-hh-140+60)+'" width="'+(56+(k%3)*8)+'" height="'+(hh+140)+'" rx="3"/>';}).join('')+'</g>'
+   +'<g fill="#efecfc">'+Array.from({length:Math.ceil(VW/70)},(_,k)=>Array.from({length:6},(_,j)=>'<rect x="'+(k*70)+'" y="'+(330-[130,190,160,220,150,200][k%6]+60+j*26)+'" width="8" height="10" rx="1"/><rect x="'+(k*70+18)+'" y="'+(330-[130,190,160,220,150,200][k%6]+60+j*26)+'" width="8" height="10" rx="1"/>').join('')).join('')+'</g>'
+   /* building shell */
+   +'<rect x="'+(X0-10)+'" y="84" width="'+(X1-X0+20)+'" height="368" rx="6" fill="#d9d0fb"/><rect x="'+(X0-14)+'" y="80" width="'+(X1-X0+28)+'" height="12" rx="4" fill="#c9bcf7"/>'
+   ;
+  slots.forEach((x,k)=>{const X=X0+k*w;let u='<g transform="translate('+X+' 0)">';
+   if(!x){u+=ahShut(w,k)+'<rect x="6" y="100" width="'+(w-12)+'" height="40" rx="10" fill="#efecf9" stroke="#e1dbf6"/><text x="'+w/2+'" y="125" text-anchor="middle" class="ah-emp">ว่าง</text>';}
+   else{const i=T.indexOf(x),bar=ahBar(x),on=x.id===sel,mx=Math.max(6,Math.floor((w-26)/9.2)),nm=x.n.length>mx?x.n.slice(0,mx-1)+'…':x.n,p=AH_PAL[i%AH_PAL.length];
+    u='<g class="am-c'+(on?' on':'')+(bar?' ah-isbar':'')+'" data-amc="'+esc(x.id)+'" transform="translate('+X+' 0)" tabindex="0" role="button" aria-label="'+esc(x.n)+'"><title>'+esc(x.n)+' · '+x.C.length+' บัญชี'+(bar?' · ผับ & บาร์':' · คลินิกความงาม')+'</title>'
+     +(bar?ahBarU(w):ahClinic(w,p,i))
+     +'<rect y="150" width="'+w+'" height="290" fill="url(#ahGl)" pointer-events="none"/>'
+     +'<rect class="ah-sel" x="3" y="98" width="'+(w-6)+'" height="344" rx="8"/>'
+     +'<g transform="translate(6 100)"><rect class="am-lb'+(bar?' ah-blb':'')+'" width="'+(w-12)+'" height="44" rx="12"/><text class="am-t1" x="'+(w-12)/2+'" y="20" text-anchor="middle">'+esc(nm)+'</text><text class="am-t2" x="'+(w-12)/2+'" y="36" text-anchor="middle">'+x.C.length+' บัญชี · '+(bar?'ผับ & บาร์':'คลินิก')+'</text></g>'
+     +'<g transform="translate('+(w/2)+' 79)"><g class="am-pn"><path d="M0 0v-6" stroke="#6c4df6" stroke-width="2"/>'
+     +(x.lg?'<circle cy="-27" r="21" fill="#fff" stroke="#6c4df6" stroke-width="3"/><clipPath id="amCp'+i+'"><circle cy="-27" r="17.5"/></clipPath><image href="'+x.lg+'" x="-17.5" y="-44.5" width="35" height="35" clip-path="url(#amCp'+i+')" preserveAspectRatio="xMidYMid meet"/>'
+      :'<circle cy="-27" r="21" fill="#fff" stroke="#6c4df6" stroke-width="3"/>'+(bar?'<path d="M-8 -36h16l-8 10zM0 -26v8M-5 -18h10" stroke="#6c4df6" stroke-width="2" fill="none" stroke-linejoin="round"/>':'<path d="M-3 -36h6v6h6v6h-6v6h-6v-6h-6v-6h6z" fill="#6c4df6"/>'))
+     +'</g>'+amPill(x,1)+'</g>';}
+   u+='</g>';h+=u;
+   if(k<ns-1)h+='<rect x="'+(X0+(k+1)*w-3)+'" y="92" width="6" height="356" fill="#c9bcf7"/>';});
+  h+='<rect x="'+(X0-10)+'" y="290" width="'+(X1-X0+20)+'" height="10" fill="#c9bcf7"/><rect x="'+(X0-10)+'" y="146" width="'+(X1-X0+20)+'" height="5" fill="#c9bcf7"/>';
+  /* street */
+  h+='<rect y="440" width="'+VW+'" height="14" fill="#c9bcf7"/><rect y="452" width="'+VW+'" height="20" fill="#f4f1ff"/><rect y="470" width="'+VW+'" height="4" fill="#ddd6f8"/><rect y="474" width="'+VW+'" height="46" fill="#e6e2f8"/><path d="M0 498h'+VW+'" stroke="#fff" stroke-width="3" stroke-dasharray="22 18"/>'
+   +(X0>90?[X0-60,X1+60].map(ahTree).join(''):'')+[X0-24,X1+10].map(ahLight).join('');
+  const sw=(o,d,dl,rev)=>'<g class="ah-walk'+(rev?' rv':'')+'" style="--d:'+(VW+120)+'px;animation-duration:'+d+'s;animation-delay:'+dl+'s">'+ahP(0,466,Object.assign({w:1,f:rev},o))+'</g>';
+  h+='<g class="ah-street">'+sw({sh:'#f2a25c',hr:'#2b2140'},38,-4)+sw({k:'doc',sh:'#6c4df6',it:'<path d="M7 -16h6v8h-6z" fill="#fff" stroke="#d9d2f5"/>'},46,-20,1)+sw({k:'nur',sh:'#f7b9d0',pt:'#f7b9d0',long:1},42,-33)+sw({sh:'#1f9e6a',long:1,hr:'#6b3b2a',it:'<rect x="7" y="-16" width="7" height="9" rx="2" fill="#ff6fae"/>'},40,-12,1)+sw({sh:'#9dbcf5',hr:'#1e1b4b'},50,-28)
+   +'<g class="ah-car" style="--d:'+(VW+160)+'px"><g transform="translate(0 506)"><rect x="-26" y="-16" width="52" height="14" rx="6" fill="#8b6cff"/><path d="M-14 -16l6-9h16l6 9z" fill="#a996ff"/><path d="M-10 -17l4-6h6v6zM3 -17v-6h4l4 6z" fill="#e7f3ff"/><circle cx="-14" cy="-2" r="5" fill="#1e1b4b"/><circle cx="14" cy="-2" r="5" fill="#1e1b4b"/></g></g></g>';
+  /* a customer walks into the picked unit */
+  const si=slots.findIndex(x=>x&&x.id===sel);if(si>=0){const cx=X0+si*w+w/2;h+='<g transform="translate('+cx+' 0)"><g class="ah-in">'+ahP(0,466,{w:1,sh:'#ff6fae',long:1,hr:'#2b2140',it:'<rect x="6" y="-16" width="7" height="8" rx="2" fill="#6c4df6"/>'})+'</g></g>';}
+  h+='</g>';return{svg:'<svg viewBox="0 0 '+VW+' '+AH_H+'" preserveAspectRatio="xMidYMid meet" class="ah">'+h+'</svg>',X0,w,si};}
  let amSel=null;
  /* R840 ad spend per account set on the map pins, for the date range picked in the app (ap-range); one batched Graph call per 40 accounts, cached 15 min per range */
  let AMSP=null,AMSPk='';
@@ -8647,17 +8759,13 @@ function picker(L,pre){asEd=null;/* R842 reload while picking stays on the picke
    .catch(e=>{console.warn('map spend',e);if(AMSPk===k&&!AMSP){AMSP={err:1};if(asVw()==='map')drawTop();}});}
  const amSp=x=>{if(!AMSP)return null;if(AMSP.err)return'';const cu=[...new Set(x.C.map(a=>a.currency||'THB'))];return amFm(x.C.reduce((t,a)=>t+(AMSP[a.account_id]||0),0),cu.length===1?cu[0]:'');};
  const amPill=(x,lg)=>{const v=amSp(x);if(v==='')return'';const t=v==null?'…':v,w=Math.max(30,t.length*8.2+18),X=lg?25:15,Y=lg?-27:-20;return'<g class="am-sp'+(v==null?' ld':'')+'" transform="translate('+X+' '+Y+')"><rect y="-12" width="'+w.toFixed(0)+'" height="24" rx="12"/><text x="'+(w/2).toFixed(1)+'" y="4.5" text-anchor="middle">'+esc(t)+'</text></g>';};
- const amRoute=c=>{const sx=AM_H[0],sy=AM_H[1]-18,tx=c[0],ty=c[1]-30,cx=(sx+tx)/2+(tx<sx?-90:90),cy=Math.min(sy,ty)-60;return'M'+sx+' '+sy+' Q'+cx+' '+cy+' '+tx+' '+ty;};
- function amHtml(S){const T=S.slice(0,AM_SL.length);amSpend(T);if(!amSel||!T.some(x=>x.id===amSel))amSel=T[0].id;const k=T.findIndex(x=>x.id===amSel),cur=T[k],d=amRoute(AM_SL[k]);
-  const city=(x,i)=>{const [cx,cy]=AM_SL[i],nm=x.n.length>16?x.n.slice(0,15)+'…':x.n,w=Math.max(96,nm.length*12.5+30),on=x.id===amSel;return'<g class="am-c'+(on?' on':'')+'" data-amc="'+esc(x.id)+'" transform="translate('+cx+' '+cy+')" tabindex="0" role="button" aria-label="'+esc(x.n)+'"><title>'+esc(x.n)+' · '+x.C.length+' บัญชี</title><circle class="am-hl" r="30"/><g class="am-pn">'+(x.lg?'<ellipse cy="2" rx="11" ry="3.5" fill="#1e1b4b" opacity=".14"/><path d="M-6 -8h12l-6 9z" fill="#6c4df6"/><circle cy="-27" r="21" fill="#fff" stroke="#6c4df6" stroke-width="3"/><clipPath id="amCp'+i+'"><circle cy="-27" r="17.5"/></clipPath><image href="'+x.lg+'" x="-17.5" y="-44.5" width="35" height="35" clip-path="url(#amCp'+i+')" preserveAspectRatio="xMidYMid meet"/>':'<ellipse cy="2" rx="9" ry="3" fill="#1e1b4b" opacity=".12"/><path d="M0 0s-11-12-11-20a11 11 0 0 1 22 0c0 8-11 20-11 20z" fill="#6c4df6"/><circle cy="-20" r="4.2" fill="#fff"/>')+'</g>'+amPill(x,!!x.lg)+'<g transform="translate('+(-w/2)+' 10)"><rect class="am-lb" width="'+w+'" height="44" rx="12"/><text class="am-t1" x="'+w/2+'" y="20" text-anchor="middle">'+esc(nm)+'</text><text class="am-t2" x="'+w/2+'" y="36" text-anchor="middle">'+x.C.length+' บัญชี</text></g></g>';};
-  return'<section class="as-sec am"><div class="as-sh">'+AS_I.set+'<b>เลือกเมืองปลายทาง</b><small>เมือง = ชุดบัญชี · ตัวเลขข้างโลโก้ = ยอดใช้จ่าย '+esc(amRg())+' · แตะเมืองแล้วกดออกเดินทาง (แตะสองครั้งเพื่อไปทันที)</small>'+amSw('map')+'</div>'
-   +'<div class="am-map"><svg viewBox="0 0 1100 520" preserveAspectRatio="xMidYMid meet"><defs><pattern id="amWv" width="120" height="60" patternUnits="userSpaceOnUse"><path class="am-wv" d="M10 30q10-8 20 0t20 0"/><path class="am-wv" d="M70 55q10-8 20 0t20 0"/></pattern></defs>'+AM_BG
-   +AM_LIFE+'<path class="am-rt" d="'+d+'"/>'+T.map(city).join('')+'<g transform="translate('+AM_H[0]+' '+AM_H[1]+')" class="am-home"><rect x="-62" y="-16" width="124" height="30" rx="15"/><text y="4" text-anchor="middle">สนามบิน AdPilot</text></g>'
-   +'<g class="am-pl" style="offset-path:path(\''+d+'\')"><path d="M14 -12 -14 0l8 3 3 9z" fill="#6c4df6"/><path d="M-6 3 14-12-3 12z" fill="#a996ff"/></g></svg>'
-   +(S.length>AM_SL.length?'<span class="am-more">อีก '+(S.length-AM_SL.length)+' ชุด ดูได้ในมุมมองการ์ด</span>':'')+'</div>'
-   +'<div class="am-cp"><div class="am-ds"><small>ปลายทาง</small><span class="as-nm"><b>'+esc(cur.n)+'</b><button type="button" class="as-rn" data-asren="'+esc(cur.id)+'" title="เปลี่ยนชื่อเมือง" aria-label="เปลี่ยนชื่อเมือง">'+AS_I.ed+'เปลี่ยนชื่อ</button></span><span class="am-ac">'+cur.C.slice(0,6).map(a=>'<i>'+esc(a.name)+'</i>').join('')+(cur.C.length>6?'<i>+'+(cur.C.length-6)+'</i>':'')+'</span></div>'
-   +'<div class="am-mt2"><div><small>จำนวนบัญชี</small><b>'+cur.C.length+' บัญชี</b></div><div><small>ใช้จ่าย '+esc(amRg())+'</small><b>'+(amSp(cur)==null?'กำลังโหลด':amSp(cur)||'-')+'</b></div><div><small>ไปล่าสุด</small><b>'+(cur.u?asAgo(cur.u):'ยังไม่เคยไป')+'</b></div></div>'
-   +'<div class="am-bt"><label class="am-ed am-lgb" title="รูปโลโก้แสดงบนหมุดเมืองและการ์ด">'+(cur.lg?'<img src="'+cur.lg+'" alt="">เปลี่ยนโลโก้':AS_I.img+'ใส่โลโก้')+'<input type="file" accept="image/png,image/jpeg,image/webp,image/svg+xml" data-aslg="'+esc(cur.id)+'" hidden>'+(cur.lg?'<button type="button" class="am-lgx" data-aslgx="'+esc(cur.id)+'" title="เอาโลโก้ออก" aria-label="เอาโลโก้ออก">'+AS_I.x+'</button>':'')+'</label>'+'<button type="button" class="am-ed" data-ased="'+esc(cur.id)+'">'+AS_I.ed+'แก้ไขเมือง</button><button type="button" class="am-dl" data-asdel="'+esc(cur.id)+'" title="ลบชุดนี้" aria-label="ลบชุด">'+AS_I.x+'</button><button type="button" class="am-go" data-amgo>'+AS_I.go+'ออกเดินทาง</button></div></div></section>';}
+ function amHtml(S){const T=S.slice(0,AM_N);amSpend(T);if(!amSel||!T.some(x=>x.id===amSel))amSel=T[0].id;const cur=T.find(x=>x.id===amSel),sc=ahScene(T,amSel),cb=ahBar(cur);
+  return'<section class="as-sec am"><div class="as-sh">'+AS_I.set+'<b>เลือกร้านปลายทาง</b><small>ตึกแต่ละห้อง = ชุดบัญชี · ตัวเลขข้างโลโก้ = ยอดใช้จ่าย '+esc(amRg())+' · แตะห้องแล้วกดเข้าร้าน (แตะสองครั้งเพื่อเข้าทันที)</small>'+amSw('map')+'</div>'
+   +'<div class="am-map ah-map">'+sc.svg
+   +(S.length>AM_N?'<span class="am-more">อีก '+(S.length-AM_N)+' ชุด ดูได้ในมุมมองการ์ด</span>':'')+'</div>'
+   +'<div class="am-cp"><div class="am-ds"><small>'+(cb?'ผับ & บาร์ที่เลือก':'คลินิกที่เลือก')+'</small><span class="as-nm"><b>'+esc(cur.n)+'</b><button type="button" class="as-rn" data-asren="'+esc(cur.id)+'" title="เปลี่ยนชื่อร้าน" aria-label="เปลี่ยนชื่อร้าน">'+AS_I.ed+'เปลี่ยนชื่อ</button></span><span class="am-ac">'+cur.C.slice(0,6).map(a=>'<i>'+esc(a.name)+'</i>').join('')+(cur.C.length>6?'<i>+'+(cur.C.length-6)+'</i>':'')+'</span></div>'
+   +'<div class="am-mt2"><div><small>จำนวนบัญชี</small><b>'+cur.C.length+' บัญชี</b></div><div><small>ใช้จ่าย '+esc(amRg())+'</small><b>'+(amSp(cur)==null?'กำลังโหลด':amSp(cur)||'-')+'</b></div><div><small>เข้าล่าสุด</small><b>'+(cur.u?asAgo(cur.u):'ยังไม่เคยเข้า')+'</b></div></div>'
+   +'<div class="am-bt"><label class="am-ed am-lgb" title="รูปโลโก้แสดงบนป้ายร้านและการ์ด">'+(cur.lg?'<img src="'+cur.lg+'" alt="">เปลี่ยนโลโก้':AS_I.img+'ใส่โลโก้')+'<input type="file" accept="image/png,image/jpeg,image/webp,image/svg+xml" data-aslg="'+esc(cur.id)+'" hidden>'+(cur.lg?'<button type="button" class="am-lgx" data-aslgx="'+esc(cur.id)+'" title="เอาโลโก้ออก" aria-label="เอาโลโก้ออก">'+AS_I.x+'</button>':'')+'</label>'+'<button type="button" class="am-ed" data-ased="'+esc(cur.id)+'">'+AS_I.ed+'แก้ไขร้าน</button><button type="button" class="am-dl" data-asdel="'+esc(cur.id)+'" title="ลบชุดนี้" aria-label="ลบชุด">'+AS_I.x+'</button><button type="button" class="am-go" data-amgo>'+AS_I.go+'เข้าร้าน</button></div></div></section>';}
  function drawTop(){const T=$g('asTop');if(!T)return;const S=asSets().map(x=>({...x,C:byIds(x.ids)})).filter(x=>x.C.length),P=asPins().filter(id=>L.some(a=>a.account_id===id)),R=asRecs().map(x=>({...x,C:byIds(x.ids)})).filter(x=>x.C.length).slice(0,12);
   const dots=C=>'<span class="as-dots">'+C.slice(0,5).map(a=>'<i style="background:'+asCol(a.account_id)+'">'+esc(asIni(a.name))+'</i>').join('')+(C.length>5?'<i class="more">+'+(C.length-5)+'</i>':'')+'</span>';
   const chip=(ids,n,sub,ic,col,dk)=>'<button type="button" class="as-chip"'+(dk?' data-dgk="'+esc(dk)+'"':'')+' data-aso="'+esc(ids.join(','))+'"><i style="background:'+col+'">'+ic+'</i><span><b>'+esc(n)+'</b><small>'+esc(sub)+'</small></span></button>';
@@ -8704,9 +8812,9 @@ function picker(L,pre){asEd=null;/* R842 reload while picking stays on the picke
   const i=document.createElement('input');i.className='as-rni';i.maxLength=40;i.value=x.n;i.setAttribute('aria-label','ชื่อชุดบัญชี');b.replaceWith(i);i.focus();i.select();let fin=0;
   const end=ok=>{if(fin)return;fin=1;const n=i.value.trim();if(ok&&n&&n!==x.n)LS.set('ap-accsets',asSets().map(z=>z.id===id?{...z,n}:z));drawTop();};
   i.onkeydown=e=>{e.stopPropagation();if(e.key==='Enter'){e.preventDefault();end(1);}if(e.key==='Escape'){e.preventDefault();end(0);}};i.onblur=()=>end(1);i.onpointerdown=e=>e.stopPropagation();}
- function amFly(){const S=asSets(),x=S.find(z=>z.id===amSel);if(!x)return;const C=byIds(x.ids);if(!C.length)return;const T=$g('asTop'),pl=T&&T.querySelector('.am-pl'),g=$g('asTop').querySelector('[data-amgo]');if(g){g.disabled=true;g.classList.add('busy');}
+ function amFly(){const S=asSets(),x=S.find(z=>z.id===amSel);if(!x)return;const C=byIds(x.ids);if(!C.length)return;const T=$g('asTop'),sv=T&&T.querySelector('svg.ah'),u=sv&&sv.querySelector('.am-c.on'),pl=sv&&sv.querySelector('.ah-scn'),g=$g('asTop').querySelector('[data-amgo]');if(g){g.disabled=true;g.classList.add('busy');}
   LS.set('ap-accsets',S.map(z=>z.id===x.id?{...z,u:Date.now()}:z));const done=()=>openC(C);
-  if(!pl||matchMedia('(prefers-reduced-motion: reduce)').matches){done();return;}pl.classList.add('fly');setTimeout(done,1250);}
+  if(!pl||matchMedia('(prefers-reduced-motion: reduce)').matches){done();return;}if(u){const b=u.getBBox(),m=u.transform.baseVal.consolidate(),ox=(m?m.matrix.e:0)+b.x+b.width/2;pl.style.transformOrigin=ox+'px 300px';}u&&u.classList.add('go');pl.classList.add('zoom');setTimeout(done,1050);}
  $g('asTop').onkeydown=e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches('[data-amc]')){e.preventDefault();const id=e.target.dataset.amc;if(id===amSel)amFly();else{amSel=id;drawTop();const n=$g('asTop').querySelector('[data-amc="'+id+'"]');if(n)n.focus();}return;}if((e.key==='Enter'||e.key===' ')&&e.target.matches('[data-aso],[data-asadd]')){e.preventDefault();e.target.click();}};
  const nw=$g('asNew'),nm=$g('asNm');$g('asSave').onclick=()=>{nw.hidden=false;nw.classList.remove('ed');$g('asNwT').textContent='';$g('asOk').textContent='บันทึกชุด';nm.value='';nm.focus();};$g('asCn').onclick=()=>{if(asEd){asEdEnd(1);return;}nw.hidden=true;};
  /* R829 Audi: edit a saved set (add / remove accounts, rename). Ticks in the list below become the set's accounts until saved or cancelled */
