@@ -6984,6 +6984,10 @@ html:not(#_) #fbg .as-chip{flex:none;max-width:none;white-space:nowrap}
 #fbg .ah-bub{animation:ahBb 6s ease-in-out infinite;transform-box:fill-box;transform-origin:10% 100%;opacity:0}@keyframes ahBb{0%,8%{opacity:0;transform:scale(.4) translateY(4px)}14%,58%{opacity:1;transform:scale(1) translateY(0)}66%,100%{opacity:0;transform:scale(.8) translateY(-3px)}}
 #fbg .ah-eye{animation:ahBlk 4.6s infinite;transform-box:fill-box;transform-origin:center}@keyframes ahBlk{0%,93%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}
 #fbg .ah-mouth{animation:ahMth .5s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:center}@keyframes ahMth{from{transform:scaleY(.4)}to{transform:scaleY(1.1)}}
+#fbg .ah-hr{font:700 6px Prompt,sans-serif;fill:#7fe3a5}#fbg .ah-mn{font:700 6.5px Prompt,sans-serif;fill:#ffd25a;letter-spacing:.08em}#fbg .ah-mn2{font:500 5px Prompt,sans-serif;fill:#e1dbf6}
+#fbg .ah-drop{animation:ahDrp 1.4s ease-in infinite}@keyframes ahDrp{0%{transform:translateY(0);opacity:1}100%{transform:translateY(8px);opacity:0}}
+#fbg .ah-mass .ah-arm{animation:ahMs 1.2s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:0 0}@keyframes ahMs{from{transform:rotate(-30deg)}to{transform:rotate(-55deg) translateY(1px)}}
+#fbg .ah-yoga .ah-l2{transform:rotate(-70deg) translate(2px,-3px)!important;animation:none!important}#fbg .ah-yoga{animation:ahSit 3s ease-in-out infinite}
 #fbg .ah-nod{animation:ahNod 4s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}@keyframes ahNod{50%{transform:rotate(-3deg)}}
 #fbg .ah-sit{animation:ahSit 3s ease-in-out infinite}@keyframes ahSit{50%{transform:translateY(-1px)}}#fbg .ah-ph{animation:ahPh 3s infinite}@keyframes ahPh{0%,60%{fill:#1e1b4b}70%,90%{fill:#7fe3ff}}
 #fbg .ah-glow{animation:ahGlw 5s ease-in-out infinite}@keyframes ahGlw{50%{opacity:.2}}
@@ -8679,6 +8683,14 @@ function picker(L,pre){asEd=null;/* R842 reload while picking stays on the picke
   {n:'sage',wl:'#eef1e8',fl:'#e7e0d4',ac:'#7f9a65',ft:'marble',lp:'globe',dc:'arch',so:'#b9c9a3'},
   {n:'peach',wl:'#fff1e7',fl:'#ecd6c2',ac:'#ef8a5b',ft:'terra',lp:'pend',dc:'circle',so:'#f6b996'}];
  const AH_UP=['facial','consult','inject','laser','body'],AH_DN=['recL','recC','retail','lounge'];
+ /* R850 Ham: colour and clinic type per shop. Same type still looks different (rooms, floor, lamps, decor) */
+ const AH_BRIEF=[
+  [/skin/i,{n:'skin-orange',ty:'คลินิกผิว',wl:'#fff3ea',fl:'#efd8c4',ac:'#f07a2b',ft:'terra',lp:'globe',dc:'circle',so:'#f6a96f'},'facial','retail'],
+  [/(^|\W)one(\W|$)|surgery|ศัลย/i,{n:'one-green',ty:'ศัลยกรรม',wl:'#eef7f1',fl:'#dbe7df',ac:'#23935a',ft:'tile',lp:'strip',dc:'grid',so:'#7cc9a0'},'surgery','recC'],
+  [/shield/i,{n:'shields',ty:'เวลเนส',wl:'#f7f6fb',fl:'#e2e0ea',ac:'#8476bf',ft:'wood',lp:'paper',dc:'slats',so:'#bdb6d8'},'spa','wellcafe'],
+  [/all\s*-?\s*d(\W|$)/i,{n:'alld',ty:'คลินิกผิว',wl:'#fbfcfb',fl:'#e6ebe8',ac:'#1d5a41',ft:'marble',lp:'pend',dc:'arch',so:'#2f6f52'},'laser','recL'],
+  [/spectrum/i,{n:'spectrum',ty:'เวลเนส',wl:'#f6f8fd',fl:'#e1e6f1',ac:'#1f2f6b',ft:'tile',lp:'ring',dc:'panel',so:'#3a4c8f'},'ivdrip','lounge']];
+ const ahBrief=x=>{const b=AH_BRIEF.find(r=>r[0].test(x.n));return b?{t:b[1],up:b[2],dn:b[3]}:null;};
  const ahBar=x=>/(^|[^a-z])dot([^a-z]|$)/i.test(x.n);
  /* R849 Ham: chibi people with depth and faces (eyes that blink, smiles, blush), feet at (x,y).
     o: sk skin, hr hair, sh top, pt legs, k kind (doc|nur|cus), w walking, st sitting, f facing left, c extra class, it held item, long/bun hair, gl goggles, s scale, m mouth (smile|open|talk) */
@@ -8704,6 +8716,7 @@ function picker(L,pre){asEd=null;/* R842 reload while picking stays on the picke
    +(o.bun?'<circle cx="-3.6" cy="-38.6" r="3" fill="'+hr+'"/><circle cx="-4.4" cy="-39.4" r=".9" fill="'+ahC(hr,.3)+'"/>':'')
    +(o.k==='nur'?'<path d="M-3.8 -38.6h9.6v-2.8q-4.8-1.8-9.6 0z" fill="#fff" stroke="#f0c4d6" stroke-width=".7"/><path d="M1 -40.6v1.6M.2 -39.8h1.6" stroke="#e5528c" stroke-width=".7"/>':'')
    +(o.k==='doc'&&!o.gl?'<path d="M-5.6 -36q6.6-5 13.2 0" stroke="#9a8fc9" stroke-width=".7" fill="none" opacity="0"/>':'')
+   +(o.mk?'<path d="M-5.4 -31.6q6.4-1.6 12.6 0v2.8q-6.3 3.4-12.6 0z" fill="'+o.mk+'"/><path d="M-4.6 -30h10.8" stroke="#fff" stroke-width=".5" opacity=".6"/><path d="M-5.9 -39.4q6.9-4 13.8 0v1.6h-13.8z" fill="'+o.mk+'"/>':'')
    +(o.gl?'<rect x="-3.6" y="-34.6" width="9.8" height="3.6" rx="1.6" fill="#1e1b4b" opacity=".85"/><path d="M-2.6 -34h3" stroke="#7fe3ff" stroke-width=".7"/>':'');
   return'<g transform="translate('+x+' '+y+')'+(sc!==1?' scale('+sc+')':'')+'"><ellipse cy="0.4" rx="'+(o.st?10:7.5)+'" ry="1.9" fill="#1e1b4b" opacity=".18"/><g class="'+(o.w?'ah-wk ':'')+(o.c||'')+'"'+(o.d?' style="animation-delay:'+o.d+'s"':'')+'><g'+(o.f?' transform="scale(-1 1)"':'')+'>'+b+'</g></g></g>';};
  /* speech bubble: k = dots | heart | spark | smile | text */
@@ -8753,7 +8766,7 @@ function picker(L,pre){asEd=null;/* R842 reload while picking stays on the picke
   if(t.dc==='circle')return'<circle cx="'+(R.bx1-26)+'" cy="'+(y+30)+'" r="20" fill="'+ahC(c,.78)+'"/>';
   return'';};
  const ahFrame=(x,y,w,h,c,inner)=>'<rect x="'+(x+1.5)+'" y="'+(y+2)+'" width="'+w+'" height="'+h+'" rx="2" fill="#1e1b4b" opacity=".1"/><rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="2" fill="#fff" stroke="'+c+'" stroke-width="1.6"/>'+(inner||'');
- const ahMirror=(x,y,w,h,c,sh)=>'<rect x="'+(x+2)+'" y="'+(y+2)+'" width="'+w+'" height="'+h+'" rx="'+(sh==='round'?w/2:sh==='arch'?w/2+' '+w/2:3)+'" fill="#1e1b4b" opacity=".1"/>'+(sh==='arch'?'<path d="M'+x+' '+(y+h)+'v-'+(h-w/2)+'a'+w/2+' '+w/2+' 0 0 1 '+w+' 0v'+(h-w/2)+'z" fill="#eef7ff" stroke="'+c+'" stroke-width="2.2"/>':'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+(sh==='round'?w/2:3)+'" fill="#eef7ff" stroke="'+c+'" stroke-width="2.2"/>')+'<path d="M'+(x+w*.25)+' '+(y+h*.3)+'l'+w*.3+' -'+w*.2+'M'+(x+w*.25)+' '+(y+h*.45)+'l'+w*.45+' -'+w*.3+'" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".9"/>';
+ const ahMirror=(x,y,w,h,c,sh)=>'<rect x="'+(x+2)+'" y="'+(y+2)+'" width="'+w+'" height="'+h+'" rx="'+(sh==='round'||sh==='arch'?w/2:3)+'" fill="#1e1b4b" opacity=".1"/>'+(sh==='arch'?'<path d="M'+x+' '+(y+h)+'v-'+(h-w/2)+'a'+w/2+' '+w/2+' 0 0 1 '+w+' 0v'+(h-w/2)+'z" fill="#eef7ff" stroke="'+c+'" stroke-width="2.2"/>':'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+(sh==='round'?w/2:3)+'" fill="#eef7ff" stroke="'+c+'" stroke-width="2.2"/>')+'<path d="M'+(x+w*.25)+' '+(y+h*.3)+'l'+w*.3+' -'+w*.2+'M'+(x+w*.25)+' '+(y+h*.45)+'l'+w*.45+' -'+w*.3+'" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".9"/>';
  const SK=['#f6c6a0','#e8b48c','#f3d3b8','#d9a27a'],SH=['#ff6fae','#f2a25c','#1f9e6a','#6c4df6','#3f7be0','#e5528c'],HR=['#2b2140','#6b3b2a','#1e1b4b','#8a5a3a'];
  /* upstairs treatment rooms */
  const ahUp=(w,t,i,lay)=>{const y0=F2[0],y1=F2[1],R=ahRoom(w,y0,y1,t),c=t.ac,cx=w/2,fy=y1-6,sk=SK[i%4],cs=SH[(i+2)%6],hr=HR[i%4];let s=R.s+ahDeco(R,t,i)+ahLampT(cx,y0,t);
@@ -8780,6 +8793,27 @@ function picker(L,pre){asEd=null;/* R842 reload while picking stays on the picke
     +ahBox(R.bx1-30,fy,26,46,'#f4f2fb',4)+'<rect x="'+(R.bx1-27)+'" y="'+(fy-42)+'" width="19" height="13" rx="1.5" fill="#2b2150"/><rect x="'+(R.bx1-25)+'" y="'+(fy-40)+'" width="15" height="9" fill="'+ahC(c,.3)+'" class="ah-scr"/><circle cx="'+(R.bx1-10)+'" cy="'+(fy-50)+'" r="2.4" fill="#ff3d6e" class="ah-warn"/>'
     +'<path d="M'+(R.bx1-24)+' '+(fy-46)+'q-14 -20 -34 -6" stroke="#6e6a8f" stroke-width="2.6" fill="none"/>'
     +ahBub(cx+14,fy-50,'spark',-1.6)+ahP(cx-28,fy,{k:'doc',sh:c,hr:hr,gl:1,c:'ah-treat',it:'<g><path d="M8 -15l7 -4" stroke="#6e6a8f" stroke-width="3" stroke-linecap="round"/><path class="ah-beam" d="M15 -19l10 6" stroke="#ff3d6e" stroke-width="1.4"/></g>'});}
+  else if(lay==='surgery'){/* operating room: big surgical light, table, two surgeons in scrubs and masks */const gs=ahC(c,.25),sc2=ahC(c,.55);
+   s+='<path d="M'+cx+' '+y0+'v14q0 8 -12 10" stroke="#9a8fc9" stroke-width="2.4" fill="none"/><g transform="translate('+(cx-12)+' '+(y0+26)+')"><ellipse rx="22" ry="7" fill="#e9eef5" stroke="#b9c3d6"/>'+[-12,-4,4,12].map(d=>'<circle cx="'+d+'" cy="1" r="2.6" fill="#fffbe8"/>').join('')+'</g><path class="ah-glow" d="M'+(cx-30)+' '+(y0+32)+'h36l26 '+(fy-y0-48)+'h-88z" fill="#f4fbff" opacity=".45"/>'
+    +ahBox(cx-40,fy-14,78,9,'#dfe6ef',3)+'<path d="M'+(cx-2)+' '+(fy-5)+'v5M'+(cx-14)+' '+fy+'h24" stroke="#9a8fc9" stroke-width="3"/>'
+    +'<g transform="translate('+(cx-30)+' '+(fy-24)+')">'+ahLie(0,0,sk,gs).replace(/^<g transform="translate\(0 0\)" class="">/,'<g>')+'</g><rect x="'+(cx-22)+'" y="'+(fy-33)+'" width="52" height="9" rx="4" fill="'+gs+'" opacity=".9"/>'
+    +'<path d="M'+(R.bx1-12)+' '+fy+'v-58" stroke="#b9b2d6" stroke-width="2"/>'+ahBox(R.bx1-28,fy-44,26,18,'#2b2150',3)+'<path class="ah-ecg" d="M'+(R.bx1-26)+' '+(fy-53)+'h5l2-6 3 11 2-5h8" stroke="#7fe3a5" stroke-width="1.3" fill="none"/><text x="'+(R.bx1-15)+'" y="'+(fy-46)+'" text-anchor="middle" class="ah-hr">72</text>'
+    +ahBox(R.bx0+4,fy,24,18,'#e9eef5',3)+'<path d="M'+(R.bx0+8)+' '+(fy-21)+'h6M'+(R.bx0+16)+' '+(fy-22)+'h8" stroke="#9aa6bd" stroke-width="1.6" stroke-linecap="round"/>'
+    +ahP(cx-50,fy,{k:'nur',sh:sc2,pt:sc2,mk:ahC(c,.7),c:'ah-treat',it:'<path d="M8 -15l6 -2" stroke="#9aa6bd" stroke-width="1.6"/>'})
+    +ahP(cx+44,fy,{sh:gs,pt:gs,mk:ahC(c,.7),f:1,c:'ah-treat',d:-1.1,it:'<path d="M8 -15l6 -3" stroke="#9aa6bd" stroke-width="1.6"/>'})+ahBub(cx+20,fy-80,'text',-1.5,'เรียบร้อยดีครับ');}
+  else if(lay==='ivdrip'){/* vitamin IV lounge: recliners with drips */
+   s+='<text x="'+cx+'" y="'+(R.bt+20)+'" text-anchor="middle" class="ah-svc" fill="'+c+'">VITAMIN · IV DRIP</text><path d="M'+(cx-30)+' '+(R.bt+25)+'h60" stroke="'+ahC(c,.5)+'" stroke-width="1.2"/>'
+    +[R.bx0+22,R.bx1-36].map((px,k)=>{const col=k?ahC(c,.55):t.so;return'<path d="M'+(px+22)+' '+fy+'v-62M'+(px+16)+' '+fy+'h12M'+(px+16)+' '+(fy-62)+'h10" stroke="#b9b2d6" stroke-width="1.8" fill="none"/><rect x="'+(px+20)+'" y="'+(fy-60)+'" width="8" height="12" rx="3" fill="'+(k?'#ffe9a8':'#ffd2e2')+'" stroke="#fff"/><circle class="ah-drop" cx="'+(px+24)+'" cy="'+(fy-44)+'" r="1.2" fill="#7fc8e8" style="animation-delay:'+(-k*.7)+'s"/><path d="M'+(px+24)+' '+(fy-48)+'q0 14 -12 22" stroke="#cfd8ea" stroke-width=".8" fill="none"/>'
+     +'<path d="M'+(px-12)+' '+(fy-8)+'h26l8 -16" stroke="'+ahC(col,-.25)+'" stroke-width="9" stroke-linecap="round" fill="none"/><path d="M'+(px-12)+' '+(fy-10)+'h26l8 -16" stroke="'+col+'" stroke-width="6" stroke-linecap="round" fill="none"/><path d="M'+px+' '+(fy-4)+'v4" stroke="#9a8fc9" stroke-width="3"/>'
+     +ahP(px+2,fy-10,{st:1,sh:SH[(i+k+1)%6],long:k,hr:HR[(i+k)%4],sk:SK[(i+k)%4],m:k?'smile':'talk',f:k===1,c:'ah-sit',d:-k})+(k?'':'<rect x="'+(px+6)+'" y="'+(fy-28)+'" width="6" height="9" rx="1" fill="#2b2150"/>');}).join('')
+    +ahP(cx-22,fy+2,{k:'nur',sh:ahC(c,.6),pt:ahC(c,.6),bun:1,w:1,hr:HR[(i+1)%4],c:'ah-pace2',m:'talk',it:'<rect x="5" y="-18" width="8" height="5" rx="1.5" fill="#fff" stroke="#d9d2f5"/>'})+ahBub(R.bx0+30,fy-70,'text',-2,'สดชื่นจัง')+ahBub(R.bx1-50,fy-74,'heart',-4.5);}
+  else if(lay==='spa'){/* wellness: massage, aroma, yoga */
+   s+='<text x="'+cx+'" y="'+(R.bt+18)+'" text-anchor="middle" class="ah-svc" fill="'+c+'">WELLNESS</text>'
+    +ahBox(R.bx0+6,fy-12,70,8,'#ffffff',4)+'<path d="M'+(R.bx0+10)+' '+(fy-12)+'v12M'+(R.bx0+70)+' '+(fy-12)+'v12" stroke="'+ahC(t.fl,-.25)+'" stroke-width="2.4"/>'+ahLie(R.bx0+14,fy-21,sk,ahC(c,.65))
+    +ahP(R.bx0+52,fy-8,{k:'nur',sh:ahC(c,.45),pt:ahC(c,.45),long:1,hr:hr,c:'ah-mass',f:1,m:'smile'})
+    +'<path d="M'+(R.bx1-46)+' '+(fy+1)+'h40l-3 -4h-34z" fill="'+ahC(c,.55)+'"/>'+ahP(R.bx1-26,fy-2,{sh:ahC(c,.2),pt:ahC(c,.2),long:1,hr:HR[(i+2)%4],sk:SK[(i+3)%4],c:'ah-yoga',it:'<path d="M5 -23l1 -12" stroke="'+SK[(i+3)%4]+'" stroke-width="2.4" stroke-linecap="round"/>'})
+    +'<g transform="translate('+(R.bx1-12)+' '+(R.bt+30)+')"><rect x="-5" y="0" width="10" height="12" rx="3" fill="#fff" stroke="'+ahC(c,.4)+'"/><path class="ah-steam" d="M0 -2q-4-6 0-10t0-10" stroke="'+ahC(c,.6)+'" stroke-width="2" fill="none"/></g>'
+    +ahPlant(R.bx1-6,R.bb+2,.7)+ahBub(R.bx0+20,fy-58,'spark',-1.2)+ahBub(R.bx1-60,fy-74,'text',-3.6,'ผ่อนคลาย~');}
   else{/* body contour */s+=ahFrame(cx-12,R.bt+10,24,30,c,'<path d="M'+cx+' '+(R.bt+16)+'q-5 6 0 10t0 10" stroke="'+c+'" fill="none" stroke-width="1.4"/>')
     +ahBox(R.bx0+6,R.bb,26,34,ahC(t.fl,-.1),4)+[0,1].map(k=>[0,1,2].map(j=>'<rect x="'+(R.bx0+8+j*8)+'" y="'+(R.bb-30+k*14)+'" width="7" height="6" rx="2" fill="'+['#fff',ahC(c,.7),'#fff'][j]+'" stroke="'+ahC(c,.5)+'" stroke-width=".6"/>').join('')).join('')
     +ahBox(cx-30,fy-12,76,8,ahC(t.so,.4),4)+'<path d="M'+(cx-26)+' '+(fy-12)+'v12M'+(cx+42)+' '+(fy-12)+'v12" stroke="#b9b2d6" stroke-width="2.4"/>'+ahLie(cx-22,fy-21,sk,ahC(c,.4))
@@ -8802,13 +8836,19 @@ function picker(L,pre){asEd=null;/* R842 reload while picking stays on the picke
     +ahBox(cx-24,fy,48,18,ahC(t.fl,-.2),6)+[0,1,2,3].map(j=>'<rect x="'+(cx-18+j*10)+'" y="'+(fy-28)+'" width="7" height="10" rx="1.6" fill="'+(j%2?'#fff':ahC(c,.5))+'"/>').join('')
     +ahBub(cx-36,fy-62,'heart',-1)+ahP(cx-44,fy,{w:1,m:'open',sh:cs,long:1,hr:hr,sk:sk,c:'ah-browse',it:'<path d="M6 -16h7l-1 8h-5z" fill="'+ahC(c,.3)+'"/>'})
     +ahP(R.bx1-16,fy-16,{k:'nur',sh:ahC(c,.5),pt:ahC(c,.5),hr:HR[(i+1)%4],bun:1,f:1,c:'ah-nod'})+ahBox(R.bx1-30,fy,28,18,'#ffffff',5)+'<rect x="'+(R.bx1-26)+'" y="'+(fy-25)+'" width="9" height="7" rx="1" fill="#2b2150"/>';}
+  else if(lay==='wellcafe'){s+='<rect x="'+(R.bx0+8)+'" y="'+(R.bt+6)+'" width="56" height="36" rx="3" fill="#2b2150"/><text x="'+(R.bx0+36)+'" y="'+(R.bt+17)+'" text-anchor="middle" class="ah-mn">HERBAL BAR</text>'+['Detox','Calm','Glow'].map((m,k)=>'<text x="'+(R.bx0+14)+'" y="'+(R.bt+26+k*6)+'" class="ah-mn2">'+m+'</text>').join('')+logo.replace('translate('+cx+' ','translate('+(R.bx1-24)+' ')
+    +'<rect x="'+(R.bx0+6)+'" y="'+(R.bb-30)+'" width="'+(R.bx1-R.bx0-12)+'" height="3" fill="'+ahC(t.fl,-.25)+'"/>'+[0,1,2,3,4].map(k=>'<rect x="'+(R.bx0+10+k*12)+'" y="'+(R.bb-42)+'" width="9" height="12" rx="2" fill="#fff" stroke="'+ahC(c,.5)+'" stroke-width=".6"/><rect x="'+(R.bx0+11+k*12)+'" y="'+(R.bb-37)+'" width="7" height="6" rx="1" fill="'+['#9bd37a','#f6c35a','#f28aa6','#8fd3b1','#c9a47e'][k]+'"/>').join('')
+    +ahP(cx-14,fy-18,{k:'nur',sh:ahC(c,.45),pt:ahC(c,.45),hr:hr,bun:1,m:'talk',c:'ah-shake',it:'<rect x="6" y="-25" width="5" height="9" rx="2" fill="#fff" stroke="#d9d2f5"/>'})+ahBox(R.bx0+4,fy,90,24,ahC(t.fl,-.15),6)+'<rect x="'+(R.bx0+4)+'" y="'+(fy-24)+'" width="90" height="4" fill="'+c+'"/>'
+    +'<path d="M'+(R.bx0+30)+' '+(fy-34)+'h6l-1 8h-4z" fill="#9bd37a" opacity=".9"/><path d="M'+(R.bx0+60)+' '+(fy-34)+'h6l-1 8h-4z" fill="#f6c35a" opacity=".9"/>'
+    +'<path d="M'+(R.bx1-24)+' '+(fy-20)+'v20M'+(R.bx1-30)+' '+(fy-20)+'h12" stroke="'+ahC(t.fl,-.35)+'" stroke-width="2.6"/>'+ahP(R.bx1-24,fy-20,{st:1,sh:cs,long:1,hr:HR[(i+3)%4],sk:sk,f:1,m:'open',c:'ah-sit',it:'<path d="M8 -18h5l-1 6h-3z" fill="#9bd37a"/>'})
+    +ahBub(R.bx1-56,fy-70,'text',-1.8,'หอมมาก')+ahPlant(R.bx1-6,fy+2,.75);}
   else{/* lounge */s+='<rect x="'+(cx-26)+'" y="'+(R.bt+8)+'" width="52" height="30" rx="2" fill="#2b2150"/><rect x="'+(cx-23)+'" y="'+(R.bt+11)+'" width="46" height="24" fill="'+ahC(c,.3)+'" class="ah-tv"/><text x="'+cx+'" y="'+(R.bt+27)+'" text-anchor="middle" class="ah-tvt">'+esc((x.n||'').slice(0,10))+'</text>'
     +sofa(R.bx0+4,36,t.so)+ahBub(R.bx0+22,fy-62,'dots',0)+ahBub(R.bx1-58,fy-62,'text',-2.5,'ผิวใสมาก!')+ahP(R.bx0+18,fy-8,{st:1,m:'talk',sh:cs,long:1,hr:hr,sk:sk,c:'ah-sit',it:'<rect x="5" y="-19" width="8" height="10" rx="1" fill="'+ahC(c,.5)+'"/>'})
     +ahBox(cx-12,fy,26,8,ahC(t.fl,-.25),4)+'<path d="M'+(cx-4)+' '+(fy-12)+'h6v4h-6z" fill="#fff"/><path d="M'+(cx+4)+' '+(fy-11)+'q3-4 0-7" stroke="#d9d2f5" fill="none" class="ah-steam"/>'
     +sofa(R.bx1-40,36,ahC(t.so,-.1))+ahP(R.bx1-22,fy-8,{st:1,sh:SH[(i+5)%6],hr:HR[(i+3)%4],sk:SK[(i+2)%4],f:1,c:'ah-sit'})
     +ahP(cx+22,fy,{k:'nur',sh:ahC(c,.55),pt:ahC(c,.55),long:1,w:1,hr:HR[(i+1)%4],c:'ah-serve',it:'<path d="M5 -17h9" stroke="#fff" stroke-width="2"/><rect x="7" y="-21" width="4" height="4" fill="#fff"/>'});}
   return s;};
- const ahClinic=(w,i,x)=>{const t=AH_TH[i%AH_TH.length],up=AH_UP[(i+Math.floor(i/AH_UP.length))%AH_UP.length],dn=AH_DN[(i*3+Math.floor(i/4))%AH_DN.length];return ahUp(w,t,i,up)+ahDn(w,t,i,dn,x);};
+ const ahClinic=(w,i,x)=>{const b=ahBrief(x),t=b?b.t:AH_TH[i%AH_TH.length],up=b?b.up:AH_UP[(i+Math.floor(i/AH_UP.length))%AH_UP.length],dn=b?b.dn:AH_DN[(i*3+Math.floor(i/4))%AH_DN.length];return ahUp(w,t,i,up)+ahDn(w,t,i,dn,x);};
  /* DOT: pub & bar */
  const ahBarU=w=>{const o=(w-150)/2,F=v=>'<g transform="translate('+o+' 0)">'+v+'</g>',R2=ahRoom(w,F2[0],F2[1],AH_TH[5],0,'#2b2150'),R1=ahRoom(w,F1[0],F1[1],AH_TH[5],0,'#33275e'),fy2=F2[1]-6,fy1=F1[1]-6;
   return R2.s+'<g class="ah-str">'+Array.from({length:Math.ceil((R2.bx1-R2.bx0)/12)},(_,k)=>'<circle cx="'+(R2.bx0+6+k*12)+'" cy="'+(R2.bt+4+(k%2)*4)+'" r="2" fill="'+['#ffd25a','#ff6fae','#7fe3ff','#a996ff'][k%4]+'" style="animation-delay:'+(-k*.3).toFixed(1)+'s"/>').join('')+'</g>'
@@ -8855,7 +8895,7 @@ function picker(L,pre){asEd=null;/* R842 reload while picking stays on the picke
      +(bar?ahBarU(w):ahClinic(w,i,x))
      +'<rect y="'+F2[0]+'" width="'+w+'" height="'+(F1[1]-F2[0])+'" fill="url(#ahGl)" pointer-events="none"/>'
      +'<rect class="ah-sel" x="3" y="98" width="'+(w-6)+'" height="'+(F1[1]-96)+'" rx="8"/>'
-     +'<g transform="translate(7 100)" filter="url(#ahSh)"><rect class="am-lb'+(bar?' ah-blb':'')+'" width="'+(w-14)+'" height="44" rx="12"/><rect class="ah-lbh" x="3" y="2" width="'+(w-20)+'" height="14" rx="7"/><text class="am-t1" x="'+(w-14)/2+'" y="20" text-anchor="middle">'+esc(nm)+'</text><text class="am-t2" x="'+(w-14)/2+'" y="36" text-anchor="middle">'+x.C.length+' บัญชี · '+(bar?'ผับ & บาร์':'คลินิกความงาม')+'</text></g>'
+     +'<g transform="translate(7 100)" filter="url(#ahSh)"><rect class="am-lb'+(bar?' ah-blb':'')+'" width="'+(w-14)+'" height="44" rx="12"/><rect class="ah-lbh" x="3" y="2" width="'+(w-20)+'" height="14" rx="7"/><text class="am-t1" x="'+(w-14)/2+'" y="20" text-anchor="middle">'+esc(nm)+'</text><text class="am-t2" x="'+(w-14)/2+'" y="36" text-anchor="middle">'+x.C.length+' บัญชี · '+(bar?'ผับ & บาร์':(ahBrief(x)||{t:{ty:'คลินิกความงาม'}}).t.ty)+'</text></g>'
      +'<g transform="translate('+(w/2)+' 79)"><g class="am-pn" filter="url(#ahSh)"><path d="M0 0v-6" stroke="#6c4df6" stroke-width="2"/>'
      +(x.lg?'<circle cy="-27" r="21" fill="#fff" stroke="#6c4df6" stroke-width="3"/><clipPath id="amCp'+i+'"><circle cy="-27" r="17.5"/></clipPath><image href="'+x.lg+'" x="-17.5" y="-44.5" width="35" height="35" clip-path="url(#amCp'+i+')" preserveAspectRatio="xMidYMid meet"/>'
       :'<circle cy="-27" r="21" fill="#fff" stroke="#6c4df6" stroke-width="3"/>'+(bar?'<path d="M-8 -36h16l-8 10zM0 -26v8M-5 -18h10" stroke="#6c4df6" stroke-width="2" fill="none" stroke-linejoin="round"/>':'<path d="M-3 -36h6v6h6v6h-6v6h-6v-6h-6v-6h6z" fill="#6c4df6"/>'))
