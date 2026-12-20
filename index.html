@@ -8687,9 +8687,9 @@ function picker(L,pre){asEd=null;/* R842 reload while picking stays on the picke
  const AH_BRIEF=[
   [/skin/i,{n:'skin-orange',ty:'คลินิกผิว',wl:'#fff3ea',fl:'#efd8c4',ac:'#f07a2b',ft:'terra',lp:'globe',dc:'circle',so:'#f6a96f'},'facial','retail'],
   [/(^|\W)one(\W|$)|surgery|ศัลย/i,{n:'one-green',ty:'ศัลยกรรม',wl:'#eef7f1',fl:'#dbe7df',ac:'#23935a',ft:'tile',lp:'strip',dc:'grid',so:'#7cc9a0'},'surgery','recC'],
-  [/shield/i,{n:'shields',ty:'เวลเนส',wl:'#f7f6fb',fl:'#e2e0ea',ac:'#8476bf',ft:'wood',lp:'paper',dc:'slats',so:'#bdb6d8'},'spa','wellcafe'],
+  [/shield/i,{n:'shields',ty:'คลินิกผู้ชาย',male:1,wl:'#f7f6fb',fl:'#e2e0ea',ac:'#8476bf',ft:'wood',lp:'paper',dc:'slats',so:'#bdb6d8'},'spa','wellcafe'],
   [/all\s*-?\s*d(\W|$)/i,{n:'alld',ty:'คลินิกผิว',wl:'#fbfcfb',fl:'#e6ebe8',ac:'#1d5a41',ft:'marble',lp:'pend',dc:'arch',so:'#2f6f52'},'laser','recL'],
-  [/spectrum/i,{n:'spectrum',ty:'เวลเนส',wl:'#f6f8fd',fl:'#e1e6f1',ac:'#1f2f6b',ft:'tile',lp:'ring',dc:'panel',so:'#3a4c8f'},'ivdrip','lounge']];
+  [/spectrum/i,{n:'spectrum',ty:'คลินิกผู้ชาย',male:1,wl:'#f6f8fd',fl:'#e1e6f1',ac:'#1f2f6b',ft:'tile',lp:'ring',dc:'panel',so:'#3a4c8f'},'ivdrip','lounge']];
  const ahBrief=x=>{const b=AH_BRIEF.find(r=>r[0].test(x.n));return b?{t:b[1],up:b[2],dn:b[3]}:null;};
  const ahBar=x=>/(^|[^a-z])dot([^a-z]|$)/i.test(x.n);
  /* R849 Ham: chibi people with depth and faces (eyes that blink, smiles, blush), feet at (x,y).
@@ -8697,7 +8697,8 @@ function picker(L,pre){asEd=null;/* R842 reload while picking stays on the picke
  const ahFace=(sk,o)=>{const m=o.m||'smile';return'<g class="ah-eye"><ellipse cx="-1.6" cy="-32.6" rx="1" ry="1.35" fill="#1e1b4b"/><ellipse cx="3.6" cy="-32.6" rx="1" ry="1.35" fill="#1e1b4b"/><circle cx="-1.25" cy="-33.1" r=".38" fill="#fff"/><circle cx="3.95" cy="-33.1" r=".38" fill="#fff"/></g>'
   +'<ellipse cx="-3.4" cy="-30.2" rx="1.4" ry=".85" fill="#ff8fab" opacity=".55"/><ellipse cx="5.4" cy="-30.2" rx="1.4" ry=".85" fill="#ff8fab" opacity=".55"/>'
   +(m==='talk'?'<ellipse class="ah-mouth" cx="1" cy="-29.4" rx="1.3" ry=".9" fill="#b3384f"/>':m==='open'?'<path d="M-.4 -30h2.8a1.4 1.6 0 0 1 -2.8 0z" fill="#b3384f"/>':'<path d="M-.5 -30q1.5 1.6 3 0" stroke="#7a2e3e" stroke-width=".75" fill="none" stroke-linecap="round"/>');};
- const ahP=(x,y,o)=>{const sk=o.sk||'#f6c6a0',hr=o.hr||'#3b2a4a',sh=o.sh||'#8b6cff',pt=o.pt||'#4c3f7a',sc=o.s||1,top=o.k==='doc'?'#ffffff':sh,tops=ahC(top,o.k==='doc'?-.1:-.18),hl=ahC(top,.3);let b='';
+ let AH_MALE=0;
+ const ahP=(x,y,o)=>{if(AH_MALE&&o.k!=='nur'&&o.k!=='doc')o=Object.assign({},o,{long:0,bun:0,bd:1});const sk=o.sk||'#f6c6a0',hr=o.hr||'#3b2a4a',sh=o.sh||'#8b6cff',pt=o.pt||'#4c3f7a',sc=o.s||1,top=o.k==='doc'?'#ffffff':sh,tops=ahC(top,o.k==='doc'?-.1:-.18),hl=ahC(top,.3);let b='';
   if(o.st)b+='<path d="M-3 -11h8.5v10.5M1.5 -11h8v10.5" stroke="'+ahC(pt,-.15)+'" stroke-width="3.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="5.4" cy="-.6" rx="2.4" ry="1.2" fill="#2b2140"/><ellipse cx="9.4" cy="-.6" rx="2.4" ry="1.2" fill="#3b2a4a"/>';
   else b+='<g class="ah-lg"><g class="ah-l1"><path d="M-2.2 -11.5v10.5" stroke="'+ahC(pt,-.2)+'" stroke-width="3.6" stroke-linecap="round"/><ellipse cx="-1.4" cy="-.6" rx="2.6" ry="1.2" fill="#2b2140"/></g><g class="ah-l2"><path d="M2.2 -11.5v10.5" stroke="'+pt+'" stroke-width="3.6" stroke-linecap="round"/><ellipse cx="3" cy="-.6" rx="2.6" ry="1.2" fill="#3b2a4a"/></g></g>';
   /* back arm, torso with side shade and highlight */
@@ -8711,7 +8712,7 @@ function picker(L,pre){asEd=null;/* R842 reload while picking stays on the picke
    +'<path d="M-1.4 -26.4v2" stroke="'+ahC(sk,-.15)+'" stroke-width="3"/>'
    +'<circle cx="1" cy="-32" r="6.6" fill="'+sk+'"/><path d="M4.6 -37.4a6.6 6.6 0 0 1 -1 10.6a6.4 6.4 0 0 0 1-10.6z" fill="'+ahC(sk,-.14)+'"/><ellipse cx="-2" cy="-35.4" rx="2" ry="1.2" fill="#fff" opacity=".35"/>'
    +'<circle cx="-5.4" cy="-31.4" r="1.4" fill="'+ahC(sk,-.06)+'"/>'
-   +ahFace(sk,o)
+   +ahFace(sk,o)+(o.bd?'<path d="M-4.6 -29.6q5.6 4.6 11.2 0q-1 3.8-5.6 4.2q-4.6-.4-5.6-4.2z" fill="'+ahC(sk,-.28)+'" opacity=".45"/>':'')
    +'<path d="M-5.8 -33.2q-.6-6.6 6.8-6.8q7.4.2 7 6.4q-2.6-3-6.4-3.2q-1.6 2.4-7.4 3.6z" fill="'+hr+'"/><path d="M-1 -39.2q4-1 6.6 1.8" stroke="'+ahC(hr,.35)+'" stroke-width=".9" fill="none" stroke-linecap="round"/>'
    +(o.bun?'<circle cx="-3.6" cy="-38.6" r="3" fill="'+hr+'"/><circle cx="-4.4" cy="-39.4" r=".9" fill="'+ahC(hr,.3)+'"/>':'')
    +(o.k==='nur'?'<path d="M-3.8 -38.6h9.6v-2.8q-4.8-1.8-9.6 0z" fill="#fff" stroke="#f0c4d6" stroke-width=".7"/><path d="M1 -40.6v1.6M.2 -39.8h1.6" stroke="#e5528c" stroke-width=".7"/>':'')
@@ -8802,13 +8803,13 @@ function picker(L,pre){asEd=null;/* R842 reload while picking stays on the picke
     +ahP(cx-50,fy,{k:'nur',sh:sc2,pt:sc2,mk:ahC(c,.7),c:'ah-treat',it:'<path d="M8 -15l6 -2" stroke="#9aa6bd" stroke-width="1.6"/>'})
     +ahP(cx+44,fy,{sh:gs,pt:gs,mk:ahC(c,.7),f:1,c:'ah-treat',d:-1.1,it:'<path d="M8 -15l6 -3" stroke="#9aa6bd" stroke-width="1.6"/>'})+ahBub(cx+20,fy-80,'text',-1.5,'เรียบร้อยดีครับ');}
   else if(lay==='ivdrip'){/* vitamin IV lounge: recliners with drips */
-   s+='<text x="'+cx+'" y="'+(R.bt+20)+'" text-anchor="middle" class="ah-svc" fill="'+c+'">VITAMIN · IV DRIP</text><path d="M'+(cx-30)+' '+(R.bt+25)+'h60" stroke="'+ahC(c,.5)+'" stroke-width="1.2"/>'
+   s+='<text x="'+cx+'" y="'+(R.bt+20)+'" text-anchor="middle" class="ah-svc" fill="'+c+'">'+(t.male?'MEN · VITAMIN IV':'VITAMIN · IV DRIP')+'</text><path d="M'+(cx-30)+' '+(R.bt+25)+'h60" stroke="'+ahC(c,.5)+'" stroke-width="1.2"/>'
     +[R.bx0+22,R.bx1-36].map((px,k)=>{const col=k?ahC(c,.55):t.so;return'<path d="M'+(px+22)+' '+fy+'v-62M'+(px+16)+' '+fy+'h12M'+(px+16)+' '+(fy-62)+'h10" stroke="#b9b2d6" stroke-width="1.8" fill="none"/><rect x="'+(px+20)+'" y="'+(fy-60)+'" width="8" height="12" rx="3" fill="'+(k?'#ffe9a8':'#ffd2e2')+'" stroke="#fff"/><circle class="ah-drop" cx="'+(px+24)+'" cy="'+(fy-44)+'" r="1.2" fill="#7fc8e8" style="animation-delay:'+(-k*.7)+'s"/><path d="M'+(px+24)+' '+(fy-48)+'q0 14 -12 22" stroke="#cfd8ea" stroke-width=".8" fill="none"/>'
      +'<path d="M'+(px-12)+' '+(fy-8)+'h26l8 -16" stroke="'+ahC(col,-.25)+'" stroke-width="9" stroke-linecap="round" fill="none"/><path d="M'+(px-12)+' '+(fy-10)+'h26l8 -16" stroke="'+col+'" stroke-width="6" stroke-linecap="round" fill="none"/><path d="M'+px+' '+(fy-4)+'v4" stroke="#9a8fc9" stroke-width="3"/>'
      +ahP(px+2,fy-10,{st:1,sh:SH[(i+k+1)%6],long:k,hr:HR[(i+k)%4],sk:SK[(i+k)%4],m:k?'smile':'talk',f:k===1,c:'ah-sit',d:-k})+(k?'':'<rect x="'+(px+6)+'" y="'+(fy-28)+'" width="6" height="9" rx="1" fill="#2b2150"/>');}).join('')
-    +ahP(cx-22,fy+2,{k:'nur',sh:ahC(c,.6),pt:ahC(c,.6),bun:1,w:1,hr:HR[(i+1)%4],c:'ah-pace2',m:'talk',it:'<rect x="5" y="-18" width="8" height="5" rx="1.5" fill="#fff" stroke="#d9d2f5"/>'})+ahBub(R.bx0+30,fy-70,'text',-2,'สดชื่นจัง')+ahBub(R.bx1-50,fy-74,'heart',-4.5);}
+    +ahP(cx-22,fy+2,{k:'nur',sh:ahC(c,.6),pt:ahC(c,.6),bun:1,w:1,hr:HR[(i+1)%4],c:'ah-pace2',m:'talk',it:'<rect x="5" y="-18" width="8" height="5" rx="1.5" fill="#fff" stroke="#d9d2f5"/>'})+ahBub(R.bx0+30,fy-70,'text',-2,t.male?'สดชื่นครับ':'สดชื่นจัง')+ahBub(R.bx1-50,fy-74,'heart',-4.5);}
   else if(lay==='spa'){/* wellness: massage, aroma, yoga */
-   s+='<text x="'+cx+'" y="'+(R.bt+18)+'" text-anchor="middle" class="ah-svc" fill="'+c+'">WELLNESS</text>'
+   s+='<text x="'+cx+'" y="'+(R.bt+18)+'" text-anchor="middle" class="ah-svc" fill="'+c+'">'+(t.male?'MEN · WELLNESS':'WELLNESS')+'</text>'
     +ahBox(R.bx0+6,fy-12,70,8,'#ffffff',4)+'<path d="M'+(R.bx0+10)+' '+(fy-12)+'v12M'+(R.bx0+70)+' '+(fy-12)+'v12" stroke="'+ahC(t.fl,-.25)+'" stroke-width="2.4"/>'+ahLie(R.bx0+14,fy-21,sk,ahC(c,.65))
     +ahP(R.bx0+52,fy-8,{k:'nur',sh:ahC(c,.45),pt:ahC(c,.45),long:1,hr:hr,c:'ah-mass',f:1,m:'smile'})
     +'<path d="M'+(R.bx1-46)+' '+(fy+1)+'h40l-3 -4h-34z" fill="'+ahC(c,.55)+'"/>'+ahP(R.bx1-26,fy-2,{sh:ahC(c,.2),pt:ahC(c,.2),long:1,hr:HR[(i+2)%4],sk:SK[(i+3)%4],c:'ah-yoga',it:'<path d="M5 -23l1 -12" stroke="'+SK[(i+3)%4]+'" stroke-width="2.4" stroke-linecap="round"/>'})
@@ -8836,19 +8837,19 @@ function picker(L,pre){asEd=null;/* R842 reload while picking stays on the picke
     +ahBox(cx-24,fy,48,18,ahC(t.fl,-.2),6)+[0,1,2,3].map(j=>'<rect x="'+(cx-18+j*10)+'" y="'+(fy-28)+'" width="7" height="10" rx="1.6" fill="'+(j%2?'#fff':ahC(c,.5))+'"/>').join('')
     +ahBub(cx-36,fy-62,'heart',-1)+ahP(cx-44,fy,{w:1,m:'open',sh:cs,long:1,hr:hr,sk:sk,c:'ah-browse',it:'<path d="M6 -16h7l-1 8h-5z" fill="'+ahC(c,.3)+'"/>'})
     +ahP(R.bx1-16,fy-16,{k:'nur',sh:ahC(c,.5),pt:ahC(c,.5),hr:HR[(i+1)%4],bun:1,f:1,c:'ah-nod'})+ahBox(R.bx1-30,fy,28,18,'#ffffff',5)+'<rect x="'+(R.bx1-26)+'" y="'+(fy-25)+'" width="9" height="7" rx="1" fill="#2b2150"/>';}
-  else if(lay==='wellcafe'){s+='<rect x="'+(R.bx0+8)+'" y="'+(R.bt+6)+'" width="56" height="36" rx="3" fill="#2b2150"/><text x="'+(R.bx0+36)+'" y="'+(R.bt+17)+'" text-anchor="middle" class="ah-mn">HERBAL BAR</text>'+['Detox','Calm','Glow'].map((m,k)=>'<text x="'+(R.bx0+14)+'" y="'+(R.bt+26+k*6)+'" class="ah-mn2">'+m+'</text>').join('')+logo.replace('translate('+cx+' ','translate('+(R.bx1-24)+' ')
+  else if(lay==='wellcafe'){s+='<rect x="'+(R.bx0+8)+'" y="'+(R.bt+6)+'" width="56" height="36" rx="3" fill="#2b2150"/><text x="'+(R.bx0+36)+'" y="'+(R.bt+17)+'" text-anchor="middle" class="ah-mn">HERBAL BAR</text>'+(t.male?['Detox','Protein','Energy']:['Detox','Calm','Glow']).map((m,k)=>'<text x="'+(R.bx0+14)+'" y="'+(R.bt+26+k*6)+'" class="ah-mn2">'+m+'</text>').join('')+logo.replace('translate('+cx+' ','translate('+(R.bx1-24)+' ')
     +'<rect x="'+(R.bx0+6)+'" y="'+(R.bb-30)+'" width="'+(R.bx1-R.bx0-12)+'" height="3" fill="'+ahC(t.fl,-.25)+'"/>'+[0,1,2,3,4].map(k=>'<rect x="'+(R.bx0+10+k*12)+'" y="'+(R.bb-42)+'" width="9" height="12" rx="2" fill="#fff" stroke="'+ahC(c,.5)+'" stroke-width=".6"/><rect x="'+(R.bx0+11+k*12)+'" y="'+(R.bb-37)+'" width="7" height="6" rx="1" fill="'+['#9bd37a','#f6c35a','#f28aa6','#8fd3b1','#c9a47e'][k]+'"/>').join('')
     +ahP(cx-14,fy-18,{k:'nur',sh:ahC(c,.45),pt:ahC(c,.45),hr:hr,bun:1,m:'talk',c:'ah-shake',it:'<rect x="6" y="-25" width="5" height="9" rx="2" fill="#fff" stroke="#d9d2f5"/>'})+ahBox(R.bx0+4,fy,90,24,ahC(t.fl,-.15),6)+'<rect x="'+(R.bx0+4)+'" y="'+(fy-24)+'" width="90" height="4" fill="'+c+'"/>'
     +'<path d="M'+(R.bx0+30)+' '+(fy-34)+'h6l-1 8h-4z" fill="#9bd37a" opacity=".9"/><path d="M'+(R.bx0+60)+' '+(fy-34)+'h6l-1 8h-4z" fill="#f6c35a" opacity=".9"/>'
     +'<path d="M'+(R.bx1-24)+' '+(fy-20)+'v20M'+(R.bx1-30)+' '+(fy-20)+'h12" stroke="'+ahC(t.fl,-.35)+'" stroke-width="2.6"/>'+ahP(R.bx1-24,fy-20,{st:1,sh:cs,long:1,hr:HR[(i+3)%4],sk:sk,f:1,m:'open',c:'ah-sit',it:'<path d="M8 -18h5l-1 6h-3z" fill="#9bd37a"/>'})
-    +ahBub(R.bx1-56,fy-70,'text',-1.8,'หอมมาก')+ahPlant(R.bx1-6,fy+2,.75);}
+    +ahBub(R.bx1-56,fy-70,'text',-1.8,t.male?'อร่อยครับ':'หอมมาก')+ahPlant(R.bx1-6,fy+2,.75);}
   else{/* lounge */s+='<rect x="'+(cx-26)+'" y="'+(R.bt+8)+'" width="52" height="30" rx="2" fill="#2b2150"/><rect x="'+(cx-23)+'" y="'+(R.bt+11)+'" width="46" height="24" fill="'+ahC(c,.3)+'" class="ah-tv"/><text x="'+cx+'" y="'+(R.bt+27)+'" text-anchor="middle" class="ah-tvt">'+esc((x.n||'').slice(0,10))+'</text>'
-    +sofa(R.bx0+4,36,t.so)+ahBub(R.bx0+22,fy-62,'dots',0)+ahBub(R.bx1-58,fy-62,'text',-2.5,'ผิวใสมาก!')+ahP(R.bx0+18,fy-8,{st:1,m:'talk',sh:cs,long:1,hr:hr,sk:sk,c:'ah-sit',it:'<rect x="5" y="-19" width="8" height="10" rx="1" fill="'+ahC(c,.5)+'"/>'})
+    +sofa(R.bx0+4,36,t.so)+ahBub(R.bx0+22,fy-62,'dots',0)+ahBub(R.bx1-58,fy-62,'text',-2.5,t.male?'ฟิตขึ้นเยอะ!':'ผิวใสมาก!')+ahP(R.bx0+18,fy-8,{st:1,m:'talk',sh:cs,long:1,hr:hr,sk:sk,c:'ah-sit',it:'<rect x="5" y="-19" width="8" height="10" rx="1" fill="'+ahC(c,.5)+'"/>'})
     +ahBox(cx-12,fy,26,8,ahC(t.fl,-.25),4)+'<path d="M'+(cx-4)+' '+(fy-12)+'h6v4h-6z" fill="#fff"/><path d="M'+(cx+4)+' '+(fy-11)+'q3-4 0-7" stroke="#d9d2f5" fill="none" class="ah-steam"/>'
     +sofa(R.bx1-40,36,ahC(t.so,-.1))+ahP(R.bx1-22,fy-8,{st:1,sh:SH[(i+5)%6],hr:HR[(i+3)%4],sk:SK[(i+2)%4],f:1,c:'ah-sit'})
     +ahP(cx+22,fy,{k:'nur',sh:ahC(c,.55),pt:ahC(c,.55),long:1,w:1,hr:HR[(i+1)%4],c:'ah-serve',it:'<path d="M5 -17h9" stroke="#fff" stroke-width="2"/><rect x="7" y="-21" width="4" height="4" fill="#fff"/>'});}
   return s;};
- const ahClinic=(w,i,x)=>{const b=ahBrief(x),t=b?b.t:AH_TH[i%AH_TH.length],up=b?b.up:AH_UP[(i+Math.floor(i/AH_UP.length))%AH_UP.length],dn=b?b.dn:AH_DN[(i*3+Math.floor(i/4))%AH_DN.length];return ahUp(w,t,i,up)+ahDn(w,t,i,dn,x);};
+ const ahClinic=(w,i,x)=>{const b=ahBrief(x),t=b?b.t:AH_TH[i%AH_TH.length],up=b?b.up:AH_UP[(i+Math.floor(i/AH_UP.length))%AH_UP.length],dn=b?b.dn:AH_DN[(i*3+Math.floor(i/4))%AH_DN.length];AH_MALE=t.male?1:0;try{return ahUp(w,t,i,up)+ahDn(w,t,i,dn,x);}finally{AH_MALE=0;}};
  /* DOT: pub & bar */
  const ahBarU=w=>{const o=(w-150)/2,F=v=>'<g transform="translate('+o+' 0)">'+v+'</g>',R2=ahRoom(w,F2[0],F2[1],AH_TH[5],0,'#2b2150'),R1=ahRoom(w,F1[0],F1[1],AH_TH[5],0,'#33275e'),fy2=F2[1]-6,fy1=F1[1]-6;
   return R2.s+'<g class="ah-str">'+Array.from({length:Math.ceil((R2.bx1-R2.bx0)/12)},(_,k)=>'<circle cx="'+(R2.bx0+6+k*12)+'" cy="'+(R2.bt+4+(k%2)*4)+'" r="2" fill="'+['#ffd25a','#ff6fae','#7fe3ff','#a996ff'][k%4]+'" style="animation-delay:'+(-k*.3).toFixed(1)+'s"/>').join('')+'</g>'
