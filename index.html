@@ -15265,11 +15265,24 @@ async function accPageIds(acc,t){const K='ap-chat-accpg2-'+acc;try{const c=JSON.
  const d=Object.keys(ids);try{localStorage.setItem(K,JSON.stringify({t:Date.now(),d}));}catch(e){}return d;}
 async function loadPages(force){if(CH.pages&&!force)return CH.pages;const t=tok();if(!t)throw Object.assign(new Error('ยังไม่ได้เข้าสู่ระบบ Facebook'),{code:190});
  let url=GV+'me/accounts?'+qs({fields:'id,name,access_token',limit:100,access_token:t});const out=[];
+ /* R-chatdiag: which chat permissions this Facebook login granted (shown when the inbox comes back empty) */
+ const permP=gj(GV+'me/permissions?'+qs({access_token:t})).then(j=>{const g=new Set((j.data||[]).filter(x=>x.status==='granted').map(x=>x.permission));return CH_PERMS.filter(x=>!g.has(x));}).catch(()=>null);
  while(url){const j=await gj(url);out.push(...(j.data||[]));url=j.paging&&j.paging.next;}
+ CH.permMiss=await permP;CH.allPages=out.map(p=>({id:p.id,name:p.name||p.id}));
+ if(!out.length&&CH.permMiss&&CH.permMiss.includes('pages_show_list'))throw Object.assign(new Error('Facebook ที่เข้าสู่ระบบอยู่ยังไม่ได้อนุญาตให้ AdPilot เห็นเพจ กดปุ่มด้านล่าง แล้วเลือกเพจที่ต้องการดูแชททุกเพจ'),{code:200});
  const A=curAccs();let W=null;if(A.length){const L=await Promise.all(A.map(a=>accPageIds(a,t).catch(e=>{console.warn('chat pages',a,e);return null;})));CH.accFail=L.filter(x=>!x).length;if(L.some(Boolean))W=new Set(L.filter(Boolean).flat());}
  CH.pages=out.filter(p=>p.access_token&&(!W||W.has(p.id))).map(p=>({id:p.id,name:p.name||p.id,tok:p.access_token}));CH.accKey=A.join(',');fillPageSel();
  if(!CH.pages.length)throw new Error(W?'ยังไม่พบเพจที่บัญชีโฆษณานี้ใช้ยิงแอด และคุณดูแลอยู่':'ไม่พบเพจที่คุณดูแล');return CH.pages;}
 const pageOf=id=>(CH.pages||[]).find(p=>p.id===id);
+const CH_PERMS=['pages_show_list','pages_read_engagement','pages_messaging'];
+/* R-chatdiag: when no chat comes back, say which Pages were read, how many chats each returned, which failed and why, and which permissions are missing */
+function chDiag(){const P=CH.pages||[];if(!P.length)return'';const cnt=CH.pgCnt||{},errs=CH.pageErr||[],miss=CH.permMiss||[];
+ const li=P.map(p=>{const e=errs.find(x=>x[0].id===p.id);return'<li><b>'+esc(p.name)+'</b> · '+(e?'<span class="er">ดึงไม่ได้: '+esc(e[1].message||'')+'</span>':(cnt[p.id]||0)+' แชท')+'</li>';}).join('');
+ const hid=(CH.allPages||[]).length-P.length;
+ let tip='';if(miss.length)tip='Facebook ที่เข้าสู่ระบบอยู่ยังไม่ได้อนุญาต: '+esc(miss.join(', '))+' กดปุ่มด้านล่างแล้วเลือกเพจทุกเพจ';
+ else if(!errs.length)tip='Facebook ตอบกลับมาว่าเพจเหล่านี้ไม่มีแชท ถ้าเพจมีแชทจริง สาเหตุที่พบบ่อย: บัญชี Facebook นี้ไม่มีสิทธิ์ "ข้อความ" ในเพจ หรือแอป AdPilot ยังไม่ได้ Advanced Access ของ pages_messaging (Meta จะส่งแชทให้เฉพาะคนที่มีบทบาทในแอป)';
+ return'<div class="cx-diag" style="text-align:left;font-size:12px;margin-top:10px;line-height:1.6"><div>ดึงจาก '+P.length+' เพจ'+(hid>0?' (ข้ามเพจที่บัญชีโฆษณานี้ไม่ได้ใช้ '+hid+' เพจ)':'')+(CH.accFail?' · หาเพจของ '+CH.accFail+' บัญชีไม่ได้':'')+'</div><ul style="margin:4px 0 6px 18px;padding:0">'+li+'</ul>'+(tip?'<div class="mut">'+tip+'</div>':'')+
+  (miss.length||errs.length?'<button type="button" class="btn pri" data-chperm style="margin-top:8px">อนุญาตสิทธิ์แชทเพจ</button>':'')+'</div>';}
 function fillPageSel(){if(CH.pg!=='all'&&!(CH.pages||[]).some(p=>p.id===CH.pg))CH.pg='all';renderPgs();}
 /* R327 page chips: always visible, one tap to switch; number = chats waiting for a reply */
 const pgShort=n=>{let t=String(n||'').replace(/\s+by\s+.*$/i,'').trim()||String(n||'');return t.length>22?t.slice(0,21)+'…':t;};
@@ -15297,7 +15310,7 @@ async function chOpenAny(id,pid){if(CH.convs[id]){openConv(id);try{renderList();
   for(const p of L){try{const j=await gj(GV+id+'?'+qs({fields:CFIELDS,access_token:p.tok}));if(j&&j.id){const c=normConv(j,p);CH.convs[c.id]=c;try{renderList();}catch(_){}openConv(c.id);return;}}catch(e){}}
   throw new Error('not found');}catch(e){const th=$('chThread');if(th)th.innerHTML='<div class="cr-load">เปิดแชทนี้ไม่ได้ อาจถูกลบไปแล้ว หรือเพจนี้ไม่ได้เชื่อมกับระบบ</div>';}}
 async function refreshInbox(more){const P=await loadPages();const errs=[];
- await Promise.all(P.map(async p=>{try{const L=await fetchConvs(p,more);L.forEach(c=>{const o=CH.convs[c.id];if(o&&o.upd!==c.upd&&!c.last.fromPage)c._new=1;if(o&&!more&&o._new&&o.upd===c.upd)c._new=0;CH.convs[c.id]=c;});}catch(e){errs.push([p,e]);}}));
+ if(!more)CH.pgCnt={};await Promise.all(P.map(async p=>{try{const L=await fetchConvs(p,more);if(!more)CH.pgCnt[p.id]=L.length;L.forEach(c=>{const o=CH.convs[c.id];if(o&&o.upd!==c.upd&&!c.last.fromPage)c._new=1;if(o&&!more&&o._new&&o.upd===c.upd)c._new=0;CH.convs[c.id]=c;});}catch(e){errs.push([p,e]);}}));
  CH.last=Date.now();CH.err=errs.length===P.length&&P.length?errs[0][1]:null;CH.pageErr=errs;return errs;}
 
 /* ---------- inbox ---------- */
@@ -15308,7 +15321,7 @@ function waitTag(c){if(c.last.fromPage)return'';const w=Date.now()-T(c.last.t);r
 function renderList(){window.__apMark&&__apMark('รายการแชท');try{slipApply();}catch(e){}const L=convList(),el=$('chList');if(!el)return;
  Object.values(CH.convs).forEach(scanLast);renderFl();renderPgs();
  const nb=$('chNb');const all=Object.values(CH.convs).filter(c=>!c.last.fromPage&&Date.now()-T(c.last.t)<864e5).length;if(nb){nb.textContent=all>99?'99+':all;nb.hidden=!all;}
- if(!L.length){el.innerHTML='<div class="cx-empty"><p>'+(CH.slipLd?'กำลังดึงแชทคนที่ซื้อแล้ว '+CH.slipLd+' แชท...':Object.keys(CH.convs).length?'ไม่มีแชทที่ตรงกับตัวกรอง':'ยังไม่มีแชท')+'</p></div>';return;}
+ if(!L.length){el.innerHTML='<div class="cx-empty"><p>'+(CH.slipLd?'กำลังดึงแชทคนที่ซื้อแล้ว '+CH.slipLd+' แชท...':Object.keys(CH.convs).length?'ไม่มีแชทที่ตรงกับตัวกรอง':'ยังไม่มีแชท')+'</p>'+(CH.slipLd||Object.keys(CH.convs).length?'':chDiag())+'</div>';return;}
  const multi=(CH.pages||[]).length>1,d0=new Date().setHours(0,0,0,0);
  el.innerHTML=(CH.slipLd?'<div class="cx-sld">กำลังดึงแชทคนที่ซื้อแล้วที่ยังไม่อยู่ในรายการ อีก '+CH.slipLd+' แชท...</div>':'')+L.map(c=>{const p=pageOf(c.pid),r=crmGet(c),P=phs(c),tg=r.tags||[],a=nextAppt(c);let at='';
   if(a){const d=Math.round((new Date(a.at).setHours(0,0,0,0)-d0)/864e5);at='<span class="cx-tag ap">'+ic('clock',1)+(d===0?'นัดวันนี้ ':d===1?'นัดพรุ่งนี้ ':'นัด '+dayTxt(a.at)+' ')+hm(a.at)+'</span>';}
