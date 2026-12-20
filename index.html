@@ -6994,7 +6994,7 @@ html:not(#_) #fbg .as-chip{flex:none;max-width:none;white-space:nowrap}
 #fbg .ah-door{animation:ahDoor 12s infinite;transform-box:fill-box;transform-origin:0 50%}#fbg .ah-door.r{transform-origin:100% 50%}@keyframes ahDoor{0%,4%{transform:scaleX(.08)}10%,26%{transform:scaleX(1)}31%,44%{transform:scaleX(1)}50%,56%{transform:scaleX(.08)}62%,78%{transform:scaleX(1)}100%{transform:scaleX(1)}}
 #fbg .ah-lamp0{animation:ahLp0 12s infinite}#fbg .ah-lamp1{animation:ahLp1 12s infinite}@keyframes ahLp0{0%,40%,85%,100%{opacity:.25}45%,80%{opacity:1}}@keyframes ahLp1{0%,30%,95%,100%{opacity:1}35%,90%{opacity:.25}}
 #fbg .ah-climb{animation:ahClimb 9s linear infinite}#fbg .ah-climb.c2{animation-delay:-4.5s}@keyframes ahClimb{0%{transform:translate(0,0);opacity:0}6%{opacity:1}90%{opacity:1}100%{transform:translate(var(--cx),var(--cy));opacity:0}}
-#fbg .ah-bn{font:700 13px Prompt,sans-serif;fill:#ffd98a;letter-spacing:.06em}#fbg .ah-bn2{font:600 7px Prompt,sans-serif;fill:#e9d8b0;letter-spacing:.3em}
+#fbg .ah-bn{font:600 10.5px Prompt,sans-serif;fill:#a8823e;letter-spacing:.5em;paint-order:stroke;stroke:#fff6e2;stroke-width:.8}#fbg .ah-bn2{font:600 7px Prompt,sans-serif;fill:#e9d8b0;letter-spacing:.3em}
 #fbg .ah-nod{animation:ahNod 4s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}@keyframes ahNod{50%{transform:rotate(-3deg)}}
 #fbg .ah-sit{animation:ahSit 3s ease-in-out infinite}@keyframes ahSit{50%{transform:translateY(-1px)}}#fbg .ah-ph{animation:ahPh 3s infinite}@keyframes ahPh{0%,60%{fill:#1e1b4b}70%,90%{fill:#7fe3ff}}
 #fbg .ah-glow{animation:ahGlw 5s ease-in-out infinite}@keyframes ahGlw{50%{opacity:.2}}
@@ -8913,7 +8913,7 @@ function picker(L,pre){asEd=null;/* R842 reload while picking stays on the picke
    +'<rect x="'+(X0-14)+'" y="80" width="'+(X1-X0+28)+'" height="400" rx="3" fill="url(#ahStone)" filter="url(#ahSh)"/>'
    +'<rect x="'+(X0-22)+'" y="70" width="'+(X1-X0+44)+'" height="12" rx="2" fill="#efe4cf"/><rect x="'+(X0-18)+'" y="80" width="'+(X1-X0+36)+'" height="14" fill="url(#ahBeam)"/><path d="M'+(X0-18)+' 80h'+(X1-X0+36)+'" stroke="#fff" stroke-width="1.4" opacity=".7"/><path d="M'+(X0-18)+' 94h'+(X1-X0+36)+'" stroke="#c9a25e" stroke-width="1.6"/>';
   /* R855 Ham: every shop is in the AdPilot building */
-  const BX=(X0+X1)/2;h+='<g transform="translate('+BX+' 87)" filter="url(#ahSh)"><rect x="-92" y="-13" width="184" height="26" rx="6" fill="#2b2150" stroke="#c9a25e" stroke-width="1.6"/><rect x="-88" y="-9.5" width="176" height="19" rx="4" fill="none" stroke="#c9a25e" stroke-width=".6" opacity=".6"/><g transform="translate(-70 0)"><rect x="-8" y="-8" width="16" height="16" rx="4.5" fill="#6c4df6"/><path d="M5 -4.5l-10 4 3.6 1.2 1.2 3.6z" fill="#fff"/><path d="M-1.4 .7l6.4-5.2" stroke="#a996ff" stroke-width=".9"/></g><text x="8" y="5" text-anchor="middle" class="ah-bn">AdPilot Building</text></g>';
+  const BX=(X0+X1)/2;h+='<text x="'+BX+'" y="91.2" text-anchor="middle" class="ah-bn">ADPILOT BUILDING</text>';
   slots.forEach((x,k)=>{const X=X0+k*w;let u='';
    if(!x){u+='<g transform="translate('+X+' 0)">'+ahShut(w,k)+'<rect x="8" y="102" width="'+(w-16)+'" height="40" rx="10" fill="#efecf9" stroke="#e1dbf6"/><text x="'+w/2+'" y="127" text-anchor="middle" class="ah-emp">ว่าง</text></g>';}
    else{const i=T.indexOf(x),bar=ahBar(x),on=x.id===sel,mx=Math.max(6,Math.floor((w-28)/9.2)),nm=x.n.length>mx?x.n.slice(0,mx-1)+'…':x.n;
