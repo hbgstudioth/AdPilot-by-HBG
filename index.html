@@ -8674,8 +8674,9 @@ function picker(L,pre){asEd=null;/* R842 reload while picking stays on the picke
  $g('fbgGo').onclick=()=>openC(L.filter(a=>sel.has(a.account_id)));
  const byIds=ids=>L.filter(a=>ids.includes(a.account_id));
  /* R832 Audi: account sets as cities on an imaginary map (default view); card view kept behind a switch */
- const asVw=()=>{try{return localStorage.getItem('ap-asvw')||'map';}catch(e){return'map';}};
- const amSw=v=>'<span class="am-sw" role="group" aria-label="มุมมองชุดบัญชี"><button type="button" data-amvw="map" class="'+(v==='map'?'on':'')+'">ตึกแถว</button><button type="button" data-amvw="card" class="'+(v==='card'?'on':'')+'">การ์ด</button></span>';
+ /* R866 Audi 22 Dec: take the shophouse/map front page out for now. Picker shows the plain set cards; the shophouse code stays but is never drawn */
+ const asVw=()=>'card';
+ const amSw=v=>'';const amSwOld=v=>'<span class="am-sw" role="group" aria-label="มุมมองชุดบัญชี"><button type="button" data-amvw="map" class="'+(v==='map'?'on':'')+'">ตึกแถว</button><button type="button" data-amvw="card" class="'+(v==='card'?'on':'')+'">การ์ด</button></span>';
  /* R847 Ham: account sets as a row of cut-away shophouses (default view): every set is a beauty clinic, DOT is a pub & bar. Doctors, nurses and customers move inside, people walk the street. Card view kept behind a switch
     R848 Ham: every shop has its own style and room layout, rooms drawn in perspective with light and shadow so they look deeper */
  const AM_N=12,AH_W=176,AH_TOP=0,AH_H=566,F2=[150,302],F1=[314,466];
