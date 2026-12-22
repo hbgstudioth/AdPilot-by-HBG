@@ -7037,6 +7037,57 @@ html:not(#_) #fbg .as-acts{top:auto;bottom:7px;right:10px}
 /* R867 Audi 22 Dec: app froze on big accounts. Long lists only draw the items that are on screen (the browser skips the rest until you scroll to them) */
 .bcr2>*,.bas>li,#ctl .cgrp>.cc{content-visibility:auto;contain-intrinsic-size:auto 160px}
 #ctl .cgrp>.cc{contain-intrinsic-size:auto 96px}
+/* R870 setup brief: 3 ways to tell the AI (easy = budget + what to sell / pick from options / type) */
+.ez-tabs{display:flex;align-items:center;gap:6px;margin-top:10px;flex-wrap:wrap}
+.ez-tl{font-size:12px;color:var(--mut,#8a86a3);margin-right:2px}
+.ez-tabs button{display:inline-flex;align-items:center;gap:6px;border:1px solid #e6e0ff;background:#fff;color:#4b4670;border-radius:999px;padding:6px 13px;font:inherit;font-size:13px;cursor:pointer;transition:background .35s,color .35s,border-color .35s}
+.ez-tabs button small{font-size:11px;color:#9a94bb}
+.ez-tabs button.on{background:#efebff;border-color:#6c4df6;color:#6c4df6;font-weight:600}
+.ez-tabs button.on small{color:#8b74f7}
+.ez-tabs button:hover:not(.on){border-color:#cfc4ff}
+.ez-p{margin-top:10px;animation:ezIn .45s ease both}
+@keyframes ezIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.ez-g2{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr) auto;gap:12px;align-items:start}
+.ez-f .f{display:flex;align-items:center;gap:6px;margin-bottom:5px}
+.ez-p i.ez-n1,.ez-l i{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;background:#6c4df6;color:#fff;font-style:normal;font-size:11px;font-weight:600;flex:none}
+.ez-sg{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+.ez-sg button,.ez-cats button,.ez-items button{border:1px solid #ece8fb;background:#faf9ff;color:#5b5680;border-radius:999px;padding:3px 10px;font:inherit;font-size:12px;cursor:pointer;transition:background .3s,border-color .3s,color .3s;display:inline-flex;align-items:center;gap:5px}
+.ez-sg button:hover,.ez-cats button:hover,.ez-items button:hover{border-color:#cfc4ff}
+.ez-sg button.on,.ez-cats button.on,.ez-items button.on{background:#efebff;border-color:#6c4df6;color:#6c4df6;font-weight:600}
+.ez-cats button{padding:5px 12px;font-size:13px;background:#fff}
+.ez-bw{display:flex;gap:8px;align-items:stretch}
+.ez-bw .inp{flex:1;min-width:0}
+.ez-bu{display:flex;border:1px solid #e6e0ff;border-radius:12px;overflow:hidden;background:#fff;flex:none}
+.ez-bu button{border:0;background:none;padding:0 12px;font:inherit;font-size:12.5px;color:#6b678a;cursor:pointer;transition:background .3s,color .3s}
+.ez-bu button.on{background:#efebff;color:#6c4df6;font-weight:600}
+.ez-nt{display:block;margin-top:5px;font-size:12px;color:#8a86a3;min-height:16px}
+.ez-act{display:flex;flex-direction:column;gap:6px;align-items:stretch;padding-top:22px}
+.ez-act #run{white-space:nowrap}
+.ez-auto{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:10px 0 0;font-size:12px;color:#8a86a3}
+.ez-auto b{font-weight:600;color:#6b678a;display:inline-flex;align-items:center;gap:5px}
+.ez-auto span{background:#f5f2ff;border-radius:999px;padding:2px 9px;color:#6b678a}
+.ez-r{display:grid;grid-template-columns:118px minmax(0,1fr);gap:10px;align-items:start;padding:7px 0;border-top:1px dashed #ece8fb}
+.ez-r:first-child{border-top:0;padding-top:0}
+.ez-l{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:#4b4670;padding-top:5px}
+.ez-cats,.ez-items{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.ez-items .inp{width:220px;padding:5px 10px;min-height:0;font-size:13px}
+.ez-g6{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+.ez-g6 .f{font-size:12px;margin-bottom:4px;display:block}
+.ez-g6 .f small{color:#a39fbf;font-weight:400}
+.ez-r2{display:flex;gap:12px;align-items:center;justify-content:space-between;margin-top:8px}
+.ez-pv{margin:0;font-size:12.5px;color:#8a86a3;flex:1;min-width:0}
+.ez-pv q{color:#4b4670}
+.ez-r2 .ez-act{padding-top:0;flex-direction:row}
+#briefCard:not(.bm-type) #brief,#briefCard:not(.bm-type) .br-in,#briefCard:not(.bm-type) #brHint,#briefCard:not(.bm-type) .br-eg,#briefCard:not(.bm-type) .br-meta>.row{display:none!important}
+#briefCard .ez-p{display:none}#briefCard.bm-easy .ez-p[data-ezp=easy],#briefCard.bm-pick .ez-p[data-ezp=pick]{display:block}#briefCard:not(.bm-type) #brFix{display:none!important}
+@media (max-width:1100px){.ez-g6{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:760px){.ez-g2{grid-template-columns:1fr}.ez-act{padding-top:0}.ez-r{grid-template-columns:1fr;gap:6px}.ez-g6{grid-template-columns:repeat(2,minmax(0,1fr))}.ez-r2{flex-direction:column;align-items:stretch}}
+html[data-theme="dark"] .ez-tabs button,html[data-theme="dark"] .ez-cats button,html[data-theme="dark"] .ez-bu{background:#111017;border-color:rgba(255,255,255,.1);color:#cfcde0}
+html[data-theme="dark"] .ez-sg button,html[data-theme="dark"] .ez-items button{background:#16141f;border-color:rgba(255,255,255,.08);color:#cfcde0}
+html[data-theme="dark"] .ez-tabs button.on,html[data-theme="dark"] .ez-sg button.on,html[data-theme="dark"] .ez-cats button.on,html[data-theme="dark"] .ez-items button.on,html[data-theme="dark"] .ez-bu button.on{background:rgba(123,92,255,.2);border-color:#7b5cff;color:#c9bcff}
+html[data-theme="dark"] .ez-auto span{background:rgba(255,255,255,.06);color:#b9b6cc}
+html[data-theme="dark"] .ez-l,html[data-theme="dark"] .ez-pv q{color:#dcdaea}
+html[data-theme="dark"] .ez-r{border-top-color:rgba(255,255,255,.08)}
 /* R735 dashboard view / campaign-type controls read as buttons: white pill, label, chevron (Audi: round grey icons did not look clickable) */
 html:not(#_):not(#_) .ib-t,html:not(#_):not(#_) #dTabs .ib-t,html:not(#_):not(#_) #dTabs .ib-t.on{height:36px;min-width:0;padding:0 10px 0 12px!important;border-radius:12px!important;background:#fff!important;border:1px solid #e3dcff!important;color:#4c35c9!important;box-shadow:0 1px 2px rgba(30,27,75,.06)!important;display:inline-flex;align-items:center;gap:6px;font:inherit;font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap;align-self:center}
 html:not(#_):not(#_) .ib-t:hover,html:not(#_):not(#_) #dTabs .ib-t:hover{background:#f5f2ff!important;border-color:#b9a8ff!important}
@@ -10252,6 +10303,72 @@ document.addEventListener('click',e=>{if(e.target.closest('[data-sumx]'))sumOpen
 {const _rs2=renderSum;renderSum=function(){_rs2.apply(this,arguments);try{sumTidy();}catch(e){}};}
 /* ---- events ---- */
 $('run').onclick=runAI;
+/* R870 setup brief: 3 ways to tell the AI. easy = only "what you sell" + budget, the system decides the rest (chat objective, age/gender, best provinces, ad sets the budget can carry, best-selling creatives). pick = choose from options; both write the brief and run the same analysis */
+const EZC=[['clinic','คลินิก / ศัลยกรรม','spark','คลินิก'],['beauty','สกินแคร์ / เครื่องสำอาง','heart','สกินแคร์'],['food','อาหาร / คาเฟ่','coin','อาหาร'],['fashion','แฟชั่น','tag','แฟชั่น'],['edu','คอร์สเรียน','doc','คอร์ส'],['gen','สินค้าทั่วไป','cart','']];
+const EZI={clinic:SVC.map(v=>v.sh),beauty:['ครีมบำรุงผิว','เซรั่ม','ครีมกันแดด','เครื่องสำอาง','อาหารเสริมผิว'],food:['ร้านอาหาร','คาเฟ่','เบเกอรี่','ขนม / ของฝาก','อาหารเดลิเวอรี่'],fashion:['เสื้อผ้าสตรี','เสื้อผ้าบุรุษ','รองเท้า','กระเป๋า','เครื่องประดับ'],edu:['คอร์สออนไลน์','ติวสอบ','คอร์สภาษา','เวิร์กช็อป'],gen:[]};
+const EZQ=['เสริมจมูก','ตาสองชั้น','เสริมหน้าอก','โบท็อกซ์','HIFU ยกกระชับ','ครีมกันแดด','เสื้อผ้าสตรี','คาเฟ่','คอร์สภาษา'];
+const EZ={m:(()=>{try{return localStorage.getItem('ap-ezm')||'easy';}catch(e){return'easy';}})(),u:'d',cat:'',item:'',ov:null};
+function ezOpts(a){return a.map(x=>'<option value="'+esc(x[0])+'">'+esc(x[1])+'</option>').join('');}
+function ezHtml(){const sel=(id,lab,opts,sm)=>'<div><label class="f" for="'+id+'">'+lab+(sm?' <small>'+sm+'</small>':'')+'</label><select class="inp" id="'+id+'">'+opts+'</select></div>';
+ const reg=Object.keys(GREG).filter(k=>k!=='all'&&k!=='bkk').map(k=>['r:'+k,GREG[k][0]]);
+ const prov=PROV.map(p=>p.n).sort((a,b)=>a.localeCompare(b,'th')).map(n=>['p:'+n,n]);
+ return'<div class="ez-tabs" role="tablist"><span class="ez-tl">วิธีบอก AI</span>'+[['easy','ใส่แค่ 2 อย่าง','งบ + สิ่งที่ขาย'],['pick','เลือกจากตัวเลือก',''],['type','พิมพ์เอง','']].map(x=>'<button type="button" role="tab" data-ezm="'+x[0]+'">'+I(x[0]==='easy'?'bolt':x[0]==='pick'?'sliders':'edit','s')+x[1]+(x[2]?'<small>'+x[2]+'</small>':'')+'</button>').join('')+'</div>'
+ +'<div class="ez-p" data-ezp="easy"><div class="ez-g2"><div class="ez-f"><label class="f" for="ezSell"><i class="ez-n1">1</i>ขายอะไร</label><input class="inp" id="ezSell" autocomplete="off" placeholder="ชื่อสินค้าหรือบริการที่จะขาย"><div class="ez-sg" id="ezSg">'+EZQ.map(q=>'<button type="button" data-ezq="'+esc(q)+'">'+esc(q)+'</button>').join('')+'</div></div>'
+ +'<div class="ez-f"><label class="f" for="ezBud"><i class="ez-n1">2</i>งบเท่าไหร่ (บาท)</label><div class="ez-bw"><input class="inp num" id="ezBud" type="number" min="100" step="100" inputmode="numeric" placeholder="จำนวนเงิน"><div class="ez-bu" role="group" aria-label="หน่วยงบ"><button type="button" data-ezu="d" class="on">ต่อวัน</button><button type="button" data-ezu="m">ต่อเดือน</button></div></div><div class="ez-sg" id="ezBs">'+[300,500,1000,2000].map(n=>'<button type="button" data-ezb="'+n+'">'+fm(n)+'</button>').join('')+'</div><span class="ez-nt" id="ezBn"></span></div>'
+ +'<div class="ez-act" data-ezr="easy"></div></div>'
+ +'<p class="ez-auto"><b>'+I('spark','s')+'ระบบคิดที่เหลือให้</b><span>วัตถุประสงค์ที่ได้ยอดขายมากที่สุด</span><span>อายุ เพศ ของลูกค้า</span><span>จังหวัดที่ขายดี</span><span>จำนวนชุดโฆษณาที่งบรองรับ</span><span>ครีเอทีฟที่ขายดี</span></p></div>'
+ +'<div class="ez-p" data-ezp="pick"><div class="ez-r"><span class="ez-l"><i>1</i>หมวดธุรกิจ</span><div class="ez-cats" id="ezCats">'+EZC.map(c=>'<button type="button" data-ezc="'+c[0]+'">'+I(c[2],'s')+esc(c[1])+'</button>').join('')+'</div></div>'
+ +'<div class="ez-r"><span class="ez-l"><i>2</i>ขายอะไร</span><div class="ez-items" id="ezItems"></div></div>'
+ +'<div class="ez-r"><span class="ez-l"><i>3</i>ตั้งค่าเพิ่ม</span><div class="ez-g6">'
+ +sel('ezObj','อยากได้ผลแบบไหน',ezOpts([['','ให้ระบบเลือก (แนะนำ)'],['msg','ให้ทักแชท / ปิดการขาย'],['leads','กรอกฟอร์ม เก็บเบอร์'],['aware','ให้คนรู้จักร้าน']]))
+ +sel('ezGen','เพศลูกค้า',ezOpts([['','ให้ระบบเลือก'],['f','ผู้หญิง'],['m','ผู้ชาย'],['all','ทุกเพศ']]))
+ +sel('ezAge','อายุลูกค้า',ezOpts([['','ให้ระบบเลือก'],['18-24','18-24 ปี'],['20-35','20-35 ปี'],['25-45','25-45 ปี'],['30-55','30-55 ปี'],['40-65','40-65 ปี'],['18-65','ทุกวัย 18-65']]))
+ +sel('ezLoc','พื้นที่',ezOpts([['','ให้ระบบเลือก (จังหวัดที่ขายดี)'],['r:bkk','กรุงเทพฯ และปริมณฑล'],['r:all','ทั่วประเทศ']].concat(reg,prov)))
+ +'<div><label class="f" for="ezBud2">งบต่อวัน (บาท)</label><input class="inp num" id="ezBud2" type="number" min="100" step="100" inputmode="numeric" placeholder="จำนวนเงินต่อวัน"></div>'
+ +'<div><label class="f" for="ezPro">โปร / ราคา <small>ถ้ามี</small></label><input class="inp" id="ezPro" placeholder="ส่วนลดหรือราคาโปร"></div>'
+ +'</div></div><div class="ez-r2"><p class="ez-pv" id="ezPv"></p><div class="ez-act" data-ezr="pick"></div></div></div>';}
+function ezCatHint(item,cat){let r={};try{r=parse(item)||{};}catch(e){}const c=EZC.find(x=>x[0]===cat);return c&&c[3]&&(r.cat||'')!==cat&&!(cat==='clinic'&&r.svc)?' ('+c[3]+')':'';}
+function ezDaily(){const v=+($('ezBud')||{}).value||0;return EZ.u==='m'?Math.round(v/30/10)*10:v;}
+function ezItems(){const w=$('ezItems');if(!w)return;const L=EZ.cat?EZI[EZ.cat]||[]:[];w.innerHTML=(EZ.cat?'':'<span class="xs mut">เลือกหมวดก่อน หรือพิมพ์ได้เลย</span>')+L.map(n=>'<button type="button" data-ezi="'+esc(n)+'" class="'+(EZ.item===n?'on':'')+'">'+esc(n)+'</button>').join('')+'<input class="inp" id="ezItem" autocomplete="off" placeholder="'+(L.length?'หรือพิมพ์เอง':'พิมพ์ชื่อสินค้า / บริการ')+'" value="'+esc(L.includes(EZ.item)?'':EZ.item)+'">';}
+function ezPickBrief(){const it=EZ.item.trim();const p=[];const o=$('ezObj').value;p.push(o==='leads'?'อยากได้ฟอร์ม เก็บเบอร์':o==='aware'?'อยากให้คนรู้จัก':'อยากได้ยอดขายผ่านแชท');
+ if(it)p.push('ขาย '+it+ezCatHint(it,EZ.cat));else if(EZ.cat){const c=EZC.find(x=>x[0]===EZ.cat);p.push('หมวด'+c[1]);}
+ const g=$('ezGen').value;if(g)p.push({f:'ผู้หญิง',m:'ผู้ชาย',all:'ทุกเพศ'}[g]);const a=$('ezAge').value;if(a)p.push('อายุ '+a);
+ const l=$('ezLoc').value;if(l)p.push(l.startsWith('p:')?l.slice(2):l==='r:all'?'ทั่วประเทศ':l==='r:bkk'?'กรุงเทพ ปริมณฑล':GREG[l.slice(2)][0]);
+ const b=+$('ezBud2').value||0;if(b)p.push('งบวันละ '+fm(b)+' บาท');const pr=$('ezPro').value.trim();if(pr)p.push('โปร '+pr.replace(/^โปร\s*/,''));return p.join(' ');}
+function ezOv(){const o={};const g=$('ezGen').value,a=$('ezAge').value,l=$('ezLoc').value,ob=$('ezObj').value;if(g)o.gen=g;if(a){const m=a.split('-');o.amin=+m[0];o.amax=+m[1];}
+ if(l){if(l==='r:all')o.locs=PROV.map(p=>p.n);else if(l==='r:bkk')o.locs=GREG.bkk[1].slice();else if(l.startsWith('r:')){const k=l.slice(2);const L=PROV.filter(p=>p.g===k).map(p=>p.n);if(L.length)o.locs=L;}else o.locs=[l.slice(2)];}
+ if(ob)o.obj=ob;return o;}
+function ezDraw(){const bc=$('briefCard');if(!bc)return;bc.classList.remove('bm-easy','bm-pick','bm-type');bc.classList.add('bm-'+EZ.m);
+ bc.querySelectorAll('[data-ezm]').forEach(b=>{b.classList.toggle('on',b.dataset.ezm===EZ.m);b.setAttribute('aria-selected',b.dataset.ezm===EZ.m);});
+ const run=$('run'),bb=$('brBtn');const tgt=EZ.m==='type'?bc.querySelector('.br-in'):bc.querySelector('[data-ezr="'+EZ.m+'"]');
+ if(run&&tgt&&run.parentNode!==tgt){tgt.appendChild(run);if(bb)run.after(bb);}
+ const hg=bc.querySelector('.br-g');if(hg)hg.textContent=EZ.m==='easy'?'ใส่แค่งบกับสิ่งที่ขาย':EZ.m==='pick'?'เลือกไม่กี่ข้อ':'เล่าแค่ประโยคเดียว';if(run)run.innerHTML=I('spark')+(EZ.m==='easy'?'ให้ระบบจัดให้ทั้งหมด':'วิเคราะห์และแนะนำการตั้งค่า');ezNote();}
+function ezNote(){const n=$('ezBn');if(n){const v=+$('ezBud').value||0;n.textContent=!v?'แนะนำเริ่ม 500-1,000 บาท/วัน':EZ.u==='m'?'≈ วันละ '+fm(ezDaily())+' บาท':'≈ เดือนละ '+fm(v*30)+' บาท';}
+ const pv=$('ezPv');if(pv)pv.innerHTML=EZ.m==='pick'?(EZ.item||EZ.cat?I('bulb','s')+' AI จะอ่านว่า <q>'+esc(ezPickBrief())+'</q>':I('bulb','s')+' เลือกหมวดและสิ่งที่ขาย ช่องอื่นปล่อยให้ระบบเลือกได้'):'';
+ document.querySelectorAll('#ezBs [data-ezb]').forEach(b=>b.classList.toggle('on',+b.dataset.ezb===(+$('ezBud').value||0)&&EZ.u==='d'));
+ document.querySelectorAll('#ezSg [data-ezq]').forEach(b=>b.classList.toggle('on',b.dataset.ezq===$('ezSell').value.trim()));}
+{const p0=parse2;parse2=function(t){const r=p0(t);if(EZ.ov){Object.assign(r,EZ.ov);if(r.amin&&!r.amax)r.amax=65;}return r;};}
+setTimeout(()=>{const bc=$('briefCard'),bi=bc&&bc.querySelector('.br-in');if(!bi||$('ezWrap'))return;const w=document.createElement('div');w.id='ezWrap';w.innerHTML=ezHtml();bi.before(w);ezItems();
+ w.addEventListener('click',e=>{const t=e.target.closest('[data-ezm],[data-ezq],[data-ezb],[data-ezu],[data-ezc],[data-ezi]');if(!t)return;const d=t.dataset;
+  if(d.ezm){EZ.m=d.ezm;try{localStorage.setItem('ap-ezm',EZ.m);}catch(x){}if(EZ.m==='type'&&!$('brief').value.trim()){const it=EZ.m==='type'?($('ezSell').value.trim()||EZ.item):'';if(it){$('brief').value='ขาย '+it;$('brief').dispatchEvent(new Event('input'));}}ezDraw();return;}
+  if(d.ezq){$('ezSell').value=d.ezq;ezNote();$('ezBud').value||$('ezBud').focus();return;}
+  if(d.ezb){$('ezBud').value=d.ezb;EZ.u='d';document.querySelectorAll('[data-ezu]').forEach(b=>b.classList.toggle('on',b.dataset.ezu==='d'));ezNote();return;}
+  if(d.ezu){EZ.u=d.ezu;document.querySelectorAll('[data-ezu]').forEach(b=>b.classList.toggle('on',b===t));ezNote();return;}
+  if(d.ezc){EZ.cat=EZ.cat===d.ezc?'':d.ezc;if(EZ.item&&!(EZI[EZ.cat]||[]).includes(EZ.item)&&(EZI[d.ezc]||[]).length)EZ.item='';document.querySelectorAll('[data-ezc]').forEach(b=>b.classList.toggle('on',b.dataset.ezc===EZ.cat));ezItems();ezNote();return;}
+  if(d.ezi){EZ.item=EZ.item===d.ezi?'':d.ezi;ezItems();ezNote();}});
+ w.addEventListener('input',e=>{if(e.target.id==='ezItem'){EZ.item=e.target.value;w.querySelectorAll('[data-ezi]').forEach(b=>b.classList.remove('on'));}ezNote();});
+ w.addEventListener('change',()=>ezNote());
+ w.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.tagName==='INPUT'){e.preventDefault();$('run').click();}});
+ $('run').addEventListener('click',e=>{EZ.ov=null;if(EZ.m==='type')return;const ta=$('brief');let t='';
+  if(EZ.m==='easy'){const it=$('ezSell').value.trim(),b=ezDaily();if(!it){e.stopImmediatePropagation();toast('ใส่ก่อนว่าขายอะไร');$('ezSell').focus();return;}
+   if(S.mode==='new'&&!b){e.stopImmediatePropagation();toast('ใส่งบก่อน (ต่อวันหรือต่อเดือน)');$('ezBud').focus();return;}
+   t='อยากได้ยอดขายผ่านแชท ขาย '+it+(b?' งบวันละ '+fm(b)+' บาท':'');EZ.ov={};}
+  else{if(!EZ.item.trim()&&!EZ.cat){e.stopImmediatePropagation();toast('เลือกหมวดธุรกิจหรือสิ่งที่ขายก่อน');return;}
+   if(S.mode==='new'&&!(+$('ezBud2').value)){e.stopImmediatePropagation();toast('ใส่งบต่อวันก่อน');$('ezBud2').focus();return;}
+   t=ezPickBrief();EZ.ov=ezOv();if(!EZ.item.trim()&&EZ.cat)EZ.ov.cat=EZ.cat;}
+  ta.value=t;ta.dispatchEvent(new Event('input'));const ov=EZ.ov;setTimeout(()=>{if(EZ.ov===ov)EZ.ov=null;},2500);},true);
+ ezDraw();},0);
+
 document.querySelectorAll('[data-ex]').forEach(b=>b.onclick=()=>{$('brief').value=b.dataset.ex;runAI();});
 $('tpl').onchange=e=>{S.tpl=e.target.value;setTpl();renderNames();renderSum();renderPub();};
 ['nc','na','nd'].forEach(id=>{$(id).addEventListener('focus',()=>{S.lastField=id;});$(id).addEventListener('input',()=>{S.tpl='c';$('tpl').value='c';renderNames();renderSum();});});
@@ -18133,9 +18250,16 @@ function pxText(w,sl){const d=w.document,R0=sl.getBoundingClientRect(),out=[],se
   return{B,runs,x:al==='right'?x-pad:al==='center'?x-pad/2:x,y,w:wd+pad,h:ht,al,one:g.ln.length<=1&&!runs.some(r=>r.options.breakLine),lsm:lh&&fs?Math.max(.8,Math.min(2,lh/fs)):1.2};}).filter(Boolean);}
 /* R868 Audi 22 Dec: export failed "unsupported color function color" (html2canvas 1.4 can't read color()/oklab()/lab(), which the browser gives back for color-mix()). Turn every such colour into rgba() in the copy before drawing */
 function fxColor(cd){try{const W=cd.defaultView,cv=cd.createElement('canvas');cv.width=cv.height=1;const x=cv.getContext('2d',{willReadFrequently:true}),M={};
- const one=f=>{if(M[f])return M[f];let o='rgba(0,0,0,0)';try{x.clearRect(0,0,1,1);x.fillStyle='#000';x.fillStyle=f;x.fillRect(0,0,1,1);const d=x.getImageData(0,0,1,1).data;o='rgba('+d[0]+','+d[1]+','+d[2]+','+(+(d[3]/255).toFixed(3))+')';}catch(e){}return M[f]=o;};
+ const fmt=(r,g,b,a)=>a>=1?'rgb('+r+', '+g+', '+b+')':'rgba('+r+', '+g+', '+b+', '+(+a.toFixed(3))+')';
+ /* R869 keep the colour of see-through stops (color(srgb r g b / 0) must not become black-transparent, or gradients fade through grey/purple), and use the browser's own 'rgba(r, g, b, a)' spacing so fxClone's gradient fix still finds them */
+ const one=f=>{if(M[f])return M[f];let o='rgba(0, 0, 0, 0)';try{const m=f.match(/^color\(srgb\s+([-\d.e]+)\s+([-\d.e]+)\s+([-\d.e]+)(?:\s*\/\s*([-\d.e]+%?))?\s*\)$/);
+  if(m){const c=v=>Math.max(0,Math.min(255,Math.round(+v*255)));let a=m[4]==null?1:/%$/.test(m[4])?parseFloat(m[4])/100:+m[4];o=fmt(c(m[1]),c(m[2]),c(m[3]),Math.max(0,Math.min(1,a)));}
+  else{x.clearRect(0,0,1,1);x.fillStyle='#000';x.fillStyle=f;x.fillRect(0,0,1,1);const d=x.getImageData(0,0,1,1).data;o=fmt(d[0],d[1],d[2],d[3]/255);}}catch(e){}return M[f]=o;};
  const RX=/(?:color|oklab|oklch|lab|lch)\((?:[^()]|\([^()]*\))*\)/g,P=['color','background-color','background-image','border-top-color','border-right-color','border-bottom-color','border-left-color','outline-color','text-decoration-color','box-shadow','text-shadow','fill','stroke','caret-color','column-rule-color','-webkit-text-fill-color','-webkit-text-stroke-color'];
- cd.querySelectorAll('*').forEach(e=>{const st=W.getComputedStyle(e);P.forEach(k=>{const v=st.getPropertyValue(k);if(v&&RX.test(v)){RX.lastIndex=0;e.style.setProperty(k,v.replace(RX,one),'important');}RX.lastIndex=0;});});}catch(e){console.warn('fxColor',e);}}
+ cd.querySelectorAll('*').forEach(e=>{const st=W.getComputedStyle(e);P.forEach(k=>{const v=st.getPropertyValue(k);if(v&&RX.test(v)){RX.lastIndex=0;e.style.setProperty(k,v.replace(RX,one),'important');}RX.lastIndex=0;});
+  /* R869 html2canvas (at scale 2) paints an outer box-shadow INSIDE a see-through box, so tables/cards came out with solid blurred purple bars (even on white boxes). The saved file keeps only inset shadows */
+  {const sh=e.style.getPropertyValue('box-shadow')||st.boxShadow;if(sh&&sh!=='none'&&sh.split(/,(?![^(]*\))/).some(x=>!/\binset\b/.test(x))){const L=sh.split(/,(?![^(]*\))/).map(x=>x.trim()).filter(x=>/\binset\b/.test(x));e.style.setProperty('box-shadow',L.length?L.join(', '):'none','important');}}
+});}catch(e){console.warn('fxColor',e);}}
 function fxClone(cd){fxColor(cd);try{const W=cd.defaultView,cs=e=>W.getComputedStyle(e),clr=c=>!c||/^transparent$|rgba\([^)]*,\s*0\)$/.test(c);
  const fixG=g=>{if(!g||g==='none'||g.indexOf('rgba(0, 0, 0, 0)')<0)return null;return g.split(/,(?![^(]*\))(?=\s*(?:repeating-)?(?:linear|radial|conic)-gradient)/).map(G=>{const C=[...G.matchAll(/rgba?\([^)]*\)/g)].map(m=>m[0]);if(C.indexOf('rgba(0, 0, 0, 0)')<0)return G;
    const sol=C.map(c=>c==='rgba(0, 0, 0, 0)'?null:c.match(/[\d.]+/g).slice(0,3).join(', '));let i=0;return G.replace(/rgba?\([^)]*\)/g,m=>{const k=i++;if(m!=='rgba(0, 0, 0, 0)')return m;let n=null;for(let d=1;d<sol.length&&!n;d++)n=sol[k-d]||sol[k+d]||null;return n?`rgba(${n}, 0)`:m;});}).join(',');};
