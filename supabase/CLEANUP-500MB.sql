@@ -13,9 +13,9 @@ select pg_size_pretty(pg_database_size(current_database())) as whole_database;
 delete from public.ad_cache where read_at < now() - interval '14 days';
 delete from public.ad_cache where rk is null and read_at < now() - interval '3 days';
 
--- STEP 3: chat_cache. Audi 22 Dec: keep this month + last month (so the report can compare the two). Older chats are deleted;
+-- STEP 3: chat_cache. Audi 22 Dec: keep chats where the CUSTOMER wrote this month or last month (a broadcast alone does not count). Others are deleted;
 -- the app re-reads them from Facebook if someone picks an older range.
-delete from public.chat_cache where u < (date_trunc('month', now() at time zone 'Asia/Bangkok') - interval '1 month') at time zone 'Asia/Bangkok';
+delete from public.chat_cache where u < (date_trunc('month', now() at time zone 'Asia/Bangkok') - interval '1 month') at time zone 'Asia/Bangkok' or (jsonb_array_length(msgs) > 0 and coalesce((select max((m->>'t')::bigint) from jsonb_array_elements(msgs) m where (m->>'c')::boolean), 0) < extract(epoch from (date_trunc('month', now() at time zone 'Asia/Bangkok') - interval '1 month') at time zone 'Asia/Bangkok') * 1000);
 
 -- tell the app the cache now starts at the 1st of last month, so older chats are fetched from Facebook if someone asks
 update public.chat_cache_cov set cov_from = (date_trunc('month', now() at time zone 'Asia/Bangkok') - interval '1 month') at time zone 'Asia/Bangkok' where cov_from < (date_trunc('month', now() at time zone 'Asia/Bangkok') - interval '1 month') at time zone 'Asia/Bangkok';
@@ -28,7 +28,7 @@ delete from public.audit_log where created_at < now() - interval '180 days';
 create extension if not exists pg_cron;
 select cron.unschedule(jobname) from cron.job where jobname in ('ad-cache-trim','chat-cache-trim','ap-vacuum','ap-vacuum-ad','ap-vacuum-chat');
 select cron.schedule('ad-cache-trim',   '40 20 * * *', $$delete from public.ad_cache where read_at < now() - interval '14 days' or (rk is null and read_at < now() - interval '3 days')$$);
-select cron.schedule('chat-cache-trim', '30 20 * * *', $$delete from public.chat_cache where u < (date_trunc('month', now() at time zone 'Asia/Bangkok') - interval '1 month') at time zone 'Asia/Bangkok'; update public.chat_cache_cov set cov_from = (date_trunc('month', now() at time zone 'Asia/Bangkok') - interval '1 month') at time zone 'Asia/Bangkok' where cov_from < (date_trunc('month', now() at time zone 'Asia/Bangkok') - interval '1 month') at time zone 'Asia/Bangkok'$$);
+select cron.schedule('chat-cache-trim', '30 20 * * *', $$delete from public.chat_cache where u < (date_trunc('month', now() at time zone 'Asia/Bangkok') - interval '1 month') at time zone 'Asia/Bangkok' or (jsonb_array_length(msgs) > 0 and coalesce((select max((m->>'t')::bigint) from jsonb_array_elements(msgs) m where (m->>'c')::boolean), 0) < extract(epoch from (date_trunc('month', now() at time zone 'Asia/Bangkok') - interval '1 month') at time zone 'Asia/Bangkok') * 1000); update public.chat_cache_cov set cov_from = (date_trunc('month', now() at time zone 'Asia/Bangkok') - interval '1 month') at time zone 'Asia/Bangkok' where cov_from < (date_trunc('month', now() at time zone 'Asia/Bangkok') - interval '1 month') at time zone 'Asia/Bangkok'$$);
 select cron.schedule('ap-vacuum-ad',    '50 20 * * 6', $$vacuum public.ad_cache$$);
 select cron.schedule('ap-vacuum-chat',  '55 20 * * 6', $$vacuum public.chat_cache$$);
 
