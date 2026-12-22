@@ -13,13 +13,12 @@ select pg_size_pretty(pg_database_size(current_database())) as whole_database;
 delete from public.ad_cache where read_at < now() - interval '14 days';
 delete from public.ad_cache where rk is null and read_at < now() - interval '3 days';
 
--- STEP 3: chat_cache. Drop chats not updated for 120 days, and empty the message text of chats older than 45 days
--- (the chat report reads recent chats; old ones are re-read from Facebook if someone picks a long range).
-delete from public.chat_cache where u < now() - interval '120 days';
-update public.chat_cache set msgs = '[]'::jsonb, is_full = false
- where u < now() - interval '45 days' and jsonb_array_length(msgs) > 0;
--- tell the app the cache now starts 120 days back, so older chats are fetched from Facebook if someone asks
-update public.chat_cache_cov set cov_from = now() - interval '120 days' where cov_from < now() - interval '120 days';
+-- STEP 3: chat_cache. Audi 22 Dec: keep this month + last month (so the report can compare the two). Older chats are deleted;
+-- the app re-reads them from Facebook if someone picks an older range.
+delete from public.chat_cache where u < date_trunc('month', now()) - interval '1 month';
+
+-- tell the app the cache now starts at the 1st of last month, so older chats are fetched from Facebook if someone asks
+update public.chat_cache_cov set cov_from = date_trunc('month', now()) - interval '1 month' where cov_from < date_trunc('month', now()) - interval '1 month';
 
 -- STEP 4: old logs (keep 60 days)
 delete from public.line_log  where at < now() - interval '60 days';
@@ -29,7 +28,7 @@ delete from public.audit_log where created_at < now() - interval '180 days';
 create extension if not exists pg_cron;
 select cron.unschedule(jobname) from cron.job where jobname in ('ad-cache-trim','chat-cache-trim','ap-vacuum','ap-vacuum-ad','ap-vacuum-chat');
 select cron.schedule('ad-cache-trim',   '40 3 * * *', $$delete from public.ad_cache where read_at < now() - interval '14 days' or (rk is null and read_at < now() - interval '3 days')$$);
-select cron.schedule('chat-cache-trim', '30 3 * * *', $$delete from public.chat_cache where u < now() - interval '120 days'; update public.chat_cache set msgs='[]'::jsonb, is_full=false where u < now() - interval '45 days' and jsonb_array_length(msgs) > 0; update public.chat_cache_cov set cov_from = now() - interval '120 days' where cov_from < now() - interval '120 days'$$);
+select cron.schedule('chat-cache-trim', '30 3 * * *', $$delete from public.chat_cache where u < date_trunc('month', now()) - interval '1 month'; update public.chat_cache_cov set cov_from = date_trunc('month', now()) - interval '1 month' where cov_from < date_trunc('month', now()) - interval '1 month'$$);
 select cron.schedule('ap-vacuum-ad',    '50 3 * * 0', $$vacuum public.ad_cache$$);
 select cron.schedule('ap-vacuum-chat',  '55 3 * * 0', $$vacuum public.chat_cache$$);
 
