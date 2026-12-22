@@ -8673,8 +8673,9 @@ function picker(L,pre){asEd=null;/* R842 reload while picking stays on the picke
  $g('fbgGo').onclick=()=>openC(L.filter(a=>sel.has(a.account_id)));
  const byIds=ids=>L.filter(a=>ids.includes(a.account_id));
  /* R832 Audi: account sets as cities on an imaginary map (default view); card view kept behind a switch */
- const asVw=()=>{try{return localStorage.getItem('ap-asvw')||'map';}catch(e){return'map';}};
- const amSw=v=>'<span class="am-sw" role="group" aria-label="มุมมองชุดบัญชี"><button type="button" data-amvw="map" class="'+(v==='map'?'on':'')+'">ตึกแถว</button><button type="button" data-amvw="card" class="'+(v==='card'?'on':'')+'">การ์ด</button></span>';
+ /* R866 Audi 22 Dec: take the shophouse/map front page out for now. Picker shows the plain set cards; the shophouse code stays but is never drawn */
+ const asVw=()=>'card';
+ const amSw=v=>'';const amSwOld=v=>'<span class="am-sw" role="group" aria-label="มุมมองชุดบัญชี"><button type="button" data-amvw="map" class="'+(v==='map'?'on':'')+'">ตึกแถว</button><button type="button" data-amvw="card" class="'+(v==='card'?'on':'')+'">การ์ด</button></span>';
  /* R847 Ham: account sets as a row of cut-away shophouses (default view): every set is a beauty clinic, DOT is a pub & bar. Doctors, nurses and customers move inside, people walk the street. Card view kept behind a switch
     R848 Ham: every shop has its own style and room layout, rooms drawn in perspective with light and shadow so they look deeper */
  const AM_N=12,AH_W=176,AH_TOP=0,AH_H=566,F2=[150,302],F1=[314,466];
@@ -9080,7 +9081,7 @@ const decH=dec.map((x,k)=>k%3===0?pot(x):k%3===1?bench(x):lamp(x)).join('');
  var AMFLY=0;
  function amFly(){const S=asSets(),x=S.find(z=>z.id===amSel);if(!x)return;const C=byIds(x.ids);if(!C.length)return;const T=$g('asTop'),sv=T&&T.querySelector('svg.ah'),u=sv&&sv.querySelector('.am-c.on'),pl=sv&&sv.querySelector('.ah-scn'),g=$g('asTop').querySelector('[data-amgo]');if(g){g.disabled=true;g.classList.add('busy');}
   LS.set('ap-accsets',S.map(z=>z.id===x.id?{...z,u:Date.now()}:z));const done=()=>openC(C);
-  /* R866 Ham: zooming the SVG group made Chrome repaint the whole vector scene every frame and it flickered in the real app.
+  /* R867 Ham: zooming the SVG group made Chrome repaint the whole vector scene every frame and it flickered in the real app.
     Zoom the <svg> element itself instead (one GPU layer), and hold back spend redraws while the zoom runs. */
   if(!sv||matchMedia('(prefers-reduced-motion: reduce)').matches){done();return;}AMFLY=1;const sr=sv.getBoundingClientRect(),ur=u?u.getBoundingClientRect():sr;sv.style.transformOrigin=(ur.left+ur.width/2-sr.left).toFixed(1)+'px '+(ur.top+ur.height*.62-sr.top).toFixed(1)+'px';u&&u.classList.add('go');sv.getBoundingClientRect();sv.classList.add('zoom');setTimeout(()=>{AMFLY=0;done();},1050);}
  $g('asTop').onkeydown=e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches('[data-amc]')){e.preventDefault();const id=e.target.dataset.amc;if(id===amSel)amFly();else{amSel=id;drawTop();const n=$g('asTop').querySelector('[data-amc="'+id+'"]');if(n)n.focus();}return;}if((e.key==='Enter'||e.key===' ')&&e.target.matches('[data-aso],[data-asadd]')){e.preventDefault();e.target.click();}};
