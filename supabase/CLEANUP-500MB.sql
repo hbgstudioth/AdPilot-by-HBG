@@ -26,6 +26,7 @@ delete from public.line_log  where at < now() - interval '60 days';
 delete from public.audit_log where created_at < now() - interval '180 days';
 
 -- STEP 6: keep it small automatically (needs Database > Extensions > pg_cron turned on). Safe to run again.
+create extension if not exists pg_cron;
 select cron.unschedule(jobname) from cron.job where jobname in ('ad-cache-trim','chat-cache-trim','ap-vacuum','ap-vacuum-ad','ap-vacuum-chat');
 select cron.schedule('ad-cache-trim',   '40 3 * * *', $$delete from public.ad_cache where read_at < now() - interval '14 days' or (rk is null and read_at < now() - interval '3 days')$$);
 select cron.schedule('chat-cache-trim', '30 3 * * *', $$delete from public.chat_cache where u < now() - interval '120 days'; update public.chat_cache set msgs='[]'::jsonb, is_full=false where u < now() - interval '45 days' and jsonb_array_length(msgs) > 0; update public.chat_cache_cov set cov_from = now() - interval '120 days' where cov_from < now() - interval '120 days'$$);
