@@ -1,5 +1,5 @@
 -- AdPilot: free up Supabase space (free plan = 500 MB database).
--- Run in Supabase > SQL Editor, ONE STEP AT A TIME, top to bottom. Nothing here touches logins, companies or permissions.
+-- Run in Supabase > SQL Editor. STEPS 1-6 can run together; STEP 7 must be run one line at a time. Nothing here touches logins, companies or permissions.
 
 -- STEP 1: see what uses the space (biggest first)
 select relname as table_name,
@@ -13,28 +13,30 @@ select pg_size_pretty(pg_database_size(current_database())) as whole_database;
 delete from public.ad_cache where read_at < now() - interval '14 days';
 delete from public.ad_cache where rk is null and read_at < now() - interval '3 days';
 
--- STEP 3: chat_cache. Drop chats not updated for 120 days, and empty the message text of chats older than 45 days
--- (the chat report reads recent chats; old ones are re-read from Facebook if someone picks a long range).
-delete from public.chat_cache where u < now() - interval '120 days';
-update public.chat_cache set msgs = '[]'::jsonb, is_full = false
- where u < now() - interval '45 days' and jsonb_array_length(msgs) > 0;
--- tell the app the cache now starts 120 days back, so older chats are fetched from Facebook if someone asks
-update public.chat_cache_cov set cov_from = now() - interval '120 days' where cov_from < now() - interval '120 days';
+-- STEP 3: chat_cache. Audi 22 Dec: keep chats where the CUSTOMER wrote this month or last month (a broadcast alone does not count). Others are deleted;
+-- the app re-reads them from Facebook if someone picks an older range.
+delete from public.chat_cache where u < (date_trunc('month', now() at time zone 'Asia/Bangkok') - interval '1 month') at time zone 'Asia/Bangkok' or (jsonb_array_length(msgs) > 0 and coalesce((select max((m->>'t')::bigint) from jsonb_array_elements(msgs) m where (m->>'c')::boolean), 0) < extract(epoch from (date_trunc('month', now() at time zone 'Asia/Bangkok') - interval '1 month') at time zone 'Asia/Bangkok') * 1000);
+
+-- tell the app the cache now starts at the 1st of last month, so older chats are fetched from Facebook if someone asks
+update public.chat_cache_cov set cov_from = (date_trunc('month', now() at time zone 'Asia/Bangkok') - interval '1 month') at time zone 'Asia/Bangkok' where cov_from < (date_trunc('month', now() at time zone 'Asia/Bangkok') - interval '1 month') at time zone 'Asia/Bangkok';
 
 -- STEP 4: old logs (keep 60 days)
 delete from public.line_log  where at < now() - interval '60 days';
 delete from public.audit_log where created_at < now() - interval '180 days';
 
--- STEP 5: give the space back. Big blobs that are overwritten every hour leave "dead" copies behind,
--- which is the main reason the size keeps climbing. VACUUM FULL rewrites the table without them (a few seconds).
+-- STEP 6: (pg_cron runs in UTC: 20:30 UTC = 03:30 Bangkok) keep it small automatically (needs Database > Extensions > pg_cron turned on). Safe to run again.
+create extension if not exists pg_cron;
+select cron.unschedule(jobname) from cron.job where jobname in ('ad-cache-trim','chat-cache-trim','ap-vacuum','ap-vacuum-ad','ap-vacuum-chat');
+select cron.schedule('ad-cache-trim',   '40 20 * * *', $$delete from public.ad_cache where read_at < now() - interval '14 days' or (rk is null and read_at < now() - interval '3 days')$$);
+select cron.schedule('chat-cache-trim', '30 20 * * *', $$delete from public.chat_cache where u < (date_trunc('month', now() at time zone 'Asia/Bangkok') - interval '1 month') at time zone 'Asia/Bangkok' or (jsonb_array_length(msgs) > 0 and coalesce((select max((m->>'t')::bigint) from jsonb_array_elements(msgs) m where (m->>'c')::boolean), 0) < extract(epoch from (date_trunc('month', now() at time zone 'Asia/Bangkok') - interval '1 month') at time zone 'Asia/Bangkok') * 1000); update public.chat_cache_cov set cov_from = (date_trunc('month', now() at time zone 'Asia/Bangkok') - interval '1 month') at time zone 'Asia/Bangkok' where cov_from < (date_trunc('month', now() at time zone 'Asia/Bangkok') - interval '1 month') at time zone 'Asia/Bangkok'$$);
+select cron.schedule('ap-vacuum-ad',    '50 20 * * 6', $$vacuum public.ad_cache$$);
+select cron.schedule('ap-vacuum-chat',  '55 20 * * 6', $$vacuum public.chat_cache$$);
+
+-- STEP 7: give the space back. VACUUM cannot run together with other lines:
+-- select ONLY ONE line below with the mouse, press Run, then do the next one.
+-- Big blobs rewritten every hour leave dead copies behind; VACUUM FULL rewrites the table without them.
 vacuum full public.ad_cache;
 vacuum full public.chat_cache;
 vacuum full public.chat_ad_ref;
 
--- STEP 6: keep it small automatically (needs Database > Extensions > pg_cron turned on). Safe to run again.
-select cron.unschedule(jobname) from cron.job where jobname in ('ad-cache-trim','chat-cache-trim','ap-vacuum');
-select cron.schedule('ad-cache-trim',   '40 3 * * *', $$delete from public.ad_cache where read_at < now() - interval '14 days' or (rk is null and read_at < now() - interval '3 days')$$);
-select cron.schedule('chat-cache-trim', '30 3 * * *', $$delete from public.chat_cache where u < now() - interval '120 days'; update public.chat_cache set msgs='[]'::jsonb, is_full=false where u < now() - interval '45 days' and jsonb_array_length(msgs) > 0; update public.chat_cache_cov set cov_from = now() - interval '120 days' where cov_from < now() - interval '120 days'$$);
-select cron.schedule('ap-vacuum',       '50 3 * * 0', $$vacuum public.ad_cache; vacuum public.chat_cache$$);
-
--- STEP 7: run STEP 1 again and compare.
+-- STEP 8: run STEP 1 again and compare.
