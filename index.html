@@ -7114,6 +7114,18 @@ html[data-theme="dark"] .pill.cr-fn{background:color-mix(in srgb,var(--fc) 16%,#
 .ez-fnd{font-size:12px;color:#8a86a3;margin-left:4px}
 html[data-theme="dark"] .ez-fn button{background:#16141f;border-color:rgba(255,255,255,.08);color:#cfcde0}
 html[data-theme="dark"] .ez-fn button.on{background:rgba(123,92,255,.2);border-color:#7b5cff;color:#c9bcff}
+/* R874 AI creative prompt helper */
+.aif{display:flex;flex-direction:column;gap:8px;margin:8px 0 4px}
+.aif-c{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.aif-l{font-size:12.5px;color:#6b678a;display:inline-flex;align-items:center;gap:5px;margin-right:2px}.aif-l b{color:#6c4df6}
+.aif-k{display:inline-flex;align-items:center;gap:5px;border:1px dashed #d9d0ff;background:#fff;color:#5b5680;border-radius:999px;padding:3px 10px;font:inherit;font-size:12px;cursor:pointer;transition:background .3s,border-color .3s,color .3s}
+.aif-k:hover{border-color:#6c4df6;color:#6c4df6}
+.aif-k.ok{border-style:solid;border-color:#bfe6d3;background:#effaf4;color:#1f9e6a}
+.aif-a{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.aif-a small{font-size:11.5px}
+#aigP{line-height:1.6;white-space:pre-wrap}
+.aig-o>.aig-vw{grid-column:1/-1}
+html[data-theme="dark"] .aif-k{background:#16141f;border-color:rgba(255,255,255,.14);color:#cfcde0}
+html[data-theme="dark"] .aif-k.ok{background:rgba(31,158,106,.14);border-color:rgba(31,158,106,.4);color:#6fd3a5}
 /* R735 dashboard view / campaign-type controls read as buttons: white pill, label, chevron (Audi: round grey icons did not look clickable) */
 html:not(#_):not(#_) .ib-t,html:not(#_):not(#_) #dTabs .ib-t,html:not(#_):not(#_) #dTabs .ib-t.on{height:36px;min-width:0;padding:0 10px 0 12px!important;border-radius:12px!important;background:#fff!important;border:1px solid #e3dcff!important;color:#4c35c9!important;box-shadow:0 1px 2px rgba(30,27,75,.06)!important;display:inline-flex;align-items:center;gap:6px;font:inherit;font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap;align-self:center}
 html:not(#_):not(#_) .ib-t:hover,html:not(#_):not(#_) #dTabs .ib-t:hover{background:#f5f2ff!important;border-color:#b9a8ff!important}
@@ -10526,12 +10538,61 @@ $('aigGo').onclick=()=>{const p=$('aigP').value.trim();if(!p){toast('พิม�
  const mock=()=>{AIG.n++;const caps=aiCaps(p);const a=aiParse(p);AIG.out=AIPAL[AIG.s].map((pal,i)=>({t:AIG.t,r:AIG.r,cap:$('aigCap').checked,caps,ci:i,title:aiTitle(p),bg:'linear-gradient(135deg,'+pal[0]+','+pal[1]+')',svg:aiSvg(AIG.s,pal,{h:caps[i].h,pct:a.pct},AIG.r),used:false}));$('aigGo').disabled=false;renderAig();};
  /* R98 real images from Gemini when the app runs with login (GitHub version); sketches otherwise */
  if(AIG.t==='Image'&&typeof window.__aiImage==='function'){const caps=aiCaps(p),ST={clean:'clean minimal clinic look, soft white and lavender tones, premium',ba:'before and after comparison layout, clearly split in two halves, realistic',dr:'friendly doctor recommending, professional clinic setting',promo:'bold promotional ad layout with a clear price or discount badge'},cap=$('aigCap').checked;
-  const P=caps.slice(0,3).map(c=>'Create a high-quality social media advertising image for Facebook and Instagram. Brief (Thai): '+p+'. Style: '+(ST[AIG.s]||'')+'. Aspect ratio '+AIG.r+'. '+(cap&&c.h?'Add one short, clean Thai headline on the image, spelled exactly: "'+c.h+'". Keep text large and readable, little other text.':'Do not add any text on the image.')+' Realistic, well lit, no logos of other brands, no fake reviews or fake before-after results of real people.');
+  const P=caps.slice(0,3).map((c,i)=>aifGem(p,c,i,cap));
   window.__aiImage(P,AIG.r).then(d=>{AIG.n++;const a=aiParse(p);const ok=(d.images||[]).map((u,i)=>u?{u,i}:null).filter(Boolean);
    AIG.out=ok.map(({u,i})=>({t:'Image',r:AIG.r,cap,caps,ci:i,title:aiTitle(p),bg:'#1e1b4b',svg:'<img src="'+u+'" alt="ภาพที่ AI สร้าง" style="width:100%;height:100%;object-fit:cover;display:block">',real:1,used:false}));
    $('aigGo').disabled=false;renderAig();toast('Gemini สร้างภาพให้ '+ok.length+' แบบแล้ว',1);})
   .catch(e=>{toast('สร้างภาพจริงไม่สำเร็จ: '+e.message);mock();});return;}
  setTimeout(()=>{mock();toast(AIG.t==='Image'?'สร้างภาพร่างให้ 3 แบบแล้ว (ยังไม่ได้ต่อ AI จริง)':'สร้างภาพร่างวิดีโอให้ 3 แบบแล้ว',1);},1400);};
+
+/* R874 AI creative prompt helper: checks which details the brief is missing (person, pose, scene, light, camera, colour, on-image text; video adds camera move, shot order, sound), fills them from the service/style, keeps the user's own words first, and sends Gemini a realism-first prompt (photo / 3D / 2D) */
+AIG.v=AIG.v||'photo';
+const AIF={img:[['sub','ตัวแบบ / คน','users',/ผู้หญิง|ผู้ชาย|สาว|หนุ่ม|นางแบบ|นายแบบ|คุณหมอ|แพทย์|ลูกค้า|ครอบครัว|เด็ก|model|ตัวแบบ/i],['act','ท่าทาง / สีหน้า','heart',/ยิ้ม|มั่นใจ|หัวเราะ|ท่าทาง|โพส|มองกล้อง|สัมผัส|สีหน้า|smile|ท่าทาง\s*:/i],['scn','ฉาก / สถานที่','pin',/ห้อง|คลินิก|ฉาก|พื้นหลัง|สตูดิโอ|กลางแจ้ง|บ้าน|ออฟฟิศ|คาเฟ่|background|studio/i],['lit','แสง','sun',/แสง|lighting|golden|ย้อนแสง/i],['cam','มุมกล้อง / ระยะ','eye',/มุมกล้อง|มุม 3\/4|ระยะ|โคลส|close|ครึ่งตัว|เต็มตัว|เลนส์|lens|ด้านข้าง|มุมสูง|มุมต่ำ/i],['col','โทนสี','spark',/โทน|tone|พาสเทล|สีขาว|สีชมพู|สีม่วง|สีทอง/i],['txt','ข้อความบนภาพ','tag',/ข้อความ|ตัวหนังสือ|หัวข้อ|โปร|ลด\s*\d|%|ราคา|text/i]],
+ vid:[['mov','การเคลื่อนกล้อง','play',/แพน|ดอลลี่|dolly|เคลื่อนกล้อง|หมุนกล้อง|สโลว์|slow|ตามถ่าย|การเคลื่อนกล้อง/i],['seq','ลำดับฉาก','layers',/ฉากแรก|วินาที|\d\s*[–-]\s*\d\s*วิ|เปิดด้วย|ปิดด้วย|scene|ลำดับฉาก/i],['snd','เสียง / เพลง','msg',/เสียง|เพลง|บรรยาย|voice|music/i]]};
+function aifFields(){return AIG.t==='Image'?AIF.img:AIF.img.concat(AIF.vid);}
+/* the person always gets its own detailed line (a short "สาววัยทำงาน" only sets gender/age) */
+function aifHas(p,f){if(f[0]==='sub')return/ตัวแบบ:/.test(p);return f[3].test(p)||p.includes(f[1].split(' / ')[0]+':');}
+function aifCtx(p){const sv=findSvc(p),k=sv?sv.k:'',l=p.toLowerCase();let g=/ผู้ชาย|หนุ่ม|ชาย/.test(p)?'m':/ผู้หญิง|สาว|หญิง/.test(p)?'f':sv?(sv.g[0]>=60?'f':sv.g[1]>=60?'m':'f'):'f';
+ let age='28–35';const m=p.match(/(\d{2})\s*[-–]\s*(\d{2})/);if(m)age=m[1]+'–'+m[2];else if(/วัยรุ่น|นักศึกษา/.test(p))age='20–25';else if(/วัยกลางคน|คุณแม่/.test(p))age='38–48';else if(/สูงวัย|ผู้ใหญ่/.test(p))age='50–60';else if(/วัยทำงาน/.test(p))age='27–35';
+ const pct=(p.match(/(\d{1,2})\s*%/)||[])[1];return{k,g,age,pct,sv,l};}
+function aifDef(id,c){const st=/ก่อน\s*-?\s*หลัง|before.?after/i.test(c.l)?'ba':AIG.s,who=c.g==='m'?'ผู้ชายไทย':'ผู้หญิงไทย',vid=AIG.t!=='Image';
+ const CAM={nose:'มุม 3/4 และด้านข้างใกล้ใบหน้า เห็นสันจมูกและปลายจมูกชัด',eye:'ระยะใกล้ใบหน้า โฟกัสคมที่ดวงตาและชั้นตา',breast:'ระยะครึ่งตัว สวมเสื้อเรียบร้อย สุภาพ ไม่โป๊ ไม่เน้นสัดส่วน',lipo:'ระยะเต็มตัวถึงครึ่งตัว ชุดออกกำลังกายเรียบร้อย เห็นรูปร่างโดยรวม',inject:'ระยะใบหน้าถึงไหล่ มุม 3/4 เห็นแนวกรามและกรอบหน้าชัด',lift:'ระยะใบหน้าถึงไหล่ มุม 3/4 เห็นกรอบหน้าและแนวกราม',skin:'ระยะใกล้ใบหน้า เห็นเนื้อผิวจริง รูขุมขนเป็นธรรมชาติ',hairrm:'ระยะครึ่งตัว แขนยกเห็นผิวเรียบ สุภาพ',hair:'มุมด้านบนและด้านหน้า เห็นแนวผมและความหนาของผม',dental:'ระยะใกล้ใบหน้า ยิ้มเห็นฟันเรียงสวยเป็นธรรมชาติ',slim:'ระยะเต็มตัว เห็นรูปร่างโดยรวม แต่งตัวเรียบร้อย'};
+ return{sub:st==='dr'?(c.g==='m'?'แพทย์ชายไทย':'แพทย์หญิงไทย')+' อายุราว 35–42 ปี สวมเสื้อกาวน์สีขาวสะอาด ป้ายชื่อไม่มีตัวอักษร คู่กับคนไข้'+who+' อายุราว '+c.age+' ปี':who+' อายุราว '+c.age+' ปี หน้าตาเป็นธรรมชาติแบบคนจริง ผิวมีรูขุมขนและรายละเอียดตามจริง แต่งหน้าบาง ผมจัดเรียบร้อย',
+  act:st==='ba'?'สีหน้าและท่าทางเดียวกันทั้งสองฝั่ง ยิ้มเล็กน้อย มองกล้อง':st==='dr'?'แพทย์กำลังอธิบายอย่างเป็นมิตร คนไข้ฟังและยิ้มอย่างมั่นใจ':'ยิ้มอย่างมั่นใจ มองกล้อง ท่าทางผ่อนคลายเป็นธรรมชาติ',
+  scn:st==='ba'?'พื้นหลังเรียบสีเทาอ่อนเหมือนกันทั้งสองฝั่ง':st==='promo'?'พื้นหลังสตูดิโอเรียบ เว้นพื้นที่ว่างสำหรับข้อความ':st==='dr'?'ห้องตรวจคลินิกทันสมัย โทนขาว มีอุปกรณ์การแพทย์เบลอด้านหลัง':'ห้องคลินิกโทนขาวสะอาด พื้นหลังเบลอนุ่ม มีต้นไม้เล็กน้อย',
+  lit:(st==='ba'?'แสงเดียวกันทั้งสองฝั่ง ':'')+'แสงนุ่มจากหน้าต่างด้านข้าง เติมแสงเบาด้านหน้า ไม่มีเงาแข็ง สีผิวตรงจริง',
+  cam:(CAM[c.k]||'ระยะใบหน้าถึงครึ่งตัว')+' · เลนส์ 85mm f/1.8 โฟกัสคม ฉากหลังเบลอ',
+  col:st==='promo'?'ขาว ม่วงลาเวนเดอร์ และจุดเน้นสีทอง ดูพรีเมียม':'ขาว ครีม และลาเวนเดอร์อ่อน ดูสะอาดพรีเมียม',
+  txt:c.pct?'หัวข้อสั้น "ลด '+c.pct+'%" ตัวใหญ่ อ่านง่าย วางด้านบน ไม่ทับใบหน้า ตัวอักษรไทยสะกดถูก':'ข้อความสั้นไม่เกิน 6 คำ ตัวใหญ่ อ่านง่าย ไม่ทับใบหน้า',
+  mov:'กล้องดอลลี่เข้าใกล้ใบหน้าช้าๆ ภาพนิ่งไม่สั่น เคลื่อนไหวแบบถ่ายจริง',
+  seq:'0–3 วิ เปิดด้วยใบหน้าผลลัพธ์ใกล้ๆ · 3–6 วิ บรรยากาศที่คลินิก · 6–8 วิ ยิ้มมั่นใจ พร้อมข้อความชวนทัก',
+  snd:'เสียงบรรยากาศคลินิกเบาๆ เพลงบรรเลงนุ่ม ไม่มีเสียงพูด'}[id]||'';}
+const AIV={photo:['ภาพถ่ายจริง','ภาพถ่ายจริงระดับโฆษณา คนจริงรายละเอียดชัด ผิวมีพื้นผิวธรรมชาติ ตา ฟัน มือ และนิ้วครบถูกต้อง ไม่ใช่การ์ตูน ไม่ใช่ผิวพลาสติก'],r3d:['3D สมจริง','เรนเดอร์ 3D สมจริงระดับภาพยนตร์ วัสดุและแสงเงาสมจริง สัดส่วนถูกต้อง'],g2d:['กราฟิก 2D','กราฟิก 2D สะอาด ทันสมัย เส้นคม สีเรียบ จัดวางแบบโฆษณามืออาชีพ']};
+function aifBuild(p){p=String(p||'').trim();const c=aifCtx(p),F=aifFields();const L=[];F.forEach(f=>{if(!aifHas(p,f)){const d=aifDef(f[0],c);if(d)L.push('• '+f[1].split(' / ')[0]+': '+d);}});
+ if((AIG.s==='ba'||/ก่อน\s*-?\s*หลัง|before.?after/i.test(p))&&!/ก่อน-หลัง:/.test(p))L.push('• ก่อน-หลัง: แบ่งซ้าย/ขวา คนเดียวกัน มุม แสง เสื้อผ้าเดียวกัน ต่างเฉพาะจุดที่ทำ ผลลัพธ์พอดีไม่เกินจริง');
+ if(!/ความสมจริง:/.test(p))L.push('• ความสมจริง: '+(AIG.t==='Image'?AIV[AIG.v][1]:'วิดีโอสมจริงเหมือนถ่ายด้วยกล้องจริง คนจริง การเคลื่อนไหวเป็นธรรมชาติ ผิวและแสงสมจริง ไม่ใช่การ์ตูน'));
+ return L.length?p+'\n'+L.join('\n'):p;}
+function aifGem(p,c,i,cap){const v=AIG.v,H={photo:'Ultra-realistic commercial advertising photograph for Facebook and Instagram, indistinguishable from a real photo shot on a full-frame camera (85mm f/1.8). Real Thai people with natural skin texture (visible pores, fine detail), natural eyes and teeth, correct anatomy, realistic hands with five fingers. Professional lighting and colour grading, sharp focus, high detail.',r3d:'Photorealistic 3D render for a premium ad, physically based materials, cinematic lighting and soft shadows, realistic proportions, very high detail.',g2d:'Clean modern 2D graphic design for a premium social media ad, crisp shapes, balanced layout, professional typography.'}[v];
+ const V=['Composition: close-up, face fills most of the frame.','Composition: half-body with some of the setting visible.','Composition: wider shot with clean empty space for the headline.'][i%3];
+ const T=cap&&c&&c.h?'Add one short Thai headline on the image, spelled exactly: "'+c.h+'". Large, readable, not covering the face.':'Do not add any text on the image.';
+ const N='Avoid: '+(v==='photo'?'cartoon, CGI look, ':'')+'plastic or airbrushed skin, extra or missing fingers, distorted face, blur, watermark, garbled text, other brands\' logos, exaggerated or fake medical results.';
+ const room=1480-(H.length+V.length+T.length+N.length+40);return(H+' '+V+' Brief in Thai (follow every detail): '+String(p).slice(0,Math.max(200,room))+' '+T+' '+N).slice(0,1495);}
+function aifDraw(){const w=$('aigDt');if(!w)return;const p=$('aigP').value,F=aifFields(),n=F.filter(f=>aifHas(p,f)).length;
+ w.querySelector('.aif-c').innerHTML='<span class="aif-l">'+I('bulb','s')+'รายละเอียดที่ควรมี <b>'+n+'/'+F.length+'</b></span>'+F.map(f=>{const ok=aifHas(p,f);return'<button type="button" class="aif-k'+(ok?' ok':'')+'" data-aif="'+f[0]+'" title="'+(ok?'ใส่แล้ว':'กดเพื่อเติม: '+esc(aifDef(f[0],aifCtx(p))))+'">'+I(ok?'check':f[2],'s')+esc(f[1])+'</button>';}).join('');
+ const u=$('aifUndo');if(u)u.hidden=AIG.p0==null;if(!AIV[AIG.v])AIG.v='photo';const vv=$('aigV');if(vv)[...vv.children].forEach(b=>b.classList.toggle('on',b.dataset.aiv===AIG.v));}
+function aifInit(){const ta=$('aigP');if(!ta||$('aigDt'))return;ta.rows=5;const w=document.createElement('div');w.id='aigDt';w.className='aif';
+ w.innerHTML='<div class="aif-c"></div><div class="aif-a"><button type="button" class="btn sec sm" id="aifGo">'+I('spark','s')+'ปรับคำสั่งให้ละเอียด</button><button type="button" class="btn sec sm" id="aifUndo" hidden>'+I('repeat','s')+'ย้อนกลับข้อความเดิม</button><button type="button" class="btn sec sm" id="aifCp">'+I('copy','s')+'คัดลอกคำสั่ง</button><small class="mut">ระบบเติมเฉพาะส่วนที่ยังไม่ได้บอก ข้อความที่คุณพิมพ์อยู่บรรทัดแรกเสมอ และแก้ต่อได้</small></div>';ta.after(w);
+ const o=$('aigS')&&$('aigS').closest('.aig-o');if(o&&!$('aigV')){const d=document.createElement('div');d.className='aig-vw';d.innerHTML='<label class="f">รูปแบบภาพ</label><div class="seg" id="aigV">'+Object.entries(AIV).map(([k,x])=>'<button type="button" data-aiv="'+k+'" class="'+(AIG.v===k?'on':'')+'">'+x[0]+'</button>').join('')+'</div>';o.appendChild(d);
+  $('aigV').onclick=e=>{const b=e.target.closest('button');if(!b)return;AIG.v=b.dataset.aiv;[...$('aigV').children].forEach(x=>x.classList.toggle('on',x===b));const t=$('aigP').value;if(/ความสมจริง:/.test(t)){$('aigP').value=t.replace(/• ความสมจริง:[^\n]*/,'• ความสมจริง: '+AIV[AIG.v][1]);}aifDraw();};}
+ ta.addEventListener('input',aifDraw);
+ w.addEventListener('click',e=>{const k=e.target.closest('[data-aif]');if(k){if(k.classList.contains('ok')){toast('ส่วนนี้ใส่แล้ว');return;}const f=aifFields().find(x=>x[0]===k.dataset.aif);ta.value=ta.value.replace(/\s+$/,'')+'\n• '+f[1].split(' / ')[0]+': '+aifDef(f[0],aifCtx(ta.value));aifDraw();toast('เติม '+f[1]+' แล้ว แก้ให้ตรงกับที่ต้องการได้',1);return;}
+  if(e.target.closest('#aifGo')){const t=ta.value.trim();if(!t){toast('พิมพ์สิ่งที่อยากได้ก่อน');return;}const nx=aifBuild(t);if(nx===t){toast('คำสั่งละเอียดครบแล้ว');return;}AIG.p0=t;ta.value=nx;ta.rows=Math.min(14,nx.split('\n').length+1);aifDraw();toast('ปรับคำสั่งให้ละเอียดแล้ว ตรวจและแก้ได้ก่อนกดสร้าง',1);return;}
+  if(e.target.closest('#aifUndo')){if(AIG.p0!=null){ta.value=AIG.p0;AIG.p0=null;ta.rows=5;aifDraw();}return;}
+  if(e.target.closest('#aifCp')){const t=aifBuild(ta.value);const ok=()=>toast('คัดลอกคำสั่งแบบละเอียดแล้ว ใช้กับ Gemini / Veo หรือส่งทีมได้',1);try{navigator.clipboard.writeText(t).then(ok,()=>toast('คัดลอกไม่ได้'));}catch(x){toast('คัดลอกไม่ได้');}}});
+ aifDraw();}
+setTimeout(aifInit,0);
+{const _ra=renderAig;renderAig=function(){const r=_ra.apply(this,arguments);try{aifDraw();}catch(e){}return r;};}
+{const go=$('aigGo');if(go){go.addEventListener('click',e=>{const ta=$('aigP'),t=ta.value.trim();if(!t)return;const nx=aifBuild(t);if(nx!==t){AIG.p0=t;ta.value=nx;ta.rows=Math.min(14,nx.split('\n').length+1);aifDraw();toast('ปรับคำสั่งให้ละเอียดก่อนสร้างแล้ว',1);}},true);}}
 /* R103 readiness check for Gemini (free: no image is generated) */
 function gmSet(k,st){const li=document.querySelector('#gmRes [data-k="'+k+'"]');if(li)li.className=st;}
 async function gmCheck(){const M=$('gmMsg'),B=$('gmChk');['login','fn','key','acc'].forEach(k=>gmSet(k,''));M.textContent='กำลังตรวจ...';B.disabled=true;
