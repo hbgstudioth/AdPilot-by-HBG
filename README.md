@@ -1,4 +1,6 @@
-# AdPilot
+# Aulde Automate
+
+(ชื่อเดิม AdPilot by HBG)
 
 เว็บแอปดูผลและดูแลแอด Meta ด้วย AI
 
