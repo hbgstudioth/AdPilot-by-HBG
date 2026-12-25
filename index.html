@@ -7127,6 +7127,23 @@ html[data-theme="dark"] .ez-fn button.on{background:rgba(123,92,255,.2);border-c
 .aig-o>.aig-vw{grid-column:1/-1}
 html[data-theme="dark"] .aif-k{background:#16141f;border-color:rgba(255,255,255,.14);color:#cfcde0}
 html[data-theme="dark"] .aif-k.ok{background:rgba(31,158,106,.14);border-color:rgba(31,158,106,.4);color:#6fd3a5}
+/* R875 custom audiences across accounts */
+.ca-src2{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0 6px}
+.ca-src2 button{display:inline-flex;align-items:center;gap:5px;border:1px solid #ece8fb;background:#fff;color:#5b5680;border-radius:999px;padding:4px 11px;font:inherit;font-size:12.5px;cursor:pointer;transition:background .3s,border-color .3s,color .3s}
+.ca-src2 button.on{background:#efebff;border-color:#6c4df6;color:#6c4df6;font-weight:600}
+.ca-src2 button b{font-weight:600}.ca-src2 button em{font-style:normal;background:#6c4df6;color:#fff;border-radius:999px;padding:0 6px;font-size:11px}
+.ca-src2 small{font-size:11.5px}
+.ca-ow{white-space:nowrap;vertical-align:middle;display:inline-flex;align-items:center;gap:4px;margin-right:6px;padding:0 7px;border-radius:999px;font-size:11px;font-weight:600;color:var(--oc);background:color-mix(in srgb,var(--oc) 10%,#fff);border:1px solid color-mix(in srgb,var(--oc) 25%,#fff)}
+.ca-ow i{width:7px;height:7px;border-radius:50%;background:var(--oc)}
+.ca-ow.sh{border-style:dashed}
+.ca-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--oc);flex:none}
+.car.ca-x{grid-template-columns:30px minmax(0,1fr) auto}
+.ca-shb{white-space:nowrap}
+.ca-shw{display:grid;gap:8px;font-size:13px}.ca-shw>div{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:6px 10px;border-radius:10px;background:#f7f5ff}
+.ca-shw small{color:#8a86a3}.ca-shw b{display:inline-flex;align-items:center;gap:6px}.ca-shw b i{width:9px;height:9px;border-radius:50%;background:var(--oc)}
+html[data-theme="dark"] .ca-src2 button{background:#16141f;border-color:rgba(255,255,255,.1);color:#cfcde0}
+html[data-theme="dark"] .ca-ow{background:color-mix(in srgb,var(--oc) 18%,#111017)}
+html[data-theme="dark"] .ca-shw>div{background:rgba(255,255,255,.05)}
 /* R735 dashboard view / campaign-type controls read as buttons: white pill, label, chevron (Audi: round grey icons did not look clickable) */
 html:not(#_):not(#_) .ib-t,html:not(#_):not(#_) #dTabs .ib-t,html:not(#_):not(#_) #dTabs .ib-t.on{height:36px;min-width:0;padding:0 10px 0 12px!important;border-radius:12px!important;background:#fff!important;border:1px solid #e3dcff!important;color:#4c35c9!important;box-shadow:0 1px 2px rgba(30,27,75,.06)!important;display:inline-flex;align-items:center;gap:6px;font:inherit;font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap;align-self:center}
 html:not(#_):not(#_) .ib-t:hover,html:not(#_):not(#_) #dTabs .ib-t:hover{background:#f5f2ff!important;border-color:#b9a8ff!important}
@@ -8169,10 +8186,10 @@ window.__fetchWmf=async(pids,force)=>{if(!TOK)throw Object.assign(new Error('ย
 window.__pageName=async id=>{if(!TOK)return'';const K='ap-pgn-'+id;try{const c=localStorage.getItem(K);if(c)return c;}catch(e){}const j=await G(String(id),{fields:'name'}).catch(()=>null);const n=(j&&j.name)||'';if(n){try{localStorage.setItem(K,n);}catch(e){}}return n;};
 /* R109 real Custom & Lookalike audiences per ad account (cached 6 h per account) */
 window.__AUDS=window.__AUDS||{};
-window.__fetchAud=async acc=>{if(!TOK)throw new Error('ยังไม่ได้เชื่อม Facebook');acc='act_'+String(acc).replace(/^act_/,'');const K='ap-aud-'+acc;
+window.__fetchAud=async acc=>{if(!TOK)throw new Error('ยังไม่ได้เชื่อม Facebook');acc='act_'+String(acc).replace(/^act_/,'');const K='ap-aud2-'+acc;
  try{const c=JSON.parse(localStorage.getItem(K)||'null');if(c&&Date.now()-c.t<6*3600e3){window.__AUDS[acc]=c.d;return c.d;}}catch(e){}
- const L=await G(acc+'/customaudiences',{fields:'id,name,subtype,approximate_count_lower_bound,approximate_count_upper_bound,delivery_status',limit:200});
- const d=(Array.isArray(L)?L:[]).map(x=>({id:x.id,n:x.name,st:x.subtype,on:!x.delivery_status||x.delivery_status.status!=='INACTIVE'&&x.delivery_status.code!==300?1:0,lo:num(x.approximate_count_lower_bound),hi:num(x.approximate_count_upper_bound)}));
+ const L=await G(acc+'/customaudiences',{fields:'id,name,subtype,account_id,approximate_count_lower_bound,approximate_count_upper_bound,delivery_status',limit:200});
+ const d=(Array.isArray(L)?L:[]).map(x=>({id:x.id,n:x.name,st:x.subtype,on:!x.delivery_status||x.delivery_status.status!=='INACTIVE'&&x.delivery_status.code!==300?1:0,lo:num(x.approximate_count_lower_bound),hi:num(x.approximate_count_upper_bound),own:x.account_id?String(x.account_id):''}));
  window.__AUDS[acc]=d;try{localStorage.setItem(K,JSON.stringify({t:Date.now(),d}));}catch(e){}return d;};
 window.__apVlen=async vid=>{if(!TOK||!vid)return null;const K='ap-vlen-'+vid;try{const c=localStorage.getItem(K);if(c)return +c;}catch(e){}try{const j=await F(GR+vid+'?'+new URLSearchParams({fields:'length',access_token:TOK}));if(j&&j.length){try{localStorage.setItem(K,j.length);}catch(e){}return +j.length;}}catch(e){}return null;};/* R: a click on a video (play / download) calls Meta directly with its own 20 s limit, not through the shared queue a background sync may be filling */
 const FD=async url=>{const ac=new AbortController(),t=setTimeout(()=>ac.abort(),20e3);try{const r=await fetch(url,{signal:ac.signal});return await r.json();}catch(e){return{error:{message:e.name==='AbortError'?'Meta ตอบช้าเกิน 20 วินาที ลองกดใหม่อีกครั้ง':e.message}};}finally{clearTimeout(t);}};
@@ -9748,7 +9765,7 @@ const cs=()=>S.mode==='creative'?S.crHold:S.sets[S.cur];
 ['aud','amin','amax','gen','ints','locs','plMode','pls','crs','inc','exc'].forEach(k=>Object.defineProperty(S,k,{get(){return cs()[k];},set(v){cs()[k]=v;}}));
 let UID=0;
 function mk(a,f){f=f||{amin:25,amax:45,gen:'f',ints:CAT[S.cat].ints.slice(0,4),locs:['กรุงเทพฯ','นนทบุรี','สมุทรปราการ','ปทุมธานี'],plMode:'adv',pls:['FBF','IGF','IGR','FBR','STR'],crs:[]};
- return{uid:++UID,inc:[...(f.inc||[])],exc:[...(f.exc||[])],caAuto:!f.inc,aud:a,bud:500,amin:f.amin,amax:f.amax,gen:f.gen,ints:[...f.ints],locs:[...f.locs],plMode:f.plMode,pls:[...f.pls],crs:[...f.crs],cp:{...(f.cp||{})}};}
+ return{uid:++UID,inc:[...(f.inc||[])],exc:[...(f.exc||[])],caAuto:!(f.inc&&f.inc.length),aud:a,bud:500,amin:f.amin,amax:f.amax,gen:f.gen,ints:[...f.ints],locs:[...f.locs],plMode:f.plMode,pls:[...f.pls],crs:[...f.crs],cp:{...(f.cp||{})}};}
 S.sets=[mk('broad'),mk('int'),mk('lal')];
 const EXIST=[{n:'LMC_SALES_251120',obj:'sales',btype:'CBO',bud:1500,sets:[{n:'SALES_BRD_25-40_F',aud:'broad',crs:['CR01','CR03','CR07'],ads:['CR01_REELS_v1','CR03_IMAGE_v2','CR07_REELS_v3']},{n:'SALES_LAL_25-40_F',aud:'lal',crs:['CR01','CR04'],ads:['CR01_REELS_v1','CR04_CAROUSEL_v2']},{n:'SALES_INT_25-40_F',aud:'int',crs:['CR03','CR06'],ads:['CR03_IMAGE_v1','CR06_IMAGE_v2']}]},
  {n:'LMC_MSG_251105',obj:'msg',btype:'ABO',bud:850,sets:[{n:'MSG_RT_ALL',aud:'rt',crs:['CR02','CR05'],ads:['CR02_VIDEO_v1','CR05_VIDEO_v2']},{n:'MSG_INT_18-34_F',aud:'int',crs:['CR02','CR08'],ads:['CR02_VIDEO_v1','CR08_CAROUSEL_v2']}]}];
@@ -10460,7 +10477,7 @@ $('btype').onchange=e=>{S.btype=e.target.value;if(S.btype==='ABO')S.sets.forEach
 const CA_ST={CUSTOM:['รายชื่อลูกค้า','users'],WEBSITE:['Pixel เว็บไซต์','click'],ENGAGEMENT:['มีส่วนร่วม','heart'],PLATFORM:['มีส่วนร่วมเพจ/IG','msg'],VIDEO:['ดูวิดีโอ','eye'],LEAD:['Lead form','doc'],OFFLINE_CONVERSION:['ออฟไลน์','doc'],APP:['แอป','click'],LOOKALIKE:['Lookalike','users']};
 const CAM={};let CAQ='',CAT2='',CAACC='',CAST='';
 function caMap(a){const st=CA_ST[a.st]||[a.st||'Custom','users'],lal=a.st==='LOOKALIKE',m=lal&&String(a.n).match(/(\d+(?:\s*-\s*\d+)?)\s*%/);
- const o={id:a.id,n:a.n,k:lal?'lal':'custom',src:lal?'TH'+(m?' '+m[1].replace(/\s/g,'')+'%':''):st[0],ic:/vdo|video|วิดีโอ/i.test(a.n)?'eye':/\bIB\b|inbox|ทัก/i.test(a.n)?'msg':st[1],sz:a.hi?(a.lo+a.hi)/2000:0,small:!a.hi||a.hi<=1000,off:!a.on};CAM[o.id]=o;return o;}
+ const o={id:a.id,n:a.n,k:lal?'lal':'custom',src:lal?'TH'+(m?' '+m[1].replace(/\s/g,'')+'%':''):st[0],ic:/vdo|video|วิดีโอ/i.test(a.n)?'eye':/\bIB\b|inbox|ทัก/i.test(a.n)?'msg':st[1],sz:a.hi?(a.lo+a.hi)/2000:0,small:!a.hi||a.hi<=1000,off:!a.on,own:a.own||''};CAM[o.id]=o;return o;}
 function caAccts(){const AL=(window.__ACCTS||[]).filter(a=>a.id!=='act___all');if(AL.length)return AL.map(a=>({id:'act_'+String(a.id).replace(/^act_/,''),n:a.n}));
  const r=typeof REAL!=='undefined'&&REAL&&REAL.account;return r?[{id:'act_'+String(r.id).replace(/^act_/,''),n:r.name}]:[];}
 function caFixed(){const f=window.__ACCF?String(window.__ACCF):'';if(f)return 'act_'+f.replace(/^act_/,'');const id=typeof REAL!=='undefined'&&REAL&&REAL.account&&REAL.account.id;if(id&&id!=='__all'&&!String(id).startsWith('act___'))return 'act_'+String(id).replace(/^act_/,'');return '';}
@@ -10489,6 +10506,37 @@ $('ca').addEventListener('click',e=>{const st=cs();const rm=e.target.closest('[d
  const ad=e.target.closest('[data-add]');if(ad){const id=ad.dataset.add,t=ad.dataset.t,o=t==='inc'?'exc':'inc';if(st[t].includes(id))st[t]=st[t].filter(x=>x!==id);else{st[t]=[...st[t],id];st[o]=st[o].filter(x=>x!==id);}renderCA();renderSum();return;}
  const ty=e.target.closest('#caTy button');if(ty){CAT2=ty.dataset.t;renderCA();return;}const ca=e.target.closest('[data-caacc]');if(ca){CAACC=ca.dataset.caacc;renderCA();}});
 $('caQ').oninput=e=>{CAQ=e.target.value;renderCA();};
+/* R875 custom audiences across ad accounts in the system: every audience shows which ad account owns it (colour chip); tab "จากบัญชีอื่น" lists the other connected accounts' audiences and shares one into this account (POST /{audience}/adaccounts, needs the same Business Manager), after a confirm showing from -> to */
+let CASRC='';
+const caAccN=id=>{id=String(id||'').replace(/^act_/,'');const L=caAccts();const i=L.findIndex(a=>a.id==='act_'+id);return{n:i>=0?L[i].n:'act_'+id,c:CPAL0[(i>=0?i:L.length)%CPAL0.length]};};
+const CPAL0=['#6c4df6','#e0699a','#1f9e8a','#d9822b','#3b82f6','#a855f7','#c23b4e','#64748b'];
+function caOwn(x,cur){const own=x.own?'act_'+x.own:cur,a=caAccN(own),sh=own!==cur;return'<span class="ca-ow'+(sh?' sh':'')+'" style="--oc:'+a.c+'" title="'+(sh?'แชร์มาจากบัญชี ':'กลุ่มของบัญชี ')+esc(a.n)+'"><i></i>'+(sh?'แชร์จาก ':'')+esc(a.n)+'</span>';}
+function caOther(cur){const out=[];let load=0;const have=new Set(((window.__AUDS||{})[cur]||[]).map(x=>x.id));
+ caAccts().filter(a=>a.id!==cur).forEach(a=>{const raw=(window.__AUDS||{})[a.id];if(!raw){if(typeof window.__fetchAud==='function'){const P=window.__AUDP=window.__AUDP||{};if(!P[a.id]){P[a.id]=1;window.__fetchAud(a.id).then(()=>{try{renderCA();}catch(e){}}).catch(e=>{(window.__AUDE=window.__AUDE||{})[a.id]=e.message||'error';try{renderCA();}catch(x){}});}}load++;return;}
+  raw.forEach(r=>{if(have.has(r.id))return;if(r.own&&'act_'+r.own!==a.id)return;const o=caMap(r);o.from=a.id;out.push(o);});});return{L:out,load};}
+function caShareRows(cur,st){const q=CAQ.trim().toLowerCase(),R=caOther(cur),rows=R.L.filter(x=>(!CAT2||x.k===CAT2)&&(!q||(x.n+' '+caAccN(x.from).n).toLowerCase().includes(q)));
+ const to=caAccN(cur);return(R.load?'<p class="xs mut ca-em">กำลังดึงกลุ่มจากบัญชีอื่น '+R.load+' บัญชี...</p>':'')+(rows.map(x=>'<div class="car ca-x"><span class="cai '+x.k+'">'+I(x.ic,'s')+'</span><div class="can"><b>'+esc(x.n)+'</b><small>'+caOwn({own:x.from.replace(/^act_/,'')},x.from)+(x.k==='lal'?'Lookalike':'Custom')+' · '+(x.small?'ต่ำกว่า 1k':'~'+(x.sz>=100?fm(Math.round(x.sz))+'k':x.sz.toFixed(1).replace(/\.0$/,'')+'k'))+' คน'+(x.off?' · <em class="ca-off">ไม่พร้อมใช้</em>':'')+'</small></div><button type="button" class="btn sm ca-b ca-shb" data-cashare="'+x.id+'" data-from="'+x.from+'">'+I('send','s')+'แชร์มาบัญชี '+esc(to.n)+'</button></div>').join('')||(R.load?'':'<p class="sm mut ca-em">'+(caAccts().length<2?'ระบบเชื่อมบัญชีโฆษณาไว้บัญชีเดียว ต้องมีอย่างน้อย 2 บัญชีถึงจะแชร์ข้ามบัญชีได้':'บัญชีอื่นไม่มีกลุ่มที่ยังไม่ได้แชร์มาบัญชีนี้')+'</p>'));}
+{const _rc=renderCA;renderCA=function(){const r=_rc.apply(this,arguments);try{const st=cs();if(!st||!$('ca')||$('ca').hidden)return r;const cur=caCur();
+  let tb=$('caSrc2');if(!tb){tb=document.createElement('div');tb.id='caSrc2';tb.className='ca-src2';$('caList').before(tb);}
+  const nOther=caOther(cur).L.length,me=caAccN(cur);
+  tb.innerHTML='<button type="button" data-casrc="" class="'+(CASRC?'':'on')+'">'+I('users','s')+'กลุ่มในบัญชีนี้ <b>'+esc(me.n)+'</b></button><button type="button" data-casrc="x" class="'+(CASRC?'on':'')+'">'+I('send','s')+'จากบัญชีอื่นในระบบ'+(nOther?' <em>'+nOther+'</em>':'')+'</button><small class="mut">'+(CASRC?'แชร์แล้วกลุ่มจะอยู่ในบัญชีนี้ ใช้รวมหรือยกเว้นได้ทันที':'สีบอกว่ากลุ่มเป็นของบัญชีไหน')+'</small>';
+  if(CASRC){$('caList').innerHTML=caShareRows(cur,st);}
+  else{$('caList').querySelectorAll('.car').forEach(row=>{const b=row.querySelector('[data-add]'),x=b&&CAM[b.dataset.add],sm=row.querySelector('.can small');if(x&&sm&&!sm.querySelector('.ca-ow'))sm.insertAdjacentHTML('afterbegin',caOwn(x,cur));});}
+  ['caInc','caExc'].forEach(id=>$(id).querySelectorAll('.cac').forEach(ch=>{const b=ch.querySelector('[data-rm]'),x=b&&CAM[b.dataset.rm];if(x&&!ch.querySelector('.ca-ow')){const o=x.own?'act_'+x.own:cur;ch.insertAdjacentHTML('afterbegin','<i class="ca-dot" style="--oc:'+caAccN(o).c+'" title="'+esc(caAccN(o).n)+'"></i>');}}));
+ }catch(e){console.warn('ca share',e);}return r;};}
+$('ca').addEventListener('click',async e=>{const t=e.target.closest('[data-casrc]');if(t){CASRC=t.dataset.casrc;renderCA();return;}
+ const b=e.target.closest('[data-cashare]');if(!b)return;const id=b.dataset.cashare,from=b.dataset.from,cur=caCur(),x=CAM[id]||{n:id},A=caAccN(from),B=caAccN(cur);
+ if(!window.__apGraph||!window.__apGraph.on()){toast('ต้องเชื่อม Facebook ก่อนแชร์');return;}
+ const ok=await apAsk({t:'แชร์กลุ่มเป้าหมายข้ามบัญชี',s:'จะแชร์ใน Meta จริง กลุ่มต้นทางไม่เปลี่ยน',html:'<div class="ca-shw"><div><small>กลุ่ม</small><b>'+esc(x.n)+'</b></div><div><small>จากบัญชี</small><b><i style="--oc:'+A.c+'"></i>'+esc(A.n)+'</b></div><div><small>ไปบัญชี</small><b><i style="--oc:'+B.c+'"></i>'+esc(B.n)+'</b></div><p class="xs mut">ทั้ง 2 บัญชีต้องอยู่ใน Business Manager เดียวกัน และคุณต้องมีสิทธิ์จัดการทั้ง 2 บัญชี · แชร์แล้วยกเลิกได้ที่ Meta Audiences</p></div>',ok:'แชร์เลย'});if(!ok)return;
+ b.disabled=true;b.innerHTML=I('repeat','s')+'กำลังแชร์...';
+ try{if(!(await window.__apGraph.hasPerm('ads_management'))){if(!(await window.__apGraph.ask()))throw new Error('ต้องอนุญาตสิทธิ์จัดการโฆษณา (ads_management) ก่อน');}
+  await window.__apGraph.post(id+'/adaccounts',{adaccounts:[cur.replace(/^act_/,'')]});
+  try{localStorage.removeItem('ap-aud2-'+cur);}catch(_){}if(window.__AUDS)delete window.__AUDS[cur];if(window.__AUDP)window.__AUDP[cur]=0;
+  const st=cs();if(st&&!st.inc.includes(id)){st.inc=[...st.inc,id];st.exc=(st.exc||[]).filter(v=>v!==id);}
+  if(typeof window.__fetchAud==='function'){try{await window.__fetchAud(cur);}catch(_){}}
+  CASRC='';renderCA();try{renderSum();}catch(_){}toast('แชร์ "'+x.n+'" มาบัญชี '+B.n+' แล้ว และใส่ในกลุ่มที่รวมให้',1);}
+ catch(err){b.disabled=false;b.innerHTML=I('send','s')+'แชร์มาบัญชี '+esc(B.n);const m=String(err.message||err);toast('แชร์ไม่สำเร็จ: '+m+(/permission|business|สิทธิ์|share/i.test(m)?' (ตรวจว่า 2 บัญชีอยู่ใน Business Manager เดียวกัน)':''));}});
+
 $('aud').onclick=e=>{const b=e.target.closest('.opt');if(!b)return;S.aud=b.dataset.k;cs().caAuto=true;renderAll();};
 ['amin','amax'].forEach(id=>$(id).onchange=()=>{let a=+$('amin').value||18,b=+$('amax').value||65;S.amin=Math.min(a,b);S.amax=Math.max(a,b);renderAll();});
 $('gen').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.gen=b.dataset.k;renderAud();renderNames();renderSum();};
