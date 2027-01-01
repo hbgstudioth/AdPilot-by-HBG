@@ -18971,7 +18971,7 @@ function flCell(r,X){const ids=(r.ads&&r.ads.length?r.ads:(r.ad?[r.ad]:[]));if(!
  const seq=ids.slice().reverse(),n=seq.length;
  const one=(id,k)=>{const ai=info(id,X);const cl=ai?clsOf(ai):null;const last=k===n-1&&n>1;const lab=k===0?'แอดแรก':last?(r.st==='conv'?'แอดสุดท้าย':'แอดล่าสุด'):'แอดที่ '+(k+1);const c=k===0?'#17794a':last?'#4c5fd7':'#7c4dea';
   return'<div class="a" style="--c:'+c+'">'+(ai&&ai.th?'<span class="ld-th"><img src="'+E(ai.th)+'" alt="" loading="lazy" referrerpolicy="no-referrer"></span>':'<span class="ld-th nb">'+IC('image','s')+'</span>')+'<div class="tx"><span class="hl"><em>'+lab+'</em><b title="'+E(ai&&ai.n||id)+'">'+E(ai&&ai.n||'Ad ID '+id)+'</b></span><small>'+(cl?'<i style="--tc:'+FNC[cl.fn]+'">'+cl.fn+'</i> · <i style="--tc:'+AT[cl.ty][1]+'">'+AT[cl.ty][0]+'</i> · ':'')+'<span title="'+E(ai?[ai.sn,ai.cn].filter(Boolean).join(' · '):'')+'">'+E(ai?(ai.sn||ai.cn||''):'ยังไม่รู้ชื่อ')+'</span></small></div></div>';};
- return'<div class="ld-fl">'+seq.map((id,k)=>(k?'<span class="dn">'+IC('arrow','s')+'</span>':'')+one(id,k)).join('')+(n===1?'<span class="dn">'+IC('check','s')+'ทักผ่านแอดนี้แอดเดียว</span>':'')+'</div>';}
+ return'<div class="ld-fl">'+seq.map((id,k)=>(k?'<span class="dn">'+IC('arrow','s')+'</span>':'')+one(id,k)).join('')+(n===1?'<span class="one">ทักผ่านแอดนี้แอดเดียว</span>':'<span class="one">ทักผ่าน '+n+' แอด</span>')+'</div>';}
 function list(){const F=filt().sort((a,b)=>b.t-a.t),X=adIdx(),PM=pgMain();const pgs=Math.max(1,Math.ceil(F.length/L.ps));if(L.pg>pgs)L.pg=pgs;const P=F.slice((L.pg-1)*L.ps,L.pg*L.ps);
  const chs=[...new Set(L.rows.map(r=>r.ch))],ows=[...new Set(L.rows.map(r=>r.own))];
  let h='<section class="card ld-card"><div class="ld-bar"><label class="ld-q">'+IC('search','s')+'<input id="ldQ" type="search" placeholder="ค้นหาชื่อ เบอร์ ป้าย หรือ Ad ID" value="'+E(L.q)+'"></label>'
@@ -18979,10 +18979,14 @@ function list(){const F=filt().sort((a,b)=>b.t-a.t),X=adIdx(),PM=pgMain();const 
  +pgSel()+'<select class="inp" id="ldCh" aria-label="ช่องทาง"><option value="">ทุกช่องทาง</option>'+chs.map(c=>'<option'+(L.ch===c?' selected':'')+'>'+E(c)+'</option>').join('')+'</select>'
  +'<select class="inp" id="ldOw" aria-label="ผู้ดูแล"><option value="">ทุกผู้ดูแล</option>'+ows.map(c=>'<option'+(L.own===c?' selected':'')+'>'+E(c)+'</option>').join('')+'</select>'
  +'<select class="inp" id="ldNa" aria-label="ทักผ่านกี่แอด"><option value="">ทักผ่านกี่แอดก็ได้</option><option value="1"'+(L.na==='1'?' selected':'')+'>ผ่าน 1 แอด</option><option value="m"'+(L.na==='m'?' selected':'')+'>ผ่าน 2 แอดขึ้นไป</option></select><span class="ld-n">'+N(F.length)+' คน</span></div>'
- +'<div class="ld-tw"><table class="ld-t"><thead><tr><th>วันที่เพิ่ม</th><th>ชื่อ / เพจ</th><th>ระยะ</th><th>ช่องทาง</th><th>แหล่งที่มา</th><th>ผู้ดูแล</th><th>ทุกแอดที่ทักผ่าน (แรก → ล่าสุด)</th><th>ป้าย</th></tr></thead><tbody>'
- +P.map(r=>{const ai=r.ad?info(r.ad,X):null;const s=SA.find(x=>x[0]===r.st)||['lost',r.stT||'-','#64748b'];
-  return'<tr><td>'+(r.t?new Date(r.t).toLocaleString('th-TH',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}):'-')+'</td><td><b>'+E(r.n)+'</b>'+(r.ph?'<small>'+E(r.ph)+'</small>':'')+(()=>{const p=pgOf(r,PM);return p.id?'<small class="ld-pgn">'+IC('home','s')+E(pgN(p.id))+(p.g?' <em title="ไม่มี Ad ID จึงใช้เพจที่คนส่วนใหญ่ในไฟล์มาจาก">(เดา)</em>':'')+'</small>':'';})()+'</td><td><span class="ld-s" style="--lc:'+s[2]+'">'+E(s[1])+'</span>'+(r.pv&&r.pv!==r.st?'<small>เดิม: '+E((SA.find(x=>x[0]===r.pv)||[0,'-'])[1])+'</small>':'')+'</td><td>'+E(r.ch)+'</td><td>'+E(r.src)+'</td><td>'+E(r.own==='Unassigned'?'ยังไม่กำหนด':r.own)+'</td><td>'+flCell(r,X)+'</td><td>'+r.lb.slice(0,3).map(x=>'<span class="ld-lb">'+E(x)+'</span>').join('')+(r.lb.length>3?'<span class="ld-lb">+'+(r.lb.length-3)+'</span>':'')+'</td></tr>';}).join('')
- +'</tbody></table></div>'+(pgs>1?'<div class="ld-pg"><button type="button" class="btn sec sm" data-ldp="-1"'+(L.pg<=1?' disabled':'')+'>ก่อนหน้า</button><span>หน้า '+L.pg+' / '+pgs+'</span><button type="button" class="btn sec sm" data-ldp="1"'+(L.pg>=pgs?' disabled':'')+'>ถัดไป</button></div>':'')+'</section>';return h;}
+ +'<div class="ld-tw"><table class="ld-t ld-lt"><thead><tr><th class="c1">ลูกค้า / เพจ <button type="button" class="ld-mo all" data-ldox="all">'+IC('chev','s')+(L.all?'ซ่อนข้อมูลเพิ่มทุกคน':'แสดงข้อมูลเพิ่มทุกคน')+'</button></th><th class="c2">เส้นทางแอดที่ทักผ่าน <small>แอดแรก → แอดล่าสุด</small></th></tr></thead><tbody>'
+ +P.map(r=>{const s=SA.find(x=>x[0]===r.st)||['lost',r.stT||'-','#64748b'];const p=pgOf(r,PM);
+  return'<tr><td class="c1"><div class="ld-cu"><div class="nm"><b>'+E(r.n)+'</b><span class="ld-s" style="--lc:'+s[2]+'">'+E(s[1])+'</span></div>'
+   +(p.id?'<span class="ld-pgn">'+IC('home','s')+E(pgN(p.id))+(p.g?' <em title="ไม่มี Ad ID จึงใช้เพจที่คนส่วนใหญ่ในไฟล์มาจาก">(เดา)</em>':'')+'</span>':'')
+   +(()=>{const ri=L.rows.indexOf(r),op=L.all||(L.ox&&L.ox[ri]);return'<button type="button" class="ld-mo" data-ldox="'+ri+'" aria-expanded="'+!!op+'">'+IC('chev','s')+(op?'ซ่อน':'แสดงเพิ่ม')+'</button><div class="more"'+(op?'':' hidden')+'>';})()
+   +'<small class="mt">'+[r.t?new Date(r.t).toLocaleString('th-TH',{day:'numeric',month:'short',year:'2-digit',hour:'2-digit',minute:'2-digit'}):'',r.ch,r.src,r.own==='Unassigned'?'ยังไม่กำหนดผู้ดูแล':r.own].filter(Boolean).map(E).join(' · ')+'</small>'
+   +(r.ph?'<small class="mt">'+E(r.ph)+'</small>':'')+(r.pv&&r.pv!==r.st?'<small class="mt">ระยะเดิม: '+E((SA.find(x=>x[0]===r.pv)||[0,'-'])[1])+'</small>':'')
+   +(r.lb.length?'<div class="lb">'+r.lb.slice(0,3).map(x=>'<span class="ld-lb">'+E(x)+'</span>').join('')+(r.lb.length>3?'<span class="ld-lb">+'+(r.lb.length-3)+'</span>':'')+'</div>':'')+'</div></div></td><td class="c2">'+flCell(r,X)+'</td></tr>';}).join('')+'</tbody></table></div>'+(pgs>1?'<div class="ld-pg"><button type="button" class="btn sec sm" data-ldp="-1"'+(L.pg<=1?' disabled':'')+'>ก่อนหน้า</button><span>หน้า '+L.pg+' / '+pgs+'</span><button type="button" class="btn sec sm" data-ldp="1"'+(L.pg>=pgs?' disabled':'')+'>ถัดไป</button></div>':'')+'</section>';return h;}
 /* R888 Audi: every Ad ID must say which ad, ad set and campaign it is. Names and spend come from Meta by Ad ID (one call per 50 ads),
    spend over the same dates as the file, cached per company for 6 h */
 const AD={m:{},rg:null,t:0,busy:0,err:'',pg:{}};
@@ -19235,8 +19239,8 @@ async function loadAll(files){L.err='';L.msg='';const tot={add:0,chg:0,same:0};c
  if(bad.length)L.err=bad.join(' · ');view();if(ok)adSync(1);}
 document.addEventListener('change',e=>{const t=e.target;if(t.id==='ldFile'&&t.files&&t.files[0]){loadAll([...t.files]);return;}if(t.id==='ldAz0'){L.az0=t.checked;view();return;}if(t.id==='ldSt'){L.st=t.value;L.pg=1;view();}else if(t.id==='ldCh'){L.ch=t.value;L.pg=1;view();}else if(t.id==='ldOw'){L.own=t.value;L.pg=1;view();}else if(t.id==='ldR0'||t.id==='ldR1'){L[t.id==='ldR0'?'r0':'r1']=t.value;view();}else if(t.id==='ldPg'){L.pgf=t.value;L.pg=1;view();}else if(t.id==='ldNa'){L.na=t.value;L.pg=1;view();}});
 let qT=0;document.addEventListener('input',e=>{if(e.target.id!=='ldQ')return;if(L.tab==='ad')L.aq=e.target.value;else L.q=e.target.value;L.pg=1;clearTimeout(qT);qT=setTimeout(()=>{view();const q=document.getElementById('ldQ');if(q){q.focus();q.setSelectionRange(q.value.length,q.value.length);}},250);});
-document.addEventListener('click',e=>{const t=e.target.closest('#v-leads [data-ldst],#v-leads [data-ldt],#v-leads [data-ldp],#v-leads [data-ld],#v-leads [data-ldlv],#v-leads [data-ldf],#v-leads [data-ldso],#v-leads [data-ldslv],#v-leads [data-ldss],#v-leads [data-ldm],#v-leads [data-ldau],#v-leads [data-ldfn],#v-leads [data-ldcs],#v-leads [data-ldcx]');if(!t)return;const d=t.dataset;
- if(d.ldau!=null){L.au=L.au===d.ldau&&t.tagName==='TR'?'':d.ldau;L.pg=1;view();return;}if(d.ldfn!=null){L.fn=L.fn===d.ldfn&&t.tagName==='TR'?'':d.ldfn;L.pg=1;view();return;}if(d.ldcs){L.csk=d.ldcs;view();return;}if(d.ldcx!=null){L.cx=L.cx===d.ldcx?'':d.ldcx;view();return;}
+document.addEventListener('click',e=>{const t=e.target.closest('#v-leads [data-ldst],#v-leads [data-ldt],#v-leads [data-ldp],#v-leads [data-ld],#v-leads [data-ldlv],#v-leads [data-ldf],#v-leads [data-ldso],#v-leads [data-ldslv],#v-leads [data-ldss],#v-leads [data-ldm],#v-leads [data-ldau],#v-leads [data-ldfn],#v-leads [data-ldcs],#v-leads [data-ldcx],#v-leads [data-ldox]');if(!t)return;const d=t.dataset;
+ if(d.ldox!=null){if(d.ldox==='all'){L.all=!L.all;L.ox={};}else{L.ox=L.ox||{};L.ox[d.ldox]=!L.ox[d.ldox];if(L.all&&!L.ox[d.ldox]){L.all=false;}}view();return;}if(d.ldau!=null){L.au=L.au===d.ldau&&t.tagName==='TR'?'':d.ldau;L.pg=1;view();return;}if(d.ldfn!=null){L.fn=L.fn===d.ldfn&&t.tagName==='TR'?'':d.ldfn;L.pg=1;view();return;}if(d.ldcs){L.csk=d.ldcs;view();return;}if(d.ldcx!=null){L.cx=L.cx===d.ldcx?'':d.ldcx;view();return;}
  if(d.ldlv){L.lv=d.ldlv;view();return;}if(d.ldslv){L.slv=d.ldslv;view();return;}if(d.ldss){if(L.ssk===d.ldss)L.ssd=L.ssd==='asc'?'desc':'asc';else{L.ssk=d.ldss;L.ssd='desc';}view();return;}
  if(d.ldm!=null){if(!d.ldm){L.r0='';L.r1='';}else{const y=+d.ldm.slice(0,4),m=+d.ldm.slice(5);L.r0=d.ldm+'-01';L.r1=ymd(new Date(y,m,0).getTime());}view();return;}if(d.ldf!=null){L.st=d.ldf;L.pg=1;view();return;}if(d.ldso){if(L.sk===d.ldso)L.sd=L.sd==='asc'?'desc':'asc';else{L.sk=d.ldso;L.sd='desc';}view();return;}if(d.ld==='sync'){adSync(1);return;}
  if(d.ldst){L.st=L.st===d.ldst?'':d.ldst;L.pg=1;if(L.tab==='who')L.tab='list';view();return;}if(d.ldt){L.tab=d.ldt;view();return;}if(d.ldp){L.pg+=+d.ldp;view();document.getElementById('v-leads').scrollIntoView({block:'start'});return;}
@@ -19476,4 +19480,29 @@ html body .ld-fl .tx{min-width:0;display:flex;flex-direction:column;gap:2px;flex
 html body .ld-fl .hl{display:flex;align-items:center;gap:6px;min-width:0}
 html body .ld-fl .hl em{flex:none;font-style:normal;font-size:11px;font-weight:600;color:#fff;padding:2px 7px;border-radius:6px;background:var(--c);box-shadow:inset 0 0 0 40px rgba(0,0,0,.06);white-space:nowrap}
 html body .ld-fl .dn{padding-left:22px}
+
+/* R898 Audi: the customer and their ad path are the two columns that matter; everything else sits under the name */
+html:not(#_) body .ld-lt{table-layout:fixed;width:100%}
+html body .ld-lt th.c1,html body .ld-lt td.c1{width:300px}
+html body .ld-lt th small{font-weight:400;color:#6b6790;margin-left:6px}
+html body .ld-lt td{vertical-align:top;padding:14px 12px}
+html body .ld-lt tbody tr:nth-child(odd) td{background:#fbfaff}
+html body .ld-cu{display:flex;flex-direction:column;gap:4px;min-width:0}
+html body .ld-cu .nm{display:flex;align-items:center;gap:8px;flex-wrap:wrap}html body .ld-cu .nm b{font-size:15px;color:#1b1838}
+html body .ld-cu .ld-pgn{display:inline-flex;align-items:center;gap:5px;font-size:13px;font-weight:500;color:#4b3bd1}
+html body .ld-cu .mt{font-size:12px;color:#5f5b80;display:block}html body .ld-cu .lb{display:flex;flex-wrap:wrap;gap:4px;margin-top:2px}
+html:not(#_) body .ld-lt .ld-fl{flex-direction:row;flex-wrap:wrap;align-items:stretch;max-width:none;gap:8px}
+html:not(#_) body .ld-lt .ld-fl .a{width:300px;flex:none;padding:8px 10px;border-radius:12px;background:#fff;border:1px solid #e4ddff;box-shadow:0 4px 14px -10px rgba(76,52,200,.35)}
+html body .ld-lt .ld-fl .a>.ld-th{width:56px;height:56px}
+html:not(#_) body .ld-lt .ld-fl .dn{padding:0;align-self:center;color:#8b7cf6}html:not(#_) body .ld-lt .ld-fl .dn .vi{transform:none}
+html body .ld-lt .ld-fl .one{align-self:center;font-size:12px;color:#6b6790;padding:0 4px}
+html[data-theme=dark] body .ld-lt tbody tr:nth-child(odd) td{background:#17151f}html[data-theme=dark] body .ld-cu .nm b{color:#ece9ff}html[data-theme=dark] body .ld-cu .mt{color:#bdb8da}html[data-theme=dark] body .ld-cu .ld-pgn{color:#b9acff}
+html:not(#_)[data-theme=dark] body .ld-lt .ld-fl .a{background:#1d1a28;border-color:#ffffff14}
+@media(max-width:900px){html body .ld-lt th.c1,html body .ld-lt td.c1{width:180px}html:not(#_) body .ld-lt .ld-fl .a{width:100%}}
+
+html body .ld-mo{display:inline-flex;align-items:center;gap:4px;align-self:flex-start;border:0;background:none;padding:2px 0;font:inherit;font-size:12.5px;font-weight:500;color:#5b3fd9;cursor:pointer}
+html body .ld-mo .vi{transform:rotate(-90deg);transition:transform .3s}html body .ld-mo[aria-expanded=true] .vi{transform:none}
+html body .ld-mo.all{margin-left:10px;font-size:12px}
+html body .ld-cu .more{display:flex;flex-direction:column;gap:3px}html body .ld-cu .more[hidden]{display:none}
+html:not(#_) body .ld-lt .ld-fl .hl{align-items:flex-start}html:not(#_) body .ld-lt .ld-fl .a b{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:break-word}
 </style>
