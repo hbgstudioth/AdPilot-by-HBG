@@ -10124,10 +10124,15 @@ async function mpSend(){if(MPS.busy)return;const AG=window.__apGraph;const go=$(
    if(st.rads&&st.rads.length){gg=Object.assign({},gg.countries&&!(st.locs||[]).length?{}:gg,{custom_locations:mpRad(st.rads)});if(gg.custom_locations&&gg.countries)delete gg.countries;}
    const body=Object.assign({},st,{campaign_id:c.id,targeting:Object.assign({geo_locations:gg},st.targeting)});delete body.ads;delete body.locs;delete body.zips;delete body.rads;if(RID){body.regional_regulated_categories=RID.cat;body.regional_regulation_identities=RID.ids;}
    const a=await AG.post(acc+'/adsets',body);made.s.push(a.id);mpLog(I('check','s')+'สร้างชุดโฆษณา <b>'+esc(st.name)+'</b> · ID '+esc(a.id)+' (Paused)','ok');
-   for(const ad of st.ads){const cr=await AG.post(acc+'/adcreatives',{name:ad.name,object_story_id:ad.sid,contextual_multi_ads:{enroll_status:S.mad?'OPT_IN':'OPT_OUT'}});const d=await AG.post(acc+'/ads',{name:ad.name,adset_id:a.id,creative:{creative_id:cr.id},status:'PAUSED'});made.a.push(d.id);
+   /* R887 one post Meta will not take (different page, or a post type that does not fit the objective) no longer stops the rest: it is skipped with the reason, the others go on */
+   const pg0=body.promoted_object&&body.promoted_object.page_id;
+   for(const ad of st.ads){if(pg0&&String(ad.sid).split('_')[0]!==String(pg0)){mpLog(I('alert','s')+'ข้ามโฆษณา <b>'+esc(ad.name)+'</b>: โพสต์นี้อยู่คนละเพจกับเพจของแคมเปญข้อความ เลือกโพสต์จากเพจเดียวกัน','warn');(made.skip=made.skip||[]).push(ad.name);continue;}
+    let cr,d;try{cr=await AG.post(acc+'/adcreatives',{name:ad.name,object_story_id:ad.sid,contextual_multi_ads:{enroll_status:S.mad?'OPT_IN':'OPT_OUT'}});d=await AG.post(acc+'/ads',{name:ad.name,adset_id:a.id,creative:{creative_id:cr.id},status:'PAUSED'});}
+    catch(er){const m=String(er&&er.message||er);mpLog(I('alert','s')+'ข้ามโฆษณา <b>'+esc(ad.name)+'</b>'+(ad.cr?' ('+esc(ad.cr)+')':'')+': '+esc(m)+(/วัตถุประสงค์|objective/i.test(m)?' · โพสต์นี้น่าจะมีปุ่มไปเว็บ / ลิงก์ หรือเป็นโพสต์ที่ใช้กับแคมเปญทักแชทไม่ได้ ลองเลือกโพสต์วิดีโอหรือรูปธรรมดาแทน':''),'warn');(made.skip=made.skip||[]).push(ad.name);continue;}
+    made.a.push(d.id);
     mpLog(I('check','s')+'สร้างโฆษณา <b>'+esc(ad.name)+'</b> · ID '+esc(d.id)+' (Paused)','ok');}}
   const u='https://adsmanager.facebook.com/adsmanager/manage/campaigns?act='+encodeURIComponent(acc.replace('act_',''))+'&selected_campaign_ids='+encodeURIComponent(made.c);
-  mpLog(I('check','s')+'<b>เสร็จแล้ว</b> สร้าง 1 แคมเปญ, '+made.s.length+' ชุดโฆษณา, '+made.a.length+' โฆษณา ทั้งหมดเป็น Paused · <a href="'+u+'" target="_blank" rel="noopener">เปิดใน Ads Manager '+I('ext','s')+'</a>','done');
+  mpLog(I('check','s')+'<b>เสร็จแล้ว</b> สร้าง 1 แคมเปญ, '+made.s.length+' ชุดโฆษณา, '+made.a.length+' โฆษณา'+(made.skip&&made.skip.length?' (ข้าม '+made.skip.length+' ชิ้น ดูเหตุผลด้านบน)':'')+' ทั้งหมดเป็น Paused · <a href="'+u+'" target="_blank" rel="noopener">เปิดใน Ads Manager '+I('ext','s')+'</a>','done');
   W.forEach(w=>mpLog(I('bulb','s')+esc(w),'warn'));MPS.res={ok:1,made,u};toast('สร้างใน Meta แล้ว (Paused)',1);
  }catch(e){mpLog(I('alert','s')+'<b>หยุดที่ขั้นนี้:</b> '+esc(e.message||String(e)),'err');
   if(made.c)mpLog(I('bulb','s')+'สร้างไปแล้ว: แคมเปญ '+esc(made.c)+(made.s.length?' · ชุดโฆษณา '+made.s.map(esc).join(', '):'')+(made.a.length?' · โฆษณา '+made.a.length+' ชิ้น':'')+' (ทั้งหมด Paused) ลบหรือแก้ต่อได้ใน Ads Manager','warn');MPS.res={ok:0,made};}
