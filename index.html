@@ -18968,9 +18968,10 @@ function filt(){const q=L.q.trim().toLowerCase();const PM=L.pgf?pgMain():'';cons
 /* R896 Audi: for each customer, which ad they started on and which ad they ended on. The file lists every ad_id label, newest first,
    so the first ad is the last label and the latest ad is the first label. Meta does not say per person which ad got the purchase credit */
 function flCell(r,X){const ids=(r.ads&&r.ads.length?r.ads:(r.ad?[r.ad]:[]));if(!ids.length)return'<span class="mut">ไม่มี Ad ID ('+E(r.src||'-')+')</span>';
- const one=(id,lab,c)=>{const ai=info(id,X);const cl=ai?clsOf(ai):null;return'<div class="a" style="--c:'+c+'"><em>'+lab+'</em><b title="'+E(ai&&ai.n||id)+'">'+E(ai&&ai.n||'Ad ID '+id)+'</b><small>'+(cl?'<i style="--tc:'+FNC[cl.fn]+'">'+cl.fn+'</i> · <i style="--tc:'+AT[cl.ty][1]+'">'+AT[cl.ty][0]+'</i> · ':'')+E(ai?(ai.sn||ai.cn||''):'ยังไม่รู้ชื่อ')+'</small></div>';};
- const f=ids[ids.length-1],l=ids[0];
- return'<div class="ld-fl">'+one(f,'แอดแรก','#17794a')+(f!==l?'<span class="dn">'+IC('arrow','s')+(ids.length>2?'ผ่านอีก '+(ids.length-2)+' แอด':'')+'</span>'+one(l,r.st==='conv'?'แอดสุดท้าย':'แอดล่าสุด','#4c5fd7'):'<span class="dn">'+IC('check','s')+'ทักผ่านแอดนี้แอดเดียว</span>')+'</div>';}
+ const seq=ids.slice().reverse(),n=seq.length;
+ const one=(id,k)=>{const ai=info(id,X);const cl=ai?clsOf(ai):null;const last=k===n-1&&n>1;const lab=k===0?'แอดแรก':last?(r.st==='conv'?'แอดสุดท้าย':'แอดล่าสุด'):'แอดที่ '+(k+1);const c=k===0?'#17794a':last?'#4c5fd7':'#7c4dea';
+  return'<div class="a" style="--c:'+c+'">'+(ai&&ai.th?'<span class="ld-th"><img src="'+E(ai.th)+'" alt="" loading="lazy" referrerpolicy="no-referrer"></span>':'<span class="ld-th nb">'+IC('image','s')+'</span>')+'<div class="tx"><span class="hl"><em>'+lab+'</em><b title="'+E(ai&&ai.n||id)+'">'+E(ai&&ai.n||'Ad ID '+id)+'</b></span><small>'+(cl?'<i style="--tc:'+FNC[cl.fn]+'">'+cl.fn+'</i> · <i style="--tc:'+AT[cl.ty][1]+'">'+AT[cl.ty][0]+'</i> · ':'')+'<span title="'+E(ai?[ai.sn,ai.cn].filter(Boolean).join(' · '):'')+'">'+E(ai?(ai.sn||ai.cn||''):'ยังไม่รู้ชื่อ')+'</span></small></div></div>';};
+ return'<div class="ld-fl">'+seq.map((id,k)=>(k?'<span class="dn">'+IC('arrow','s')+'</span>':'')+one(id,k)).join('')+(n===1?'<span class="dn">'+IC('check','s')+'ทักผ่านแอดนี้แอดเดียว</span>':'')+'</div>';}
 function list(){const F=filt().sort((a,b)=>b.t-a.t),X=adIdx(),PM=pgMain();const pgs=Math.max(1,Math.ceil(F.length/L.ps));if(L.pg>pgs)L.pg=pgs;const P=F.slice((L.pg-1)*L.ps,L.pg*L.ps);
  const chs=[...new Set(L.rows.map(r=>r.ch))],ows=[...new Set(L.rows.map(r=>r.own))];
  let h='<section class="card ld-card"><div class="ld-bar"><label class="ld-q">'+IC('search','s')+'<input id="ldQ" type="search" placeholder="ค้นหาชื่อ เบอร์ ป้าย หรือ Ad ID" value="'+E(L.q)+'"></label>'
@@ -18978,9 +18979,9 @@ function list(){const F=filt().sort((a,b)=>b.t-a.t),X=adIdx(),PM=pgMain();const 
  +pgSel()+'<select class="inp" id="ldCh" aria-label="ช่องทาง"><option value="">ทุกช่องทาง</option>'+chs.map(c=>'<option'+(L.ch===c?' selected':'')+'>'+E(c)+'</option>').join('')+'</select>'
  +'<select class="inp" id="ldOw" aria-label="ผู้ดูแล"><option value="">ทุกผู้ดูแล</option>'+ows.map(c=>'<option'+(L.own===c?' selected':'')+'>'+E(c)+'</option>').join('')+'</select>'
  +'<select class="inp" id="ldNa" aria-label="ทักผ่านกี่แอด"><option value="">ทักผ่านกี่แอดก็ได้</option><option value="1"'+(L.na==='1'?' selected':'')+'>ผ่าน 1 แอด</option><option value="m"'+(L.na==='m'?' selected':'')+'>ผ่าน 2 แอดขึ้นไป</option></select><span class="ld-n">'+N(F.length)+' คน</span></div>'
- +'<div class="ld-tw"><table class="ld-t"><thead><tr><th>วันที่เพิ่ม</th><th>ชื่อ / เพจ</th><th>ระยะ</th><th>ช่องทาง</th><th>แหล่งที่มา</th><th>ผู้ดูแล</th><th>แอดแรกที่ทัก → แอดล่าสุด</th><th>ป้าย</th></tr></thead><tbody>'
+ +'<div class="ld-tw"><table class="ld-t"><thead><tr><th>วันที่เพิ่ม</th><th>ชื่อ / เพจ</th><th>ระยะ</th><th>ช่องทาง</th><th>แหล่งที่มา</th><th>ผู้ดูแล</th><th>ทุกแอดที่ทักผ่าน (แรก → ล่าสุด)</th><th>ป้าย</th></tr></thead><tbody>'
  +P.map(r=>{const ai=r.ad?info(r.ad,X):null;const s=SA.find(x=>x[0]===r.st)||['lost',r.stT||'-','#64748b'];
-  return'<tr><td>'+(r.t?new Date(r.t).toLocaleString('th-TH',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}):'-')+'</td><td><b>'+E(r.n)+'</b>'+(r.ph?'<small>'+E(r.ph)+'</small>':'')+(()=>{const p=pgOf(r,PM);return p.id?'<small class="ld-pgn">'+IC('home','s')+E(pgN(p.id))+(p.g?' <em title="ไม่มี Ad ID จึงใช้เพจที่คนส่วนใหญ่ในไฟล์มาจาก">(เดา)</em>':'')+'</small>':'';})()+'</td><td><span class="ld-s" style="--lc:'+s[2]+'">'+E(s[1])+'</span>'+(r.pv&&r.pv!==r.st?'<small>เดิม: '+E((SA.find(x=>x[0]===r.pv)||[0,'-'])[1])+'</small>':'')+'</td><td>'+E(r.ch)+'</td><td>'+E(r.src)+'</td><td>'+E(r.own==='Unassigned'?'ยังไม่กำหนด':r.own)+'</td><td>'+flCell(r,X)+(r.ads&&r.ads.length>1?'<button type="button" class="ld-jb" data-ldj="'+L.rows.indexOf(r)+'">'+IC('layers','s')+'ทักผ่าน '+r.ads.length+' แอด</button>':'')+'</td><td>'+r.lb.slice(0,3).map(x=>'<span class="ld-lb">'+E(x)+'</span>').join('')+(r.lb.length>3?'<span class="ld-lb">+'+(r.lb.length-3)+'</span>':'')+'</td></tr>';}).join('')
+  return'<tr><td>'+(r.t?new Date(r.t).toLocaleString('th-TH',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}):'-')+'</td><td><b>'+E(r.n)+'</b>'+(r.ph?'<small>'+E(r.ph)+'</small>':'')+(()=>{const p=pgOf(r,PM);return p.id?'<small class="ld-pgn">'+IC('home','s')+E(pgN(p.id))+(p.g?' <em title="ไม่มี Ad ID จึงใช้เพจที่คนส่วนใหญ่ในไฟล์มาจาก">(เดา)</em>':'')+'</small>':'';})()+'</td><td><span class="ld-s" style="--lc:'+s[2]+'">'+E(s[1])+'</span>'+(r.pv&&r.pv!==r.st?'<small>เดิม: '+E((SA.find(x=>x[0]===r.pv)||[0,'-'])[1])+'</small>':'')+'</td><td>'+E(r.ch)+'</td><td>'+E(r.src)+'</td><td>'+E(r.own==='Unassigned'?'ยังไม่กำหนด':r.own)+'</td><td>'+flCell(r,X)+'</td><td>'+r.lb.slice(0,3).map(x=>'<span class="ld-lb">'+E(x)+'</span>').join('')+(r.lb.length>3?'<span class="ld-lb">+'+(r.lb.length-3)+'</span>':'')+'</td></tr>';}).join('')
  +'</tbody></table></div>'+(pgs>1?'<div class="ld-pg"><button type="button" class="btn sec sm" data-ldp="-1"'+(L.pg<=1?' disabled':'')+'>ก่อนหน้า</button><span>หน้า '+L.pg+' / '+pgs+'</span><button type="button" class="btn sec sm" data-ldp="1"'+(L.pg>=pgs?' disabled':'')+'>ถัดไป</button></div>':'')+'</section>';return h;}
 /* R888 Audi: every Ad ID must say which ad, ad set and campaign it is. Names and spend come from Meta by Ad ID (one call per 50 ads),
    spend over the same dates as the file, cached per company for 6 h */
@@ -19465,4 +19466,14 @@ html body .ld-fl .dn{display:flex;align-items:center;gap:4px;font-size:11.5px;co
 html[data-theme=dark] body .ld-kc .k{--bg:#15131d;--bd:#ffffff14}html[data-theme=dark] body .ld-kc .kv b,html[data-theme=dark] body .ld-kc .k1 .kv b{color:#ece9ff}html[data-theme=dark] body .ld-kc small,html[data-theme=dark] body .ld-kc p{color:#cfcae8}
 html[data-theme=dark] body .ld-fl .a{background:#1d1a28;border-color:#ffffff14}html[data-theme=dark] body .ld-fl .a b{color:#ece9ff}html[data-theme=dark] body .ld-fl .a small{color:#bdb8da}
 html[data-theme=dark] body .ld-sc{--h:#1d1a28}html[data-theme=dark] body .ld-sc .hd p,html[data-theme=dark] body .ld-sc .mt{color:#bdb8da}html[data-theme=dark] body .ld-sc .it>b{color:#ece9ff}
+
+/* R897 every ad in the customer's path, with its picture */
+html body .ld-fl{max-width:420px}
+html:not(#_) body .ld-fl .a{display:flex;align-items:center;gap:10px;grid-template-columns:none}
+html body .ld-fl .a>.ld-th{flex:none;width:44px;height:44px;border-radius:10px;overflow:hidden;display:grid;place-items:center;background:#efeaff}
+html body .ld-fl .a>.ld-th img{width:100%;height:100%;object-fit:cover;display:block}
+html body .ld-fl .tx{min-width:0;display:flex;flex-direction:column;gap:2px;flex:1}
+html body .ld-fl .hl{display:flex;align-items:center;gap:6px;min-width:0}
+html body .ld-fl .hl em{flex:none;font-style:normal;font-size:11px;font-weight:600;color:#fff;padding:2px 7px;border-radius:6px;background:var(--c);box-shadow:inset 0 0 0 40px rgba(0,0,0,.06);white-space:nowrap}
+html body .ld-fl .dn{padding-left:22px}
 </style>
