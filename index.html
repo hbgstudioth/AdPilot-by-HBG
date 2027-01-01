@@ -10271,6 +10271,70 @@ setTimeout(()=>{const bc=$('briefCard'),bi=bc&&bc.querySelector('.br-in');if(!bi
   ta.value=t;ta.dispatchEvent(new Event('input'));const ov=EZ.ov;setTimeout(()=>{if(EZ.ov===ov)EZ.ov=null;},2500);},true);
  ezDraw();},0);
 
+/* R884 Audi: setup must be easy for people who have never run ads. "Easy mode" (default) = 4 plain questions, the system sets up
+   everything with the same analysis (runAI), then a plain-language summary with a "change" link per line that opens the detailed step.
+   Every existing tool stays in "detailed mode"; both modes share the same settings (S). */
+const SUZ={on:(()=>{try{return localStorage.getItem('ap-suez')!=='0';}catch(e){return true;}})(),goal:'msg',item:'',bud:0,done:false,ck:[0,0,0]};
+const SUZ_G=[['msg','msg','ให้คนทักแชท','คนเห็นโฆษณาแล้วกดทักเพจ เหมาะกับร้านที่ปิดการขายทางแชท'],['aware','eye','ให้คนรู้จักเยอะๆ','เน้นให้คนเห็นมาก ยังไม่หวังยอดขาย'],['leads','doc','ให้คนกรอกเบอร์','ได้รายชื่อไว้โทรกลับ']];
+const SUZ_A={broad:'ให้ Meta หาคนที่น่าจะสนใจเอง',int:'เจาะคนที่สนใจเรื่องนี้',lal:'หาคนที่คล้ายลูกค้าเก่า',rt:'ยิงซ้ำคนที่เคยสนใจเพจ'};
+const SUZ_W=[['TOF / MOF / BOF','คนยังไม่รู้จักเรา / คนเคยสนใจแล้ว / คนใกล้ซื้อ'],['Broad','ไม่เจาะกลุ่ม ให้ Meta หาคนที่น่าจะสนใจเอง'],['Interest','เจาะคนตามความสนใจ เช่น ความงาม สุขภาพ'],['Lookalike','หาคนที่คล้ายลูกค้าเก่า'],['Retarget','ยิงซ้ำคนที่เคยดูวิดีโอ ทักเพจ หรือเข้าเว็บ'],['Custom audience','รายชื่อกลุ่มคนที่เรามีเอง เช่น คนที่เคยทัก ลูกค้าเก่า'],['CBO / ABO','Meta กระจายงบให้เอง / เราแบ่งงบเองทีละชุด'],['Advantage+','ให้ Meta เลือกเองอัตโนมัติ (กลุ่มคนหรือตำแหน่งโฆษณา)'],['Placement','ตำแหน่งที่โฆษณาไปโผล่ เช่น ฟีด Stories Reels'],['Hook / Hold','% คนที่หยุดดู 3 วินาที / % คนที่ดูต่อจนจบ'],['ThruPlay','คนดูวิดีโอจนจบหรืออย่างน้อย 15 วินาที'],['Paused','สร้างไว้แต่ยังไม่เริ่มยิง ยังไม่เสียเงิน']];
+function suzAcc(){const L=mpAccs(),a=mpAcc();return{L,a,n:a?((L.find(x=>x.id===a)||{}).n||a.replace('act_','')):''};}
+function suzTop(){return'<div class="suz-bar"><div class="suz-sw" role="tablist" aria-label="รูปแบบหน้าสร้างแคมเปญ"><button type="button" role="tab" data-suz="1" aria-selected="'+SUZ.on+'" class="'+(SUZ.on?'on':'')+'">'+I('spark','s')+'<span><b>โหมดง่าย</b><small>ตอบ 4 ข้อ ระบบจัดให้</small></span></button><button type="button" role="tab" data-suz="0" aria-selected="'+!SUZ.on+'" class="'+(SUZ.on?'':'on')+'">'+I('sliders','s')+'<span><b>โหมดละเอียด</b><small>เครื่องมือครบทุกตัว</small></span></button></div>'
+ +(SUZ.on?'':'<button type="button" class="suz-wb" data-suzw aria-expanded="false">'+I('bulb','s')+'ศัพท์ยิงแอดที่ควรรู้</button>')+'</div>'
+ +(SUZ.on?'':'<div class="suz-wd" id="suzWd" hidden><dl>'+SUZ_W.map(w=>'<div><dt>'+esc(w[0])+'</dt><dd>'+esc(w[1])+'</dd></div>').join('')+'</dl></div>');}
+function suzQ(n,ok,h,p,body){return'<div class="suz-q"><span class="suz-n'+(ok?' ok':'')+'">'+(ok?I('check','s'):n)+'</span><div class="suz-qb"><h3>'+h+'</h3><p>'+p+'</p>'+body+'</div></div>';}
+function suzForm(){const A=suzAcc();const okI=!!SUZ.item.trim(),okB=SUZ.bud>0,okA=!!A.a;
+ return'<div class="card suz-f"><div class="suz-pg" aria-hidden="true">'+[okI,1,okB,okA].map(x=>'<i class="'+(x?'on':'')+'"></i>').join('')+'</div>'
+ +suzQ(1,okI,'ขายอะไร','พิมพ์ชื่อสินค้าหรือบริการ หรือกดเลือกด้านล่าง','<input class="inp" id="suzItem" autocomplete="off" placeholder="ชื่อสินค้าหรือบริการที่จะขาย" value="'+esc(SUZ.item)+'"><div class="suz-ch">'+EZQ.map(q=>'<button type="button" data-suzq="'+esc(q)+'" class="'+(SUZ.item===q?'on':'')+'">'+esc(q)+'</button>').join('')+'</div>')
+ +suzQ(2,1,'อยากได้อะไรจากโฆษณานี้','ไม่แน่ใจ เลือก "ให้คนทักแชท" ได้เลย','<div class="suz-gl" role="radiogroup" aria-label="อยากได้อะไรจากโฆษณา">'+SUZ_G.map(g=>'<button type="button" role="radio" aria-checked="'+(SUZ.goal===g[0])+'" data-suzg="'+g[0]+'" class="'+(SUZ.goal===g[0]?'on':'')+'">'+I(g[1])+'<b>'+g[2]+'</b><small>'+g[3]+'</small></button>').join('')+'</div>')
+ +suzQ(3,okB,'งบต่อวันเท่าไร','มือใหม่เริ่ม 500 บาท/วัน แล้วดูผล 5–7 วันก่อนปรับ','<div class="suz-bw"><input class="inp num" id="suzBud" type="number" min="100" step="100" inputmode="numeric" placeholder="จำนวนเงินต่อวัน (บาท)" value="'+(SUZ.bud||'')+'"><span class="suz-bn" id="suzBn">'+(SUZ.bud?'≈ เดือนละ '+fm(SUZ.bud*30)+' บาท':'')+'</span></div><div class="suz-ch">'+[300,500,1000,2000].map(n=>'<button type="button" data-suzb="'+n+'" class="'+(SUZ.bud===n?'on':'')+'">'+fm(n)+'</button>').join('')+'</div>')
+ +suzQ(4,okA,'ลงโฆษณาในบัญชีไหน','แคมเปญจะถูกสร้างในบัญชีนี้ และตัดเงินจากบัญชีนี้',A.L.length?'<div class="suz-ac" role="radiogroup" aria-label="บัญชีโฆษณา">'+A.L.map(x=>'<button type="button" role="radio" aria-checked="'+(x.id===A.a)+'" data-suza="'+esc(x.id)+'" class="'+(x.id===A.a?'on':'')+'"><i></i><span><b>'+esc(x.n)+'</b><small>'+esc(x.id)+'</small></span></button>').join('')+'</div>':'<p class="suz-w">'+I('alert','s')+'ยังไม่ได้เชื่อมบัญชีโฆษณา เชื่อมจากปุ่มบัญชีด้านบนก่อน</p>')
+ +'<button type="button" class="suz-go" id="suzRun">'+I('spark')+(SUZ.done?'ให้ระบบจัดใหม่':'ให้ระบบจัดให้ทั้งหมด')+'</button>'
+ +(S.mode!=='new'?'<p class="suz-w">'+I('bulb','s')+'โหมดง่ายสร้างแคมเปญใหม่เท่านั้น การเพิ่มชุดโฆษณาหรือครีเอทีฟในแคมเปญเดิมอยู่ในโหมดละเอียด</p>':'')+'</div>';}
+function suzRow(ic,main,sub,go,lab){return'<div class="suz-r"><span class="suz-ri">'+I(ic)+'</span><div><div class="suz-rm">'+main+'</div>'+(sub?'<small>'+sub+'</small>':'')+'</div>'+(go?'<button type="button" class="suz-cg" data-suzgo="'+go+'">'+(lab||'เปลี่ยน')+'</button>':'')+'</div>';}
+function suzSum(){if(!SUZ.done)return'<div class="card suz-s suz-empty">'+I('spark')+'<h2>ตอบ 4 ข้อทางซ้าย แล้วกด "ให้ระบบจัดให้ทั้งหมด"</h2><p>ระบบจะเลือกกลุ่มคน จังหวัด ตำแหน่งโฆษณา และโพสต์ที่เคยขายดีให้ แล้วสรุปเป็นภาษาง่ายๆ ให้อ่านก่อนส่ง</p></div>';
+ const A=suzAcc();const L=S.sets||[];const st=L[0]||{};const gen={f:'ผู้หญิง',m:'ผู้ชาย',all:'ทุกเพศ'}[st.gen]||'ทุกเพศ';const locs=st.locs||[];
+ const aud=[...new Set(L.map(x=>SUZ_A[x.aud]||''))].filter(Boolean);const crs=[...new Set(L.flatMap(x=>x.crs||[]))];const crN=crs.map(id=>(CR.find(c=>c.id===id)||{}).n).filter(Boolean);
+ const g=SUZ_G.find(x=>x[0]===S.obj);const objT=g?g[2]:(OBJ.find(o=>o.k===S.obj)||{}).t||'';let nm='';try{nm=names().c||'';}catch(e){}
+ const daily=S.btm==='life'?Math.round((S.life||0)/Math.max(1,lifeDays())):(S.bud||0);
+ const ck=['เพจตอบแชทได้ (มีคนตอบ หรือตั้งข้อความต้อนรับไว้)','ข้อความในโพสต์ไม่อ้างผลเกินจริง และทำตามกฎโฆษณาของธุรกิจนี้','เปิดแล้วรอ 3–5 วันก่อนแก้ ให้ระบบได้เรียนรู้'];const ready=SUZ.ck.every(Boolean)&&!!A.a;
+ return'<div class="card suz-s"><h2>ระบบจัดให้แล้ว อ่านก่อนกดส่ง</h2><p class="suz-sp">ทุกข้อกด "เปลี่ยน" ได้ ระบบจะพาไปหน้าตั้งค่าละเอียดของข้อนั้น</p>'
+ +suzRow('users','ยิงหา <b>'+gen+' อายุ '+(st.amin||'')+'–'+(st.amax||'')+' ปี</b> ใน <b>'+(locs.length>3?locs.length+' จังหวัด':esc(locs.join(', ')))+'</b>',(L.length>1?'แบ่งเป็น '+L.length+' กลุ่ม: ':'')+esc(aud.join(' · '))+(locs.length>3?' · '+esc(locs.slice(0,4).join(', '))+(locs.length>4?' …':''):''),'s3')
+ +suzRow(g?g[1]:'target','เป้าหมาย: <b>'+esc(objT)+'</b>',S.obj==='msg'?'คนกดทักผ่าน Messenger และ IG Direct':S.obj==='aware'?'เน้นให้คนเห็นมากที่สุดในงบนี้':'','s2')
+ +suzRow('coin','<b>'+fm(daily)+' บาท/วัน</b> ประมาณ <b>'+fm(daily*30)+' บาท/เดือน</b>',S.btype==='CBO'?'Meta กระจายงบให้แต่ละกลุ่มเอง (CBO)':'แบ่งงบเองทีละกลุ่ม (ABO)','s2')
+ +suzRow('image','ใช้ <b>'+crs.length+' โพสต์</b> ที่เคยได้ผลดี',crN.length?esc(crN.slice(0,3).join(' · '))+(crN.length>3?' …':''):'ยังไม่มีโพสต์ที่เลือก กดเลือกได้','s5',crs.length?'ดู/เปลี่ยน':'เลือกโพสต์')
+ +suzRow('layers',st.plMode==='adv'?'แสดง<b>ทุกที่ที่ Meta เห็นว่าเหมาะ</b>':'แสดง <b>'+(st.pls||[]).length+' ตำแหน่ง</b> ที่เลือกไว้',st.plMode==='adv'?'ฟีด, Stories, Reels (Advantage+)':esc((st.pls||[]).map(k=>(PLACE.find(p=>p.k===k)||{}).n||k).join(', ')),'s4')
+ +suzRow('tag','ชื่อแคมเปญตั้งให้อัตโนมัติ',esc(nm),'s1','ดู')
+ +'<div class="suz-ck"><b>เช็ก 3 ข้อก่อนส่ง</b>'+ck.map((t,i)=>'<label><input type="checkbox" data-suzc="'+i+'"'+(SUZ.ck[i]?' checked':'')+'><span>'+t+'</span></label>').join('')+'</div>'
+ +'<button type="button" class="suz-send" id="suzSend"'+(ready?'':' aria-disabled="true"')+'>'+I('send')+(A.a?'ส่งไปบัญชี <b>'+esc(A.n)+'</b> <small>(หยุดไว้ก่อน)</small>':'เลือกบัญชีในข้อ 4 ก่อน')+'</button>'
+ +'<p class="suz-nt">สร้างไว้ในสถานะ "หยุดชั่วคราว" ยังไม่เริ่มยิงและยังไม่เสียเงิน ไปกดเปิดเองใน Ads Manager</p></div>';}
+function suzDraw(){const v=$('v-setup');if(!v)return;let top=$('suzTop'),box=$('suzBox');const lay=v.querySelector(':scope>.lay');
+ if(!top){top=document.createElement('div');top.id='suzTop';lay.before(top);box=document.createElement('div');box.id='suzBox';box.className='suz';lay.before(box);}
+ v.classList.toggle('su-ez',SUZ.on);document.body.classList.toggle('suz-on',SUZ.on);top.innerHTML=suzTop();box.hidden=!SUZ.on;if(SUZ.on)box.innerHTML=suzForm()+suzSum();}
+function suzSet(on){SUZ.on=on;try{localStorage.setItem('ap-suez',on?'1':'0');}catch(e){}suzDraw();if(!on&&typeof fitAll==='function')setTimeout(fitAll,60);}
+function suzRun(){const it=SUZ.item.trim();if(!it){toast('ใส่ก่อนว่าขายอะไร');$('suzItem')&&$('suzItem').focus();return;}if(!SUZ.bud){toast('ใส่งบต่อวันก่อน');$('suzBud')&&$('suzBud').focus();return;}
+ if(S.mode!=='new'){const b=document.querySelector('#mode [data-m="new"]');if(b)b.click();}
+ EZ.m='easy';EZ.u='d';try{ezDraw();}catch(e){}$('ezSell').value=it;$('ezBud').value=SUZ.bud;SUZ.pend=1;const r=$('suzRun');if(r){r.disabled=true;r.innerHTML=I('spark')+'ระบบกำลังจัดให้…';}
+ $('run').click();const t0=Date.now();const w=()=>{if(BRDONE&&S.sets&&S.sets.length&&Date.now()-t0>1000){SUZ.done=true;SUZ.pend=0;suzDraw();const s=document.querySelector('#suzBox .suz-s');if(s&&innerWidth<=760)s.scrollIntoView({behavior:'smooth',block:'start'});return;}if(Date.now()-t0<8000)setTimeout(w,250);else{SUZ.pend=0;suzDraw();}};setTimeout(w,400);}
+/* the goal picked in easy mode rides on the same analysis: the brief says it and the override sets the objective */
+$('run').addEventListener('click',()=>{if(!SUZ.pend)return;const ph={msg:'อยากได้ยอดขายผ่านแชท',aware:'อยากให้คนรู้จัก',leads:'อยากได้ฟอร์ม เก็บเบอร์'}[SUZ.goal];const ta=$('brief');if(ta.value.startsWith('อยากได้ยอดขายผ่านแชท'))ta.value=ph+ta.value.slice('อยากได้ยอดขายผ่านแชท'.length);EZ.ov=Object.assign(EZ.ov||{},{obj:SUZ.goal});const ov=EZ.ov;setTimeout(()=>{if(EZ.ov===ov)EZ.ov=null;},2500);},true);
+function suzSend(){const A=suzAcc();if(!A.a){toast('เลือกบัญชีในข้อ 4 ก่อน');return;}if(!SUZ.ck.every(Boolean)){toast('ติ๊กเช็ก 3 ข้อก่อนส่ง');const c=document.querySelector('#suzBox .suz-ck');if(c){c.classList.remove('mp-need');void c.offsetWidth;c.classList.add('mp-need');}return;}
+ suzSet(false);S.pub='mcp';goStep('s6');try{renderPub();}catch(e){}setTimeout(()=>{const cf=$('cf');if(cf&&!cf.checked){cf.checked=true;cf.dispatchEvent(new Event('change',{bubbles:true}));cf.dispatchEvent(new Event('input',{bubbles:true}));}const go=$('go');if(go){go.disabled=false;go.click();const lg=$('mpLog');if(lg)lg.scrollIntoView({behavior:'smooth',block:'center'});}},350);}
+document.addEventListener('click',e=>{const t=e.target.closest('#suzTop [data-suz],#suzTop [data-suzw],#suzBox [data-suzq],#suzBox [data-suzg],#suzBox [data-suzb],#suzBox [data-suza],#suzBox [data-suzgo],#suzRun,#suzSend');if(!t)return;const d=t.dataset;
+ if(d.suz!=null){suzSet(d.suz==='1');return;}
+ if(d.suzw!=null){const w=$('suzWd');if(w){w.hidden=!w.hidden;t.setAttribute('aria-expanded',!w.hidden);}return;}
+ if(d.suzq){SUZ.item=SUZ.item===d.suzq?'':d.suzq;suzDraw();return;}
+ if(d.suzg){SUZ.goal=d.suzg;suzDraw();return;}
+ if(d.suzb){SUZ.bud=+d.suzb;suzDraw();return;}
+ if(d.suza){MPS.acc=d.suza;suzDraw();try{renderPub();}catch(x){}return;}
+ if(d.suzgo){suzSet(false);goStep(d.suzgo);return;}
+ if(t.id==='suzRun'){suzRun();return;}if(t.id==='suzSend')suzSend();});
+document.addEventListener('input',e=>{const t=e.target;if(t.id==='suzItem'){SUZ.item=t.value;document.querySelectorAll('#suzBox [data-suzq]').forEach(b=>b.classList.toggle('on',b.dataset.suzq===t.value.trim()));}
+ else if(t.id==='suzBud'){SUZ.bud=Math.max(0,Math.round(+t.value||0));const n=$('suzBn');if(n)n.textContent=SUZ.bud?'≈ เดือนละ '+fm(SUZ.bud*30)+' บาท':'';document.querySelectorAll('#suzBox [data-suzb]').forEach(b=>b.classList.toggle('on',+b.dataset.suzb===SUZ.bud));}});
+document.addEventListener('change',e=>{const t=e.target;if(t.matches&&t.matches('#suzBox [data-suzc]')){SUZ.ck[+t.dataset.suzc]=t.checked;const b=$('suzSend');if(b){const ok=SUZ.ck.every(Boolean)&&!!mpAcc();if(ok)b.removeAttribute('aria-disabled');else b.setAttribute('aria-disabled','true');}}});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target&&(e.target.id==='suzItem'||e.target.id==='suzBud')){e.preventDefault();suzRun();}});
+setTimeout(suzDraw,0);
+
 document.querySelectorAll('[data-ex]').forEach(b=>b.onclick=()=>{$('brief').value=b.dataset.ex;runAI();});
 $('tpl').onchange=e=>{S.tpl=e.target.value;setTpl();renderNames();renderSum();renderPub();};
 ['nc','na','nd'].forEach(id=>{$(id).addEventListener('focus',()=>{S.lastField=id;});$(id).addEventListener('input',()=>{S.tpl='c';$('tpl').value='c';renderNames();renderSum();});});
@@ -18744,6 +18808,70 @@ html[data-theme="dark"] body .mp-acch{color:#eceaf6}
 html[data-theme="dark"] body .mp-acc{background:#111017;border-color:#2c2840;color:#eceaf6}
 html[data-theme="dark"] body .mp-acc small{color:#a9a3cc}
 html[data-theme="dark"] body .mp-acc.on{background:#221d3d;border-color:#7b5cff}
+/* R884 setup easy mode */
+html body #v-setup.su-ez>.lay{display:none!important}
+html body.suz-on #mbar{display:none!important}
+html body #suzTop .suz-bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 14px}
+html body .suz-sw{display:inline-flex;gap:4px;padding:4px;border-radius:999px;background:#fff;border:1px solid #e2dcf7}
+html body .suz-sw button{display:flex;align-items:center;gap:8px;border:0;background:none;border-radius:999px;padding:7px 16px 7px 12px;font:inherit;color:#5f5b80;cursor:pointer;text-align:left;transition:background .35s,color .35s}
+html body .suz-sw button span{display:flex;flex-direction:column;line-height:1.25}html body .suz-sw b{font-size:14px;font-weight:600}html body .suz-sw small{font-size:11px}
+html body .suz-sw button.on{background:linear-gradient(90deg,#6c4df6,#4b3bd1);color:#fff}html body .suz-sw button.on small{color:#fff}
+html body .suz-wb{display:inline-flex;align-items:center;gap:6px;border:1px solid #dcd3ff;background:#f7f4ff;color:#4b3bd1;border-radius:999px;padding:8px 14px;font:inherit;font-size:13px;cursor:pointer}
+html body .suz-wd{margin:0 0 14px;padding:14px;border-radius:18px;background:#fff;border:1px solid #ece7ff}
+html body .suz-wd dl{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px;margin:0}
+html body .suz-wd div{padding:8px 10px;border-radius:12px;background:#f8f6ff}html body .suz-wd dt{font-weight:600;font-size:13px;color:#1e1b4b}html body .suz-wd dd{margin:2px 0 0;font-size:12px;color:#5f5b80}
+html body .suz{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:18px;align-items:start}
+html body .suz .card{padding:22px;border-radius:22px}
+html body .suz-pg{display:flex;gap:6px;margin:0 0 6px}html body .suz-pg i{flex:1;height:6px;border-radius:9px;background:#ece7ff;transition:background .5s}html body .suz-pg i.on{background:#6c4df6}
+html body .suz-q{display:flex;gap:14px;padding:16px 0;border-bottom:1px dashed #e6e0ff}
+html body .suz-n{flex:none;width:34px;height:34px;border-radius:50%;background:#efebff;color:#4b3bd1;display:grid;place-items:center;font-weight:700;font-size:15px;transition:background .4s,color .4s}
+html body .suz-n.ok{background:#e3f5ec;color:#17794a}
+html body .suz-qb{flex:1;min-width:0}html body .suz-qb h3{margin:3px 0 2px;font-size:16px;color:#1e1b4b}html body .suz-qb>p{margin:0 0 10px;font-size:13px;color:#5f5b80}
+html body .suz-ch{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+html body .suz-ch button{border:1px solid #e2dcf7;background:#fff;color:#1e1b4b;border-radius:999px;padding:6px 14px;font:inherit;font-size:13px;cursor:pointer;transition:background .3s,color .3s,border-color .3s}
+html body .suz-ch button.on{background:#6c4df6;border-color:#6c4df6;color:#fff}
+html body .suz-gl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+html body .suz-gl button{display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;border:1.5px solid #e2dcf7;background:#fff;border-radius:14px;padding:12px;font:inherit;color:#5f5b80;cursor:pointer;transition:border-color .3s,background .3s}
+html body .suz-gl button .vi{width:20px;height:20px;color:#6c4df6}html body .suz-gl b{font-size:14px;color:#1e1b4b}html body .suz-gl small{font-size:12px;line-height:1.45;color:#5f5b80}
+html body .suz-gl button.on{border-color:#6c4df6;background:#f5f2ff}
+html body .suz-bw{display:flex;align-items:center;gap:12px;flex-wrap:wrap}html body .suz-bw .inp{max-width:260px}html body .suz-bn{font-size:13px;color:#5f5b80}
+html body .suz-ac{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
+html body .suz-ac button{display:flex;align-items:center;gap:10px;text-align:left;border:1.5px solid #e2dcf7;background:#fff;border-radius:14px;padding:12px;font:inherit;color:#1e1b4b;cursor:pointer;transition:border-color .3s,background .3s}
+html body .suz-ac i{flex:none;width:18px;height:18px;border-radius:50%;border:2px solid #b5a8e8;transition:border-width .3s,border-color .3s}html body .suz-ac span{display:flex;flex-direction:column;min-width:0}
+html body .suz-ac b{font-size:14px}html body .suz-ac small{font-size:12px;color:#5f5b80}html body .suz-ac button.on{border-color:#6c4df6;background:#f5f2ff}html body .suz-ac button.on i{border:6px solid #6c4df6}
+html body .suz-go,html body .suz-send{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;margin-top:16px;border:0;border-radius:16px;padding:15px;font:inherit;font-size:16px;font-weight:600;color:#fff;background:linear-gradient(90deg,#6c4df6,#4b3bd1);cursor:pointer}
+html body .suz-go:disabled{opacity:.75;cursor:progress}
+html body .suz-send{background:linear-gradient(90deg,#17794a,#0f6a40)}html body .suz-send small{font-weight:400;font-size:12px;color:#fff}html body .suz-send[aria-disabled="true"]{filter:saturate(.3);opacity:.8}
+html body .suz-w{display:flex;gap:6px;align-items:flex-start;margin:12px 0 0;font-size:13px;color:#7f4a0c}
+html body .suz-s h2{margin:0 0 4px;font-size:17px;color:#1e1b4b}html body .suz-sp{margin:0 0 8px;font-size:13px;color:#5f5b80}
+html body .suz-empty{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;padding:40px 26px!important;color:#5f5b80}html body .suz-empty>.vi{width:30px;height:30px;color:#6c4df6}html body .suz-empty p{margin:0;font-size:13px;line-height:1.6}
+html body .suz-r{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:1px solid #f0ecff}
+html body .suz-ri{flex:none;width:34px;height:34px;border-radius:11px;display:grid;place-items:center;background:#f5f2ff;color:#6c4df6}
+html body .suz-r>div{flex:1;min-width:0}html body .suz-rm{font-size:14px;color:#1e1b4b;line-height:1.5}html body .suz-r small{display:block;margin-top:2px;font-size:12px;line-height:1.5;color:#5f5b80;overflow-wrap:anywhere}
+html body .suz-cg{flex:none;border:0;background:none;color:#4b3bd1;font:inherit;font-size:13px;font-weight:600;cursor:pointer;padding:4px 2px}
+html body .suz-ck{margin-top:16px;padding:14px;border-radius:14px;background:#fff8ec;border:1px solid #f6e2bd}
+html body .suz-ck b{display:block;margin-bottom:6px;font-size:14px;color:#5c3608}
+html body .suz-ck label{display:flex;gap:8px;align-items:flex-start;margin:6px 0;font-size:13px;color:#5c3608;cursor:pointer}html body .suz-ck input{margin-top:3px;accent-color:#6c4df6}
+html body .suz-ck.mp-need{animation:mpNeed .9s ease-out 1}
+html body .suz-nt{margin:8px 0 0;text-align:center;font-size:12px;color:#5f5b80}
+@media (max-width:760px){html body .suz{grid-template-columns:1fr}html body .suz-gl{grid-template-columns:1fr}html body .suz .card{padding:16px}html body .suz-sw button{padding:7px 12px 7px 10px}}
+html[data-theme="dark"] body .suz-sw,html[data-theme="dark"] body .suz-wd{background:#111017;border-color:#2c2840}
+html[data-theme="dark"] body .suz-sw button{color:#c9c4e6}html[data-theme="dark"] body .suz-sw button.on{color:#fff}
+html[data-theme="dark"] body .suz-wb{background:#1a1726;border-color:#2c2840;color:#c9b8ff}
+html[data-theme="dark"] body .suz-wd div{background:#16141f}html[data-theme="dark"] body .suz-wd dt,html[data-theme="dark"] body .suz-qb h3,html[data-theme="dark"] body .suz-s h2,html[data-theme="dark"] body .suz-rm,html[data-theme="dark"] body .suz-gl b,html[data-theme="dark"] body .suz-ac button{color:#eceaf6}
+html[data-theme="dark"] body .suz-wd dd,html[data-theme="dark"] body .suz-qb>p,html[data-theme="dark"] body .suz-sp,html[data-theme="dark"] body .suz-r small,html[data-theme="dark"] body .suz-gl small,html[data-theme="dark"] body .suz-ac small,html[data-theme="dark"] body .suz-bn,html[data-theme="dark"] body .suz-nt,html[data-theme="dark"] body .suz-empty{color:#a9a3cc}
+html[data-theme="dark"] body .suz-q{border-color:#2c2840}html[data-theme="dark"] body .suz-r{border-color:#221f30}
+html[data-theme="dark"] body .suz-n,html[data-theme="dark"] body .suz-ri{background:#221d3d;color:#c9b8ff}html[data-theme="dark"] body .suz-n.ok{background:#173a2a;color:#5fd39c}
+html[data-theme="dark"] body .suz-pg i{background:#2c2840}html[data-theme="dark"] body .suz-pg i.on{background:#7b5cff}
+html[data-theme="dark"] body .suz-ch button,html[data-theme="dark"] body .suz-gl button,html[data-theme="dark"] body .suz-ac button{background:#111017;border-color:#2c2840;color:#eceaf6}
+html[data-theme="dark"] body .suz-ch button.on{background:#6d55f0;border-color:#6d55f0;color:#fff}
+html[data-theme="dark"] body .suz-gl button.on,html[data-theme="dark"] body .suz-ac button.on{background:#221d3d;border-color:#7b5cff}
+html[data-theme="dark"] body .suz-cg{color:#c9b8ff}
+html[data-theme="dark"]:not(#_):not(#_) body .suz-sw button.on{background:linear-gradient(90deg,#6d55f0,#4b3bd1)!important;color:#fff!important}
+html[data-theme="dark"]:not(#_):not(#_):not(#_):not(#_) body .suz-sw button.on small,html[data-theme="dark"]:not(#_):not(#_):not(#_):not(#_) body .suz-sw button.on b{color:#fff!important}
+html[data-theme="dark"]:not(#_):not(#_):not(#_):not(#_) body .suz-gl button small{color:#c3bde3!important}
+html[data-theme="dark"] body .suz-ck{background:#2a2013;border-color:#4a3a1f}html[data-theme="dark"] body .suz-ck b,html[data-theme="dark"] body .suz-ck label{color:#f3d9a8}
+html[data-theme="dark"] body .suz-w{color:#f3c27a}
 /* touch screens: buttons, tabs and chips at least 40 px tall so a thumb hits them */
 @media (pointer:coarse){
  html body :is(main.view,header.top) :is(.btn,.seg>button,.dtabs>button,.ch-m>button,.cht>button,.dgrp>button,.ibtn,.acc-fb,.live-b,.lang-b,select.inp,input.inp){min-height:40px}
