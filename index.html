@@ -8488,7 +8488,7 @@ async function go(acc,C){C=C||[acc];asRec(C);/* R68: with several linked account
  /* R879 Audi: held data opens at once; the shared snapshot is only waited for when nothing is held on this device */
  const SBCHK=!FORCE&&!QUICK&&!!cached&&!(cached.v===CV&&Date.now()-cached.t<10*60e3);
  if(!FORCE&&!QUICK&&!cached){st('กำลังเปิดข้อมูลที่บันทึกไว้...');const rc=await acGet(C,RGg,7000);if(rc){cached={t:rc.t,v:CV,d:rc.d};try{localStorage.setItem(LK,JSON.stringify(cached));}catch(e){}hsPut(rc.d,rc.t);}}
- const fresh=cached&&!cached.d.fast&&(QUICK&&cached.d.byAcc||cached.v===CV&&Date.now()-cached.t<(cached.d.sync?65:10)*60e3)&&cached.d.range&&cached.d.range.since===RGg.since&&cached.d.range.until===RGg.until;
+ const fresh=cached&&!cached.d.fast&&(QUICK&&cached.d.byAcc||cached.v===CV&&Date.now()-cached.t<(cached.d.sync?150:10)*60e3)&&cached.d.range&&cached.d.range.since===RGg.since&&cached.d.range.until===RGg.until;
  const rkey=r=>'ap-live-cache-'+curId+'-'+(r.k==='custom'?r.since+'_'+r.until:r.k);const putC=(d,K,t0)=>{window.__apMark&&__apMark('เก็บข้อมูลโฆษณาในเครื่อง');K=K||LK;hsPut(d,t0);const val=JSON.stringify({t:t0||Date.now(),v:CV,d});for(let i=0;i<6;i++){try{localStorage.setItem(K,val);break;}catch(e){const ks=Object.keys(localStorage).filter(k=>k.startsWith('ap-live-cache-')&&k!==K).map(k=>{let t=0;try{t=JSON.parse(localStorage.getItem(k)).t||0;}catch(_){}return[k,t];}).sort((x,y)=>x[1]-y[1]);if(!ks.length)break;localStorage.removeItem(ks[0][0]);}}
   try{const ks=Object.keys(localStorage).filter(k=>k.startsWith('ap-live-cache-')).map(k=>{let t=0;try{t=JSON.parse(localStorage.getItem(k)).t||0;}catch(_){}return[k,t];}).sort((x,y)=>y[1]-x[1]);ks.slice(6).forEach(x=>localStorage.removeItem(x[0]));}catch(e){}};
  const SY=(state,extra)=>{window.__apSync={state,...(extra||{})};try{dispatchEvent(new CustomEvent('ap-sync'));}catch(e){}};let bg=false;/* R745 Audi: opening shows the saved data and does NOT pull Meta by itself; a pull runs only when he presses "ดึงข้อมูลล่าสุด" (or when nothing is saved yet) */
@@ -8528,7 +8528,8 @@ async function go(acc,C){C=C||[acc];asRec(C);/* R68: with several linked account
  /* R879 Audi: "ไม่เน้นดึงสด ถือข้อมูลให้ครบ เปิดมาแสดงในไม่กี่วิ ดึงไว้เบื้องหลังทั้งหมด": held data shows at once, then the shared snapshot and Meta are checked in the background
     (once per 10 min per set/range); new data is saved for the next open and the header pill offers it. Nothing blocks the page. */
  if(HOLD||EARLY&&cached){const hmOf=t=>{const dt=new Date(t);return(dt.toDateString()===new Date().toDateString()?'':dt.toLocaleDateString('th-TH',{day:'numeric',month:'short'})+' ')+dt.toLocaleTimeString('th-TH',{hour:'2-digit',minute:'2-digit'});};
-  const stale=()=>!(cached.d.sync?Date.now()-cached.t<65*60e3:Date.now()-cached.t<10*60e3);
+  /* R882 server first: a set the hourly server sync already covers is never pulled from Meta by the page, unless the server copy is over 2.5 h old (sync missed twice). Sets the server does not cover yet are pulled here once, which also signs them up for the server sync. */
+  const stale=()=>!(cached.d.sync?Date.now()-cached.t<150*60e3:Date.now()-cached.t<10*60e3);
   const bgRef=async()=>{const k='ap-bgref-'+LK;let last=0;try{last=+sessionStorage.getItem(k)||0;}catch(e){}if(Date.now()-last<10*60e3||window.__apPulling)return;try{sessionStorage.setItem(k,String(Date.now()));}catch(e){}
    if(SBCHK){const rc=await acGet(C,RGg,9000);if(rc&&rc.t>cached.t+60e3){cached={t:rc.t,v:CV,d:rc.d};putC(rc.d,LK,rc.t);SY('ready',{auto:true,partial:[]});window.__apNewT=rc.t;}}
    if(stale())window.__apPullNow(true,true);};

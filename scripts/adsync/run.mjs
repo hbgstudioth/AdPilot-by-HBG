@@ -11,7 +11,7 @@ import path from "node:path";
 
 const TOK = process.env.META_SYSTEM_TOKEN || "";
 if (!TOK) { console.log("META_SYSTEM_TOKEN is not set yet: nothing to sync."); process.exit(0); }
-const MAX_SETS = +(process.env.ADSYNC_MAX_SETS || 10);
+const MAX_SETS = +(process.env.ADSYNC_MAX_SETS || 30);
 const DEADLINE = Date.now() + (+(process.env.ADSYNC_MINUTES || 40)) * 60e3;
 const ROOT = path.resolve(process.cwd());
 const html = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
@@ -56,16 +56,27 @@ for (const r of rows) {
   g.read = Math.max(g.read, rd);
   G.set(k, g);
 }
+// R882 server first: every set someone opened also gets the other common date ranges, so switching range in the page
+// reads the cloud copy instead of calling Meta. These extras come after the ranges people actually opened, and are
+// refreshed less often (every 3 hours; finished ranges once a day).
+const PRESETS = ["today", "yday", "7d", "14d", "30d", "tm", "lm"];
+for (const g of [...G.values()]) {
+  for (const rk of PRESETS) {
+    const k = g.accs.join(",") + "|" + rk;
+    if (!G.has(k)) G.set(k, { accs: g.accs, rk, read: g.read - 1, extra: true });
+  }
+}
 const todo = [];
 for (const g of G.values()) {
   if (g.read < day3) continue;
   const r = g.rk === "custom" ? { since: g.since, until: g.until } : range(g.rk), ck = g.accs.join(",") + "|" + r.since + "_" + r.until, cur = byKey.get(ck);
   const age = cur ? Date.now() - (Date.parse(cur.pulled_at) || 0) : Infinity;
   const minAge = g.rk === "yday" || g.rk === "lm" || (g.rk === "custom" && r.until < today()) ? 20 * 36e5 : 50 * 60e3; // finished days only need one pull a day
+  if (g.extra && age < Math.max(minAge, 3 * 36e5)) continue;
   if (age < minAge) continue;
   todo.push({ ...g, ...r });
 }
-todo.sort((a, b) => b.read - a.read);
+todo.sort((a, b) => (a.extra ? 1 : 0) - (b.extra ? 1 : 0) || b.read - a.read);
 const run = todo.slice(0, MAX_SETS);
 console.log(`sets opened in the last 3 days: ${G.size} · need a pull now: ${todo.length} · this run: ${run.length}`);
 if (!run.length) process.exit(0);
