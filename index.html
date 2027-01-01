@@ -18958,13 +18958,13 @@ function view(){const B=document.getElementById('ldBody');if(!B)return;if(!L.row
  const R=L.rows,cnt={new:0,qual:0,conv:0,lost:0,unq:0,stop:0};R.forEach(r=>cnt[r.st]=(cnt[r.st]||0)+1);const tot=R.length;const ts=R.map(r=>r.t).filter(Boolean);const d0=Math.min(...ts),d1=Math.max(...ts);
  const fd=t=>t?new Date(t).toLocaleDateString('th-TH',{day:'numeric',month:'short',year:'2-digit'}):'-';
  let h='<div class="ld-top"><span class="ld-f"><span class="ld-cb">'+IC('building','s')+E(coName())+'</span>'+IC('doc','s')+'<b>'+E(L.name)+'</b><small>'+N(tot)+' คน · ลูกค้าเข้ามา '+fd(d0)+' – '+fd(d1)+' · นำเข้าเมื่อ '+new Date(L.t).toLocaleString('th-TH',{dateStyle:'medium',timeStyle:'short'})+'</small></span>'+'<a class="btn sec sm ld-lc" href="https://business.facebook.com/latest/leads_center" target="_blank" rel="noopener">'+IC('ext','s')+'เปิดศูนย์ข้อมูลลูกค้าใน Meta</a>'+'<label class="btn sec sm">'+IC('refresh','s')+'อัปไฟล์ล่าสุด (รวมกับของเดิม)<input type="file" id="ldFile" accept=".csv,text/csv" multiple hidden></label><button type="button" class="btn sec sm" data-ld="clear">'+IC('trash','s')+'ลบไฟล์</button></div>'+(L.msg?'<p class="ld-msg">'+IC('check','s')+E(L.msg)+'</p>':'')+(!L.rows.some(r=>r.ads)?'<p class="ld-msg ld-hint">'+IC('bulb','s')+'อัปไฟล์ล่าสุดอีกครั้ง 1 รอบ เพื่อดูว่าแต่ละคนทักผ่านแอดไหนบ้าง (ไฟล์ที่เก็บไว้ก่อนหน้านี้ยังไม่มีข้อมูลส่วนนี้)</p>':'')+(L.err?'<p class="ld-err">'+IC('alert','s')+E(L.err)+'</p>':'');
- h+='<div class="ld-fun">'+ST.map((s,i)=>{const n=cnt[s[0]]||0;const pr=i?(cnt[ST[i-1][0]]+n+(i===1?cnt.conv:0)):tot;const reach=i===0?tot:i===1?cnt.qual+cnt.conv:cnt.conv;const rate=i===0?'':' · '+(tot?(reach/tot*100).toFixed(1):0)+'% ของทั้งหมด';
+ if(L.tab!=='sum')h+='<div class="ld-fun">'+ST.map((s,i)=>{const n=cnt[s[0]]||0;const pr=i?(cnt[ST[i-1][0]]+n+(i===1?cnt.conv:0)):tot;const reach=i===0?tot:i===1?cnt.qual+cnt.conv:cnt.conv;const rate=i===0?'':' · '+(tot?(reach/tot*100).toFixed(1):0)+'% ของทั้งหมด';
   return'<button type="button" class="ld-k'+(L.st===s[0]?' on':'')+'" data-ldst="'+s[0]+'" style="--lc:'+s[2]+'"><small>'+s[1]+'</small><b>'+N(n)+'</b><em>'+(i===0?'ยังไม่ขยับ':i===1?'มาถึงขั้นนี้หรือเลยไป '+N(reach)+' คน':'ปิดการขายได้')+rate+'</em></button>'+(i<2?'<span class="ld-ar">'+IC('arrow','s')+'</span>':'');}).join('')+'</div>'
   +'<div class="ld-ex"><span class="ld-exl">ออกจากขั้นตอน</span>'+EX.map(s=>'<button type="button" class="ld-k2'+(L.st===s[0]?' on':'')+'" data-ldst="'+s[0]+'" style="--lc:'+s[2]+'"><small>'+s[1]+'</small><b>'+N(cnt[s[0]]||0)+'</b></button>').join('')
   +(!(cnt.unq||cnt.stop)?'<span class="ld-exh">'+IC('bulb','s')+'ไฟล์แรกที่ Meta ให้ดาวน์โหลดไม่มี 2 ระยะนี้ ในศูนย์ข้อมูลลูกค้าให้กดปุ่ม ... เลือก "ไม่เข้าเกณฑ์" และ "ไม่ดำเนินการต่อ" ดาวน์โหลดทีละอัน แล้วอัปเข้ามา (เลือกหลายไฟล์พร้อมกันได้) ระบบรวมให้เอง</span>':'')+'</div>';
  h+='<div class="dtabs ld-tabs" role="tablist">'+[['sum','แดชบอร์ด','chart'],['ad','ตามแคมเปญ / โฆษณา','layers'],['who','ตามช่องทางและผู้ดูแล','msg'],['list','รายชื่อ','users']].map(x=>'<button type="button" role="tab" data-ldt="'+x[0]+'" class="'+(L.tab===x[0]?'on':'')+'" aria-selected="'+(L.tab===x[0])+'">'+IC(x[2],'s')+x[1]+'</button>').join('')+'</div>';
- h+=L.tab==='sum'?bySum():L.tab==='ad'?byAd():L.tab==='who'?byWho():list();B.innerHTML=h;}
-function filt(){const q=L.q.trim().toLowerCase();const PM=L.pgf?pgMain():'';const na=r=>(r.ads&&r.ads.length)||(r.ad?1:0);return L.rows.filter(r=>(!L.pgf||pgOf(r,PM).id===L.pgf)&&(!L.na||(L.na==='1'?na(r)===1:na(r)>=2))&&(!L.st||r.st===L.st)&&(!L.ch||r.ch===L.ch)&&(!L.own||r.own===L.own)&&(!q||r.n.toLowerCase().includes(q)||r.ph.includes(q)||r.ad.includes(q)||r.lb.some(x=>x.toLowerCase().includes(q))));}
+ h+=fbar2();h+=L.tab==='sum'?bySum():L.tab==='ad'?byAd():L.tab==='who'?byWho():list();B.innerHTML=h;}
+function filt(){const q=L.q.trim().toLowerCase();const PM=L.pgf?pgMain():'';const na=r=>(r.ads&&r.ads.length)||(r.ad?1:0);const R0=sumRange(),X=(L.au||L.fn)?adIdx():null;return L.rows.filter(r=>R0.ok(r.t)&&(!X||afOk(r,X))&&(!L.pgf||pgOf(r,PM).id===L.pgf)&&(!L.na||(L.na==='1'?na(r)===1:na(r)>=2))&&(!L.st||r.st===L.st)&&(!L.ch||r.ch===L.ch)&&(!L.own||r.own===L.own)&&(!q||r.n.toLowerCase().includes(q)||r.ph.includes(q)||r.ad.includes(q)||r.lb.some(x=>x.toLowerCase().includes(q))));}
 function list(){const F=filt().sort((a,b)=>b.t-a.t),X=adIdx(),PM=pgMain();const pgs=Math.max(1,Math.ceil(F.length/L.ps));if(L.pg>pgs)L.pg=pgs;const P=F.slice((L.pg-1)*L.ps,L.pg*L.ps);
  const chs=[...new Set(L.rows.map(r=>r.ch))],ows=[...new Set(L.rows.map(r=>r.own))];
  let h='<section class="card ld-card"><div class="ld-bar"><label class="ld-q">'+IC('search','s')+'<input id="ldQ" type="search" placeholder="ค้นหาชื่อ เบอร์ ป้าย หรือ Ad ID" value="'+E(L.q)+'"></label>'
@@ -18983,7 +18983,16 @@ const AD={m:{},rg:null,t:0,busy:0,err:'',pg:{}};
    that ad's page. People with no Ad ID get the page most of this file's people came through (marked as a guess) */
 function pgMain(){const c={};L.rows.forEach(r=>{const a=r.ad&&AD.m[r.ad];if(a&&a.pg)c[a.pg]=(c[a.pg]||0)+1;});return Object.keys(c).sort((x,y)=>c[y]-c[x])[0]||'';}
 function pgOf(r,main){const a=r.ad&&AD.m[r.ad];if(a&&a.pg)return{id:a.pg,g:0};return main?{id:main,g:1}:{id:'',g:1};}
-const pgN=id=>id?(AD.pg&&AD.pg[id])||('เพจ '+id):'ไม่รู้เพจ';
+const pgN=id=>{if(!id)return'ไม่รู้เพจ';const n=AD.pg&&AD.pg[id];if(n&&n!==id)return n;pgFix();return'เพจ '+id;};
+/* R895 Audi: show the page's NAME, never its id. Older caches hold no names (the ?ids= call failed), and a page the user can't read
+   by id still shows up in me/accounts or an ad account's promote_pages, so try those too, once per session */
+let pgTry=0;async function pgFix(){if(pgTry)return;const G=window.__apGraph;if(!G||!G.on())return;pgTry=1;const pg=Object.assign({},AD.pg||{});
+ const want=[...new Set(Object.values(AD.m||{}).map(x=>x&&x.pg).filter(p=>/^\d+$/.test(p||'')&&(!pg[p]||pg[p]===p)))];if(!want.length)return;
+ const put=l=>(Array.isArray(l)?l:(l&&l.data)||[]).forEach(x=>{if(x&&x.id&&x.name)pg[x.id]=x.name;});
+ try{put(await G.get('me/accounts',{fields:'id,name',limit:'200'}));}catch(e){}
+ for(const acc of coIds()){if(want.every(p=>pg[p]&&pg[p]!==p))break;try{put(await G.get('act_'+acc+'/promote_pages',{fields:'id,name',limit:'200'}));}catch(e){}}
+ await pool(want.filter(p=>!pg[p]||pg[p]===p),async p=>{try{const o=await G.get(p,{fields:'name'});if(o&&o.id&&o.name)pg[o.id]=o.name;}catch(e){}});
+ AD.pg=pg;try{const c=JSON.parse(localStorage.getItem(adKey())||'null');if(c){c.pg=pg;localStorage.setItem(adKey(),JSON.stringify(c));}}catch(e){}view();}
 const adKey=()=>'ap-ldad-'+coKey();
 const ymd=t=>{const d=new Date(t);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');};
 function adRange(){const ts=L.rows.map(r=>r.t).filter(Boolean);if(!ts.length)return null;return{since:ymd(Math.min(...ts)),until:ymd(Math.min(Math.max(...ts),Date.now()))};}
@@ -18999,7 +19008,7 @@ async function adSync(force){const ids=[...new Set(L.rows.flatMap(r=>(r.ads&&r.a
  try{await pool(ids,async id=>{take(await G.get(id,{fields:fl}));});ids.forEach(id=>{if(!m[id])m[id]={x:1};});
   /* R890 page names for every page the ads post from */
   const pids=[...new Set(Object.values(m).map(x=>x.pg).filter(p=>/^\d+$/.test(p||'')))],pg=Object.assign({},AD.pg||{});
-  await pool(pids.filter(p=>!pg[p]),async p=>{const o=await G.get(p,{fields:'name'});if(o&&o.id)pg[o.id]=o.name||o.id;});
+  await pool(pids.filter(p=>!pg[p]),async p=>{const o=await G.get(p,{fields:'name'});if(o&&o.id&&o.name)pg[o.id]=o.name;});
   AD.pg=pg;AD.m=m;AD.rg=rg;AD.t=Date.now();if(L.key===key)try{localStorage.setItem(adKey(),JSON.stringify({m,rg,sig,t:AD.t,v:4,pg:AD.pg}));}catch(e){}
  }catch(e){AD.err=e.message||String(e);}AD.busy=0;if(L.key===key)view();}
 function info(id,X){const g=AD.m[id];if(g&&!g.x)return g;const o=adInfo(id,X);if(!o)return null;return{n:o.a.n||'',s:o.as?o.as.id:'',sn:o.as?o.as.n||'':'',c:o.c?o.c.id:'',cn:o.c?o.c.n||'':'',sp:null,old:o.c?o.c.sp:null,th:(o.a.cr&&(o.a.cr.img||o.a.cr.th))||''};}
@@ -19028,7 +19037,7 @@ async function metaFor(lv,ids,rg){const G=window.__apGraph;if(!G||!G.on()||!rg)r
  const add=(m,id,r,n)=>{const o=m[id]||(m[id]={sp:0,chat:0,pur:0,n});o.sp+=r.sp;o.chat+=r.chat;o.pur+=r.pur;};
  try{for(const acc of coIds()){try{const rows=await G.get('act_'+acc+'/insights',{level:'ad',fields:'ad_id,ad_name,adset_id,adset_name,campaign_id,campaign_name,spend,actions',time_range:JSON.stringify(rg),limit:'500'});
     (Array.isArray(rows)?rows:(rows&&rows.data)||[]).forEach(x=>{const r={sp:+x.spend||0,chat:v(x.actions,'onsite_conversion.messaging_conversation_started_7d'),pur:v(x.actions,'omni_purchase')||v(x.actions,'onsite_conversion.purchase')||v(x.actions,'purchase')};
-     add(O.a,x.ad_id,r,x.ad_name);add(O.s,x.adset_id,r,x.adset_name);add(O.c,x.campaign_id,r,x.campaign_name);O.t.sp+=r.sp;O.t.chat+=r.chat;O.t.pur+=r.pur;if(r.pur)O.ads.push({id:x.ad_id,n:x.ad_name,s:x.adset_id,sn:x.adset_name,c:x.campaign_id,cn:x.campaign_name,pur:r.pur,sp:r.sp});});}
+     add(O.a,x.ad_id,r,x.ad_name);Object.assign(O.a[x.ad_id],{s:x.adset_id,sn:x.adset_name,c:x.campaign_id,cn:x.campaign_name});add(O.s,x.adset_id,r,x.adset_name);add(O.c,x.campaign_id,r,x.campaign_name);O.t.sp+=r.sp;O.t.chat+=r.chat;O.t.pur+=r.pur;if(r.pur)O.ads.push({id:x.ad_id,n:x.ad_name,s:x.adset_id,sn:x.adset_name,c:x.campaign_id,cn:x.campaign_name,pur:r.pur,sp:r.sp});});}
    catch(e){METE[key]=(METE[key]?METE[key]+' · ':'')+'บัญชี '+acc+': '+(e.message||e);}}
   O.ads.sort((a,b)=>b.pur-a.pur);MET[key]=O;}finally{metBusy='';}if(L.tab==='sum')view();}
 function charts(rows,L2,lvName){const M={};rows.forEach(r=>{if(!r.t)return;const k=ymd(r.t).slice(0,7);const o=M[k]||(M[k]={tot:0,conv:0,q:0});o.tot++;if(r.st==='conv')o.conv++;if(r.st==='conv'||r.st==='qual')o.q++;});
@@ -19064,35 +19073,113 @@ function vsMeta(L2,MO,live,lvName,rg,lv,rows){const MM=MO?MO[lv]:null;const key=
  else h+='<p class="mut">Meta ไม่ได้นับการซื้อให้แอดใดเลยในช่วงนี้</p>';
  h+='<p class="ld-note">'+IC('bulb','s')+'<span><b>ต้นทาง</b> = ลูกค้าเริ่มทักจาก'+E(lvName)+'นี้มากกว่าที่ Meta ให้เครดิต (หาลูกค้าใหม่ได้ แต่ไปซื้อผ่านแอดอื่น) · <b>ปิดการขาย</b> = Meta นับซื้อให้มากกว่า (ลูกค้าเริ่มจากที่อื่น) · ฝั่งไฟล์นับตามวันที่ลูกค้าเข้ามา ฝั่ง Meta นับตามวันที่ซื้อ ช่วง '+E(rg.since)+' ถึง '+E(rg.until)+' และ Meta เห็นเฉพาะการซื้อที่ส่งเข้า Meta</span></p></div>';
  return h;}
-function bySum(){const X=adIdx(),lv=L.slv||'s',G={},R0=sumRange();const rows=filt().filter(r=>R0.ok(r.t));
- rows.forEach(r=>{const ai=r.ad?info(r.ad,X):null;let k,n,sub='',id='';
-  if(ai&&(lv==='a'||(lv==='s'?ai.s:ai.c))){if(lv==='c'){id=ai.c;k='c'+id;n=ai.cn||'แคมเปญ '+id;}else if(lv==='s'){id=ai.s;k='s'+id;n=ai.sn||'ชุดโฆษณา '+id;sub=ai.cn;}else{id=r.ad;k='a'+id;n=ai.n||'Ad ID '+id;sub=ai.sn;}}
-  else if(r.ad){k='x';n='Ad ID ที่ยังไม่รู้ชื่อ';}else{const sr=r.src||'';k=sr==='ออร์แกนิก'?'o':sr==='โดยตรง'?'d':'p';n=k==='o'?'ออร์แกนิก':k==='d'?'โดยตรง':'มาจากโฆษณา แต่ไม่ระบุแอด';}
-  const g=G[k]||(G[k]={k,id,n,sub,th:{},tot:0,new:0,qual:0,conv:0,unq:0,stop:0,lost:0});g.tot++;g[r.st]=(g[r.st]||0)+1;if(ai&&ai.th)g.th[ai.th]=1;});
- const L2=Object.values(G);const T=L2.reduce((o,g)=>{['tot','new','qual','conv','unq','stop'].forEach(x=>o[x]+=g[x]||0);return o;},{tot:0,new:0,qual:0,conv:0,unq:0,stop:0});
- const SV={tot:g=>g.tot,conv:g=>g.conv,cr:g=>g.tot?g.conv/g.tot:0,ql:g=>g.tot?(g.qual+g.conv)/g.tot:0};const sk=L.ssk||'tot',dd=L.ssd==='asc'?1:-1;L2.sort((a,b)=>(SV[sk](a)-SV[sk](b))*dd);
- // Meta numbers for the same ad sets / campaigns / ads and dates
- const ts=rows.map(r=>r.t).filter(Boolean);const rg=ts.length?{since:R0.r0||ymd(Math.min(...ts)),until:R0.r1||ymd(Math.min(Math.max(...ts),Date.now()))}:null;
- const mk=rg?rg.since+'|'+rg.until:'';const MO=MET[mk];const MM=MO?MO[lv]:{};if(rg&&!MO)setTimeout(()=>metaFor(lv,[],rg),0);
- const live=!!(window.__apGraph&&window.__apGraph.on());
- const pc=(a,b)=>b?(a/b*100).toFixed(1)+'%':'-';
- const months=[...new Set(L.rows.map(r=>r.t?ymd(r.t).slice(0,7):'').filter(Boolean))].sort().reverse().slice(0,8);
- const mN=m=>new Date(+m.slice(0,4),+m.slice(5)-1,1).toLocaleDateString('th-TH',{month:'short',year:'2-digit'});
+/* R895 Audi: the whole stages page as a dashboard modelled on his reference: filters for month, audience type and funnel; KPI cards
+   with change against the previous period; summaries by audience and funnel; a campaign table that opens into ad sets; which campaigns
+   start buyers (first ad, Leads Center) and which close them (last ad, Meta purchases); which audience buys; why the two counts differ.
+   Audience type and funnel are read from Audi's names: campaign "[page][service] - TOF - EGM.MSG(LAL1%) - ..." and the ad set name */
+const AT={int:['Interest','#3c6fd1'],brd:['Broad','#9a6a35'],lal:['Lookalike','#8a4fd0'],rtg:['Retarget','#c8553a'],oth:['อื่นๆ','#7d7a92']};
+function audType(cn,sn){const m=(cn||'').match(/\(([^()]*)\)/);for(const x of [m?m[1]:'',sn||'',cn||'']){if(!x)continue;
+ if(/\bRTG\b|\bRMK\b|retar|remark/i.test(x))return'rtg';if(/LAL|look ?alike/i.test(x))return'lal';if(/^\s*B\s*$|broad|ADV\+|advantage/i.test(x))return'brd';if(/(^|[^a-z])(T-?)?In\b|interest|^\s*Int\b/i.test(x))return'int';}return'oth';}
+function funOf(cn,ty){const m=(cn||'').match(/\b(TOF|MOF|BOF)\b/i);return m?m[1].toUpperCase():ty==='rtg'?'MOF':'TOF';}
+function audName(sn){const x=(sn||'').replace(/^(\s*\[[^\]]*\])+\s*-?\s*/,'');return(x.split(/\s+-\s+/)[0]||sn||'').trim()||'ไม่ระบุ';}
+function clsOf(ai){const ty=audType(ai&&ai.cn,ai&&ai.sn);return{ty,fn:funOf(ai&&ai.cn,ty)};}
+function afOk(r,X){if(!r.ad)return false;const ai=info(r.ad,X);if(!ai)return false;const c=clsOf(ai);return(!L.au||c.ty===L.au)&&(!L.fn||c.fn===L.fn);}
+const FNN={TOF:'ดึงคนใหม่',MOF:'คนที่เคยเห็น/ทัก',BOF:'ใกล้ซื้อ'};
+function fbar2(){const X=adIdx(),R0=sumRange();const all=L.rows.filter(r=>R0.ok(r.t));const ts=all.map(r=>r.t).filter(Boolean);const rg=ts.length?{since:R0.r0||ymd(Math.min(...ts)),until:R0.r1||ymd(Math.min(Math.max(...ts),Date.now()))}:null;const MO=rg?MET[rg.since+'|'+rg.until]:null;
+ const months=[...new Set(L.rows.map(r=>r.t?ymd(r.t).slice(0,7):'').filter(Boolean))].sort().slice(-6);
+ const mN=m=>new Date(+m.slice(0,4),+m.slice(5)-1,1).toLocaleDateString('th-TH',{month:'short',year:'numeric'});
  const curM=L.r0&&L.r1&&L.r0.slice(0,7)===L.r1.slice(0,7)&&L.r0.endsWith('-01')?L.r0.slice(0,7):'';
- const bar=g=>'<span class="ld-stk" title="'+SA.map(s=>s[1]+' '+pc(g[s[0]]||0,g.tot)).join(' · ')+'">'+SA.map(s=>(g[s[0]]?'<i style="width:'+((g[s[0]]/g.tot)*100).toFixed(1)+'%;background:'+s[2]+'"></i>':'')).join('')+'</span>';
- const TH=(k2,t2)=>'<th><button type="button" class="ld-so'+(sk===k2?' on':'')+'" data-ldss="'+k2+'">'+t2+'<svg class="vi s"><use href="#i-'+(sk===k2?(L.ssd==='asc'?'sa':'sd'):'so')+'"/></svg></button></th>';
- const lvN={s:'กลุ่มเป้าหมาย (ชุดโฆษณา)',c:'แคมเปญ',a:'โฆษณา'};
- let h='<section class="card ld-card"><div class="ld-bar"><div class="seg ld-lv" role="group" aria-label="ดูตาม">'+Object.entries(lvN).map(([k2,v])=>'<button type="button" data-ldslv="'+k2+'" class="'+(lv===k2?'on':'')+'">'+v+'</button>').join('')+'</div>'+syncNote()+'</div>'
- +'<div class="ld-bar ld-rg"><span class="ld-exl">ลูกค้าเข้ามาช่วง</span><div class="ld-chips">'+'<button type="button" data-ldm="" class="'+(!L.r0&&!L.r1?'on':'')+'" style="--lc:#6c4df6">ทั้งหมด</button>'+months.map(m=>'<button type="button" data-ldm="'+m+'" class="'+(curM===m?'on':'')+'" style="--lc:#6c4df6">'+mN(m)+'</button>').join('')+'</div>'
- +'<label class="ld-dt">จาก<input type="date" class="inp" id="ldR0" value="'+E(L.r0||'')+'"></label><label class="ld-dt">ถึง<input type="date" class="inp" id="ldR1" value="'+E(L.r1||'')+'"></label></div>'
- +'<div class="ld-kp"><div><small>ทัก</small><b>'+N(T.tot)+'</b><em>คน</em></div><div><small>มีคุณภาพ (มีคุณสมบัติ + คอนเวิร์ต)</small><b>'+pc(T.qual+T.conv,T.tot)+'</b><em>'+N(T.qual+T.conv)+' คน</em></div><div><small>คอนเวิร์ต</small><b>'+N(T.conv)+'</b><em>'+pc(T.conv,T.tot)+' ของคนที่ทัก</em></div><div class="ld-kst">'+SA.map(s=>'<span><i style="background:'+s[2]+'"></i>'+s[1]+' <b>'+pc(T[s[0]]||0,T.tot)+'</b></span>').join('')+'</div></div>'
- +charts(rows,L2,lvN[lv])+vsMeta(L2,MO,live,lvN[lv],rg,lv,rows)
- +'<h3 class="ld-h3">แยกตาม'+lvN[lv]+'</h3><div class="ld-tw"><table class="ld-t ld-ta ld-sm"><thead><tr><th>'+lvN[lv]+'</th>'+TH('tot','ทัก (คน)')+TH('ql','คุณภาพ %')+TH('conv','คอนเวิร์ต (คน)')+TH('cr','% คอนเวิร์ต')+'<th>สัดส่วนแต่ละระยะ</th><th class="ld-mh">Meta นับแชท</th><th class="ld-mh">Meta นับซื้อ</th></tr></thead><tbody>'
- +L2.map(g=>{const m=g.id?MM[g.id]:null;const th=Object.keys(g.th).slice(0,lv==='a'?1:3);
-   return'<tr><td><div class="ld-an">'+(th.length?'<span class="ld-th'+(th.length>1?' st':'')+'">'+th.map(u=>'<img src="'+E(u)+'" alt="" loading="lazy" referrerpolicy="no-referrer">').join('')+'</span>':'<span class="ld-th nb">'+IC(g.id?'image':'users','s')+'</span>')+'<div><b>'+E(g.n)+'</b>'+(g.sub?'<small>'+E(g.sub)+'</small>':'')+'</div></div></td><td><b>'+N(g.tot)+'</b></td><td>'+pc(g.qual+g.conv,g.tot)+'</td><td><b>'+N(g.conv)+'</b></td><td><b class="ld-cr">'+pc(g.conv,g.tot)+'</b></td><td>'+bar(g)+'</td>'
-   +'<td class="ld-md">'+(!g.id?'':m?N(m.chat):live&&!MO?'…':'0')+'</td><td class="ld-md">'+(!g.id?'':m?N(m.pur):live&&!MO?'…':'0')+'</td></tr>';}).join('')
- +'</tbody></table></div><p class="ld-note">'+IC('bulb','s')+'นับลูกค้าตามแอดตัวแรกที่เขาทักเข้ามา (ป้าย ad_id ตัวสุดท้ายในไฟล์ ซึ่ง Meta เรียงล่าสุดไว้ก่อน) ส่วน Meta นับการซื้อให้แอดตัวสุดท้ายก่อนซื้อ ตัวเลขสองฝั่งจึงต่างกันได้ ใช้ดูว่าลูกค้าเริ่มจากกลุ่มเป้าหมายไหน · คอลัมน์ Meta ใช้ช่วงวันเดียวกัน'+(rg?' ('+E(rg.since)+' ถึง '+E(rg.until)+')':'')+(live?'':' · ต้องเชื่อม Facebook ก่อนจึงจะเห็นตัวเลขของ Meta')+'</p></section>';
- return h;}
+ // counts for chips ignore the audience/funnel filter itself
+ const allC={};const cc=(id,ai)=>{if(id&&!allC[id])allC[id]=clsOf(ai);};all.forEach(r=>{const ai=r.ad?info(r.ad,X):null;if(ai&&ai.c)cc(ai.c,ai);});if(MO)Object.values(MO.a).forEach(m=>cc(m.c,{cn:m.cn,sn:m.sn}));
+ const nAU={},nFN={};Object.values(allC).forEach(c=>{nAU[c.ty]=(nAU[c.ty]||0)+1;nFN[c.fn]=(nFN[c.fn]||0)+1;});
+ return'<div class="ld-flt"><div class="ld-fg"><span>เดือน</span><div class="ld-seg">'+months.map(m=>'<button type="button" data-ldm="'+m+'" class="'+(curM===m?'on':'')+'">'+mN(m)+'</button>').join('')+'<button type="button" data-ldm="" class="'+(!L.r0&&!L.r1?'on':'')+'">รวมทุกเดือน</button></div>'
+  +'<label class="ld-dt">จาก<input type="date" class="inp" id="ldR0" value="'+E(L.r0||'')+'"></label><label class="ld-dt">ถึง<input type="date" class="inp" id="ldR1" value="'+E(L.r1||'')+'"></label></div>'
+  +'<div class="ld-fg"><span>Audience</span><button type="button" class="ld-pl'+(!L.au?' on':'')+'" data-ldau="">ทั้งหมด</button>'+Object.keys(AT).filter(k=>nAU[k]).map(k=>'<button type="button" class="ld-pl'+(L.au===k?' on':'')+'" data-ldau="'+k+'" style="--c:'+AT[k][1]+'"><i></i>'+AT[k][0]+' <small>'+nAU[k]+'</small></button>').join('')
+  +'<span class="ld-fgs">Funnel</span><button type="button" class="ld-pl'+(!L.fn?' on':'')+'" data-ldfn="">ทั้งหมด</button>'+['TOF','MOF','BOF'].filter(k=>nFN[k]).map(k=>'<button type="button" class="ld-pl'+(L.fn===k?' on':'')+'" data-ldfn="'+k+'" style="--c:'+(k==='TOF'?'#3c6fd1':k==='MOF'?'#c98a2b':'#17794a')+'"><i></i>'+k+' <small>'+nFN[k]+'</small></button>').join('')+'</div>'+(L.tab==='sum'?syncNote():'')+'</div>';
+}
+function bySum(){const X=adIdx();const R0=sumRange();
+ const all=L.rows.filter(r=>R0.ok(r.t));const rows=filt();
+ // Meta range = chosen dates, or the file's dates
+ const ts=all.map(r=>r.t).filter(Boolean);const rg=ts.length?{since:R0.r0||ymd(Math.min(...ts)),until:R0.r1||ymd(Math.min(Math.max(...ts),Date.now()))}:null;
+ const MO=rg?MET[rg.since+'|'+rg.until]:null;if(rg&&!MO)setTimeout(()=>metaFor('a',[],rg),0);
+ let pv=null;if(L.r0&&L.r1){const a=new Date(L.r0+'T00:00:00').getTime(),b=new Date(L.r1+'T00:00:00').getTime(),d=Math.round((b-a)/864e5)+1;pv={since:ymd(a-d*864e5),until:ymd(a-864e5)};}
+ const MP=pv?MET[pv.since+'|'+pv.until]:null;if(pv&&!MP&&MO)setTimeout(()=>metaFor('a',[],pv),0);
+ const live=!!(window.__apGraph&&window.__apGraph.on());const pc=(a,b,d)=>b?(a/b*100).toFixed(d==null?1:d)+'%':'-';
+ const okC=c=>(!L.au||c.ty===L.au)&&(!L.fn||c.fn===L.fn);
+ // campaigns / ad sets from both sides
+ const Z=(id,n,ai)=>({id,n,tot:0,new:0,qual:0,conv:0,unq:0,stop:0,chat:0,pur:0,sp:0,ss:{},cs:{},ct:'',...clsOf(ai)});
+ const C={},S={},AU={},FN={},T=Z('','');const st0=s=>s==='unq'||s==='stop'?'lost':s;T.lost=0;
+ const campCt={};Object.values(AD.m||{}).forEach(a=>{if(a&&a.c&&a.ct&&(!campCt[a.c]||a.ct<campCt[a.c]))campCt[a.c]=a.ct;});
+ const put=(M,k,n,ai)=>M[k]||(M[k]=Object.assign(Z(k,n,ai),{lost:0}));
+ rows.forEach(r=>{const ai=r.ad?info(r.ad,X):null;const add=g=>{g.tot++;g[r.st]=(g[r.st]||0)+1;if(r.st==='unq'||r.st==='stop')g.lost++;};add(T);
+  if(!ai||!ai.c)return;const c=put(C,ai.c,ai.cn||'แคมเปญ '+ai.c,ai);add(c);if(ai.s){const g=put(S,ai.s,ai.sn||'ชุดโฆษณา '+ai.s,ai);g.cid=ai.c;add(g);c.ss[ai.s]=1;}
+  const k=c.ty,f=c.fn;add(put(AU,k,AT[k][0],ai));AU[k].cs[ai.c]=1;if(ai.s)AU[k].ss[ai.s]=1;add(put(FN,f,f,ai));FN[f].cs[ai.c]=1;if(ai.s)FN[f].ss[ai.s]=1;});
+ const mAdd=(M0,onT)=>{const t={chat:0,pur:0,sp:0,cs:{},ss:{}};if(!M0)return t;Object.entries(M0.a).forEach(([id,m])=>{const ai={cn:m.cn,sn:m.sn};const cl=clsOf(ai);if(!okC(cl))return;t.chat+=m.chat;t.pur+=m.pur;t.sp+=m.sp;if(m.c)t.cs[m.c]=1;if(m.s)t.ss[m.s]=1;
+   if(!onT)return;if(m.c){const c=put(C,m.c,m.cn||'แคมเปญ '+m.c,ai);c.chat+=m.chat;c.pur+=m.pur;c.sp+=m.sp;if(m.s)c.ss[m.s]=1;}
+   if(m.s){const g=put(S,m.s,m.sn||'ชุดโฆษณา '+m.s,ai);g.cid=m.c;g.chat+=m.chat;g.pur+=m.pur;g.sp+=m.sp;}
+   [[AU,cl.ty,AT[cl.ty][0]],[FN,cl.fn,cl.fn]].forEach(([M,k,n])=>{const g=put(M,k,n,ai);g.chat+=m.chat;g.pur+=m.pur;g.sp+=m.sp;if(m.c)g.cs[m.c]=1;if(m.s)g.ss[m.s]=1;});});return t;};
+ const MT=mAdd(MO,1),MPT=mAdd(MP,0);
+ // previous period (same length) from the file
+ const PR={tot:0,qual:0,conv:0,lost:0};if(pv){const a=pv.since,b=pv.until;L.rows.forEach(r=>{if(!r.t)return;const d=ymd(r.t);if(d<a||d>b)return;if((L.au||L.fn)&&!afOk(r,X))return;PR.tot++;if(r.st==='qual')PR.qual++;if(r.st==='conv')PR.conv++;if(r.st==='unq'||r.st==='stop')PR.lost++;});}
+ const dl=(v,p)=>{if(!pv||p==null)return'';if(!p&&!v)return'';const x=p?(v-p)/p*100:100;return'<span class="ld-dl '+(x>0.05?'up':x<-0.05?'dn':'eq')+'">'+(x>0.05?'▲':x<-0.05?'▼':'•')+' '+Math.abs(x).toFixed(1)+'% <em>จากช่วงก่อน</em></span>';};
+ let h='<section class="ld-db">';
+ // KPI cards
+ const nC=Object.keys(C).length,nS=Object.keys(S).length;const mwait=live&&rg&&!MO;
+ h+='<div class="ld-kc">'
+  +'<div class="k k1"><small>ลูกค้าทัก (Leads)</small><div class="kv"><b>'+N(T.tot)+'</b><span>คน</span></div><p>'+N(nC)+' แคมเปญ · '+N(nS)+' ชุดโฆษณา'+(MO?' · แชทที่ Meta นับ '+N(MT.chat):'')+'</p>'+dl(T.tot,PR.tot)+'</div>'
+  +'<div class="k k2"><small>มีคุณสมบัติ</small><div class="kv"><b>'+N(T.qual)+'</b><i></i><b>'+pc(T.qual,T.tot)+'</b></div><p>คน · ของ Leads</p>'+dl(T.qual,PR.qual)+'</div>'
+  +'<div class="k k3"><small>หลุด (ไม่เข้าเกณฑ์ + ไม่ดำเนินการต่อ)</small><div class="kv"><b>'+N(T.lost)+'</b><i></i><b>'+pc(T.lost,T.tot)+'</b></div><p>คน · ของ Leads · มาใหม่ยังไม่ขยับ '+N(T.new)+' คน</p>'+dl(T.lost,PR.lost)+'</div>'
+  +'<div class="k k4"><small>'+IC('click','s')+'แอดแรก · คอนเวิร์ต <em>(ศูนย์ข้อมูลลูกค้า)</em></small><div class="kv"><b>'+N(T.conv)+'</b><i></i><b>'+pc(T.conv,T.tot)+'</b></div><p>คน · ของ Leads</p>'+dl(T.conv,PR.conv)+'</div>'
+  +'<div class="k k5"><small>'+IC('cart','s')+'แอดสุดท้าย · การซื้อ <em>(Meta)</em></small><div class="kv"><b>'+(MO?N(MT.pur):mwait?'…':'-')+'</b><i></i><b>'+(MO?pc(MT.pur,MT.chat,2):'-')+'</b></div><p>'+(MO?'การซื้อ · ของแชท'+(MT.pur?' · ต้นทุน/การซื้อ '+N(Math.round(MT.sp/MT.pur))+' ฿':''):live?'กำลังดึงจาก Meta':'ต้องเชื่อม Facebook')+'</p>'+(MO&&MP?dl(MT.pur,MPT.pur):'')+'</div></div>';
+ if(rg&&METE[rg.since+'|'+rg.until])h+='<p class="ld-err">'+IC('alert','s')+'ดึงตัวเลขของ Meta บางบัญชีไม่ได้: '+E(METE[rg.since+'|'+rg.until])+'</p>';
+ // quality bar + common row cells
+ const QB=g=>{const t=g.tot||0;if(!t)return'<span class="ld-qb e"></span><small class="ld-qs">ไม่มีลูกค้าในไฟล์</small>';const seg=[['new','#cfc9e6'],['qual','#d9962f'],['lost','#a39d94'],['conv','#2f8a4f']];
+  return'<span class="ld-qb">'+seg.map(([k,c])=>{const v=g[k]||0;if(!v)return'';const w=v/t*100;return'<i style="width:'+w.toFixed(2)+'%;background:'+c+'">'+(w>=11?Math.round(w)+'%':'')+'</i>';}).join('')+'</span><small class="ld-qs"><b class="q">มีคุณสมบัติ '+N(g.qual)+'</b> '+pc(g.qual,t)+' · <b class="l">หลุด '+N(g.lost)+'</b> '+pc(g.lost,t)+' · <b class="c">คอนเวิร์ต '+N(g.conv)+'</b> '+pc(g.conv,t)+'</small>';};
+ const mxChat=M=>Math.max(1,...Object.values(M).map(g=>g.chat));
+ const CH=(g,mx)=>'<td class="ld-nc"><b>'+(MO?N(g.chat):mwait?'…':'-')+'</b>'+(MO?'<span class="ld-mb"><i style="width:'+(g.chat/mx*100).toFixed(1)+'%"></i></span>':'')+'</td>';
+ const FL=g=>'<td class="ld-nc f"><b>'+(g.conv?N(g.conv):'-')+'</b></td><td class="ld-nc m"><b>'+(MO?(g.pur?N(g.pur):'-'):mwait?'…':'-')+'</b></td>';
+ const HD=n=>'<thead><tr><th>'+n+'</th><th class="r">แชท<small>Meta นับ</small></th><th>คุณภาพ Lead<small><b class="q">มีคุณสมบัติ</b> · <b class="l">หลุด</b> · <b class="c">คอนเวิร์ต</b> (ศูนย์ข้อมูลลูกค้า)</small></th><th class="r">Leads</th><th class="r">'+IC('click','s')+'แอดแรก<small>คอนเวิร์ต</small></th><th class="r">'+IC('cart','s')+'แอดสุดท้าย<small>Meta นับซื้อ</small></th></tr></thead>';
+ const sumT=(title,sub,M,keyAttr,lab)=>{const L3=Object.values(M).filter(g=>g.tot||g.chat).sort((a,b)=>(b.tot-a.tot)||(b.chat-a.chat));const mx=mxChat(M);
+  return'<div class="ld-pn"><div class="ld-ph"><h3>'+title+'</h3><span>'+sub+'</span></div><div class="ld-tw"><table class="ld-dt2">'+HD(title.replace('สรุปตาม ',''))+'<tbody>'+L3.map(g=>'<tr class="ck" '+keyAttr+'="'+E(g.id)+'"><td><b class="ld-gn"><i style="background:'+lab(g)[1]+'"></i>'+E(lab(g)[0])+'</b><small>'+lab(g)[2]+N(Object.keys(g.cs).length)+' แคมเปญ · '+N(Object.keys(g.ss).length)+' ชุดโฆษณา</small></td>'+CH(g,mx)+'<td>'+QB(g)+'</td><td class="ld-nc"><b>'+N(g.tot)+'</b></td>'+FL(g)+'</tr>').join('')+'</tbody></table></div></div>';};
+ h+='<div class="ld-2c">'+sumT('สรุปตาม Audience','จากชื่อชุดโฆษณา · กดแถวเพื่อกรอง',AU,'data-ldau',g=>[AT[g.id][0],AT[g.id][1],''])+sumT('สรุปตาม Funnel','จากชื่อแคมเปญ · กดแถวเพื่อกรอง',FN,'data-ldfn',g=>[g.id,g.id==='TOF'?'#3c6fd1':g.id==='MOF'?'#c98a2b':'#17794a',(FNN[g.id]||'')+' · '])+'</div>';
+ // campaign table
+ const SK={tot:g=>g.tot,chat:g=>g.chat,ql:g=>g.tot?(g.qual+g.conv)/g.tot:-1,conv:g=>g.conv,pur:g=>g.pur};const csk=SK[L.csk]?L.csk:'tot';
+ const CL=Object.values(C).filter(g=>okC(g)&&(g.tot||g.chat||g.pur)).sort((a,b)=>SK[csk](b)-SK[csk](a));const mxc=mxChat(C);
+ const tags=g=>'<span class="ld-tg" style="--c:'+(g.fn==='TOF'?'#3c6fd1':g.fn==='MOF'?'#c98a2b':'#17794a')+'">'+g.fn+'</span><span class="ld-tg" style="--c:'+AT[g.ty][1]+'">'+AT[g.ty][0]+'</span>';
+ const fdt=t=>t?new Date(t).toLocaleDateString('th-TH',{day:'2-digit',month:'2-digit',year:'2-digit'}):'';
+ h+='<div class="ld-pn"><div class="ld-ph"><h3>แคมเปญ <span class="ld-cnt">'+N(CL.length)+'</span></h3><span>กดแถวเพื่อดูชุดโฆษณา</span><div class="ld-sk"><span>เรียงตาม</span>'+[['tot','Leads'],['chat','แชท'],['ql','% คุณภาพ'],['conv','แอดแรก'],['pur','แอดสุดท้าย']].map(([k,t])=>'<button type="button" data-ldcs="'+k+'" class="'+(csk===k?'on':'')+'">'+t+'</button>').join('')+'</div></div>'
+  +'<div class="ld-tw"><table class="ld-dt2">'+HD('แคมเปญ')+'<tbody>'+CL.map(g=>{const op=L.cx===g.id;let r='<tr class="ck'+(op?' op':'')+'" data-ldcx="'+E(g.id)+'"><td><div class="ld-tgs">'+tags(g)+'</div><b class="ld-cn">'+IC('chev','s')+E(g.n)+'</b><small>'+(campCt[g.id]?'เริ่ม '+fdt(campCt[g.id])+' · ':'')+E(g.id)+'</small></td>'+CH(g,mxc)+'<td>'+QB(g)+'</td><td class="ld-nc"><b>'+N(g.tot)+'</b></td>'+FL(g)+'</tr>';
+   if(op){const mxs=mxChat(S);r+=Object.values(S).filter(x=>x.cid===g.id).sort((a,b)=>(b.tot-a.tot)||(b.chat-a.chat)).map(x=>'<tr class="sub"><td><b>'+E(x.n)+'</b><small>กลุ่ม '+E(audName(x.n))+'</small></td>'+CH(x,mxs)+'<td>'+QB(x)+'</td><td class="ld-nc"><b>'+N(x.tot)+'</b></td>'+FL(x)+'</tr>').join('');}return r;}).join('')+'</tbody></table></div></div>';
+ // start vs close
+ const SC=Object.values(C).filter(g=>okC(g)&&(g.conv||g.pur));const totConv=SC.reduce((a,g)=>a+g.conv,0),totPur=SC.reduce((a,g)=>a+g.pur,0);
+ const col=(k,t,sub,ic,L4)=>{const mx=Math.max(1,...L4.map(g=>Math.max(g.conv,g.pur)));return'<div class="ld-sc '+k+'"><div class="hd"><b>'+IC(ic,'s')+t+'</b><small>'+N(L4.length)+' แคมเปญ</small><p>'+sub+'</p></div>'+(L4.length?L4.map(g=>'<div class="it"><b title="'+E(g.n)+'">'+E(g.n)+'</b><div class="mt"><span>'+g.fn+' · '+AT[g.ty][0]+'</span><span class="pr"><em class="f">'+IC('click','s')+N(g.conv)+'</em>'+IC('arrow','s')+'<em class="m">'+IC('cart','s')+N(g.pur)+'</em></span></div><div class="bb"><span><i class="f" style="width:'+(g.conv/mx*100).toFixed(1)+'%"></i></span><span><i class="m" style="width:'+(g.pur/mx*100).toFixed(1)+'%"></i></span></div></div>').join(''):'<p class="mut">ไม่มี</p>')+'</div>';};
+ if(MO||T.conv)h+='<div class="ld-pn"><div class="ld-ph"><h3>ลูกค้าที่ซื้อ เริ่มจากแคมเปญไหน · ปิดที่แคมเปญไหน</h3><span>แอดแรก → แอดสุดท้าย</span></div>'
+  +'<p class="ld-lg2"><span class="f"><i></i>'+IC('click','s')+'แอดแรก (ศูนย์ข้อมูลลูกค้า) = คอนเวิร์ต · แคมเปญที่ลูกค้า<b>ทักครั้งแรก</b></span><span class="m"><i></i>'+IC('cart','s')+'แอดสุดท้าย (Meta) = การซื้อ · แคมเปญที่ลูกค้า<b>เห็นเป็นตัวสุดท้าย</b>ก่อนซื้อ</span></p>'
+  +'<p class="ld-sm2">'+IC('click','s')+'ลูกค้าที่คอนเวิร์ต <b>'+N(totConv)+'</b> คน เริ่มจาก <b>'+N(SC.filter(g=>g.conv).length)+'</b> แคมเปญ &nbsp; '+IC('cart','s')+(MO?'<b>'+N(totPur)+'</b> การซื้อ ปิดที่ <b>'+N(SC.filter(g=>g.pur).length)+'</b> แคมเปญ':mwait?'กำลังดึงการซื้อจาก Meta…':'ต้องเชื่อม Facebook เพื่อดูการซื้อของ Meta')+'</p>'
+  +'<div class="ld-3c">'+col('st','เริ่มลูกค้า','ลูกค้าทักครั้งแรกจากแคมเปญนี้ มากกว่าซื้อปิดที่นี่','click',SC.filter(g=>g.conv>g.pur).sort((a,b)=>(b.conv-b.pur)-(a.conv-a.pur)))
+  +col('cl','ปิดการขาย','ลูกค้าเห็นเป็นแอดสุดท้ายก่อนซื้อ มากกว่าเริ่มที่นี่','cart',SC.filter(g=>g.pur>g.conv).sort((a,b)=>(b.pur-b.conv)-(a.pur-a.conv)))
+  +col('bo','ทั้งเริ่มและปิด','เริ่มและปิดเท่ากัน','repeat',SC.filter(g=>g.pur===g.conv).sort((a,b)=>b.pur-a.pur))+'</div></div>';
+ // which audience buys (Meta purchases by audience name from the ad set name, plus first-ad conversions)
+ const AN={};Object.values(S).filter(okC).forEach(x=>{const k=audName(x.n)+'|'+x.ty;const g=AN[k]||(AN[k]={n:audName(x.n),ty:x.ty,chat:0,pur:0,conv:0,tot:0,k:0});g.chat+=x.chat;g.pur+=x.pur;g.conv+=x.conv;g.tot+=x.tot;g.k++;});
+ const AL=Object.values(AN);const pz=AL.filter(g=>g.pur);const TP=pz.reduce((a,g)=>a+g.pur,0);const best=Math.max(0,...pz.filter(g=>g.chat>=30).map(g=>g.pur/g.chat));
+ const show=(L.az0?AL.filter(g=>g.pur||g.conv||g.chat):pz).sort((a,b)=>(b.pur-a.pur)||(b.conv-a.conv)||(b.chat-a.chat));const mxp=Math.max(1,...show.map(g=>g.pur));
+ if(MO)h+='<div class="ld-pn"><div class="ld-ph"><h3>ลูกค้าซื้อจากกลุ่มเป้าหมายไหน</h3><span>อ่านจากชื่อชุดโฆษณา · '+IC('cart','s')+'แอดสุดท้าย (Meta)</span><label class="ld-ck"><input type="checkbox" id="ldAz0"'+(L.az0?' checked':'')+'>แสดงกลุ่มที่ยังไม่มีการซื้อ</label></div>'
+  +'<div class="ld-tw"><table class="ld-dt2 ld-au"><thead><tr><th>กลุ่มเป้าหมาย (จากชื่อชุดโฆษณา)</th><th>'+IC('cart','s')+'การซื้อ (แอดสุดท้าย)</th><th class="r">% ของการซื้อ</th><th class="r">แชท</th><th class="r">ซื้อต่อ 100 แชท</th><th class="r">'+IC('click','s')+'คอนเวิร์ต (แอดแรก)</th></tr></thead><tbody>'
+  +show.map(g=>{const r100=g.chat?g.pur/g.chat*100:0;return'<tr><td><span class="ld-tg" style="--c:'+AT[g.ty][1]+'">'+AT[g.ty][0]+'</span> <b>'+E(g.n)+'</b> <small>'+g.k+' ชุดโฆษณา</small></td><td><span class="ld-pb"><i style="width:'+(g.pur/mxp*100).toFixed(1)+'%;background:'+AT[g.ty][1]+'"></i><b>'+N(g.pur)+'</b></span></td><td class="ld-nc">'+pc(g.pur,TP,0)+'</td><td class="ld-nc">'+N(g.chat)+'</td><td class="ld-nc">'+(g.chat?r100.toFixed(2):'-')+(best&&g.chat>=30&&g.pur/g.chat===best?' <span class="ld-best">ดีสุด</span>':'')+'</td><td class="ld-nc f"><b>'+(g.conv?N(g.conv):'-')+'</b></td></tr>';}).join('')+'</tbody></table></div>'
+  +'<p class="ld-ft">รวม '+N(TP)+' การซื้อ จาก '+N(pz.length)+' กลุ่ม · อีก '+N(AL.length-pz.length)+' กลุ่มยังไม่มีการซื้อ · "ดีสุด" นับเฉพาะกลุ่มที่มีแชทตั้งแต่ 30 ขึ้นไป · ช่วง '+E(rg.since)+' ถึง '+E(rg.until)+'</p></div>';
+ // why the two counts differ
+ h+='<div class="ld-why"><h4>'+IC('edit','s')+'ทำไม แอดแรก ('+N(T.conv)+' คน) กับ แอดสุดท้าย ('+(MO?N(MT.pur):'-')+' การซื้อ) ไม่เท่ากัน</h4><ul>'
+  +[['#c8553a','ขั้นตอนไม่ครบ','สร้างคำสั่งซื้อในแชทแล้ว แต่ยังไม่ได้ย้ายระยะเป็น "สร้างคอนเวอร์ชันแล้ว" · หรือย้ายระยะแล้ว แต่ลูกค้าจ่ายนอกแชท Meta เลยไม่เห็นการซื้อ'],
+    ['#8a4fd0','นับคนละวัน','ศูนย์ข้อมูลลูกค้านับตามวันที่ลูกค้าเข้ามา · Meta นับตามวันที่ซื้อ · ลูกค้าที่ทักปลายเดือนแล้วซื้อต้นเดือนถัดไปจะอยู่คนละเดือน'],
+    ['#c98a2b','ซื้อซ้ำ','ลูกค้าคนเดียวซื้อ 2 ครั้ง Meta นับ 2 การซื้อ แต่ในไฟล์นับเป็น 1 คน'],
+    ['#3c6fd1','เกินเวลาที่ Meta นับ','Meta ให้เครดิตแอดเฉพาะการซื้อในกรอบเวลาของบัญชี (ค่าเริ่มต้น 7 วันหลังคลิก 1 วันหลังเห็น) ซื้อช้ากว่านั้นจะไม่นับให้แคมเปญไหน'],
+    ['#7d7a92','อยู่นอกตัวกรอง','ถ้าแอดแรกหรือแอดสุดท้ายอยู่ในแคมเปญที่ถูกกรองออก (Audience / Funnel / เดือน) จะไม่อยู่ในตารางนี้']].map(([c,t,d])=>'<li><span style="--c:'+c+'">'+t+'</span><p>'+d+'</p></li>').join('')
+  +'</ul><p class="ld-ok">'+IC('check','s')+'ยอดรวมทั้งเดือนควร<b>ใกล้กัน</b>ถ้าทีมย้ายระยะครบ · รายแคมเปญไม่เท่ากันเป็นเรื่องปกติ · ดู "รวมทุกเดือน" ช่วยลดผลจากการนับคนละวัน</p></div>';
+ if(MO&&MO.ads.length)h+='<details class="ld-pn ld-dtl"><summary><h3>Meta นับการซื้อให้แอดไหนบ้าง ('+N(MO.t.pur)+' ครั้ง)</h3><span>กดเพื่อดู</span></summary>'+adsT(MO,all,X)+'</details>';
+ return h+'</section>';}
+function adsT(MO,rows,X){const st={};rows.forEach(r=>{if(r.ad){const o=st[r.ad]||(st[r.ad]={t:0,c:0});o.t++;if(r.st==='conv')o.c++;}});
+ return'<div class="ld-tw"><table class="ld-t ld-ta ld-sm"><thead><tr><th>โฆษณาที่ Meta นับซื้อ</th><th>Meta นับซื้อ</th><th>ยอดใช้จ่าย</th><th>ลูกค้าในไฟล์ที่เริ่มจากแอดนี้</th><th>ในนั้นคอนเวิร์ต</th></tr></thead><tbody>'
+  +MO.ads.map(a=>{const f=st[a.id]||{t:0,c:0};const ai=info(a.id,X)||{};return'<tr><td><div class="ld-an">'+(ai.th?'<span class="ld-th"><img src="'+E(ai.th)+'" alt="" loading="lazy" referrerpolicy="no-referrer"></span>':'<span class="ld-th nb">'+IC('image','s')+'</span>')+'<div><b>'+E(a.n||a.id)+'</b><small>'+E([a.sn,a.cn].filter(Boolean).join(' · '))+'</small></div></div></td><td><b class="ld-md">'+N(a.pur)+'</b></td><td>'+N(a.sp)+' ฿</td><td>'+N(f.t)+'</td><td><b class="ld-cr">'+N(f.c)+'</b></td></tr>';}).join('')+'</tbody></table></div>';}
 function syncNote(){const ids=new Set(L.rows.map(r=>r.ad).filter(Boolean));if(!ids.size)return'';
  if(AD.busy)return'<span class="ld-sy">'+IC('refresh','s')+'กำลังดึงชื่อโฆษณา ชุดโฆษณา และแคมเปญจาก Meta ('+N(ids.size)+' โฆษณา)…</span>';
  if(AD.err==='off'&&!AD.t)return'<span class="ld-sy">'+IC('alert','s')+'ยังไม่ได้เชื่อม Facebook จึงดึงชื่อโฆษณาจาก Meta ไม่ได้ แสดงเท่าที่มีในข้อมูลที่โหลดไว้</span>';
@@ -19139,9 +19226,10 @@ async function loadAll(files){L.err='';L.msg='';const tot={add:0,chg:0,same:0};c
  for(const file of files){try{const rows=parse(await file.text());if(!L.rows||!L.rows.length){L.rows=rows;}else{const m=merge(L.rows,rows);L.rows=m.rows;tot.add+=m.add;tot.chg+=m.chg;tot.same+=m.same;}ok++;}catch(e){bad.push(file.name+': '+(e.message||e));}}
  if(ok){L.name=files.length>1?files.length+' ไฟล์':files[0].name;L.t=Date.now();L.pg=1;if(!first||ok>1)L.msg='รวมไฟล์แล้ว: เพิ่มคนใหม่ '+N(tot.add)+' คน · เปลี่ยนระยะ '+N(tot.chg)+' คน · ระยะเดิม '+N(tot.same)+' คน';await put({rows:L.rows,name:L.name,t:L.t,v:2});}
  if(bad.length)L.err=bad.join(' · ');view();if(ok)adSync(1);}
-document.addEventListener('change',e=>{const t=e.target;if(t.id==='ldFile'&&t.files&&t.files[0]){loadAll([...t.files]);return;}if(t.id==='ldSt'){L.st=t.value;L.pg=1;view();}else if(t.id==='ldCh'){L.ch=t.value;L.pg=1;view();}else if(t.id==='ldOw'){L.own=t.value;L.pg=1;view();}else if(t.id==='ldR0'||t.id==='ldR1'){L[t.id==='ldR0'?'r0':'r1']=t.value;view();}else if(t.id==='ldPg'){L.pgf=t.value;L.pg=1;view();}else if(t.id==='ldNa'){L.na=t.value;L.pg=1;view();}});
+document.addEventListener('change',e=>{const t=e.target;if(t.id==='ldFile'&&t.files&&t.files[0]){loadAll([...t.files]);return;}if(t.id==='ldAz0'){L.az0=t.checked;view();return;}if(t.id==='ldSt'){L.st=t.value;L.pg=1;view();}else if(t.id==='ldCh'){L.ch=t.value;L.pg=1;view();}else if(t.id==='ldOw'){L.own=t.value;L.pg=1;view();}else if(t.id==='ldR0'||t.id==='ldR1'){L[t.id==='ldR0'?'r0':'r1']=t.value;view();}else if(t.id==='ldPg'){L.pgf=t.value;L.pg=1;view();}else if(t.id==='ldNa'){L.na=t.value;L.pg=1;view();}});
 let qT=0;document.addEventListener('input',e=>{if(e.target.id!=='ldQ')return;if(L.tab==='ad')L.aq=e.target.value;else L.q=e.target.value;L.pg=1;clearTimeout(qT);qT=setTimeout(()=>{view();const q=document.getElementById('ldQ');if(q){q.focus();q.setSelectionRange(q.value.length,q.value.length);}},250);});
-document.addEventListener('click',e=>{const t=e.target.closest('#v-leads [data-ldst],#v-leads [data-ldt],#v-leads [data-ldp],#v-leads [data-ld],#v-leads [data-ldlv],#v-leads [data-ldf],#v-leads [data-ldso],#v-leads [data-ldslv],#v-leads [data-ldss],#v-leads [data-ldm]');if(!t)return;const d=t.dataset;
+document.addEventListener('click',e=>{const t=e.target.closest('#v-leads [data-ldst],#v-leads [data-ldt],#v-leads [data-ldp],#v-leads [data-ld],#v-leads [data-ldlv],#v-leads [data-ldf],#v-leads [data-ldso],#v-leads [data-ldslv],#v-leads [data-ldss],#v-leads [data-ldm],#v-leads [data-ldau],#v-leads [data-ldfn],#v-leads [data-ldcs],#v-leads [data-ldcx]');if(!t)return;const d=t.dataset;
+ if(d.ldau!=null){L.au=L.au===d.ldau&&t.tagName==='TR'?'':d.ldau;L.pg=1;view();return;}if(d.ldfn!=null){L.fn=L.fn===d.ldfn&&t.tagName==='TR'?'':d.ldfn;L.pg=1;view();return;}if(d.ldcs){L.csk=d.ldcs;view();return;}if(d.ldcx!=null){L.cx=L.cx===d.ldcx?'':d.ldcx;view();return;}
  if(d.ldlv){L.lv=d.ldlv;view();return;}if(d.ldslv){L.slv=d.ldslv;view();return;}if(d.ldss){if(L.ssk===d.ldss)L.ssd=L.ssd==='asc'?'desc':'asc';else{L.ssk=d.ldss;L.ssd='desc';}view();return;}
  if(d.ldm!=null){if(!d.ldm){L.r0='';L.r1='';}else{const y=+d.ldm.slice(0,4),m=+d.ldm.slice(5);L.r0=d.ldm+'-01';L.r1=ymd(new Date(y,m,0).getTime());}view();return;}if(d.ldf!=null){L.st=d.ldf;L.pg=1;view();return;}if(d.ldso){if(L.sk===d.ldso)L.sd=L.sd==='asc'?'desc':'asc';else{L.sk=d.ldso;L.sd='desc';}view();return;}if(d.ld==='sync'){adSync(1);return;}
  if(d.ldst){L.st=L.st===d.ldst?'':d.ldst;L.pg=1;if(L.tab==='who')L.tab='list';view();return;}if(d.ldt){L.tab=d.ldt;view();return;}if(d.ldp){L.pg+=+d.ldp;view();document.getElementById('v-leads').scrollIntoView({block:'start'});return;}
@@ -19258,4 +19346,88 @@ html[data-theme="dark"] body .ld-k{background:#111017;border-color:#2c2840;borde
 html[data-theme="dark"] body .ld-q{background:#111017;border-color:#2c2840}html[data-theme="dark"] body .ld-t th,html[data-theme="dark"] body .ld-t td{border-color:#221f30}
 html[data-theme="dark"] body .ld-s{background:color-mix(in srgb,var(--lc) 22%,#111017);color:#fff}html[data-theme="dark"] body .ld-lb{background:#1c1830;color:#d6d2ec}
 html[data-theme="dark"] body .ld-di{background:#221d3d;color:#c9b8ff}html[data-theme="dark"] body .ld-err{color:#ff9a92}
+
+/* R895 stages dashboard (reference layout, Aulde colours) */
+html body .ld-db{display:flex;flex-direction:column;gap:16px}
+html body .ld-flt{display:flex;flex-direction:column;gap:10px;padding:14px 16px;border-radius:20px;background:#fff;border:1px solid #ebe6fb;margin:10px 0 14px}
+html body .ld-fg{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+html body .ld-fg>span,html body .ld-fgs{font-size:13px;color:#5f5b80;font-weight:500;margin-right:2px}html body .ld-fgs{margin-left:12px}
+html body .ld-seg{display:inline-flex;flex-wrap:wrap;gap:2px;padding:4px;border-radius:14px;background:#f3f0fd}
+html body .ld-seg button{border:0;background:none;padding:7px 14px;border-radius:10px;font:inherit;font-size:13.5px;color:#4b4770;cursor:pointer;transition:background .3s,color .3s}
+html body .ld-seg button.on{background:#fff;color:#1e1b4b;font-weight:600;box-shadow:0 1px 4px rgba(40,20,120,.12)}
+html body .ld-pl{display:inline-flex;align-items:center;gap:6px;border:1px solid #e2dcf7;background:#fff;border-radius:999px;padding:6px 14px;font:inherit;font-size:13.5px;color:#2d2a4a;cursor:pointer;transition:background .3s,border-color .3s,color .3s}
+html body .ld-pl i{width:9px;height:9px;border-radius:50%;background:var(--c,#6c4df6)}html body .ld-pl small{font-size:12px;color:#6b6790}
+html body .ld-pl.on{background:#1e1b4b;border-color:#1e1b4b;color:#fff}html body .ld-pl.on small{color:#dcd6ff}
+html body .ld-kc{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+html body .ld-kc .k{position:relative;border-radius:20px;padding:14px 16px;background:var(--bg);border:1px solid var(--bd);overflow:hidden}
+html body .ld-kc .k::before{content:"";position:absolute;left:0;top:14px;bottom:14px;width:4px;border-radius:0 4px 4px 0;background:var(--ac)}
+html body .ld-kc .k1{--bg:#f2eeff;--bd:#e0d8ff;--ac:#6c4df6}html body .ld-kc .k2{--bg:#fdf4e4;--bd:#f3e0bb;--ac:#d9962f}html body .ld-kc .k3{--bg:#f4f2ef;--bd:#e4e0da;--ac:#8d867c}
+html body .ld-kc .k4{--bg:#eaf6ee;--bd:#cde8d6;--ac:#2f8a4f}html body .ld-kc .k5{--bg:#ebf1fc;--bd:#d3e0f7;--ac:#3c6fd1}
+html body .ld-kc small{display:flex;align-items:center;gap:5px;font-size:13px;color:#3d3960;font-weight:500}html body .ld-kc small em{font-style:normal;color:#6b6790;font-weight:400;font-size:12px}
+html body .ld-kc .kv{display:flex;align-items:baseline;gap:10px;margin:6px 0 2px}html body .ld-kc .kv b{font-size:30px;line-height:1.1;font-weight:700;color:#1b1838}
+html body .ld-kc .kv i{align-self:stretch;width:1px;background:#1b183833}html body .ld-kc .kv span{font-size:13px;color:#5f5b80}
+html body .ld-kc p{margin:0;font-size:12.5px;color:#5a5678}
+html body .ld-dl{display:inline-flex;align-items:center;gap:4px;margin-top:8px;padding:3px 9px;border-radius:8px;background:#ffffffb0;font-size:12.5px;font-weight:600}
+html body .ld-dl em{font-style:normal;font-weight:400;color:#5a5678}html body .ld-dl.up{color:#17794a}html body .ld-dl.dn{color:#b3361f}html body .ld-dl.eq{color:#5a5678}
+html body .ld-2c{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+html body .ld-pn{background:#fff;border:1px solid #ebe6fb;border-radius:22px;padding:16px 18px}
+html body .ld-ph{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin-bottom:8px}html body .ld-ph h3{margin:0;font-size:17px;color:#1b1838;display:flex;align-items:center;gap:8px}
+html body .ld-ph>span{font-size:13px;color:#6b6790}html body .ld-cnt{font-size:13px;background:#f3f0fd;color:#4b3fb5;border-radius:999px;padding:2px 10px}
+html body .ld-sk{margin-left:auto;display:inline-flex;align-items:center;gap:2px;padding:4px;border-radius:14px;background:#f3f0fd}html body .ld-sk span{font-size:12.5px;color:#5f5b80;padding:0 8px}
+html body .ld-sk button{border:0;background:none;padding:6px 12px;border-radius:10px;font:inherit;font-size:13px;color:#4b4770;cursor:pointer;transition:background .3s}html body .ld-sk button.on{background:#fff;color:#1e1b4b;font-weight:600;box-shadow:0 1px 4px rgba(40,20,120,.12)}
+html body .ld-dt2{width:100%;border-collapse:collapse;font-size:13.5px}
+html body .ld-dt2 th{text-align:left;font-weight:500;color:#5f5b80;font-size:12.5px;padding:8px 10px;border-bottom:1px solid #ece8f8;vertical-align:bottom}
+html body .ld-dt2 th small{display:block;font-size:11.5px;color:#7a7698;font-weight:400}html body .ld-dt2 th.r{text-align:right}html body .ld-dt2 th .vi{vertical-align:-2px;margin-right:3px}
+html body .ld-dt2 td{padding:10px;border-bottom:1px solid #f1eefa;vertical-align:middle;color:#1b1838}
+html body .ld-dt2 td>small{display:block;font-size:12px;color:#6b6790;margin-top:2px}
+html body .ld-dt2 tr.ck{cursor:pointer;transition:background .3s}html body .ld-dt2 tr.ck:hover{background:#faf8ff}html body .ld-dt2 tr.op{background:#f6f3ff}
+html body .ld-dt2 tr.sub td{background:#fbfaff;font-size:13px}html body .ld-dt2 tr.sub td:first-child{padding-left:34px}
+html body .ld-nc{text-align:right;white-space:nowrap}html body .ld-nc b{font-size:16px;font-weight:600}html body .ld-nc.f b{color:#17794a}html body .ld-nc.m b{color:#2f5fbf}
+html body .ld-mb{display:block;height:4px;border-radius:4px;background:#eeeaf8;margin-top:5px;min-width:60px}html body .ld-mb i{display:block;height:100%;border-radius:4px;background:#9a6a35}
+html body .ld-gn{display:flex;align-items:center;gap:7px;font-size:15px}html body .ld-gn i{width:10px;height:10px;border-radius:50%}
+html body .ld-qb{display:flex;height:22px;border-radius:7px;overflow:hidden;background:#f1eefa;min-width:180px}html body .ld-qb.e{height:8px}
+html body .ld-qb i{display:flex;align-items:center;justify-content:center;font-style:normal;font-size:11.5px;font-weight:600;color:#fff;white-space:nowrap;overflow:hidden;box-shadow:inset 0 0 0 40px rgba(0,0,0,.08)}
+html body .ld-qb i[style*="#cfc9e6"]{color:#2d2a4a;box-shadow:none}
+html body .ld-qs{display:block;font-size:11.5px;color:#6b6790;margin-top:4px}html body .ld-qs b{font-weight:600}
+html body .ld-qs b.q,html body .ld-dt2 th b.q{color:#9a5f0c}html body .ld-qs b.l,html body .ld-dt2 th b.l{color:#5f5950}html body .ld-qs b.c,html body .ld-dt2 th b.c{color:#17794a}
+html body .ld-tgs{display:flex;gap:4px;margin-bottom:4px}html body .ld-tg{display:inline-block;padding:2px 8px;border-radius:6px;background:var(--c);color:#fff;font-size:11.5px;font-weight:600;box-shadow:inset 0 0 0 40px rgba(0,0,0,.06)}
+html body .ld-cn{display:flex;align-items:center;gap:6px;font-size:14px}html body .ld-cn .vi{transition:transform .3s;transform:rotate(-90deg);flex:none}html body tr.op .ld-cn .vi{transform:none}
+html body .ld-lg2{display:flex;flex-wrap:wrap;gap:6px 20px;margin:0 0 8px;font-size:13px;color:#4b4770}html body .ld-lg2 span{display:inline-flex;align-items:center;gap:5px}
+html body .ld-lg2 i{width:11px;height:11px;border-radius:3px}html body .ld-lg2 .f i{background:#2f8a4f}html body .ld-lg2 .m i{background:#3c6fd1}
+html body .ld-sm2{display:flex;align-items:center;gap:5px;margin:0 0 12px;font-size:15px;color:#1b1838}
+html body .ld-3c{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:start}
+html body .ld-sc{border-radius:18px;overflow:hidden;border:1px solid #ebe6fb;background:#fdfcff}
+html body .ld-sc .hd{padding:12px 14px;background:var(--h)}html body .ld-sc.st{--h:#eaf6ee;--t:#17794a}html body .ld-sc.cl{--h:#ebf1fc;--t:#2f5fbf}html body .ld-sc.bo{--h:#fdf4e4;--t:#9a5f0c}
+html body .ld-sc .hd b{display:inline-flex;align-items:center;gap:6px;font-size:16px;color:var(--t)}html body .ld-sc .hd small{float:right;font-size:12px;color:#6b6790}html body .ld-sc .hd p{margin:3px 0 0;font-size:12.5px;color:#5a5678}
+html body .ld-sc .it{padding:10px 14px;border-top:1px solid #f1eefa}html body .ld-sc .it>b{display:block;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html body .ld-sc .mt{display:flex;justify-content:space-between;align-items:center;gap:6px;font-size:12px;color:#6b6790;margin:3px 0 6px}
+html body .ld-sc .pr{display:inline-flex;align-items:center;gap:4px}html body .ld-sc .pr em{display:inline-flex;align-items:center;gap:3px;font-style:normal;font-weight:700;font-size:13px;padding:2px 7px;border-radius:7px}
+html body .ld-sc .pr em.f{background:#eaf6ee;color:#17794a}html body .ld-sc .pr em.m{background:#ebf1fc;color:#2f5fbf}
+html body .ld-sc .bb{display:grid;grid-template-columns:1fr 1fr;gap:8px}html body .ld-sc .bb span{height:6px;border-radius:6px;background:#eeeaf3;overflow:hidden}
+html body .ld-sc .bb i{display:block;height:100%;border-radius:6px;min-width:3px}html body .ld-sc .bb i.f{background:#2f8a4f}html body .ld-sc .bb i.m{background:#3c6fd1}
+html body .ld-sc .mut{padding:12px 14px;margin:0}
+html body .ld-ck{margin-left:auto;display:inline-flex;align-items:center;gap:6px;font-size:13px;color:#3d3960;cursor:pointer}
+html body .ld-pb{display:flex;align-items:center;gap:8px;min-width:200px}html body .ld-pb i{display:block;height:18px;border-radius:6px;min-width:8px}html body .ld-pb b{font-size:15px;color:#2f5fbf}
+html body .ld-best{display:inline-block;padding:2px 8px;border-radius:6px;background:#2f8a4f;color:#fff;font-size:11.5px;font-weight:600;margin-left:4px}
+html body .ld-ft{margin:10px 0 0;font-size:12.5px;color:#6b6790}
+html body .ld-why{background:#f7f4ee;border:1px solid #ebe3d3;border-radius:20px;padding:14px 18px}html body .ld-why h4{display:flex;align-items:center;gap:6px;margin:0 0 8px;font-size:15px;color:#1b1838}
+html body .ld-why ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:7px}html body .ld-why li{display:grid;grid-template-columns:180px 1fr;gap:12px;align-items:center}
+html body .ld-why li span{justify-self:start;padding:4px 12px;border-radius:999px;background:var(--c);color:#fff;font-size:12.5px;font-weight:600;box-shadow:inset 0 0 0 40px rgba(0,0,0,.06)}html body .ld-why li p{margin:0;font-size:13.5px;color:#2d2a4a}
+html body .ld-ok{display:flex;align-items:center;gap:6px;margin:10px 0 0;font-size:12.5px;color:#5a5678}
+html body .ld-dtl summary{display:flex;align-items:center;gap:12px;cursor:pointer;list-style:none}html body .ld-dtl summary h3{margin:0;font-size:16px}html body .ld-dtl summary span{font-size:12.5px;color:#6b6790}html body .ld-dtl[open] summary{margin-bottom:10px}
+@media(max-width:1300px){html body .ld-kc{grid-template-columns:repeat(3,minmax(0,1fr))}html body .ld-2c{grid-template-columns:1fr}}
+@media(max-width:900px){html body .ld-kc{grid-template-columns:repeat(2,minmax(0,1fr))}html body .ld-3c{grid-template-columns:1fr}html body .ld-why li{grid-template-columns:1fr}}
+html[data-theme=dark] body .ld-flt,html[data-theme=dark] body .ld-pn{background:#15131d;border-color:#ffffff14}
+html[data-theme=dark] body .ld-dt2 td,html[data-theme=dark] body .ld-ph h3,html[data-theme=dark] body .ld-sm2,html[data-theme=dark] body .ld-why h4{color:#ece9ff}
+html[data-theme=dark] body .ld-dt2 th,html[data-theme=dark] body .ld-dt2 td{border-color:#ffffff12}html[data-theme=dark] body .ld-dt2 tr.op,html[data-theme=dark] body .ld-dt2 tr.sub td,html[data-theme=dark] body .ld-dt2 tr.ck:hover{background:#1d1a28}
+html[data-theme=dark] body .ld-pl{background:#1d1a28;border-color:#ffffff1f;color:#ece9ff}html[data-theme=dark] body .ld-pl.on{background:#ece9ff;color:#15131d}html[data-theme=dark] body .ld-pl.on small{color:#4b4770}
+html[data-theme=dark] body .ld-seg,html[data-theme=dark] body .ld-sk{background:#1d1a28}html[data-theme=dark] body .ld-seg button,html[data-theme=dark] body .ld-sk button{color:#cfcae8}
+html[data-theme=dark] body .ld-sc{background:#15131d;border-color:#ffffff14}html[data-theme=dark] body .ld-sc .it{border-color:#ffffff12}html[data-theme=dark] body .ld-why{background:#1d1a28;border-color:#ffffff14}html[data-theme=dark] body .ld-why li p{color:#dcd8f2}
+
+html:not(#_) body .ld-kc .kv b{background:none!important;padding:0!important;box-shadow:none!important;border-radius:0!important;margin:0!important}
+html:not(#_) body .ld-kc .k{min-width:0}html body .ld-kc small{line-height:1.35}
+html body .ld-flt .ld-sy{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;color:#5f5b80}
+html body .ld-flt>.btn,html:not(#_) body .ld-flt>.btn{width:auto!important;align-self:flex-start}
+@media(max-width:1750px){html body .ld-2c{grid-template-columns:1fr}}
+html:not(#_) body .ld-kc .kv{background:none!important;padding:0!important;box-shadow:none!important;border:0!important}html:not(#_) body .ld-kc small em{white-space:nowrap}
 </style>
