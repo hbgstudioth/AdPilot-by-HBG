@@ -18978,7 +18978,7 @@ const CTN={VDO:'วิดีโอ',VID:'วิดีโอ',IMG:'ภาพ',PIC
 function crOf(ai){const n=(ai&&ai.n||'').replace(/^(\s*\[[^\]]*\])+\s*-?\s*/,'');const p=n.split(/\s+-\s+/);const m=(p[0]||'').match(/^([A-Za-z]+)\s*(?:\(([^)]*)\))?/);
  const ok=m&&(CTN[m[1].toUpperCase()]||m[2]!=null);const ct=ok?(CTN[m[1].toUpperCase()]||m[1]):'';const cs=ok&&m[2]?m[2]:'';const pl=p[1]&&!/^id\./i.test(p[1])?p[1]:'';return{ct,cs,pl,t:[ct+(cs?' ('+cs+')':''),pl?'แนว '+pl:''].filter(Boolean).join(' ')};}
 function audL(ai){if(!ai)return'กลุ่มที่ยังไม่รู้ชื่อ';const d=audS(ai);return AT[clsOf(ai).ty][0]+(d?' '+d:'');}
-function pathTxt(r,X){const a=(r.ads&&r.ads.length?r.ads:(r.ad?[r.ad]:[])).slice().reverse();if(!a.length)return'';const I=a.map(id=>info(id,X));const n=a.length;const conv=r.st==='conv';
+function pathTxt(r,X){const a=(r.ads&&r.ads.length?r.ads:(r.ad?[r.ad]:[])).slice().reverse();if(a.length<2)return'';const I=a.map(id=>info(id,X));const n=a.length;const conv=r.st==='conv';
  const stN=(SA.find(x=>x[0]===r.st)||[0,'-'])[1];const f=I[0],l=I[n-1];const cf=crOf(f),cl=crOf(l);const P=[];
  if(n===1){P.push('เจอและทักครั้งแรกจากกลุ่ม <b>'+E(audL(f))+'</b>'+(cf.t?' ด้วย '+E(cf.t):''));P.push(conv?'ปิดการขายได้จากแอดตัวเดียว <b>(เริ่มและปิดที่กลุ่มเดียวกัน)</b>':'ตอนนี้อยู่ระยะ <b>'+E(stN)+'</b>');}
  else{P.push('เริ่มรู้จักจากกลุ่ม <b>'+E(audL(f))+'</b>'+(cf.t?' ผ่าน '+E(cf.t):''));
@@ -19019,7 +19019,7 @@ function list(){const F=filt().sort((a,b)=>b.t-a.t),X=adIdx(),PM=pgMain();const 
  +P.map(r=>{const s=SA.find(x=>x[0]===r.st)||['lost',r.stT||'-','#64748b'];const p=pgOf(r,PM);
   return'<tr><td class="c1"><div class="ld-cu"><div class="nm"><b>'+E(r.n)+'</b><span class="ld-s" style="--lc:'+s[2]+'">'+E(s[1])+'</span></div>'
    +(p.id?'<span class="ld-pgn">'+IC('home','s')+E(pgN(p.id))+(p.g?' <em title="ไม่มี Ad ID จึงใช้เพจที่คนส่วนใหญ่ในไฟล์มาจาก">(เดา)</em>':'')+'</span>':'')
-   +(()=>{const ri=L.rows.indexOf(r),op=L.all||(L.ox&&L.ox[ri]);return'<button type="button" class="ld-mo" data-ldox="'+ri+'" aria-expanded="'+!!op+'">'+IC('chev','s')+(op?'ซ่อน':'แสดงเพิ่ม')+'</button><div class="more"'+(op?'':' hidden')+'>';})()
+   +(()=>{const ri=L.rows.indexOf(r),op=L.all||(L.ox&&L.ox[ri]);return'<button type="button" class="ld-mo" data-ldox="'+ri+'" aria-expanded="'+!!op+'">'+IC('chev','s')+(op?'ซ่อน':'ข้อมูลเพิ่ม')+'</button><div class="more"'+(op?'':' hidden')+'>';})()
    +'<small class="mt">'+[r.t?new Date(r.t).toLocaleString('th-TH',{day:'numeric',month:'short',year:'2-digit',hour:'2-digit',minute:'2-digit'}):'',r.ch,r.src,r.own==='Unassigned'?'ยังไม่กำหนดผู้ดูแล':r.own].filter(Boolean).map(E).join(' · ')+'</small>'
    +(r.ph?'<small class="mt">'+E(r.ph)+'</small>':'')+(r.pv&&r.pv!==r.st?'<small class="mt">ระยะเดิม: '+E((SA.find(x=>x[0]===r.pv)||[0,'-'])[1])+'</small>':'')
    +(r.lb.length?'<div class="lb">'+r.lb.slice(0,3).map(x=>'<span class="ld-lb">'+E(x)+'</span>').join('')+(r.lb.length>3?'<span class="ld-lb">+'+(r.lb.length-3)+'</span>':'')+'</div>':'')+'</div></div></td><td class="c2">'+flCell(r,X)+pathTxt(r,X)+'</td></tr>';}).join('')+'</tbody></table></div>'+(pgs>1?'<div class="ld-pg"><button type="button" class="btn sec sm" data-ldp="-1"'+(L.pg<=1?' disabled':'')+'>ก่อนหน้า</button><span>หน้า '+L.pg+' / '+pgs+'</span><button type="button" class="btn sec sm" data-ldp="1"'+(L.pg>=pgs?' disabled':'')+'>ถัดไป</button></div>':'')+'</section>';return h;}
@@ -19585,4 +19585,27 @@ html:not(#_):not(#_) body .ld-t .ob{display:inline-block;height:auto;width:auto;
 html:not(#_):not(#_) body .ld-fs .ob{display:inline-block;font-weight:700;font-size:10.5px;line-height:15px;color:#fff;background:#1e1b4b;padding:1px 6px;border-radius:5px;margin-right:2px;vertical-align:1px}
 html:not(#_):not(#_) body .ld-an2 p>b,html:not(#_):not(#_) body .ld-an2 p>span{display:inline!important;border:0!important;margin:0 2px!important;padding:0!important;background:none!important;width:auto!important}
 html[data-theme=dark]:not(#_):not(#_) body .ld-t .ob,html[data-theme=dark]:not(#_):not(#_) body .ld-fs .ob{background:#ece9ff;color:#15131d}
+
+/* R904 Audi: compact list so more people fit on screen */
+html:not(#_) body .ld-lt td{padding:8px 10px}
+html:not(#_) body .ld-lt th.c1,html:not(#_) body .ld-lt td.c1{width:250px}
+html:not(#_) body .ld-cu{gap:1px}html:not(#_) body .ld-cu .nm b{font-size:14px}html:not(#_) body .ld-cu .ld-pgn{font-size:12.5px}
+html:not(#_) body .ld-cu .ld-mo{font-size:12px;padding:0}
+html:not(#_) body .ld-lt .ld-fl{gap:6px;align-items:center}
+html:not(#_) body .ld-lt .ld-fl .a{width:270px;padding:5px 8px;gap:8px;border-radius:10px;box-shadow:none}
+html:not(#_) body .ld-lt .ld-fl .a>.ld-th{width:38px;height:38px;border-radius:8px}
+html:not(#_) body .ld-lt .ld-fl .a b{-webkit-line-clamp:1;font-size:12.5px}
+html:not(#_) body .ld-lt .ld-fl .hl em{font-size:10.5px;padding:1px 6px}
+html:not(#_) body .ld-lt .ld-fl .a small{font-size:11.5px;line-height:18px}
+html:not(#_) body .ld-lt .ld-fl .one{font-size:11.5px}
+html:not(#_) body .ld-an2{margin-top:6px;padding:5px 10px;border-radius:9px;border-left-width:3px}
+html:not(#_) body .ld-an2 .t{display:none}
+html:not(#_) body .ld-an2 p{font-size:12.5px;line-height:1.5}
+html:not(#_) body .ld-an2 .tg{margin-top:3px;gap:4px}html:not(#_) body .ld-an2 .tg span{font-size:11px;padding:0 7px}
+html:not(#_) body .ld-an2 .nt{margin-top:3px;font-size:12px}
+/* R904 fix: objective chip was cut in half in the first/last ad summary */
+html:not(#_):not(#_) body .ld-fs .tx small,html:not(#_):not(#_) body .ld-fl .a small{display:flex;align-items:center;gap:4px;min-height:20px;line-height:18px;overflow:hidden;white-space:nowrap}
+html:not(#_):not(#_) body .ld-fs .tx small>*,html:not(#_):not(#_) body .ld-fl .a small>*{flex:none}
+html:not(#_):not(#_) body .ld-fs .tx small>span:last-child,html:not(#_):not(#_) body .ld-fl .a small>span:last-child{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis}
+html:not(#_):not(#_) body .ld-fs .ob,html:not(#_):not(#_) body .ld-t .ob{height:17px!important;line-height:15px!important;padding:1px 6px!important;vertical-align:0!important;overflow:visible}
 </style>
