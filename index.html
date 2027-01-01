@@ -18987,6 +18987,8 @@ const pgN=id=>id?(AD.pg&&AD.pg[id])||('เพจ '+id):'ไม่รู้เพ
 const adKey=()=>'ap-ldad-'+coKey();
 const ymd=t=>{const d=new Date(t);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');};
 function adRange(){const ts=L.rows.map(r=>r.t).filter(Boolean);if(!ts.length)return null;return{since:ymd(Math.min(...ts)),until:ymd(Math.min(Math.max(...ts),Date.now()))};}
+/* R894 Meta rejects ?ids= batches on this API version (see fb_gate notes): read each id on its own, 6 at a time */
+async function pool(ids,fn,n){let i=0;const run=async()=>{while(i<ids.length){const k=ids[i++];try{await fn(k);}catch(e){}}};await Promise.all(Array.from({length:Math.min(n||6,ids.length)},run));}
 async function adSync(force){const ids=[...new Set(L.rows.flatMap(r=>(r.ads&&r.ads.length?r.ads:[r.ad])).filter(Boolean))];if(!ids.length)return;const rg=adRange(),sig=rg?rg.since+'|'+rg.until:'';const key=L.key;
  let c=null;try{c=JSON.parse(localStorage.getItem(adKey())||'null');}catch(e){}
  if(c&&c.m){AD.m=c.m;AD.rg=c.rg;AD.t=c.t;}
@@ -18994,13 +18996,10 @@ async function adSync(force){const ids=[...new Set(L.rows.flatMap(r=>(r.ads&&r.a
  const G=window.__apGraph;if(!G||!G.on()){AD.err='off';view();return;}if(AD.busy)return;AD.busy=1;AD.err='';view();
  const m={},fl='name,effective_status,account_id,adset{id,name},campaign{id,name},creative{thumbnail_url,image_url,effective_object_story_id,object_story_id},created_time'+(rg?',insights.time_range('+JSON.stringify(rg)+'){spend,reach,impressions}':'');
  const take=a=>{if(!a||!a.id)return;const ins=a.insights&&a.insights.data&&a.insights.data[0];m[a.id]={n:a.name||'',st:a.effective_status||'',acc:a.account_id||'',s:a.adset?a.adset.id:'',sn:a.adset?a.adset.name:'',c:a.campaign?a.campaign.id:'',cn:a.campaign?a.campaign.name:'',sp:ins?+ins.spend||0:0,th:a.creative?a.creative.thumbnail_url||a.creative.image_url||'':'',ct:a.created_time||'',pg:a.creative?String(a.creative.effective_object_story_id||a.creative.object_story_id||'').split('_')[0]:'',fq:ins&&+ins.reach?(+ins.impressions||0)/+ins.reach:null,rc:ins?+ins.reach||0:0};};
- try{for(let i=0;i<ids.length;i+=50){const part=ids.slice(i,i+50);
-   try{const j=await G.get('',{ids:part.join(','),fields:fl});Object.values(j||{}).forEach(take);}
-   catch(e){for(const id of part){try{take(await G.get(id,{fields:fl}));}catch(_){}}}
-   part.forEach(id=>{if(!m[id])m[id]={x:1};});}
+ try{await pool(ids,async id=>{take(await G.get(id,{fields:fl}));});ids.forEach(id=>{if(!m[id])m[id]={x:1};});
   /* R890 page names for every page the ads post from */
   const pids=[...new Set(Object.values(m).map(x=>x.pg).filter(p=>/^\d+$/.test(p||'')))],pg=Object.assign({},AD.pg||{});
-  for(let i=0;i<pids.length;i+=50){try{const j=await G.get('',{ids:pids.slice(i,i+50).join(','),fields:'name'});Object.values(j||{}).forEach(p=>{if(p&&p.id)pg[p.id]=p.name||p.id;});}catch(e){}}
+  await pool(pids.filter(p=>!pg[p]),async p=>{const o=await G.get(p,{fields:'name'});if(o&&o.id)pg[o.id]=o.name||o.id;});
   AD.pg=pg;AD.m=m;AD.rg=rg;AD.t=Date.now();if(L.key===key)try{localStorage.setItem(adKey(),JSON.stringify({m,rg,sig,t:AD.t,v:4,pg:AD.pg}));}catch(e){}
  }catch(e){AD.err=e.message||String(e);}AD.busy=0;if(L.key===key)view();}
 function info(id,X){const g=AD.m[id];if(g&&!g.x)return g;const o=adInfo(id,X);if(!o)return null;return{n:o.a.n||'',s:o.as?o.as.id:'',sn:o.as?o.as.n||'':'',c:o.c?o.c.id:'',cn:o.c?o.c.n||'':'',sp:null,old:o.c?o.c.sp:null,th:(o.a.cr&&(o.a.cr.img||o.a.cr.th))||''};}
@@ -19019,15 +19018,19 @@ document.addEventListener('keydown',e=>{const M=document.getElementById('ldJ');i
    and the share of each stage, for a chosen month or date range (by the day the person first came in), next to Meta's own chat and
    purchase counts for the same ad sets and dates. Meta credits a purchase to the LAST ad; the file's ad_id labels look newest-first,
    so the last label (r.ad) is the first ad the person messaged through: that is what decides the audience here */
-const MET={};let metBusy='';
+const MET={},METE={};let metBusy='';
 function sumRange(){const r0=L.r0||'',r1=L.r1||'';return{r0,r1,ok:t=>{if(!t)return!r0&&!r1;const d=ymd(t);return(!r0||d>=r0)&&(!r1||d<=r1);}};}
-async function metaFor(lv,ids,rg){const G=window.__apGraph;if(!G||!G.on()||!ids.length||!rg)return;const key=lv+'|'+rg.since+'|'+rg.until;const have=MET[key]||(MET[key]={});const need=ids.filter(i=>!have[i]);if(!need.length||metBusy===key)return;metBusy=key;
- const A=(acts,re)=>{let m=0;(acts||[]).forEach(x=>{if(re.test(x.action_type))m=Math.max(m,+x.value||0);});return m;};
- try{for(let i=0;i<need.length;i+=50){const part=need.slice(i,i+50);try{const j=await G.get('',{ids:part.join(','),fields:'insights.time_range('+JSON.stringify(rg)+'){spend,actions}'});
-   part.forEach(id=>{const o=j&&j[id],ins=o&&o.insights&&o.insights.data&&o.insights.data[0];have[id]=ins?{sp:+ins.spend||0,chat:A(ins.actions,/messaging_conversation_started_7d$/),pur:A(ins.actions,/^(onsite_conversion\.purchase|omni_purchase|purchase|offsite_conversion\.fb_pixel_purchase)$/)}:{sp:0,chat:0,pur:0};});}catch(e){part.forEach(id=>{have[id]={x:1};});}}}
- finally{metBusy='';}if(L.tab==='sum')view();}
-/* R891 Audi: this page should read as a dashboard: monthly trend of people who messaged vs converted (+ conversion %),
-   and the audiences that convert best */
+/* R894 Audi: Meta's purchases must match the dashboard card (การซื้อ). Read ad-level insights for every account of this company in one
+   call each (act_/insights level=ad, same purchase rule as the dashboard: omni_purchase, else onsite purchase, else purchase),
+   then roll up to ad set / campaign. ?ids= batches are refused by Meta, so this avoids them */
+async function metaFor(lv,ids,rg){const G=window.__apGraph;if(!G||!G.on()||!rg)return;const key=rg.since+'|'+rg.until;if(MET[key]||metBusy===key)return;metBusy=key;
+ const v=(a,t)=>{const x=(a||[]).find(y=>y.action_type===t);return x?+x.value||0:0;};const O={a:{},s:{},c:{},ads:[],t:{sp:0,chat:0,pur:0}};
+ const add=(m,id,r,n)=>{const o=m[id]||(m[id]={sp:0,chat:0,pur:0,n});o.sp+=r.sp;o.chat+=r.chat;o.pur+=r.pur;};
+ try{for(const acc of coIds()){try{const rows=await G.get('act_'+acc+'/insights',{level:'ad',fields:'ad_id,ad_name,adset_id,adset_name,campaign_id,campaign_name,spend,actions',time_range:JSON.stringify(rg),limit:'500'});
+    (Array.isArray(rows)?rows:(rows&&rows.data)||[]).forEach(x=>{const r={sp:+x.spend||0,chat:v(x.actions,'onsite_conversion.messaging_conversation_started_7d'),pur:v(x.actions,'omni_purchase')||v(x.actions,'onsite_conversion.purchase')||v(x.actions,'purchase')};
+     add(O.a,x.ad_id,r,x.ad_name);add(O.s,x.adset_id,r,x.adset_name);add(O.c,x.campaign_id,r,x.campaign_name);O.t.sp+=r.sp;O.t.chat+=r.chat;O.t.pur+=r.pur;if(r.pur)O.ads.push({id:x.ad_id,n:x.ad_name,s:x.adset_id,sn:x.adset_name,c:x.campaign_id,cn:x.campaign_name,pur:r.pur,sp:r.sp});});}
+   catch(e){METE[key]=(METE[key]?METE[key]+' · ':'')+'บัญชี '+acc+': '+(e.message||e);}}
+  O.ads.sort((a,b)=>b.pur-a.pur);MET[key]=O;}finally{metBusy='';}if(L.tab==='sum')view();}
 function charts(rows,L2,lvName){const M={};rows.forEach(r=>{if(!r.t)return;const k=ymd(r.t).slice(0,7);const o=M[k]||(M[k]={tot:0,conv:0,q:0});o.tot++;if(r.st==='conv')o.conv++;if(r.st==='conv'||r.st==='qual')o.q++;});
  const ks=Object.keys(M).sort().slice(-12);const mx=Math.max(1,...ks.map(k=>M[k].tot));const sp=Math.max(56,Math.min(110,560/Math.max(1,ks.length))),W=Math.max(600,ks.length*sp+40),H=210,bw=Math.min(28,sp*.32);
  const mN=m=>new Date(+m.slice(0,4),+m.slice(5)-1,1).toLocaleDateString('th-TH',{month:'short',year:'2-digit'});
@@ -19042,15 +19045,24 @@ function charts(rows,L2,lvName){const M={};rows.forEach(r=>{if(!r.t)return;const
  +'<div class="ld-cb2"><h3 class="ld-h3">'+E(lvName)+' ที่คอนเวิร์ตดีที่สุด</h3><ol class="ld-tp">'+tp+'</ol></div></div>';}
 /* R893 Audi: put the audience customers STARTED from (file, first ad) next to the purchases Meta credits (last ad) for the same
    ad sets and dates. Gap tells: starter audience (file > Meta) vs closer audience (Meta > file) */
-function vsMeta(L2,MM,live,lvName,rg){const rows=L2.filter(g=>g.id).map(g=>{const m=MM[g.id];return{n:g.n,c:g.conv,p:m&&!m.x?m.pur:null,ch:m&&!m.x?m.chat:null,t:g.tot};});
- const loading=live&&rows.some(x=>x.p==null);const R2=rows.filter(x=>x.c||x.p).sort((a,b)=>Math.max(b.c,b.p||0)-Math.max(a.c,a.p||0)).slice(0,10);
- const TC=rows.reduce((a,x)=>a+x.c,0),TP=rows.reduce((a,x)=>a+(x.p||0),0),mx=Math.max(1,...R2.map(x=>Math.max(x.c,x.p||0)));
- const tag=x=>x.p==null?'':x.c>x.p?'<span class="ld-vt st">ต้นทาง</span>':x.p>x.c?'<span class="ld-vt cl">ปิดการขาย</span>':'<span class="ld-vt eq">เท่ากัน</span>';
+function vsMeta(L2,MO,live,lvName,rg,lv,rows){const MM=MO?MO[lv]:null;const key=rg?rg.since+'|'+rg.until:'';const emsg=METE[key]||'';
  let h='<div class="ld-cb2 ld-vs"><div class="ld-vh"><h3 class="ld-h3">ต้นทางลูกค้า vs การซื้อที่ Meta นับ</h3><div class="ld-lg"><span><i style="background:#17794a"></i>คอนเวิร์ต ตามแอดแรกที่ทัก (ไฟล์)</span><span><i style="background:#6c4df6"></i>ซื้อ ตามที่ Meta นับ (แอดสุดท้าย)</span></div></div>';
- if(!live){return h+'<p class="mut">ต้องเชื่อม Facebook ก่อน จึงจะดึงตัวเลขการซื้อของ Meta มาเทียบได้</p></div>';}
- h+='<div class="ld-vk"><div><small>คอนเวิร์ต ตามต้นทาง</small><b>'+N(TC)+'</b></div><div><small>Meta นับซื้อ ('+E(lvName)+'เดียวกัน)</small><b>'+(loading?'…':N(TP))+'</b></div><div><small>ส่วนต่าง</small><b>'+(loading?'…':(TP-TC>0?'+':'')+N(TP-TC))+'</b></div></div>';
- h+='<ul class="ld-vl">'+R2.map(x=>'<li><span class="ld-vn" title="'+E(x.n)+'">'+E(x.n)+tag(x)+'</span><span class="ld-vb"><i class="f" style="width:'+(x.c/mx*100).toFixed(1)+'%"></i><i class="m" style="width:'+((x.p||0)/mx*100).toFixed(1)+'%"></i></span><span class="ld-vv"><b class="f">'+N(x.c)+'</b> / <b class="m">'+(x.p==null?'…':N(x.p))+'</b></span></li>').join('')+'</ul>';
- h+='<p class="ld-note">'+IC('bulb','s')+'<span><b>ต้นทาง</b> = ลูกค้าเริ่มทักจากกลุ่มนี้มากกว่าที่ Meta ให้เครดิต (กลุ่มนี้หาลูกค้าใหม่ แต่ไปซื้อผ่านแอดอื่น) · <b>ปิดการขาย</b> = Meta นับซื้อให้กลุ่มนี้มากกว่า (ลูกค้าเริ่มจากที่อื่น แล้วมาซื้อผ่านแอดกลุ่มนี้) · ฝั่งไฟล์นับตามวันที่ลูกค้าเข้ามา ฝั่ง Meta นับตามวันที่ซื้อ'+(rg?' ช่วง '+E(rg.since)+' ถึง '+E(rg.until):'')+' และ Meta นับเฉพาะการซื้อที่ส่งเข้า Meta (เช่น ปุ่มในแชท หรือ Conversions API)</span></p></div>';
+ if(!live)return h+'<p class="mut">ต้องเชื่อม Facebook ก่อน จึงจะดึงตัวเลขการซื้อของ Meta มาเทียบได้</p></div>';
+ if(!MO)return h+'<p class="ld-sy">'+IC('refresh','s')+'กำลังดึงการซื้อรายแอดจาก Meta ช่วง '+E(rg.since)+' ถึง '+E(rg.until)+'…</p></div>';
+ const TC=rows.filter(r=>r.st==='conv').length;const TP=MO.t.pur;
+ // every ad set/campaign/ad that appears on either side
+ const K={};L2.filter(g=>g.id).forEach(g=>{K[g.id]={n:g.n,c:g.conv};});Object.entries(MM).forEach(([id,m])=>{if(!m.pur)return;const o=K[id]||(K[id]={n:m.n||id,c:0});o.p=m.pur;});
+ const R2=Object.values(K).map(x=>Object.assign(x,{p:x.p||0})).filter(x=>x.c||x.p).sort((a,b)=>Math.max(b.c,b.p)-Math.max(a.c,a.p)).slice(0,12);const mx=Math.max(1,...R2.map(x=>Math.max(x.c,x.p)));
+ const tag=x=>x.c>x.p?'<span class="ld-vt st">ต้นทาง</span>':x.p>x.c?'<span class="ld-vt cl">ปิดการขาย</span>':'<span class="ld-vt eq">เท่ากัน</span>';
+ h+='<div class="ld-vk"><div><small>คอนเวิร์ต ตามต้นทาง (ไฟล์)</small><b>'+N(TC)+'</b></div><div><small>Meta นับซื้อ ทุกแอดในบริษัทนี้ (เลขเดียวกับการ์ด "การซื้อ" ช่วงเดียวกัน)</small><b>'+N(TP)+'</b></div><div><small>ส่วนต่าง</small><b>'+(TP-TC>0?'+':'')+N(TP-TC)+'</b></div></div>';
+ if(emsg)h+='<p class="ld-err">'+IC('alert','s')+'ดึงบางบัญชีไม่ได้: '+E(emsg)+'</p>';
+ h+='<ul class="ld-vl">'+R2.map(x=>'<li><span class="ld-vn" title="'+E(x.n)+'">'+E(x.n)+tag(x)+'</span><span class="ld-vb"><i class="f" style="width:'+(x.c/mx*100).toFixed(1)+'%"></i><i class="m" style="width:'+(x.p/mx*100).toFixed(1)+'%"></i></span><span class="ld-vv"><b class="f">'+N(x.c)+'</b> / <b class="m">'+N(x.p)+'</b></span></li>').join('')+'</ul>';
+ // which ads Meta credited, and how many file customers started from each
+ const st={};rows.forEach(r=>{if(r.ad){const o=st[r.ad]||(st[r.ad]={t:0,c:0});o.t++;if(r.st==='conv')o.c++;}});const X=adIdx();
+ if(MO.ads.length)h+='<h3 class="ld-h3">Meta นับการซื้อให้แอดไหนบ้าง ('+N(TP)+' ครั้ง)</h3><div class="ld-tw"><table class="ld-t ld-ta ld-sm"><thead><tr><th>โฆษณาที่ Meta นับซื้อ</th><th>Meta นับซื้อ</th><th>ยอดใช้จ่าย</th><th>ลูกค้าในไฟล์ที่เริ่มจากแอดนี้</th><th>ในนั้นคอนเวิร์ต</th></tr></thead><tbody>'
+  +MO.ads.map(a=>{const f=st[a.id]||{t:0,c:0};const ai=info(a.id,X)||{};return'<tr><td><div class="ld-an">'+(ai.th?'<span class="ld-th"><img src="'+E(ai.th)+'" alt="" loading="lazy" referrerpolicy="no-referrer"></span>':'<span class="ld-th nb">'+IC('image','s')+'</span>')+'<div><b>'+E(a.n||a.id)+'</b><small>'+E([a.sn,a.cn].filter(Boolean).join(' · '))+'</small></div></div></td><td><b class="ld-md">'+N(a.pur)+'</b></td><td>'+N(a.sp)+' ฿</td><td>'+N(f.t)+'</td><td><b class="ld-cr">'+N(f.c)+'</b></td></tr>';}).join('')+'</tbody></table></div>';
+ else h+='<p class="mut">Meta ไม่ได้นับการซื้อให้แอดใดเลยในช่วงนี้</p>';
+ h+='<p class="ld-note">'+IC('bulb','s')+'<span><b>ต้นทาง</b> = ลูกค้าเริ่มทักจาก'+E(lvName)+'นี้มากกว่าที่ Meta ให้เครดิต (หาลูกค้าใหม่ได้ แต่ไปซื้อผ่านแอดอื่น) · <b>ปิดการขาย</b> = Meta นับซื้อให้มากกว่า (ลูกค้าเริ่มจากที่อื่น) · ฝั่งไฟล์นับตามวันที่ลูกค้าเข้ามา ฝั่ง Meta นับตามวันที่ซื้อ ช่วง '+E(rg.since)+' ถึง '+E(rg.until)+' และ Meta เห็นเฉพาะการซื้อที่ส่งเข้า Meta</span></p></div>';
  return h;}
 function bySum(){const X=adIdx(),lv=L.slv||'s',G={},R0=sumRange();const rows=filt().filter(r=>R0.ok(r.t));
  rows.forEach(r=>{const ai=r.ad?info(r.ad,X):null;let k,n,sub='',id='';
@@ -19061,7 +19073,7 @@ function bySum(){const X=adIdx(),lv=L.slv||'s',G={},R0=sumRange();const rows=fil
  const SV={tot:g=>g.tot,conv:g=>g.conv,cr:g=>g.tot?g.conv/g.tot:0,ql:g=>g.tot?(g.qual+g.conv)/g.tot:0};const sk=L.ssk||'tot',dd=L.ssd==='asc'?1:-1;L2.sort((a,b)=>(SV[sk](a)-SV[sk](b))*dd);
  // Meta numbers for the same ad sets / campaigns / ads and dates
  const ts=rows.map(r=>r.t).filter(Boolean);const rg=ts.length?{since:R0.r0||ymd(Math.min(...ts)),until:R0.r1||ymd(Math.min(Math.max(...ts),Date.now()))}:null;
- const ids=L2.filter(g=>g.id).map(g=>g.id);const mk=rg?lv+'|'+rg.since+'|'+rg.until:'';const MM=MET[mk]||{};if(rg&&ids.some(i=>!MM[i]))setTimeout(()=>metaFor(lv,ids,rg),0);
+ const mk=rg?rg.since+'|'+rg.until:'';const MO=MET[mk];const MM=MO?MO[lv]:{};if(rg&&!MO)setTimeout(()=>metaFor(lv,[],rg),0);
  const live=!!(window.__apGraph&&window.__apGraph.on());
  const pc=(a,b)=>b?(a/b*100).toFixed(1)+'%':'-';
  const months=[...new Set(L.rows.map(r=>r.t?ymd(r.t).slice(0,7):'').filter(Boolean))].sort().reverse().slice(0,8);
@@ -19074,11 +19086,11 @@ function bySum(){const X=adIdx(),lv=L.slv||'s',G={},R0=sumRange();const rows=fil
  +'<div class="ld-bar ld-rg"><span class="ld-exl">ลูกค้าเข้ามาช่วง</span><div class="ld-chips">'+'<button type="button" data-ldm="" class="'+(!L.r0&&!L.r1?'on':'')+'" style="--lc:#6c4df6">ทั้งหมด</button>'+months.map(m=>'<button type="button" data-ldm="'+m+'" class="'+(curM===m?'on':'')+'" style="--lc:#6c4df6">'+mN(m)+'</button>').join('')+'</div>'
  +'<label class="ld-dt">จาก<input type="date" class="inp" id="ldR0" value="'+E(L.r0||'')+'"></label><label class="ld-dt">ถึง<input type="date" class="inp" id="ldR1" value="'+E(L.r1||'')+'"></label></div>'
  +'<div class="ld-kp"><div><small>ทัก</small><b>'+N(T.tot)+'</b><em>คน</em></div><div><small>มีคุณภาพ (มีคุณสมบัติ + คอนเวิร์ต)</small><b>'+pc(T.qual+T.conv,T.tot)+'</b><em>'+N(T.qual+T.conv)+' คน</em></div><div><small>คอนเวิร์ต</small><b>'+N(T.conv)+'</b><em>'+pc(T.conv,T.tot)+' ของคนที่ทัก</em></div><div class="ld-kst">'+SA.map(s=>'<span><i style="background:'+s[2]+'"></i>'+s[1]+' <b>'+pc(T[s[0]]||0,T.tot)+'</b></span>').join('')+'</div></div>'
- +charts(rows,L2,lvN[lv])+vsMeta(L2,MM,live,lvN[lv],rg)
+ +charts(rows,L2,lvN[lv])+vsMeta(L2,MO,live,lvN[lv],rg,lv,rows)
  +'<h3 class="ld-h3">แยกตาม'+lvN[lv]+'</h3><div class="ld-tw"><table class="ld-t ld-ta ld-sm"><thead><tr><th>'+lvN[lv]+'</th>'+TH('tot','ทัก (คน)')+TH('ql','คุณภาพ %')+TH('conv','คอนเวิร์ต (คน)')+TH('cr','% คอนเวิร์ต')+'<th>สัดส่วนแต่ละระยะ</th><th class="ld-mh">Meta นับแชท</th><th class="ld-mh">Meta นับซื้อ</th></tr></thead><tbody>'
  +L2.map(g=>{const m=g.id?MM[g.id]:null;const th=Object.keys(g.th).slice(0,lv==='a'?1:3);
    return'<tr><td><div class="ld-an">'+(th.length?'<span class="ld-th'+(th.length>1?' st':'')+'">'+th.map(u=>'<img src="'+E(u)+'" alt="" loading="lazy" referrerpolicy="no-referrer">').join('')+'</span>':'<span class="ld-th nb">'+IC(g.id?'image':'users','s')+'</span>')+'<div><b>'+E(g.n)+'</b>'+(g.sub?'<small>'+E(g.sub)+'</small>':'')+'</div></div></td><td><b>'+N(g.tot)+'</b></td><td>'+pc(g.qual+g.conv,g.tot)+'</td><td><b>'+N(g.conv)+'</b></td><td><b class="ld-cr">'+pc(g.conv,g.tot)+'</b></td><td>'+bar(g)+'</td>'
-   +'<td class="ld-md">'+(!g.id?'':m&&!m.x?N(m.chat):live?'…':'-')+'</td><td class="ld-md">'+(!g.id?'':m&&!m.x?N(m.pur):live?'…':'-')+'</td></tr>';}).join('')
+   +'<td class="ld-md">'+(!g.id?'':m?N(m.chat):live&&!MO?'…':'0')+'</td><td class="ld-md">'+(!g.id?'':m?N(m.pur):live&&!MO?'…':'0')+'</td></tr>';}).join('')
  +'</tbody></table></div><p class="ld-note">'+IC('bulb','s')+'นับลูกค้าตามแอดตัวแรกที่เขาทักเข้ามา (ป้าย ad_id ตัวสุดท้ายในไฟล์ ซึ่ง Meta เรียงล่าสุดไว้ก่อน) ส่วน Meta นับการซื้อให้แอดตัวสุดท้ายก่อนซื้อ ตัวเลขสองฝั่งจึงต่างกันได้ ใช้ดูว่าลูกค้าเริ่มจากกลุ่มเป้าหมายไหน · คอลัมน์ Meta ใช้ช่วงวันเดียวกัน'+(rg?' ('+E(rg.since)+' ถึง '+E(rg.until)+')':'')+(live?'':' · ต้องเชื่อม Facebook ก่อนจึงจะเห็นตัวเลขของ Meta')+'</p></section>';
  return h;}
 function syncNote(){const ids=new Set(L.rows.map(r=>r.ad).filter(Boolean));if(!ids.size)return'';
