@@ -10085,6 +10085,9 @@ function mpPlan(){const N=names(),M=ogM(),cbo=S.btype!=='ABO',life=S.btm==='life
   if(!cbo){o.daily_budget=bud(st.bud);o.bid_strategy='LOWEST_COST_WITHOUT_CAP';}
   const today=isoD(new Date());if(S.dS&&S.dS>today)o.start_time=S.dS+'T00:00:00+0700';if(S.dE&&(life||S.dE>=today))o.end_time=S.dE+'T23:59:00+0700';
   o.ads=x.ads.map((d,j)=>{const cr=crOf(st,j),sd=mpSid(cr);if(!sd)W.push('โฆษณา "'+d+'" ยังไม่มีโพสต์จริงบนเพจ ('+((cr&&cr.n)||st.crs[j]||'ครีเอทีฟ')+') จะข้ามตัวนี้');return{name:d,sid:sd,cr:(cr&&cr.n)||''};}).filter(a=>a.sid);
+  /* R888 Audi: every ad set must still end with its full count of ads. Spare posts (best match first, then any real page post) stand in for a post Meta refuses */
+  o.want=x.ads.length;{const own=new Set(o.ads.map(a=>a.sid)),seen=new Set();let pool=[];try{pool=typeof topCr==='function'?topCr(x.a.k,60,st.crs)||[]:[];}catch(_){}
+   o.alt=pool.concat(CR).map(c=>({sid:mpSid(c),cr:(c&&c.n)||''})).filter(c=>c.sid&&!own.has(c.sid)&&!seen.has(c.sid)&&seen.add(c.sid)).slice(0,12);}
   P.sets.push(o);});
  return{P,W,page,N};}
 async function mpGeo(locs){const k=(locs||[]).slice().sort().join('|');mpGeo.c=mpGeo.c||{};if(mpGeo.c[k])return mpGeo.c[k];
@@ -10112,7 +10115,7 @@ async function mpSend(){if(MPS.busy)return;const AG=window.__apGraph;const go=$(
  const {P,W,page}=mpPlan();if(!P.sets.length||!P.sets.some(s=>s.ads.length)){mpLog(I('alert','s')+'ยังไม่มีโฆษณาที่ใช้โพสต์จริงบนเพจ เลือกครีเอทีฟจากโพสต์ของเพจในขั้นครีเอทีฟก่อน','err');return;}
  if((MPOB[S.obj]||{}).pg&&!page){mpLog(I('alert','s')+'แคมเปญข้อความต้องรู้เพจ เลือกครีเอทีฟที่เป็นโพสต์จริงของเพจ','err');return;}
  if(S.btm==='life'&&!S.dE){mpLog(I('alert','s')+'งบตลอดอายุต้องมีวันจบ','err');return;}
- MPS.busy=true;if(go)go.disabled=true;const made={c:null,s:[],a:[]};
+ MPS.busy=true;if(go)go.disabled=true;const made={c:null,s:[],a:[]},MPUSED=new Set();
  try{mpLog(I('shield','s')+'ตรวจสิทธิ์สร้างโฆษณา (ads_management)…');let ok=await AG.hasPerm('ads_management');
   if(!ok){mpLog(I('lock','s')+'ขอสิทธิ์เพิ่มจาก Facebook (หน้าต่างอนุญาตจะเด้งขึ้น)');await AG.ask();ok=await AG.hasPerm('ads_management');}
   if(!ok)throw new Error('ยังไม่ได้รับสิทธิ์ ads_management · ถ้ากดอนุญาตแล้วยังไม่ได้ แอปอาจยังไม่ผ่าน App Review สำหรับสิทธิ์นี้ (ผู้ดูแลแอปและผู้ทดสอบใช้ได้ก่อน)');
@@ -10122,17 +10125,26 @@ async function mpSend(){if(MPS.busy)return;const AG=window.__apGraph;const go=$(
   for(const st of P.sets){const geo=await mpGeo(st.locs);if(geo.miss.length)mpLog(I('alert','s')+'หาพื้นที่ใน Meta ไม่เจอ: '+esc(geo.miss.join(', '))+(geo.g.countries?' · ใช้ทั้งประเทศไทยแทน':''),'warn');
    let gg=geo.g;if(st.zips&&st.zips.length){const zr=await mpZip(st.zips);if(zr.miss.length)mpLog(I('alert','s')+'หารหัสไปรษณีย์ใน Meta ไม่เจอ: '+esc(zr.miss.join(', ')),'warn');if(zr.R.length){gg=Object.assign({},gg.countries&&!(st.locs||[]).length?{}:gg,{zips:zr.R});if(gg.countries&&gg.zips)delete gg.countries;}}
    if(st.rads&&st.rads.length){gg=Object.assign({},gg.countries&&!(st.locs||[]).length?{}:gg,{custom_locations:mpRad(st.rads)});if(gg.custom_locations&&gg.countries)delete gg.countries;}
-   const body=Object.assign({},st,{campaign_id:c.id,targeting:Object.assign({geo_locations:gg},st.targeting)});delete body.ads;delete body.locs;delete body.zips;delete body.rads;if(RID){body.regional_regulated_categories=RID.cat;body.regional_regulation_identities=RID.ids;}
+   const body=Object.assign({},st,{campaign_id:c.id,targeting:Object.assign({geo_locations:gg},st.targeting)});delete body.ads;delete body.alt;delete body.want;delete body.locs;delete body.zips;delete body.rads;if(RID){body.regional_regulated_categories=RID.cat;body.regional_regulation_identities=RID.ids;}
    const a=await AG.post(acc+'/adsets',body);made.s.push(a.id);mpLog(I('check','s')+'สร้างชุดโฆษณา <b>'+esc(st.name)+'</b> · ID '+esc(a.id)+' (Paused)','ok');
    /* R887 one post Meta will not take (different page, or a post type that does not fit the objective) no longer stops the rest: it is skipped with the reason, the others go on */
    const pg0=body.promoted_object&&body.promoted_object.page_id;
-   for(const ad of st.ads){if(pg0&&String(ad.sid).split('_')[0]!==String(pg0)){mpLog(I('alert','s')+'ข้ามโฆษณา <b>'+esc(ad.name)+'</b>: โพสต์นี้อยู่คนละเพจกับเพจของแคมเปญข้อความ เลือกโพสต์จากเพจเดียวกัน','warn');(made.skip=made.skip||[]).push(ad.name);continue;}
-    let cr,d;try{cr=await AG.post(acc+'/adcreatives',{name:ad.name,object_story_id:ad.sid,contextual_multi_ads:{enroll_status:S.mad?'OPT_IN':'OPT_OUT'}});d=await AG.post(acc+'/ads',{name:ad.name,adset_id:a.id,creative:{creative_id:cr.id},status:'PAUSED'});}
-    catch(er){const m=String(er&&er.message||er);mpLog(I('alert','s')+'ข้ามโฆษณา <b>'+esc(ad.name)+'</b>'+(ad.cr?' ('+esc(ad.cr)+')':'')+': '+esc(m)+(/วัตถุประสงค์|objective/i.test(m)?' · โพสต์นี้น่าจะมีปุ่มไปเว็บ / ลิงก์ หรือเป็นโพสต์ที่ใช้กับแคมเปญทักแชทไม่ได้ ลองเลือกโพสต์วิดีโอหรือรูปธรรมดาแทน':''),'warn');(made.skip=made.skip||[]).push(ad.name);continue;}
-    made.a.push(d.id);
-    mpLog(I('check','s')+'สร้างโฆษณา <b>'+esc(ad.name)+'</b> · ID '+esc(d.id)+' (Paused)','ok');}}
+   const sameP=sid=>!pg0||String(sid).split('_')[0]===String(pg0);
+   const mk=async ad=>{const cr=await AG.post(acc+'/adcreatives',{name:ad.name,object_story_id:ad.sid,contextual_multi_ads:{enroll_status:S.mad?'OPT_IN':'OPT_OUT'}});return(await AG.post(acc+'/ads',{name:ad.name,adset_id:a.id,creative:{creative_id:cr.id},status:'PAUSED'})).id;};
+   const why=m=>/วัตถุประสงค์|objective/i.test(m)?' · โพสต์นี้น่าจะมีปุ่มหรือลิงก์ไปเว็บ หรือเป็นโพสต์ที่ใช้กับแคมเปญทักแชทไม่ได้':'';
+   let okN=0;const want=st.want||st.ads.length,failed=[];
+   for(const ad of st.ads){MPUSED.add(ad.sid);if(!sameP(ad.sid)){mpLog(I('alert','s')+'ข้ามโพสต์ของ <b>'+esc(ad.name)+'</b>: อยู่คนละเพจกับเพจของแคมเปญข้อความ','warn');(made.skip=made.skip||[]).push(ad.name);failed.push(ad);continue;}
+    try{const id=await mk(ad);made.a.push(id);okN++;mpLog(I('check','s')+'สร้างโฆษณา <b>'+esc(ad.name)+'</b> · ID '+esc(id)+' (Paused)','ok');}
+    catch(er){const m=String(er&&er.message||er);mpLog(I('alert','s')+'Meta ไม่รับโพสต์ของ <b>'+esc(ad.name)+'</b>'+(ad.cr?' ('+esc(ad.cr)+')':'')+': '+esc(m)+why(m),'warn');(made.skip=made.skip||[]).push(ad.name);failed.push(ad);}}
+   /* R888 top up to the planned count with spare posts */
+   let tries=0;for(const al of (st.alt||[])){if(okN>=want||tries>=8)break;if(MPUSED.has(al.sid)||!sameP(al.sid))continue;MPUSED.add(al.sid);tries++;
+    const base=failed.shift()||st.ads[0]||{name:st.name+' - ad'},op=base.sid?String(base.sid).split('_')[1]:'',np=al.sid.split('_')[1];
+    const nm=op&&base.name.includes(op)?base.name.split(op).join(np):(base.name+' '+(okN+1));
+    try{const id=await mk({name:nm,sid:al.sid});made.a.push(id);okN++;(made.sub=made.sub||[]).push(nm);mpLog(I('check','s')+'ใช้โพสต์สำรองแทน: สร้างโฆษณา <b>'+esc(nm)+'</b>'+(al.cr?' ('+esc(al.cr)+')':'')+' · ID '+esc(id)+' (Paused)','ok');}
+    catch(er){const m=String(er&&er.message||er);mpLog(I('alert','s')+'โพสต์สำรอง'+(al.cr?' ('+esc(al.cr)+')':'')+' ไม่ผ่านเหมือนกัน: '+esc(m),'warn');}}
+   if(okN<want)mpLog(I('alert','s')+'ชุด <b>'+esc(st.name)+'</b> ได้ '+okN+'/'+want+' โฆษณา โพสต์สำรองหมดแล้ว เพิ่มโพสต์วิดีโอหรือรูปจากเพจใน Ads Manager ให้ครบ','warn');else mpLog(I('check','s')+'ชุด <b>'+esc(st.name)+'</b> ครบ '+okN+'/'+want+' โฆษณา','ok');}
   const u='https://adsmanager.facebook.com/adsmanager/manage/campaigns?act='+encodeURIComponent(acc.replace('act_',''))+'&selected_campaign_ids='+encodeURIComponent(made.c);
-  mpLog(I('check','s')+'<b>เสร็จแล้ว</b> สร้าง 1 แคมเปญ, '+made.s.length+' ชุดโฆษณา, '+made.a.length+' โฆษณา'+(made.skip&&made.skip.length?' (ข้าม '+made.skip.length+' ชิ้น ดูเหตุผลด้านบน)':'')+' ทั้งหมดเป็น Paused · <a href="'+u+'" target="_blank" rel="noopener">เปิดใน Ads Manager '+I('ext','s')+'</a>','done');
+  mpLog(I('check','s')+'<b>เสร็จแล้ว</b> สร้าง 1 แคมเปญ, '+made.s.length+' ชุดโฆษณา, '+made.a.length+' โฆษณา'+(made.sub&&made.sub.length?' (ใช้โพสต์สำรองแทน '+made.sub.length+' ชิ้น ดูเหตุผลด้านบน)':made.skip&&made.skip.length?' (ข้าม '+made.skip.length+' ชิ้น ดูเหตุผลด้านบน)':'')+' ทั้งหมดเป็น Paused · <a href="'+u+'" target="_blank" rel="noopener">เปิดใน Ads Manager '+I('ext','s')+'</a>','done');
   W.forEach(w=>mpLog(I('bulb','s')+esc(w),'warn'));MPS.res={ok:1,made,u};toast('สร้างใน Meta แล้ว (Paused)',1);
  }catch(e){mpLog(I('alert','s')+'<b>หยุดที่ขั้นนี้:</b> '+esc(e.message||String(e)),'err');
   if(made.c)mpLog(I('bulb','s')+'สร้างไปแล้ว: แคมเปญ '+esc(made.c)+(made.s.length?' · ชุดโฆษณา '+made.s.map(esc).join(', '):'')+(made.a.length?' · โฆษณา '+made.a.length+' ชิ้น':'')+' (ทั้งหมด Paused) ลบหรือแก้ต่อได้ใน Ads Manager','warn');MPS.res={ok:0,made};}
@@ -18917,24 +18929,33 @@ const E=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','
 const N=n=>Math.round(n||0).toLocaleString('th-TH');const IC=(n,s)=>'<svg class="vi'+(s?' s':'')+'"><use href="#i-'+n+'"/></svg>';
 const L={rows:null,name:'',t:0,q:'',st:'',ch:'',own:'',tab:'list',pg:1,ps:50,err:''};
 function csv(t){const R=[];let r=[],f='',q=false;for(let i=0;i<t.length;i++){const c=t[i];if(q){if(c==='"'){if(t[i+1]==='"'){f+='"';i++;}else q=false;}else f+=c;}else if(c==='"')q=true;else if(c===','||c==='\t'){r.push(f);f='';}else if(c==='\n'||c==='\r'){if(c==='\r'&&t[i+1]==='\n')i++;r.push(f);f='';if(r.length>1||r[0])R.push(r);r=[];}else f+=c;}if(f||r.length){r.push(f);R.push(r);}return R;}
-function pdate(s){const m=String(s||'').match(/(\d{1,2})\/(\d{1,2})\/(\d{4})\s+(\d{1,2}):(\d{2})\s*(am|pm)?/i);if(!m){const d=Date.parse(s);return isNaN(d)?0:d;}let h=+m[4];const ap=(m[6]||'').toLowerCase();if(ap==='pm'&&h<12)h+=12;if(ap==='am'&&h===12)h=0;return new Date(+m[3],+m[2]-1,+m[1],h,+m[5]).getTime();}
+/* R888 Meta writes month/day/year (01/13/2026). The order is read from the whole file: a first number above 12 means day/month */
+let DMY=false;const DRE=/(\d{1,2})\/(\d{1,2})\/(\d{4})\s+(\d{1,2}):(\d{2})\s*(am|pm)?/i;
+function pdate(s){const m=String(s||'').match(DRE);if(!m){const d=Date.parse(s);return isNaN(d)?0:d;}let h=+m[4];const ap=(m[6]||'').toLowerCase();if(ap==='pm'&&h<12)h+=12;if(ap==='am'&&h===12)h=0;const dd=DMY?+m[1]:+m[2],mo=DMY?+m[2]:+m[1];return new Date(+m[3],mo-1,dd,h,+m[5]).getTime();}
+/* files saved before R888 were read as day/month: put them right (the true month sits in the day slot; an overflowed day pushed the year on by up to 2) */
+function refix(rows){const now=Date.now()+864e5;rows.forEach(r=>{if(!r.t)return;const d=new Date(r.t),mo=d.getDate(),M=d.getMonth(),Y=d.getFullYear(),h=d.getHours(),mi=d.getMinutes();for(let k=0;k<3;k++){const day=k*12+M+1;const t=new Date(Y-k,mo-1,day,h,mi);if(t.getDate()===day&&t.getTime()<=now){r.t=t.getTime();return;}}});return rows;}
 function parse(t){const R=csv(t.replace(/^\uFEFF/,''));if(R.length<2)throw new Error('ไฟล์ว่างหรืออ่านไม่ได้');const H=R[0].map(x=>x.trim().toLowerCase());
  const col=(...k)=>H.findIndex(h=>k.some(x=>h===x||h.includes(x)));const ix={t:col('สร้างเมื่อ','created'),n:col('ชื่อ','name'),src:col('แหล่งที่มา','source'),ch:col('ช่องทาง','channel'),st:col('ระยะ','stage'),own:col('เจ้าของ','owner'),lb:col('ป้ายกำกับ','label'),ph:col('โทรศัพท์','phone'),em:col('อีเมล','email'),fm:col('แบบฟอร์ม','form')};
  if(ix.st<0||ix.n<0)throw new Error('ไม่พบคอลัมน์ "ระยะ" หรือ "ชื่อ" ในไฟล์ ใช้ไฟล์ที่ดาวน์โหลดจากศูนย์ข้อมูลลูกค้า (มุมมองแบบตาราง)');
  const g=(r,i)=>i<0?'':(r[i]||'').trim();
+ DMY=ix.t>=0&&R.slice(1).some(r=>{const m=g(r,ix.t).match(DRE);return m&&+m[1]>12;});
  return R.slice(1).filter(r=>r.some(x=>x&&x.trim())).map(r=>{const lb=g(r,ix.lb).split(',').map(x=>x.trim()).filter(Boolean);const ad=lb.map(x=>(x.match(/^ad_id\.(\d+)/)||[])[1]).filter(Boolean);
   return{t:pdate(g(r,ix.t)),n:g(r,ix.n),src:g(r,ix.src),ch:g(r,ix.ch)||'-',st:stK(g(r,ix.st)),stT:g(r,ix.st),own:g(r,ix.own)||'-',lb:lb.filter(x=>!/^ad_id\./.test(x)),ad:ad[ad.length-1]||'',ph:g(r,ix.ph),em:g(r,ix.em)};});}
 const DB=()=>new Promise((ok,no)=>{const q=indexedDB.open('adpilot-leads',1);q.onupgradeneeded=()=>q.result.createObjectStore('f');q.onsuccess=()=>ok(q.result);q.onerror=()=>no(q.error);});
-async function put(v){const d=await DB();return new Promise(ok=>{const x=d.transaction('f','readwrite');x.objectStore('f').put(v,'last');x.oncomplete=()=>ok(1);x.onerror=()=>ok(0);});}
-async function get(){try{const d=await DB();return await new Promise(ok=>{const q=d.transaction('f').objectStore('f').get('last');q.onsuccess=()=>ok(q.result||null);q.onerror=()=>ok(null);});}catch(e){return null;}}
-async function del(){try{const d=await DB();d.transaction('f','readwrite').objectStore('f').delete('last');}catch(e){}}
+/* R888 Audi: each company keeps its own file. The key is the account set chosen at login */
+const coIds=()=>{try{const v=JSON.parse(localStorage.getItem('ap-live-accs')||'[]');return Array.isArray(v)?v.map(String):[];}catch(e){return[];}};
+const coKey=()=>'co:'+(coIds().slice().sort().join(',')||'_');
+const coName=()=>{const ids=coIds();try{if(ids.length&&typeof asName==='function')return asName(ids);}catch(e){}const a=window.__REAL&&window.__REAL.account;return(a&&a.name)||(ids.length?ids.length+' บัญชี':'');};
+async function put(v,k){const d=await DB();return new Promise(ok=>{const x=d.transaction('f','readwrite');x.objectStore('f').put(v,k||coKey());x.oncomplete=()=>ok(1);x.onerror=()=>ok(0);});}
+async function get(k){try{const d=await DB();return await new Promise(ok=>{const q=d.transaction('f').objectStore('f').get(k||coKey());q.onsuccess=()=>ok(q.result||null);q.onerror=()=>ok(null);});}catch(e){return null;}}
+async function del(k){try{const d=await DB();d.transaction('f','readwrite').objectStore('f').delete(k||coKey());}catch(e){}}
 function adIdx(){const R=window.__REAL||{};const A={},S={},C={};(R.campaigns||[]).forEach(c=>C[c.id]=c);(R.adsets||[]).forEach(a=>S[a.id]=a);(R.act0||[]).forEach(a=>A[a.id]=a);(R.ads||[]).forEach(a=>A[a.id]=a);return{A,S,C};}
 function adInfo(id,X){const a=X.A[id];if(!a)return null;const as=X.S[a.aid]||X.S[a.as]||X.S[a.adset_id]||null;const cid=a.cid||(as&&as.cid)||'';return{a,as,c:X.C[cid]||null};}
-function drop(){return'<section class="card ld-drop" id="ldDrop"><span class="ld-di">'+IC('download')+'</span><div><h2>นำเข้าไฟล์จากศูนย์ข้อมูลลูกค้าของ Meta</h2><ol><li>เปิด Meta Business Suite › ศูนย์ข้อมูลลูกค้า</li><li>กด "มุมมองแบบตาราง" แล้วกดปุ่มดาวน์โหลด (มุมขวาบน)</li><li>ลากไฟล์ .csv มาวางตรงนี้ หรือกดเลือกไฟล์</li></ol><p class="ld-pv">'+IC('lock','s')+'ไฟล์เก็บไว้ในเบราว์เซอร์เครื่องนี้เท่านั้น ไม่ส่งขึ้นเซิร์ฟเวอร์</p></div><label class="btn pri ld-pick">'+IC('plus','s')+'เลือกไฟล์<input type="file" id="ldFile" accept=".csv,text/csv" hidden></label>'+(L.err?'<p class="ld-err">'+IC('alert','s')+E(L.err)+'</p>':'')+'</section>';}
+function drop(){return'<section class="card ld-drop" id="ldDrop"><span class="ld-di">'+IC('download')+'</span><div><h2>นำเข้าไฟล์ลูกค้าของ '+E(coName()||'บริษัทนี้')+'</h2><p class="ld-co">แต่ละบริษัทเก็บไฟล์แยกกัน ไฟล์ที่นำเข้าตอนนี้จะผูกกับบัญชีที่เลือกอยู่</p><ol><li>เปิด Meta Business Suite › ศูนย์ข้อมูลลูกค้า</li><li>กด "มุมมองแบบตาราง" แล้วกดปุ่มดาวน์โหลด (มุมขวาบน)</li><li>ลากไฟล์ .csv มาวางตรงนี้ หรือกดเลือกไฟล์</li></ol><p class="ld-pv">'+IC('lock','s')+'ไฟล์เก็บไว้ในเบราว์เซอร์เครื่องนี้เท่านั้น ไม่ส่งขึ้นเซิร์ฟเวอร์</p></div><label class="btn pri ld-pick">'+IC('plus','s')+'เลือกไฟล์<input type="file" id="ldFile" accept=".csv,text/csv" hidden></label>'+(L.err?'<p class="ld-err">'+IC('alert','s')+E(L.err)+'</p>':'')+'</section>';}
 function view(){const B=document.getElementById('ldBody');if(!B)return;if(!L.rows){B.innerHTML=drop();return;}
  const R=L.rows,cnt={new:0,qual:0,conv:0,lost:0};R.forEach(r=>cnt[r.st]=(cnt[r.st]||0)+1);const tot=R.length;const ts=R.map(r=>r.t).filter(Boolean);const d0=Math.min(...ts),d1=Math.max(...ts);
  const fd=t=>t?new Date(t).toLocaleDateString('th-TH',{day:'numeric',month:'short',year:'2-digit'}):'-';
- let h='<div class="ld-top"><span class="ld-f">'+IC('doc','s')+'<b>'+E(L.name)+'</b><small>'+N(tot)+' คน · ลูกค้าเข้ามา '+fd(d0)+' – '+fd(d1)+' · นำเข้าเมื่อ '+new Date(L.t).toLocaleString('th-TH',{dateStyle:'medium',timeStyle:'short'})+'</small></span><label class="btn sec sm">'+IC('refresh','s')+'นำเข้าไฟล์ใหม่<input type="file" id="ldFile" accept=".csv,text/csv" hidden></label><button type="button" class="btn sec sm" data-ld="clear">'+IC('trash','s')+'ลบไฟล์</button></div>';
+ let h='<div class="ld-top"><span class="ld-f"><span class="ld-cb">'+IC('building','s')+E(coName())+'</span>'+IC('doc','s')+'<b>'+E(L.name)+'</b><small>'+N(tot)+' คน · ลูกค้าเข้ามา '+fd(d0)+' – '+fd(d1)+' · นำเข้าเมื่อ '+new Date(L.t).toLocaleString('th-TH',{dateStyle:'medium',timeStyle:'short'})+'</small></span><label class="btn sec sm">'+IC('refresh','s')+'นำเข้าไฟล์ใหม่<input type="file" id="ldFile" accept=".csv,text/csv" hidden></label><button type="button" class="btn sec sm" data-ld="clear">'+IC('trash','s')+'ลบไฟล์</button></div>';
  h+='<div class="ld-fun">'+ST.map((s,i)=>{const n=cnt[s[0]]||0;const pr=i?(cnt[ST[i-1][0]]+n+(i===1?cnt.conv:0)):tot;const reach=i===0?tot:i===1?cnt.qual+cnt.conv:cnt.conv;const rate=i===0?'':' · '+(tot?(reach/tot*100).toFixed(1):0)+'% ของทั้งหมด';
   return'<button type="button" class="ld-k'+(L.st===s[0]?' on':'')+'" data-ldst="'+s[0]+'" style="--lc:'+s[2]+'"><small>'+s[1]+'</small><b>'+N(n)+'</b><em>'+(i===0?'ยังไม่ขยับ':i===1?'มาถึงขั้นนี้หรือเลยไป '+N(reach)+' คน':'ปิดการขายได้')+rate+'</em></button>'+(i<2?'<span class="ld-ar">'+IC('arrow','s')+'</span>':'');}).join('')+'</div>';
  h+='<div class="dtabs ld-tabs" role="tablist">'+[['list','รายชื่อ','users'],['ad','ตามแคมเปญ / โฆษณา','layers'],['who','ตามช่องทางและผู้ดูแล','msg']].map(x=>'<button type="button" role="tab" data-ldt="'+x[0]+'" class="'+(L.tab===x[0]?'on':'')+'" aria-selected="'+(L.tab===x[0])+'">'+IC(x[2],'s')+x[1]+'</button>').join('')+'</div>';
@@ -18947,26 +18968,61 @@ function list(){const F=filt().sort((a,b)=>b.t-a.t),X=adIdx();const pgs=Math.max
  +'<select class="inp" id="ldCh" aria-label="ช่องทาง"><option value="">ทุกช่องทาง</option>'+chs.map(c=>'<option'+(L.ch===c?' selected':'')+'>'+E(c)+'</option>').join('')+'</select>'
  +'<select class="inp" id="ldOw" aria-label="ผู้ดูแล"><option value="">ทุกผู้ดูแล</option>'+ows.map(c=>'<option'+(L.own===c?' selected':'')+'>'+E(c)+'</option>').join('')+'</select><span class="ld-n">'+N(F.length)+' คน</span></div>'
  +'<div class="ld-tw"><table class="ld-t"><thead><tr><th>วันที่เพิ่ม</th><th>ชื่อ</th><th>ระยะ</th><th>ช่องทาง</th><th>แหล่งที่มา</th><th>ผู้ดูแล</th><th>มาจากโฆษณา</th><th>ป้าย</th></tr></thead><tbody>'
- +P.map(r=>{const ai=r.ad?adInfo(r.ad,X):null;const s=ST.find(x=>x[0]===r.st)||['lost',r.stT||'-','#64748b'];
-  return'<tr><td>'+(r.t?new Date(r.t).toLocaleString('th-TH',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}):'-')+'</td><td><b>'+E(r.n)+'</b>'+(r.ph?'<small>'+E(r.ph)+'</small>':'')+'</td><td><span class="ld-s" style="--lc:'+s[2]+'">'+E(s[1])+'</span></td><td>'+E(r.ch)+'</td><td>'+E(r.src)+'</td><td>'+E(r.own==='Unassigned'?'ยังไม่กำหนด':r.own)+'</td><td>'+(ai?'<span class="ld-ad" title="'+E(ai.c?ai.c.n:'')+'">'+E(ai.a.n||r.ad)+'</span>':r.ad?'<code>'+E(r.ad)+'</code>':'<span class="mut">-</span>')+'</td><td>'+r.lb.slice(0,3).map(x=>'<span class="ld-lb">'+E(x)+'</span>').join('')+(r.lb.length>3?'<span class="ld-lb">+'+(r.lb.length-3)+'</span>':'')+'</td></tr>';}).join('')
+ +P.map(r=>{const ai=r.ad?info(r.ad,X):null;const s=ST.find(x=>x[0]===r.st)||['lost',r.stT||'-','#64748b'];
+  return'<tr><td>'+(r.t?new Date(r.t).toLocaleString('th-TH',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}):'-')+'</td><td><b>'+E(r.n)+'</b>'+(r.ph?'<small>'+E(r.ph)+'</small>':'')+'</td><td><span class="ld-s" style="--lc:'+s[2]+'">'+E(s[1])+'</span></td><td>'+E(r.ch)+'</td><td>'+E(r.src)+'</td><td>'+E(r.own==='Unassigned'?'ยังไม่กำหนด':r.own)+'</td><td>'+(ai?'<span class="ld-ad" title="'+E(ai.n||r.ad)+'">'+E(ai.n||r.ad)+'</span><small class="ld-ad">'+E([ai.sn,ai.cn].filter(Boolean).join(' · '))+'</small>':r.ad?'<code>'+E(r.ad)+'</code>':'<span class="mut">-</span>')+'</td><td>'+r.lb.slice(0,3).map(x=>'<span class="ld-lb">'+E(x)+'</span>').join('')+(r.lb.length>3?'<span class="ld-lb">+'+(r.lb.length-3)+'</span>':'')+'</td></tr>';}).join('')
  +'</tbody></table></div>'+(pgs>1?'<div class="ld-pg"><button type="button" class="btn sec sm" data-ldp="-1"'+(L.pg<=1?' disabled':'')+'>ก่อนหน้า</button><span>หน้า '+L.pg+' / '+pgs+'</span><button type="button" class="btn sec sm" data-ldp="1"'+(L.pg>=pgs?' disabled':'')+'>ถัดไป</button></div>':'')+'</section>';return h;}
-function byAd(){const X=adIdx(),G={};let miss=0;filt().forEach(r=>{const ai=r.ad?adInfo(r.ad,X):null;let k,n,sp=null,sub='';if(ai&&ai.c){k='c'+ai.c.id;n=ai.c.n;sp=ai.c.sp;sub=ai.c.acc||'';}else if(r.ad){k='a'+r.ad;n='Ad ID '+r.ad;sub='ไม่พบในข้อมูลโฆษณาช่วงที่เปิดอยู่';miss++;}else{k='none';n=r.src==='ออร์แกนิก'||r.src==='โดยตรง'?'ไม่ได้มาจากโฆษณา ('+r.src+')':'ไม่รู้ว่ามาจากโฆษณาไหน';}
-  const g=G[k]||(G[k]={n,sub,sp,new:0,qual:0,conv:0,lost:0,tot:0});g[r.st]++;g.tot++;});
- const L2=Object.values(G).sort((a,b)=>b.conv-a.conv||b.qual-a.qual||b.tot-a.tot);const R=window.__REAL&&window.__REAL.range;
- return'<section class="card ld-card"><p class="ld-note">'+IC('bulb','s')+'จับคู่จากป้าย ad_id ที่ Meta ติดให้แต่ละคน ต้นทุนใช้ยอดใช้จ่ายของแคมเปญในช่วงวันที่ที่เปิดดูอยู่'+(R?' ('+E(R.since)+' – '+E(R.until)+')':'')+' ถ้าช่วงไม่ตรงกับวันที่ลูกค้าเข้ามา ตัวเลขต้นทุนจะคลาดเคลื่อน'+(miss?' · มี '+N(miss)+' คนที่ Ad ID ไม่อยู่ในข้อมูลโฆษณาที่โหลดไว้ ลองเลือกช่วงวันที่ให้กว้างขึ้น':'')+'</p><div class="ld-tw"><table class="ld-t ld-ta"><thead><tr><th>แคมเปญ</th><th>ทั้งหมด</th><th>มาใหม่</th><th>มีคุณสมบัติ</th><th>สร้างคอนเวอร์ชันแล้ว</th><th>% ปิดการขาย</th><th>ต้นทุน/มีคุณสมบัติ</th><th>ต้นทุน/ปิดการขาย</th></tr></thead><tbody>'
- +L2.map(g=>{const q=g.qual+g.conv;return'<tr><td><b>'+E(g.n)+'</b>'+(g.sub?'<small>'+E(g.sub)+'</small>':'')+'</td><td>'+N(g.tot)+'</td><td>'+N(g.new)+'</td><td>'+N(g.qual)+'</td><td><b>'+N(g.conv)+'</b></td><td>'+(g.tot?(g.conv/g.tot*100).toFixed(1)+'%':'-')+'</td><td>'+(g.sp&&q?N(g.sp/q)+' ฿':'-')+'</td><td>'+(g.sp&&g.conv?N(g.sp/g.conv)+' ฿':'-')+'</td></tr>';}).join('')+'</tbody></table></div></section>';}
+/* R888 Audi: every Ad ID must say which ad, ad set and campaign it is. Names and spend come from Meta by Ad ID (one call per 50 ads),
+   spend over the same dates as the file, cached per company for 6 h */
+const AD={m:{},rg:null,t:0,busy:0,err:''};
+const adKey=()=>'ap-ldad-'+coKey();
+const ymd=t=>{const d=new Date(t);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');};
+function adRange(){const ts=L.rows.map(r=>r.t).filter(Boolean);if(!ts.length)return null;return{since:ymd(Math.min(...ts)),until:ymd(Math.min(Math.max(...ts),Date.now()))};}
+async function adSync(force){const ids=[...new Set(L.rows.map(r=>r.ad).filter(Boolean))];if(!ids.length)return;const rg=adRange(),sig=rg?rg.since+'|'+rg.until:'';const key=L.key;
+ let c=null;try{c=JSON.parse(localStorage.getItem(adKey())||'null');}catch(e){}
+ if(c&&c.m){AD.m=c.m;AD.rg=c.rg;AD.t=c.t;}
+ if(!force&&c&&c.sig===sig&&Date.now()-c.t<6*3600e3&&ids.every(i=>c.m[i])){view();return;}
+ const G=window.__apGraph;if(!G||!G.on()){AD.err='off';view();return;}if(AD.busy)return;AD.busy=1;AD.err='';view();
+ const m={},fl='name,effective_status,account_id,adset{id,name},campaign{id,name}'+(rg?',insights.time_range('+JSON.stringify(rg)+'){spend}':'');
+ const take=a=>{if(!a||!a.id)return;const ins=a.insights&&a.insights.data&&a.insights.data[0];m[a.id]={n:a.name||'',st:a.effective_status||'',acc:a.account_id||'',s:a.adset?a.adset.id:'',sn:a.adset?a.adset.name:'',c:a.campaign?a.campaign.id:'',cn:a.campaign?a.campaign.name:'',sp:ins?+ins.spend||0:0};};
+ try{for(let i=0;i<ids.length;i+=50){const part=ids.slice(i,i+50);
+   try{const j=await G.get('',{ids:part.join(','),fields:fl});Object.values(j||{}).forEach(take);}
+   catch(e){for(const id of part){try{take(await G.get(id,{fields:fl}));}catch(_){}}}
+   part.forEach(id=>{if(!m[id])m[id]={x:1};});}
+  AD.m=m;AD.rg=rg;AD.t=Date.now();if(L.key===key)try{localStorage.setItem(adKey(),JSON.stringify({m,rg,sig,t:AD.t}));}catch(e){}
+ }catch(e){AD.err=e.message||String(e);}AD.busy=0;if(L.key===key)view();}
+function info(id,X){const g=AD.m[id];if(g&&!g.x)return g;const o=adInfo(id,X);if(!o)return null;return{n:o.a.n||'',s:o.as?o.as.id:'',sn:o.as?o.as.n||'':'',c:o.c?o.c.id:'',cn:o.c?o.c.n||'':'',sp:null,old:o.c?o.c.sp:null};}
+function syncNote(){const ids=new Set(L.rows.map(r=>r.ad).filter(Boolean));if(!ids.size)return'';
+ if(AD.busy)return'<span class="ld-sy">'+IC('refresh','s')+'กำลังดึงชื่อโฆษณา ชุดโฆษณา และแคมเปญจาก Meta ('+N(ids.size)+' โฆษณา)…</span>';
+ if(AD.err==='off'&&!AD.t)return'<span class="ld-sy">'+IC('alert','s')+'ยังไม่ได้เชื่อม Facebook จึงดึงชื่อโฆษณาจาก Meta ไม่ได้ แสดงเท่าที่มีในข้อมูลที่โหลดไว้</span>';
+ return'<span class="ld-sy">'+IC('check','s')+(AD.t?'ดึงชื่อจาก Meta แล้ว '+new Date(AD.t).toLocaleString('th-TH',{dateStyle:'medium',timeStyle:'short'}):'ยังไม่ได้ดึงชื่อจาก Meta')+(AD.err&&AD.err!=='off'?' · ดึงไม่สำเร็จ: '+E(AD.err):'')+'</span><button type="button" class="btn sec sm" data-ld="sync">'+IC('refresh','s')+'ดึงใหม่</button>';}
+function byAd(){const X=adIdx(),G={},lv=L.lv||'c';let miss=0;
+ filt().forEach(r=>{const ai=r.ad?info(r.ad,X):null;let k,n,sub='';
+  if(ai&&(lv==='a'||(lv==='s'?ai.s:ai.c))){if(lv==='c'){k='c'+ai.c;n=ai.cn||'แคมเปญ '+ai.c;}else if(lv==='s'){k='s'+ai.s;n=ai.sn||'ชุดโฆษณา '+ai.s;sub=ai.cn;}else{k='a'+r.ad;n=ai.n||'Ad ID '+r.ad;sub=[ai.sn,ai.cn].filter(Boolean).join(' · ');}}
+  else if(r.ad){k='x'+r.ad;n='Ad ID '+r.ad;sub=AD.busy?'กำลังหาใน Meta…':AD.t?'หาใน Meta ไม่เจอ (โฆษณาถูกลบ หรืออยู่ในบัญชีที่ไม่ได้เชื่อม)':'ยังไม่ได้ดึงชื่อจาก Meta';miss++;}
+  else{k='none';n=r.src==='ออร์แกนิก'||r.src==='โดยตรง'?'ไม่ได้มาจากโฆษณา ('+r.src+')':'ไม่รู้ว่ามาจากโฆษณาไหน';}
+  const g=G[k]||(G[k]={n,sub,ads:{},old:null,new:0,qual:0,conv:0,lost:0,tot:0});g[r.st]++;g.tot++;if(ai&&r.ad){g.ads[r.ad]=ai.sp;if(ai.old!=null&&lv==='c')g.old=ai.old;}});
+ const L2=Object.values(G).map(g=>{const v=Object.values(g.ads).filter(x=>x!=null);g.sp=v.length?v.reduce((a,b)=>a+b,0):g.old;g.approx=!v.length&&g.old!=null;return g;}).sort((a,b)=>b.conv-a.conv||b.qual-a.qual||b.tot-a.tot);
+ const rg=AD.rg,R=window.__REAL&&window.__REAL.range,anyOld=L2.some(g=>g.approx);
+ const lvN={c:'แคมเปญ',s:'ชุดโฆษณา',a:'โฆษณา'};
+ return'<section class="card ld-card"><div class="ld-bar"><div class="seg ld-lv" role="group" aria-label="ดูตาม">'+Object.entries(lvN).map(([k2,v])=>'<button type="button" data-ldlv="'+k2+'" class="'+(lv===k2?'on':'')+'" aria-pressed="'+(lv===k2)+'">'+v+'</button>').join('')+'</div>'+syncNote()+'</div>'
+ +'<p class="ld-note">'+IC('bulb','s')+'จับคู่จากป้าย ad_id ที่ Meta ติดให้ลูกค้าแต่ละคน'+(rg?' · ยอดใช้จ่ายคิดช่วงเดียวกับไฟล์ ('+E(rg.since)+' ถึง '+E(rg.until)+')':'')+(anyOld?' · แถวที่มี ~ ใช้ยอดของช่วงที่เปิดดูอยู่'+(R?' ('+E(R.since)+' ถึง '+E(R.until)+')':'')+' จึงอาจคลาดเคลื่อน':'')+(miss?' · มี '+N(miss)+' คนที่ยังไม่รู้ชื่อโฆษณา':'')+'</p>'
+ +'<div class="ld-tw"><table class="ld-t ld-ta"><thead><tr><th>'+lvN[lv]+'</th><th>ทั้งหมด</th><th>มาใหม่</th><th>มีคุณสมบัติ</th><th>สร้างคอนเวอร์ชันแล้ว</th><th>% ปิดการขาย</th><th>ใช้ไป</th><th>ต้นทุน/มีคุณสมบัติ</th><th>ต้นทุน/ปิดการขาย</th></tr></thead><tbody>'
+ +L2.map(g=>{const q=g.qual+g.conv,ap=g.approx?'~':'';return'<tr><td><b>'+E(g.n)+'</b>'+(g.sub?'<small>'+E(g.sub)+'</small>':'')+'</td><td>'+N(g.tot)+'</td><td>'+N(g.new)+'</td><td>'+N(g.qual)+'</td><td><b>'+N(g.conv)+'</b></td><td>'+(g.tot?(g.conv/g.tot*100).toFixed(1)+'%':'-')+'</td><td>'+(g.sp!=null?ap+N(g.sp)+' ฿':'-')+'</td><td>'+(g.sp&&q?ap+N(g.sp/q)+' ฿':'-')+'</td><td>'+(g.sp&&g.conv?ap+N(g.sp/g.conv)+' ฿':'-')+'</td></tr>';}).join('')+'</tbody></table></div></section>';}
 function byWho(){const grp=(key,lab)=>{const G={};filt().forEach(r=>{const k=key(r);const g=G[k]||(G[k]={k,new:0,qual:0,conv:0,lost:0,tot:0});g[r.st]++;g.tot++;});return'<div><h3>'+lab+'</h3><table class="ld-t"><thead><tr><th></th><th>ทั้งหมด</th><th>มาใหม่</th><th>มีคุณสมบัติ</th><th>ปิดการขาย</th><th>%</th></tr></thead><tbody>'+Object.values(G).sort((a,b)=>b.tot-a.tot).map(g=>'<tr><td><b>'+E(g.k==='Unassigned'?'ยังไม่กำหนด':g.k)+'</b></td><td>'+N(g.tot)+'</td><td>'+N(g.new)+'</td><td>'+N(g.qual)+'</td><td>'+N(g.conv)+'</td><td>'+(g.tot?(g.conv/g.tot*100).toFixed(1)+'%':'-')+'</td></tr>').join('')+'</tbody></table></div>';};
  return'<section class="card ld-card ld-g2">'+grp(r=>r.ch,'ตามช่องทาง')+grp(r=>r.src||'-','ตามแหล่งที่มา')+grp(r=>r.own,'ตามผู้ดูแล')+'</section>';}
-async function load(file){L.err='';try{const t=await file.text();const rows=parse(t);L.rows=rows;L.name=file.name;L.t=Date.now();L.pg=1;L.st='';await put({rows,name:L.name,t:L.t});}catch(e){L.err=e.message||String(e);}view();}
+async function load(file){L.err='';try{const t=await file.text();const rows=parse(t);L.rows=rows;L.name=file.name;L.t=Date.now();L.pg=1;L.st='';await put({rows,name:L.name,t:L.t,v:2});}catch(e){L.err=e.message||String(e);}view();if(L.rows)adSync(1);}
 document.addEventListener('change',e=>{const t=e.target;if(t.id==='ldFile'&&t.files&&t.files[0]){load(t.files[0]);return;}if(t.id==='ldSt'){L.st=t.value;L.pg=1;view();}else if(t.id==='ldCh'){L.ch=t.value;L.pg=1;view();}else if(t.id==='ldOw'){L.own=t.value;L.pg=1;view();}});
 let qT=0;document.addEventListener('input',e=>{if(e.target.id!=='ldQ')return;L.q=e.target.value;L.pg=1;clearTimeout(qT);qT=setTimeout(()=>{view();const q=document.getElementById('ldQ');if(q){q.focus();q.setSelectionRange(q.value.length,q.value.length);}},250);});
-document.addEventListener('click',e=>{const t=e.target.closest('#v-leads [data-ldst],#v-leads [data-ldt],#v-leads [data-ldp],#v-leads [data-ld]');if(!t)return;const d=t.dataset;
+document.addEventListener('click',e=>{const t=e.target.closest('#v-leads [data-ldst],#v-leads [data-ldt],#v-leads [data-ldp],#v-leads [data-ld],#v-leads [data-ldlv]');if(!t)return;const d=t.dataset;
+ if(d.ldlv){L.lv=d.ldlv;view();return;}if(d.ld==='sync'){adSync(1);return;}
  if(d.ldst){L.st=L.st===d.ldst?'':d.ldst;L.pg=1;L.tab='list';view();return;}if(d.ldt){L.tab=d.ldt;view();return;}if(d.ldp){L.pg+=+d.ldp;view();document.getElementById('v-leads').scrollIntoView({block:'start'});return;}
- if(d.ld==='clear'){if(!confirm('ลบไฟล์ลูกค้าออกจากเครื่องนี้?'))return;del();L.rows=null;view();}});
+ if(d.ld==='clear'){if(!confirm('ลบไฟล์ลูกค้าของ '+coName()+' ออกจากเครื่องนี้?'))return;del();try{localStorage.removeItem(adKey());}catch(_){}AD.m={};AD.t=0;AD.rg=null;L.rows=null;view();}});
 document.addEventListener('dragover',e=>{if(e.target.closest&&e.target.closest('#v-leads')){e.preventDefault();const d=document.getElementById('ldDrop');if(d)d.classList.add('ov');}});
 document.addEventListener('dragleave',e=>{const d=document.getElementById('ldDrop');if(d&&!d.contains(e.relatedTarget))d.classList.remove('ov');});
 document.addEventListener('drop',e=>{if(!(e.target.closest&&e.target.closest('#v-leads')))return;e.preventDefault();const f=e.dataTransfer&&e.dataTransfer.files&&e.dataTransfer.files[0];if(f)load(f);});
-let first=true;window.__leadsRoute=async()=>{if(first){first=false;const v=await get();if(v&&v.rows){L.rows=v.rows;L.name=v.name;L.t=v.t;}}view();};})();
+window.__leadsRoute=async()=>{const k=coKey();if(L.key!==k){L.key=k;L.rows=null;L.tab=L.tab||'list';let v=await get(k);
+  if(!v){const old=await get('last');if(old&&old.rows){v=old;await put(old,k);await del('last');}}
+  if(v&&v.rows){if(v.v!==2){refix(v.rows);v.v=2;put(v,k);}L.rows=v.rows;L.name=v.name;L.t=v.t;}}view();if(L.rows)adSync();};})();
 </script>
 <style id="ldCSS">
 /* R885 customers by stage */
@@ -19003,6 +19059,13 @@ html body .ld-ad{display:inline-block;max-width:260px;overflow:hidden;text-overf
 html body .ld-lb{display:inline-block;margin:0 4px 4px 0;padding:1px 8px;border-radius:8px;background:#f3f0ff;font-size:11px;color:#3b3764;white-space:nowrap}
 html body .ld-pg{display:flex;gap:10px;align-items:center;justify-content:center;margin-top:12px;font-size:13px;color:#5f5b80}
 html body .ld-note{display:flex;gap:6px;align-items:flex-start;margin:0 0 12px;font-size:12.5px;line-height:1.6;color:#5f5b80}
+html body .ld-cb{display:inline-flex;gap:5px;align-items:center;padding:3px 10px;border-radius:999px;background:#efebff;color:#3d2bb3;font-size:12px;font-weight:600}
+html body .ld-co{margin:-4px 0 8px;font-size:13px;color:#5f5b80}
+html body .ld-sy{display:inline-flex;gap:6px;align-items:center;font-size:12.5px;color:#5f5b80;margin-left:auto}
+html body .ld-lv{display:inline-flex;gap:2px;padding:3px;border-radius:12px;background:#f3f0ff}html body .ld-lv button{border:0;background:none;font:inherit;font-size:13px;padding:6px 14px;border-radius:9px;color:#3b3764;cursor:pointer}
+html:not(#_):not(#_) body .ld-lv button.on{background:#fff;color:#3d2bb3;font-weight:600;box-shadow:0 1px 3px rgba(30,27,75,.12)}
+html body .ld-t td small.ld-ad{display:block;max-width:260px}
+html[data-theme="dark"] body .ld-cb{background:#221d3d;color:#d9ceff}html[data-theme="dark"] body .ld-co,html[data-theme="dark"] body .ld-sy{color:#a9a3cc}html[data-theme="dark"] body .ld-lv{background:#1c1830}html[data-theme="dark"] body .ld-lv button{color:#d6d2ec}html[data-theme="dark"]:not(#_):not(#_) body .ld-lv button.on{background:#2c2840;color:#fff}
 html body .ld-g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}html body .ld-g2 h3{margin:0 0 8px;font-size:15px;color:#1e1b4b}
 @media (max-width:760px){html body .ld-fun{flex-direction:column}html body .ld-ar{transform:rotate(90deg)}html body .ld-k b{font-size:22px}}
 html[data-theme="dark"] body .ld-drop{background:#111017;border-color:#3a3452}html[data-theme="dark"] body .ld-drop h2,html[data-theme="dark"] body .ld-f,html[data-theme="dark"] body .ld-k b,html[data-theme="dark"] body .ld-t,html[data-theme="dark"] body .ld-g2 h3,html[data-theme="dark"] body .ld-q input{color:#eceaf6}
