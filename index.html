@@ -18929,7 +18929,7 @@ const EX=[['unq','ไม่เข้าเกณฑ์','#c2410c','#9a3412'],['s
 const stK=v=>{v=String(v||'').trim().toLowerCase();if(/ไม่เข้าเกณฑ์|disqualif|unqualif/.test(v))return'unq';if(/ไม่ดำเนินการต่อ|not pursu|no longer|lost/.test(v))return'stop';if(/คอนเวอร์ชั่น|คอนเวอร์ชัน|convert/.test(v))return'conv';if(/คุณสมบัติ|qualif/.test(v))return'qual';if(/ไม่มีคุณสมบัติ|not qual|lost|ไม่สำเร็จ/.test(v))return'lost';return'new';};
 const E=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const N=n=>Math.round(n||0).toLocaleString('th-TH');const IC=(n,s)=>'<svg class="vi'+(s?' s':'')+'"><use href="#i-'+n+'"/></svg>';
-const L={rows:null,name:'',t:0,q:'',st:'',ch:'',own:'',tab:'list',pg:1,ps:50,err:''};
+const L={rows:null,name:'',t:0,q:'',st:'',ch:'',own:'',tab:'sum',pg:1,ps:50,err:''};
 function csv(t){const R=[];let r=[],f='',q=false;for(let i=0;i<t.length;i++){const c=t[i];if(q){if(c==='"'){if(t[i+1]==='"'){f+='"';i++;}else q=false;}else f+=c;}else if(c==='"')q=true;else if(c===','||c==='\t'){r.push(f);f='';}else if(c==='\n'||c==='\r'){if(c==='\r'&&t[i+1]==='\n')i++;r.push(f);f='';if(r.length>1||r[0])R.push(r);r=[];}else f+=c;}if(f||r.length){r.push(f);R.push(r);}return R;}
 /* R888 Meta writes month/day/year (01/13/2026). The order is read from the whole file: a first number above 12 means day/month */
 let DMY=false;const DRE=/(\d{1,2})\/(\d{1,2})\/(\d{4})\s+(\d{1,2}):(\d{2})\s*(am|pm)?/i;
@@ -18962,8 +18962,8 @@ function view(){const B=document.getElementById('ldBody');if(!B)return;if(!L.row
   return'<button type="button" class="ld-k'+(L.st===s[0]?' on':'')+'" data-ldst="'+s[0]+'" style="--lc:'+s[2]+'"><small>'+s[1]+'</small><b>'+N(n)+'</b><em>'+(i===0?'ยังไม่ขยับ':i===1?'มาถึงขั้นนี้หรือเลยไป '+N(reach)+' คน':'ปิดการขายได้')+rate+'</em></button>'+(i<2?'<span class="ld-ar">'+IC('arrow','s')+'</span>':'');}).join('')+'</div>'
   +'<div class="ld-ex"><span class="ld-exl">ออกจากขั้นตอน</span>'+EX.map(s=>'<button type="button" class="ld-k2'+(L.st===s[0]?' on':'')+'" data-ldst="'+s[0]+'" style="--lc:'+s[2]+'"><small>'+s[1]+'</small><b>'+N(cnt[s[0]]||0)+'</b></button>').join('')
   +(!(cnt.unq||cnt.stop)?'<span class="ld-exh">'+IC('bulb','s')+'ไฟล์แรกที่ Meta ให้ดาวน์โหลดไม่มี 2 ระยะนี้ ในศูนย์ข้อมูลลูกค้าให้กดปุ่ม ... เลือก "ไม่เข้าเกณฑ์" และ "ไม่ดำเนินการต่อ" ดาวน์โหลดทีละอัน แล้วอัปเข้ามา (เลือกหลายไฟล์พร้อมกันได้) ระบบรวมให้เอง</span>':'')+'</div>';
- h+='<div class="dtabs ld-tabs" role="tablist">'+[['list','รายชื่อ','users'],['ad','ตามแคมเปญ / โฆษณา','layers'],['who','ตามช่องทางและผู้ดูแล','msg']].map(x=>'<button type="button" role="tab" data-ldt="'+x[0]+'" class="'+(L.tab===x[0]?'on':'')+'" aria-selected="'+(L.tab===x[0])+'">'+IC(x[2],'s')+x[1]+'</button>').join('')+'</div>';
- h+=L.tab==='ad'?byAd():L.tab==='who'?byWho():list();B.innerHTML=h;}
+ h+='<div class="dtabs ld-tabs" role="tablist">'+[['sum','แดชบอร์ด','chart'],['ad','ตามแคมเปญ / โฆษณา','layers'],['who','ตามช่องทางและผู้ดูแล','msg'],['list','รายชื่อ','users']].map(x=>'<button type="button" role="tab" data-ldt="'+x[0]+'" class="'+(L.tab===x[0]?'on':'')+'" aria-selected="'+(L.tab===x[0])+'">'+IC(x[2],'s')+x[1]+'</button>').join('')+'</div>';
+ h+=L.tab==='sum'?bySum():L.tab==='ad'?byAd():L.tab==='who'?byWho():list();B.innerHTML=h;}
 function filt(){const q=L.q.trim().toLowerCase();const PM=L.pgf?pgMain():'';const na=r=>(r.ads&&r.ads.length)||(r.ad?1:0);return L.rows.filter(r=>(!L.pgf||pgOf(r,PM).id===L.pgf)&&(!L.na||(L.na==='1'?na(r)===1:na(r)>=2))&&(!L.st||r.st===L.st)&&(!L.ch||r.ch===L.ch)&&(!L.own||r.own===L.own)&&(!q||r.n.toLowerCase().includes(q)||r.ph.includes(q)||r.ad.includes(q)||r.lb.some(x=>x.toLowerCase().includes(q))));}
 function list(){const F=filt().sort((a,b)=>b.t-a.t),X=adIdx(),PM=pgMain();const pgs=Math.max(1,Math.ceil(F.length/L.ps));if(L.pg>pgs)L.pg=pgs;const P=F.slice((L.pg-1)*L.ps,L.pg*L.ps);
  const chs=[...new Set(L.rows.map(r=>r.ch))],ows=[...new Set(L.rows.map(r=>r.own))];
@@ -19015,6 +19015,60 @@ function journey(i){const r=L.rows[+i];if(!r)return;const X=adIdx();const ids=(r
  M.hidden=false;M.querySelector('.ld-jx').focus();}
 document.addEventListener('click',e=>{const j=e.target.closest('[data-ldj]');if(j){journey(j.dataset.ldj);return;}const M=document.getElementById('ldJ');if(M&&!M.hidden&&(e.target===M||e.target.closest('[data-ldjx]')))M.hidden=true;});
 document.addEventListener('keydown',e=>{const M=document.getElementById('ldJ');if(e.key==='Escape'&&M&&!M.hidden)M.hidden=true;});
+/* R891 Audi: the main view must be simple: per audience (ad set), how many messaged, how many converted, what %, the quality %
+   and the share of each stage, for a chosen month or date range (by the day the person first came in), next to Meta's own chat and
+   purchase counts for the same ad sets and dates. Meta credits a purchase to the LAST ad; the file's ad_id labels look newest-first,
+   so the last label (r.ad) is the first ad the person messaged through: that is what decides the audience here */
+const MET={};let metBusy='';
+function sumRange(){const r0=L.r0||'',r1=L.r1||'';return{r0,r1,ok:t=>{if(!t)return!r0&&!r1;const d=ymd(t);return(!r0||d>=r0)&&(!r1||d<=r1);}};}
+async function metaFor(lv,ids,rg){const G=window.__apGraph;if(!G||!G.on()||!ids.length||!rg)return;const key=lv+'|'+rg.since+'|'+rg.until;const have=MET[key]||(MET[key]={});const need=ids.filter(i=>!have[i]);if(!need.length||metBusy===key)return;metBusy=key;
+ const A=(acts,re)=>{let m=0;(acts||[]).forEach(x=>{if(re.test(x.action_type))m=Math.max(m,+x.value||0);});return m;};
+ try{for(let i=0;i<need.length;i+=50){const part=need.slice(i,i+50);try{const j=await G.get('',{ids:part.join(','),fields:'insights.time_range('+JSON.stringify(rg)+'){spend,actions}'});
+   part.forEach(id=>{const o=j&&j[id],ins=o&&o.insights&&o.insights.data&&o.insights.data[0];have[id]=ins?{sp:+ins.spend||0,chat:A(ins.actions,/messaging_conversation_started_7d$/),pur:A(ins.actions,/^(onsite_conversion\.purchase|omni_purchase|purchase|offsite_conversion\.fb_pixel_purchase)$/)}:{sp:0,chat:0,pur:0};});}catch(e){part.forEach(id=>{have[id]={x:1};});}}}
+ finally{metBusy='';}if(L.tab==='sum')view();}
+/* R891 Audi: this page should read as a dashboard: monthly trend of people who messaged vs converted (+ conversion %),
+   and the audiences that convert best */
+function charts(rows,L2,lvName){const M={};rows.forEach(r=>{if(!r.t)return;const k=ymd(r.t).slice(0,7);const o=M[k]||(M[k]={tot:0,conv:0,q:0});o.tot++;if(r.st==='conv')o.conv++;if(r.st==='conv'||r.st==='qual')o.q++;});
+ const ks=Object.keys(M).sort().slice(-12);const mx=Math.max(1,...ks.map(k=>M[k].tot));const sp=Math.max(56,Math.min(110,560/Math.max(1,ks.length))),W=Math.max(600,ks.length*sp+40),H=210,bw=Math.min(28,sp*.32);
+ const mN=m=>new Date(+m.slice(0,4),+m.slice(5)-1,1).toLocaleDateString('th-TH',{month:'short',year:'2-digit'});
+ const y=v=>H-34-(v/mx)*(H-70);
+ let svg='<svg class="ld-ch" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="ทักและคอนเวิร์ตรายเดือน">';
+ ks.forEach((k,i)=>{const o=M[k],x=30+i*sp;svg+='<rect x="'+x+'" y="'+y(o.tot)+'" width="'+bw+'" height="'+(H-34-y(o.tot))+'" rx="4" fill="#c9bcff"/><rect x="'+(x+bw+2)+'" y="'+y(o.conv)+'" width="'+bw+'" height="'+(H-34-y(o.conv))+'" rx="4" fill="#17794a"/>'
+  +'<text x="'+(x+bw)+'" y="'+(y(o.tot)-20)+'" text-anchor="middle" class="ld-cv">'+N(o.tot)+'</text><text x="'+(x+bw)+'" y="'+(y(o.tot)-6)+'" text-anchor="middle" class="ld-cp">'+(o.tot?(o.conv/o.tot*100).toFixed(1):0)+'%</text>'
+  +'<text x="'+(x+bw)+'" y="'+(H-14)+'" text-anchor="middle" class="ld-cx">'+mN(k)+'</text>';});svg+='</svg>';
+ const top=L2.filter(g=>g.id&&g.tot>=5).map(g=>({n:g.n,c:g.conv,t:g.tot,r:g.conv/g.tot})).sort((a,b)=>b.r-a.r||b.c-a.c).slice(0,6);const mr=Math.max(.0001,...top.map(x=>x.r));
+ const tp=top.length?top.map((x,i)=>'<li><span class="ld-tn"><b>'+(i+1)+'</b>'+E(x.n)+'</span><span class="ld-tb"><i style="width:'+(x.r/mr*100).toFixed(1)+'%"></i></span><span class="ld-tv"><b>'+(x.r*100).toFixed(1)+'%</b> '+N(x.c)+'/'+N(x.t)+'</span></li>').join(''):'<li class="mut">ยังไม่มีข้อมูลพอ (ต้องมีอย่างน้อย 5 คนต่อแถว)</li>';
+ return'<div class="ld-g2 ld-chs"><div class="ld-cb2"><h3 class="ld-h3">ทัก vs คอนเวิร์ต รายเดือน</h3><div class="ld-lg"><span><i style="background:#c9bcff"></i>ทัก</span><span><i style="background:#17794a"></i>คอนเวิร์ต</span><span>% = คอนเวิร์ต ÷ ทัก</span></div><div class="ld-chw">'+(ks.length?svg:'<p class="mut">ยังไม่มีข้อมูล</p>')+'</div></div>'
+ +'<div class="ld-cb2"><h3 class="ld-h3">'+E(lvName)+' ที่คอนเวิร์ตดีที่สุด</h3><ol class="ld-tp">'+tp+'</ol></div></div>';}
+function bySum(){const X=adIdx(),lv=L.slv||'s',G={},R0=sumRange();const rows=filt().filter(r=>R0.ok(r.t));
+ rows.forEach(r=>{const ai=r.ad?info(r.ad,X):null;let k,n,sub='',id='';
+  if(ai&&(lv==='a'||(lv==='s'?ai.s:ai.c))){if(lv==='c'){id=ai.c;k='c'+id;n=ai.cn||'แคมเปญ '+id;}else if(lv==='s'){id=ai.s;k='s'+id;n=ai.sn||'ชุดโฆษณา '+id;sub=ai.cn;}else{id=r.ad;k='a'+id;n=ai.n||'Ad ID '+id;sub=ai.sn;}}
+  else if(r.ad){k='x';n='Ad ID ที่ยังไม่รู้ชื่อ';}else{const sr=r.src||'';k=sr==='ออร์แกนิก'?'o':sr==='โดยตรง'?'d':'p';n=k==='o'?'ออร์แกนิก':k==='d'?'โดยตรง':'มาจากโฆษณา แต่ไม่ระบุแอด';}
+  const g=G[k]||(G[k]={k,id,n,sub,th:{},tot:0,new:0,qual:0,conv:0,unq:0,stop:0,lost:0});g.tot++;g[r.st]=(g[r.st]||0)+1;if(ai&&ai.th)g.th[ai.th]=1;});
+ const L2=Object.values(G);const T=L2.reduce((o,g)=>{['tot','new','qual','conv','unq','stop'].forEach(x=>o[x]+=g[x]||0);return o;},{tot:0,new:0,qual:0,conv:0,unq:0,stop:0});
+ const SV={tot:g=>g.tot,conv:g=>g.conv,cr:g=>g.tot?g.conv/g.tot:0,ql:g=>g.tot?(g.qual+g.conv)/g.tot:0};const sk=L.ssk||'tot',dd=L.ssd==='asc'?1:-1;L2.sort((a,b)=>(SV[sk](a)-SV[sk](b))*dd);
+ // Meta numbers for the same ad sets / campaigns / ads and dates
+ const ts=rows.map(r=>r.t).filter(Boolean);const rg=ts.length?{since:R0.r0||ymd(Math.min(...ts)),until:R0.r1||ymd(Math.min(Math.max(...ts),Date.now()))}:null;
+ const ids=L2.filter(g=>g.id).map(g=>g.id);const mk=rg?lv+'|'+rg.since+'|'+rg.until:'';const MM=MET[mk]||{};if(rg&&ids.some(i=>!MM[i]))setTimeout(()=>metaFor(lv,ids,rg),0);
+ const live=!!(window.__apGraph&&window.__apGraph.on());
+ const pc=(a,b)=>b?(a/b*100).toFixed(1)+'%':'-';
+ const months=[...new Set(L.rows.map(r=>r.t?ymd(r.t).slice(0,7):'').filter(Boolean))].sort().reverse().slice(0,8);
+ const mN=m=>new Date(+m.slice(0,4),+m.slice(5)-1,1).toLocaleDateString('th-TH',{month:'short',year:'2-digit'});
+ const curM=L.r0&&L.r1&&L.r0.slice(0,7)===L.r1.slice(0,7)&&L.r0.endsWith('-01')?L.r0.slice(0,7):'';
+ const bar=g=>'<span class="ld-stk" title="'+SA.map(s=>s[1]+' '+pc(g[s[0]]||0,g.tot)).join(' · ')+'">'+SA.map(s=>(g[s[0]]?'<i style="width:'+((g[s[0]]/g.tot)*100).toFixed(1)+'%;background:'+s[2]+'"></i>':'')).join('')+'</span>';
+ const TH=(k2,t2)=>'<th><button type="button" class="ld-so'+(sk===k2?' on':'')+'" data-ldss="'+k2+'">'+t2+'<svg class="vi s"><use href="#i-'+(sk===k2?(L.ssd==='asc'?'sa':'sd'):'so')+'"/></svg></button></th>';
+ const lvN={s:'กลุ่มเป้าหมาย (ชุดโฆษณา)',c:'แคมเปญ',a:'โฆษณา'};
+ let h='<section class="card ld-card"><div class="ld-bar"><div class="seg ld-lv" role="group" aria-label="ดูตาม">'+Object.entries(lvN).map(([k2,v])=>'<button type="button" data-ldslv="'+k2+'" class="'+(lv===k2?'on':'')+'">'+v+'</button>').join('')+'</div>'+syncNote()+'</div>'
+ +'<div class="ld-bar ld-rg"><span class="ld-exl">ลูกค้าเข้ามาช่วง</span><div class="ld-chips">'+'<button type="button" data-ldm="" class="'+(!L.r0&&!L.r1?'on':'')+'" style="--lc:#6c4df6">ทั้งหมด</button>'+months.map(m=>'<button type="button" data-ldm="'+m+'" class="'+(curM===m?'on':'')+'" style="--lc:#6c4df6">'+mN(m)+'</button>').join('')+'</div>'
+ +'<label class="ld-dt">จาก<input type="date" class="inp" id="ldR0" value="'+E(L.r0||'')+'"></label><label class="ld-dt">ถึง<input type="date" class="inp" id="ldR1" value="'+E(L.r1||'')+'"></label></div>'
+ +'<div class="ld-kp"><div><small>ทัก</small><b>'+N(T.tot)+'</b><em>คน</em></div><div><small>มีคุณภาพ (มีคุณสมบัติ + คอนเวิร์ต)</small><b>'+pc(T.qual+T.conv,T.tot)+'</b><em>'+N(T.qual+T.conv)+' คน</em></div><div><small>คอนเวิร์ต</small><b>'+N(T.conv)+'</b><em>'+pc(T.conv,T.tot)+' ของคนที่ทัก</em></div><div class="ld-kst">'+SA.map(s=>'<span><i style="background:'+s[2]+'"></i>'+s[1]+' <b>'+pc(T[s[0]]||0,T.tot)+'</b></span>').join('')+'</div></div>'
+ +charts(rows,L2,lvN[lv])
+ +'<h3 class="ld-h3">แยกตาม'+lvN[lv]+'</h3><div class="ld-tw"><table class="ld-t ld-ta ld-sm"><thead><tr><th>'+lvN[lv]+'</th>'+TH('tot','ทัก (คน)')+TH('ql','คุณภาพ %')+TH('conv','คอนเวิร์ต (คน)')+TH('cr','% คอนเวิร์ต')+'<th>สัดส่วนแต่ละระยะ</th><th class="ld-mh">Meta นับแชท</th><th class="ld-mh">Meta นับซื้อ</th></tr></thead><tbody>'
+ +L2.map(g=>{const m=g.id?MM[g.id]:null;const th=Object.keys(g.th).slice(0,lv==='a'?1:3);
+   return'<tr><td><div class="ld-an">'+(th.length?'<span class="ld-th'+(th.length>1?' st':'')+'">'+th.map(u=>'<img src="'+E(u)+'" alt="" loading="lazy" referrerpolicy="no-referrer">').join('')+'</span>':'<span class="ld-th nb">'+IC(g.id?'image':'users','s')+'</span>')+'<div><b>'+E(g.n)+'</b>'+(g.sub?'<small>'+E(g.sub)+'</small>':'')+'</div></div></td><td><b>'+N(g.tot)+'</b></td><td>'+pc(g.qual+g.conv,g.tot)+'</td><td><b>'+N(g.conv)+'</b></td><td><b class="ld-cr">'+pc(g.conv,g.tot)+'</b></td><td>'+bar(g)+'</td>'
+   +'<td class="ld-md">'+(!g.id?'':m&&!m.x?N(m.chat):live?'…':'-')+'</td><td class="ld-md">'+(!g.id?'':m&&!m.x?N(m.pur):live?'…':'-')+'</td></tr>';}).join('')
+ +'</tbody></table></div><p class="ld-note">'+IC('bulb','s')+'นับลูกค้าตามแอดตัวแรกที่เขาทักเข้ามา (ป้าย ad_id ตัวสุดท้ายในไฟล์ ซึ่ง Meta เรียงล่าสุดไว้ก่อน) ส่วน Meta นับการซื้อให้แอดตัวสุดท้ายก่อนซื้อ ตัวเลขสองฝั่งจึงต่างกันได้ ใช้ดูว่าลูกค้าเริ่มจากกลุ่มเป้าหมายไหน · คอลัมน์ Meta ใช้ช่วงวันเดียวกัน'+(rg?' ('+E(rg.since)+' ถึง '+E(rg.until)+')':'')+(live?'':' · ต้องเชื่อม Facebook ก่อนจึงจะเห็นตัวเลขของ Meta')+'</p></section>';
+ return h;}
 function syncNote(){const ids=new Set(L.rows.map(r=>r.ad).filter(Boolean));if(!ids.size)return'';
  if(AD.busy)return'<span class="ld-sy">'+IC('refresh','s')+'กำลังดึงชื่อโฆษณา ชุดโฆษณา และแคมเปญจาก Meta ('+N(ids.size)+' โฆษณา)…</span>';
  if(AD.err==='off'&&!AD.t)return'<span class="ld-sy">'+IC('alert','s')+'ยังไม่ได้เชื่อม Facebook จึงดึงชื่อโฆษณาจาก Meta ไม่ได้ แสดงเท่าที่มีในข้อมูลที่โหลดไว้</span>';
@@ -19061,16 +19115,17 @@ async function loadAll(files){L.err='';L.msg='';const tot={add:0,chg:0,same:0};c
  for(const file of files){try{const rows=parse(await file.text());if(!L.rows||!L.rows.length){L.rows=rows;}else{const m=merge(L.rows,rows);L.rows=m.rows;tot.add+=m.add;tot.chg+=m.chg;tot.same+=m.same;}ok++;}catch(e){bad.push(file.name+': '+(e.message||e));}}
  if(ok){L.name=files.length>1?files.length+' ไฟล์':files[0].name;L.t=Date.now();L.pg=1;if(!first||ok>1)L.msg='รวมไฟล์แล้ว: เพิ่มคนใหม่ '+N(tot.add)+' คน · เปลี่ยนระยะ '+N(tot.chg)+' คน · ระยะเดิม '+N(tot.same)+' คน';await put({rows:L.rows,name:L.name,t:L.t,v:2});}
  if(bad.length)L.err=bad.join(' · ');view();if(ok)adSync(1);}
-document.addEventListener('change',e=>{const t=e.target;if(t.id==='ldFile'&&t.files&&t.files[0]){loadAll([...t.files]);return;}if(t.id==='ldSt'){L.st=t.value;L.pg=1;view();}else if(t.id==='ldCh'){L.ch=t.value;L.pg=1;view();}else if(t.id==='ldOw'){L.own=t.value;L.pg=1;view();}else if(t.id==='ldPg'){L.pgf=t.value;L.pg=1;view();}else if(t.id==='ldNa'){L.na=t.value;L.pg=1;view();}});
+document.addEventListener('change',e=>{const t=e.target;if(t.id==='ldFile'&&t.files&&t.files[0]){loadAll([...t.files]);return;}if(t.id==='ldSt'){L.st=t.value;L.pg=1;view();}else if(t.id==='ldCh'){L.ch=t.value;L.pg=1;view();}else if(t.id==='ldOw'){L.own=t.value;L.pg=1;view();}else if(t.id==='ldR0'||t.id==='ldR1'){L[t.id==='ldR0'?'r0':'r1']=t.value;view();}else if(t.id==='ldPg'){L.pgf=t.value;L.pg=1;view();}else if(t.id==='ldNa'){L.na=t.value;L.pg=1;view();}});
 let qT=0;document.addEventListener('input',e=>{if(e.target.id!=='ldQ')return;if(L.tab==='ad')L.aq=e.target.value;else L.q=e.target.value;L.pg=1;clearTimeout(qT);qT=setTimeout(()=>{view();const q=document.getElementById('ldQ');if(q){q.focus();q.setSelectionRange(q.value.length,q.value.length);}},250);});
-document.addEventListener('click',e=>{const t=e.target.closest('#v-leads [data-ldst],#v-leads [data-ldt],#v-leads [data-ldp],#v-leads [data-ld],#v-leads [data-ldlv],#v-leads [data-ldf],#v-leads [data-ldso]');if(!t)return;const d=t.dataset;
- if(d.ldlv){L.lv=d.ldlv;view();return;}if(d.ldf!=null){L.st=d.ldf;L.pg=1;view();return;}if(d.ldso){if(L.sk===d.ldso)L.sd=L.sd==='asc'?'desc':'asc';else{L.sk=d.ldso;L.sd='desc';}view();return;}if(d.ld==='sync'){adSync(1);return;}
+document.addEventListener('click',e=>{const t=e.target.closest('#v-leads [data-ldst],#v-leads [data-ldt],#v-leads [data-ldp],#v-leads [data-ld],#v-leads [data-ldlv],#v-leads [data-ldf],#v-leads [data-ldso],#v-leads [data-ldslv],#v-leads [data-ldss],#v-leads [data-ldm]');if(!t)return;const d=t.dataset;
+ if(d.ldlv){L.lv=d.ldlv;view();return;}if(d.ldslv){L.slv=d.ldslv;view();return;}if(d.ldss){if(L.ssk===d.ldss)L.ssd=L.ssd==='asc'?'desc':'asc';else{L.ssk=d.ldss;L.ssd='desc';}view();return;}
+ if(d.ldm!=null){if(!d.ldm){L.r0='';L.r1='';}else{const y=+d.ldm.slice(0,4),m=+d.ldm.slice(5);L.r0=d.ldm+'-01';L.r1=ymd(new Date(y,m,0).getTime());}view();return;}if(d.ldf!=null){L.st=d.ldf;L.pg=1;view();return;}if(d.ldso){if(L.sk===d.ldso)L.sd=L.sd==='asc'?'desc':'asc';else{L.sk=d.ldso;L.sd='desc';}view();return;}if(d.ld==='sync'){adSync(1);return;}
  if(d.ldst){L.st=L.st===d.ldst?'':d.ldst;L.pg=1;if(L.tab==='who')L.tab='list';view();return;}if(d.ldt){L.tab=d.ldt;view();return;}if(d.ldp){L.pg+=+d.ldp;view();document.getElementById('v-leads').scrollIntoView({block:'start'});return;}
  if(d.ld==='clear'){if(!confirm('ลบไฟล์ลูกค้าของ '+coName()+' ออกจากเครื่องนี้?'))return;del();try{localStorage.removeItem(adKey());}catch(_){}AD.m={};AD.t=0;AD.rg=null;L.rows=null;view();}});
 document.addEventListener('dragover',e=>{if(e.target.closest&&e.target.closest('#v-leads')){e.preventDefault();const d=document.getElementById('ldDrop');if(d)d.classList.add('ov');}});
 document.addEventListener('dragleave',e=>{const d=document.getElementById('ldDrop');if(d&&!d.contains(e.relatedTarget))d.classList.remove('ov');});
 document.addEventListener('drop',e=>{if(!(e.target.closest&&e.target.closest('#v-leads')))return;e.preventDefault();const f=e.dataTransfer&&e.dataTransfer.files;if(f&&f.length)loadAll([...f]);});
-window.__leadsRoute=async()=>{const k=coKey();if(L.key!==k){L.key=k;L.rows=null;L.tab=L.tab||'list';let v=await get(k);
+window.__leadsRoute=async()=>{const k=coKey();if(L.key!==k){L.key=k;L.rows=null;L.tab=L.tab||'sum';let v=await get(k);
   if(!v){const old=await get('last');if(old&&old.rows){v=old;await put(old,k);await del('last');}}
   if(v&&v.rows){if(v.v!==2){refix(v.rows);v.v=2;put(v,k);}L.rows=v.rows;L.name=v.name;L.t=v.t;}}view();if(L.rows)adSync();};})();
 </script>
@@ -19134,7 +19189,22 @@ html body .ld-k2{display:inline-flex;gap:8px;align-items:baseline;padding:8px 14
 html body .ld-k2 small{font-size:13px;color:#5f5b80}html body .ld-k2 b{font-size:18px;color:#1e1b4b}html body .ld-k2.on{background:#f5f2ff;border-color:var(--lc)}
 html body .ld-exh{flex:1;min-width:260px;display:flex;gap:6px;align-items:flex-start;font-size:12.5px;line-height:1.6;color:#8a4a0c}
 html[data-theme="dark"] body .ld-k2{background:#111017;border-color:#2c2840;border-left-color:var(--lc)}html[data-theme="dark"] body .ld-k2 b{color:#eceaf6}html[data-theme="dark"] body .ld-k2 small,html[data-theme="dark"] body .ld-exl{color:#a9a3cc}html[data-theme="dark"] body .ld-exh{color:#ffc58a}
-html body .ld-t td{word-break:keep-all}html body .ld-pgn em{font-style:normal;opacity:.75}html body .ld-pgn{display:flex!important;gap:4px;align-items:center;color:#4b3bd1!important}html[data-theme="dark"] body .ld-pgn{color:#c9b8ff!important}html body .ld-fb{gap:10px}html:not(#_):not(#_):not(#_) body .ld-bar .sp-b{width:auto!important;flex:0 0 auto;min-width:150px;max-width:240px}
+html body .ld-t td{word-break:keep-all}html body .ld-pgn em{font-style:normal;opacity:.75}html body .ld-pgn{display:flex!important;gap:4px;align-items:center;color:#4b3bd1!important}html[data-theme="dark"] body .ld-pgn{color:#c9b8ff!important}html body .ld-rg{gap:8px}html body .ld-dt{display:inline-flex;gap:6px;align-items:center;font-size:13px;color:#5f5b80}html:not(#_):not(#_) body .ld-dt input.inp{width:auto!important;padding:6px 10px}
+html body .ld-kp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) minmax(0,1.6fr);gap:10px;margin:4px 0 14px}html body .ld-kp>div{padding:14px 16px;border-radius:16px;background:#f7f5ff;border:1.5px solid #ece7ff}
+html body .ld-kp small{display:block;font-size:12.5px;color:#5f5b80}html body .ld-kp b{display:block;font-size:26px;line-height:1.25;color:#1e1b4b}html body .ld-kp em{font-style:normal;font-size:12px;color:#5f5b80}
+html body .ld-kst{display:flex;flex-wrap:wrap;gap:6px 14px;align-content:center}html body .ld-kst span{display:inline-flex;gap:6px;align-items:center;font-size:13px;color:#3b3764}html body .ld-kst i{width:10px;height:10px;border-radius:3px}html body .ld-kst b{display:inline;font-size:14px}
+html body .ld-stk{display:flex;width:150px;height:10px;border-radius:6px;overflow:hidden;background:#eee9ff}html body .ld-stk i{display:block;height:100%}
+html body .ld-sm td{vertical-align:middle}html body .ld-cr{color:#17603c}html body .ld-mh{color:#4b3bd1!important}html body .ld-md{color:#4b3bd1}
+@media (max-width:1100px){html body .ld-kp{grid-template-columns:repeat(2,minmax(0,1fr))}}
+html[data-theme="dark"] body .ld-kp>div{background:#15131f;border-color:#2c2840}html[data-theme="dark"] body .ld-kp b{color:#fff}html[data-theme="dark"] body .ld-kp small,html[data-theme="dark"] body .ld-kp em,html[data-theme="dark"] body .ld-dt{color:#a9a3cc}html[data-theme="dark"] body .ld-kst span{color:#d6d2ec}html[data-theme="dark"] body .ld-stk{background:#2c2840}html[data-theme="dark"] body .ld-cr{color:#7fe0ad}html[data-theme="dark"] body .ld-mh,html[data-theme="dark"] body .ld-md{color:#c9b8ff!important}
+html body .ld-h3{margin:14px 0 8px;font-size:15px;color:#1e1b4b}html body .ld-chs{margin-bottom:6px}html body .ld-cb2{padding:14px 16px;border-radius:16px;border:1.5px solid #ece7ff;background:#fff}html body .ld-cb2 .ld-h3{margin-top:0}
+html body .ld-chw{overflow-x:auto}html body .ld-ch{height:210px;min-width:100%;display:block}html body .ld-cv{font-size:12px;font-weight:700;fill:#1e1b4b}html body .ld-cp{font-size:11px;font-weight:600;fill:#17603c}html body .ld-cx{font-size:11px;fill:#5f5b80}
+html body .ld-lg{display:flex;gap:14px;font-size:12px;color:#5f5b80;margin-bottom:4px}html body .ld-lg span{display:inline-flex;gap:5px;align-items:center}html body .ld-lg i{width:10px;height:10px;border-radius:3px}
+html body .ld-tp{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}html body .ld-tp li{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) auto;gap:10px;align-items:center;font-size:13px;color:#3b3764}
+html body .ld-tn{display:flex;gap:8px;align-items:center;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}html body .ld-tn b{flex:none;width:22px;height:22px;border-radius:50%;background:#efebff;color:#4b3bd1;display:grid;place-items:center;font-size:12px}
+html body .ld-tb{height:10px;border-radius:6px;background:#eee9ff;overflow:hidden}html body .ld-tb i{display:block;height:100%;background:#17794a;border-radius:6px}html body .ld-tv{white-space:nowrap;font-size:12px;color:#5f5b80}html body .ld-tv b{color:#17603c;font-size:14px}
+html[data-theme="dark"] body .ld-h3{color:#eceaf6}html[data-theme="dark"] body .ld-cb2{background:#111017;border-color:#2c2840}html[data-theme="dark"] body .ld-cv{fill:#fff}html[data-theme="dark"] body .ld-cp{fill:#7fe0ad}html[data-theme="dark"] body .ld-cx,html[data-theme="dark"] body .ld-lg,html[data-theme="dark"] body .ld-tv{color:#a9a3cc;fill:#a9a3cc}html[data-theme="dark"] body .ld-tp li{color:#d6d2ec}html[data-theme="dark"] body .ld-tn b{background:#221d3d;color:#d9ceff}html[data-theme="dark"] body .ld-tb{background:#2c2840}html[data-theme="dark"] body .ld-tv b{color:#7fe0ad}
+html body .ld-fb{gap:10px}html:not(#_):not(#_):not(#_) body .ld-bar .sp-b{width:auto!important;flex:0 0 auto;min-width:150px;max-width:240px}
 html body .ld-ta td:first-child{min-width:320px}html body .ld-fb .ld-q{min-width:240px}html body .ld-chips{display:flex;gap:6px;flex-wrap:wrap}
 html body .ld-chips button{font:inherit;font-size:13px;padding:6px 14px;border-radius:999px;border:1.5px solid #e2dcf7;background:#fff;color:#3b3764;cursor:pointer}
 html:not(#_):not(#_) body .ld-chips button.on{border-color:var(--lc);background:color-mix(in srgb,var(--lc) 12%,#fff);color:#1e1b4b;font-weight:600}
