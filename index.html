@@ -10056,7 +10056,7 @@ function mpDrLoad(id){const o=mpDrList().find(x=>String(x.id)===String(id));if(!
 function mpDrDel(id){try{localStorage.setItem(MPK,JSON.stringify(mpDrList().filter(x=>String(x.id)!==String(id))));}catch(e){}renderPub();}
 const MPS={open:false,busy:false,acc:'',res:null};
 function mpAccs(){const L=(window.__ACCTS||[]).filter(a=>a&&a.id&&a.id!=='act___all');return L;}
-function mpAcc(){const L=mpAccs();if(MPS.acc&&L.some(a=>a.id===MPS.acc))return MPS.acc;if(typeof ACT==='string'&&ACT&&ACT!=='act___all'&&/^act_\d+$/.test(ACT))return ACT;if(window.__ACCF)return'act_'+window.__ACCF;return L.length===1?L[0].id:'';}
+function mpAcc(){const L=mpAccs();if(MPS.acc&&L.some(a=>a.id===MPS.acc))return MPS.acc;return L.length===1?L[0].id:'';}
 const MPOB={msg:{o:'OUTCOME_ENGAGEMENT',g:'CONVERSATIONS',d:'MESSENGER',pg:1},tp:{o:'OUTCOME_ENGAGEMENT',g:'THRUPLAY',d:'ON_VIDEO'},aware:{o:'OUTCOME_AWARENESS',g:'REACH'},leads:{o:'OUTCOME_TRAFFIC',g:'LANDING_PAGE_VIEWS',d:'WEBSITE'},traffic:{o:'OUTCOME_TRAFFIC',g:'LINK_CLICKS',d:'WEBSITE'},eng:{o:'OUTCOME_ENGAGEMENT',g:'POST_ENGAGEMENT',d:'ON_POST'},lead:{o:'OUTCOME_LEADS',g:'LEAD_GENERATION',d:'ON_AD',pg:1,w:'ฟอร์มลูกค้าต้องมี Instant Form ผูกกับโฆษณา ระบบสร้างแคมเปญและชุดโฆษณาให้ แล้วเลือกฟอร์มใน Ads Manager'},sales:{o:'OUTCOME_SALES',g:'OFFSITE_CONVERSIONS',d:'WEBSITE',w:'ยอดขายต้องเลือก Pixel/ชุดข้อมูล และเหตุการณ์ (เช่น Purchase) ใน Ads Manager ก่อนเปิดใช้'},app:{o:'OUTCOME_APP_PROMOTION',g:'APP_INSTALLS',w:'การโปรโมทแอปต้องผูกแอปกับบัญชีก่อน ตั้งค่าแอปต่อใน Ads Manager'}};
 const MPPL={FBF:[['facebook','facebook_positions','feed']],IGF:[['instagram','instagram_positions','stream']],IGR:[['instagram','instagram_positions','reels']],FBR:[['facebook','facebook_positions','facebook_reels']],STR:[['facebook','facebook_positions','story'],['instagram','instagram_positions','story']],MSN:[['messenger','messenger_positions','messenger_home']],AN:[['audience_network','audience_network_positions','classic']]};
 function mpSid(cr){if(!cr)return'';const v=String(cr.sid||cr.ps||'');return/^\d+_\d+$/.test(v)?v:'';}
@@ -10116,13 +10116,16 @@ function mpBar(){const L=mpDrList();return'<div class="mp-bar"><button type="but
  +(MPS.open&&L.length?'<ul class="mp-drs">'+L.map(o=>'<li><div><b>'+esc(o.n)+'</b><small>'+esc(new Date(o.t).toLocaleString('th-TH',{dateStyle:'medium',timeStyle:'short'}))+' · '+o.sets+' ชุดโฆษณา · '+o.ads+' โฆษณา</small></div><button type="button" class="btn sec sm" data-mpld="'+o.id+'">'+I('edit','s')+'เปิด</button><button type="button" class="mp-x" data-mpdel="'+o.id+'" aria-label="ลบร่าง" title="ลบร่าง">'+I('trash','s')+'</button></li>').join('')+'</ul>':'');}
 {const _rpb=renderPub;renderPub=function(){_rpb.apply(this,arguments);const B=$('pubBody');if(!B)return;B.insertAdjacentHTML('afterbegin',mpBar());if(S.pub!=='mcp')return;
  const go=$('go');if(!go)return;const L=mpAccs(),acc=mpAcc(),live=!!(window.__apGraph&&window.__apGraph.on());const {W}=mpPlan();
- go.innerHTML=I('send')+'ส่งไป Meta (Paused)';go.onclick=mpSend;
+ const accN=acc?((L.find(x=>x.id===acc)||{}).n||acc.replace('act_','')):'';
+ /* R883 Audi: it must be obvious which ad account the campaign goes to. The button names it; with no account picked it asks for one first */
+ go.innerHTML=I('send')+(acc?'ส่งไปบัญชี <b>'+esc(accN)+'</b> (Paused)':'เลือกบัญชีที่จะสร้างก่อน');go.classList.toggle('mp-noacc',!acc);
+ go.onclick=()=>{if(!mpAcc()){const p=$('mpAccs');if(p){p.classList.remove('mp-need');void p.offsetWidth;p.classList.add('mp-need');p.scrollIntoView({block:'center',behavior:'smooth'});}return;}mpSend();};
  const sum=B.querySelector('.pp-sum span');if(sum&&acc)sum.innerHTML=sum.innerHTML.replace(/ในบัญชี [^ ]+/,'ในบัญชี '+esc(acc.replace('act_','')));
- let h='<div class="mp-pre">'+(L.length>1?'<label class="xs mut" for="mpAcc">สร้างในบัญชี</label><select class="inp" id="mpAcc">'+(acc?'':'<option value="">เลือกบัญชีโฆษณา</option>')+L.map(a=>'<option value="'+esc(a.id)+'"'+(a.id===acc?' selected':'')+'>'+esc(a.n)+'</option>').join('')+'</select>':'')
+ let h='<div class="mp-pre">'+(L.length?'<div class="mp-accs" id="mpAccs" role="radiogroup" aria-label="สร้างในบัญชีโฆษณา"><div class="mp-acch"><b>แคมเปญนี้จะสร้างในบัญชี</b><span class="xs mut">'+(L.length>1?'เลือก 1 บัญชี · ตัวเลือก "บัญชีโฆษณา" ด้านบนใช้ดูข้อมูลเท่านั้น ไม่เกี่ยวกับที่สร้าง':'บัญชีเดียวที่เชื่อมไว้')+'</span></div>'+L.map(a=>'<button type="button" role="radio" aria-checked="'+(a.id===acc)+'" class="mp-acc'+(a.id===acc?' on':'')+'" data-mpacc="'+esc(a.id)+'"><i></i><span><b>'+esc(a.n)+'</b><small>'+esc(a.id)+'</small></span></button>').join('')+'</div>':'')
   +(live?'':'<p class="mp-w">'+I('lock','s')+'ต้องเข้าสู่ระบบ Facebook ก่อน ระบบจะขอสิทธิ์ "จัดการโฆษณา" เพิ่มตอนกดส่งครั้งแรก</p>')
   +(S.mode!=='new'?'<p class="mp-w">'+I('alert','s')+'ตอนนี้ส่งจริงได้เฉพาะ "สร้างแคมเปญใหม่" ก่อน</p>':'')
   +(W.length?'<ul class="mp-ws">'+W.map(w=>'<li>'+I('bulb','s')+esc(w)+'</li>').join('')+'</ul>':'')+'</div>';
- go.insertAdjacentHTML('beforebegin',h);const sel=$('mpAcc');if(sel)sel.onchange=e=>{MPS.acc=e.target.value;};
+ go.insertAdjacentHTML('beforebegin',h);B.querySelectorAll('[data-mpacc]').forEach(b=>b.onclick=()=>{MPS.acc=b.dataset.mpacc;renderPub();});
  const lg=$('log');if(lg){lg.id='mpLog';lg.className='mp-log';}
  if(MPS.res&&MPS.res.ok&&$('mpLog'))mpLog(I('check','s')+'ส่งล่าสุดสำเร็จ · <a href="'+MPS.res.u+'" target="_blank" rel="noopener">เปิดใน Ads Manager '+I('ext','s')+'</a>','done');};}
 document.addEventListener('click',e=>{if(e.target.closest('[data-mpsave]')){mpDrSave();return;}if(e.target.closest('[data-mpdr]')){MPS.open=!MPS.open;renderPub();return;}
@@ -18725,6 +18728,22 @@ html:not(#_):not(#_) body #perf tbody td{font-size:12px!important}
 html:not(#_):not(#_) body #perf tbody td :is(small,.xs,.mut){font-size:11px!important}
 /* R881 mobile: the AI helper button tucks to the edge while scrolling down, comes back on scroll up */
 @media (max-width:760px){html body #apBot{transition:transform .45s cubic-bezier(.22,1,.36,1),opacity .45s}html body #apBot.ap-tuck{transform:translateX(38px) scale(.82);opacity:.55}}
+/* R883 setup send: which ad account the campaign is created in */
+html body .mp-accs{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px;margin:4px 0 12px;padding:12px;border:1px solid #dcd3ff;border-radius:16px;background:#f7f4ff}
+html body .mp-acch{grid-column:1/-1;display:flex;flex-direction:column;gap:2px;font-size:14px;color:#1e1b4b}
+html body .mp-acc{display:flex;align-items:center;gap:10px;text-align:left;padding:10px 12px;border:1.5px solid #e2dcf7;border-radius:12px;background:#fff;color:#1e1b4b;font:inherit;cursor:pointer;transition:border-color .3s,background .3s}
+html body .mp-acc i{flex:none;width:18px;height:18px;border-radius:50%;border:2px solid #b5a8e8;transition:border-width .3s,border-color .3s}
+html body .mp-acc span{display:flex;flex-direction:column;min-width:0}
+html body .mp-acc b{font-size:14px}html body .mp-acc small{font-size:12px;color:#5f5b80}
+html body .mp-acc.on{border-color:#6c4df6;background:#efebff}html body .mp-acc.on i{border:6px solid #6c4df6}
+html body .mp-accs.mp-need{animation:mpNeed .9s ease-out 1}
+@keyframes mpNeed{0%{box-shadow:0 0 0 0 rgba(108,77,246,.45)}100%{box-shadow:0 0 0 14px rgba(108,77,246,0)}}
+html body #go.mp-noacc{filter:saturate(.35);opacity:.85}
+html[data-theme="dark"] body .mp-accs{background:#16141f;border-color:#2c2840}
+html[data-theme="dark"] body .mp-acch{color:#eceaf6}
+html[data-theme="dark"] body .mp-acc{background:#111017;border-color:#2c2840;color:#eceaf6}
+html[data-theme="dark"] body .mp-acc small{color:#a9a3cc}
+html[data-theme="dark"] body .mp-acc.on{background:#221d3d;border-color:#7b5cff}
 /* touch screens: buttons, tabs and chips at least 40 px tall so a thumb hits them */
 @media (pointer:coarse){
  html body :is(main.view,header.top) :is(.btn,.seg>button,.dtabs>button,.ch-m>button,.cht>button,.dgrp>button,.ibtn,.acc-fb,.live-b,.lang-b,select.inp,input.inp){min-height:40px}
