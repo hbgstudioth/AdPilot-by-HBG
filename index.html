@@ -19811,16 +19811,53 @@ async function runOv(){if(!on()){S.err='เชื่อม Facebook ก่อน
  try{S.ov.all=await est([bk]);await pool(bk,async x=>{S.ov.one[x.id]=await est([[x]]);},3);view();S.busy='กำลังคำนวณ Overlap ทีละคู่…';view();
   const P=[];for(let i=0;i<bk.length;i++)for(let j=i+1;j<bk.length;j++)P.push([bk[i],bk[j]]);await pool(P,async([a,b])=>{S.ov.pair[[a.id,b.id].sort().join('|')]=await est([[a],[b]]);},3);}
  catch(e){S.err='Meta ไม่ตอบเรื่องขนาดกลุ่ม: '+(e.message||e);}S.busy='';view();}
+/* R910 Audi: a page with ALL of Meta's interests by category, kept on this computer. Meta's browse list
+   (search type=adTargetingCategory, class interests / behaviors) is pulled once, kept in IndexedDB adpilot-ir, CSV download. */
+const LB={cls:'interests',d:{},cat:'',sub:'',q:'',n:120,busy:'',err:''};
+const idb=()=>new Promise((ok,no)=>{const r=indexedDB.open('adpilot-ir',1);r.onupgradeneeded=()=>r.result.createObjectStore('lib');r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error);});
+const iget=async k=>{const db=await idb();return new Promise(ok=>{const q=db.transaction('lib').objectStore('lib').get(k);q.onsuccess=()=>ok(q.result||null);q.onerror=()=>ok(null);});};
+const iput=async(k,v)=>{const db=await idb();return new Promise(ok=>{const t=db.transaction('lib','readwrite');t.objectStore('lib').put(v,k);t.oncomplete=()=>ok();t.onerror=()=>ok();});};
+const CLS=[['interests','Interest (ความสนใจ)'],['behaviors','พฤติกรรม']];
+async function libLoad(){const c=LB.cls;if(LB.d[c])return;try{const v=await iget(c);if(v&&v.rows)LB.d[c]=v;}catch(_){}view();}
+async function libPull(){if(!on()){LB.err='เชื่อม Facebook ก่อน';view();return;}const c=LB.cls;LB.err='';LB.busy='กำลังดึงรายการทั้งหมดจาก Meta…';view();
+ try{const r=await GR().get('search',{type:'adTargetingCategory',class:c,locale:'th_TH',limit:'1000'});let rows=(Array.isArray(r)?r:[]).map(x=>({id:String(x.id),name:x.name||'',path:Array.isArray(x.path)?x.path.slice():[],desc:x.description||'',lo:+x.audience_size_lower_bound||0,hi:+x.audience_size_upper_bound||0}));
+  /* every path starts with the same root (Interests / Behaviors): drop it */
+  const r0=rows.length&&rows.every(x=>x.path.length>1&&x.path[0]===rows[0].path[0])?rows[0].path[0]:null;if(r0)rows.forEach(x=>x.path.shift());
+  rows.forEach(x=>{if(!x.path.length)x.path=[x.name];});rows.sort((a,b)=>a.path.join('›').localeCompare(b.path.join('›'),'th'));const v={t:Date.now(),rows};LB.d[c]=v;await iput(c,v);LB.cat='';LB.sub='';}
+ catch(e){LB.err='ดึงไม่ได้: '+(e.message||e);}LB.busy='';view();}
+function libRows(){const v=LB.d[LB.cls];if(!v)return[];const q=LB.q.trim().toLowerCase();return v.rows.filter(x=>(!LB.cat||x.path[0]===LB.cat)&&(!LB.sub||x.path[1]===LB.sub)&&(!q||(x.name+' '+x.path.join(' ')+' '+x.desc).toLowerCase().includes(q)));}
+function libCsv(){const v=LB.d[LB.cls];if(!v)return;const Q=t=>'"'+String(t==null?'':t).replace(/"/g,'""')+'"';
+ const L=[['หมวด','หมวดย่อย','ชื่อ','ID','เส้นทางเต็ม','ขนาดต่ำสุด (ทั่วโลก)','ขนาดสูงสุด (ทั่วโลก)','คำอธิบาย']].concat(v.rows.map(x=>[x.path[0]||'',x.path.length>2?x.path[1]:'',x.name,x.id,x.path.join(' > '),x.lo,x.hi,x.desc]));
+ const b=new Blob(['\uFEFF'+L.map(r=>r.map(Q).join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='meta-'+LB.cls+'-'+new Date().toISOString().slice(0,10)+'.csv';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},500);}
+function libV(){const v=LB.d[LB.cls];let h='<section class="card ir-pn"><div class="ir-lbar"><div class="ir-seg">'+CLS.map(([k,t])=>'<button type="button" data-irlk="'+k+'" class="'+(LB.cls===k?'on':'')+'">'+t+'</button>').join('')+'</div>'
+  +'<span class="ir-mu">'+(v?'เก็บไว้ในเครื่องนี้ '+N0(v.rows.length)+' รายการ · ดึงเมื่อ '+new Date(v.t).toLocaleString('th-TH',{dateStyle:'medium',timeStyle:'short'}):'ยังไม่ได้ดึงรายการนี้')+'</span>'
+  +'<button type="button" class="btn '+(v?'sec':'pri')+' sm" data-irl="pull"'+(LB.busy?' disabled':'')+'>'+IC('refresh','s')+(v?'ดึงใหม่':'ดึงจาก Meta')+'</button>'+(v?'<button type="button" class="btn sec sm" data-irl="csv">'+IC('dl','s')+'ดาวน์โหลด CSV</button>':'')
+  +(S.bk.length?'<button type="button" class="btn sec sm" data-irt="sr">'+IC('layers','s')+'ที่เลือกไว้ '+S.bk.length+'/8</button>':'')+'</div>'
+  +(v?'<label class="ir-q">'+IC('search','s')+'<input id="irLq" value="'+E(LB.q)+'" placeholder="กรองชื่อ หมวด หรือคำอธิบาย"></label>':'')+'</section>';
+ if(LB.err)h+='<p class="ir-err">'+IC('alert','s')+E(LB.err)+'</p>';if(LB.busy)h+='<p class="ir-busy"><i></i>'+E(LB.busy)+'</p>';
+ if(!v){if(!LB.busy)h+='<p class="ir-empty">'+IC('bulb','s')+'กด "ดึงจาก Meta" เพื่อดึงรายการทั้งหมดที่ Meta เปิดให้เลือกในหน้า "เรียกดู" ของการกำหนดกลุ่มเป้าหมายแบบละเอียด ดึงครั้งเดียวแล้วเก็บไว้ในเครื่อง</p>';return h;}
+ const q=LB.q.trim().toLowerCase(),mQ=x=>!q||(x.name+' '+x.path.join(' ')+' '+x.desc).toLowerCase().includes(q);const cnt={},sc={};v.rows.forEach(x=>{if(!mQ(x))return;const c=x.path[0];cnt[c]=(cnt[c]||0)+1;if(c===LB.cat&&x.path.length>2){sc[x.path[1]]=(sc[x.path[1]]||0)+1;}});
+ const cats=Object.keys(cnt).sort((a,b)=>a.localeCompare(b,'th'));const tot=Object.values(cnt).reduce((a,b)=>a+b,0);const R=libRows(),mx=Math.max(1,...R.slice(0,LB.n).map(mid));
+ h+='<div class="ir-lg"><nav class="card ir-cat"><button type="button" data-irlc="" class="'+(!LB.cat?'on':'')+'">ทั้งหมด<small>'+N0(tot)+'</small></button>'+cats.map(c=>'<button type="button" data-irlc="'+E(c)+'" class="'+(LB.cat===c?'on':'')+'">'+E(c)+'<small>'+N0(cnt[c])+'</small></button>'
+   +(LB.cat===c?Object.keys(sc).sort((a,b)=>a.localeCompare(b,'th')).map(s2=>'<button type="button" class="ir-sub'+(LB.sub===s2?' on':'')+'" data-irls="'+E(s2)+'">'+E(s2)+'<small>'+N0(sc[s2])+'</small></button>').join(''):'')).join('')+'</nav>'
+  +'<section class="card ir-pn ir-lt"><h3>'+IC('layers','s')+E(LB.sub||LB.cat||'ทั้งหมด')+' <small>'+N0(R.length)+' รายการ · ขนาดทั่วโลกตามที่ Meta ให้มา</small></h3>'
+  +(!R.length?'<p class="ir-mu">ไม่มีรายการ</p>':'<ul class="ir-rl">'+R.slice(0,LB.n).map(x=>{const inb=S.bk.some(y=>y.id===x.id);return'<li title="'+E(x.desc)+'"><div><b>'+E(x.name)+'</b><small>'+E(x.path.slice(0,-1).join(' › '))+'</small></div>'+bar(mid(x),'#6c4df6',mx)+'<em>'+rg(x.lo,x.hi)+'</em><button type="button" class="btn sec sm" data-irlcp="'+E(x.id)+'" title="คัดลอกชื่อ">'+IC('copy','s')+'</button><button type="button" class="btn sm'+(inb?' sec':'')+'" data-irla="'+E(x.id)+'">'+(inb?IC('check','s')+'เลือกแล้ว':IC('plus','s')+'เลือก')+'</button></li>';}).join('')+'</ul>'
+   +(R.length>LB.n?'<button type="button" class="btn sec sm ir-more" data-irl="more">ดูเพิ่ม ('+N0(R.length-LB.n)+')</button>':''))+'</section></div>';return h;}
+const N0=n=>Math.round(n||0).toLocaleString('th-TH');
+
 function view(){const b=document.getElementById('irBody');if(!b)return;
- b.innerHTML='<div class="ir-tabs" role="tablist">'+[['ai','ให้ระบบช่วยเลือก','wand'],['sr','ค้นหาเอง','search']].map(([k,t,i])=>'<button type="button" role="tab" data-irt="'+k+'" class="'+(S.tab===k?'on':'')+'" aria-selected="'+(S.tab===k)+'">'+IC(i,'s')+t+'</button>').join('')+'</div>'
-  +(!on()?'<p class="ir-err">'+IC('plug','s')+'ยังไม่ได้เชื่อม Facebook ระบบค้นหา Interest จาก Meta ไม่ได้</p>':'')+(S.tab==='ai'?aiV():srV());}
+ b.innerHTML='<div class="ir-tabs" role="tablist">'+[['ai','ให้ระบบช่วยเลือก','wand'],['sr','ค้นหาเอง','search'],['lib','คลัง Interest ทั้งหมด','layers']].map(([k,t,i])=>'<button type="button" role="tab" data-irt="'+k+'" class="'+(S.tab===k?'on':'')+'" aria-selected="'+(S.tab===k)+'">'+IC(i,'s')+t+'</button>').join('')+'</div>'
+  +(!on()?'<p class="ir-err">'+IC('plug','s')+'ยังไม่ได้เชื่อม Facebook ระบบค้นหา Interest จาก Meta ไม่ได้</p>':'')+(S.tab==='ai'?aiV():S.tab==='lib'?libV():srV());}
 const cp=t=>{try{navigator.clipboard.writeText(t);}catch(_){}const x=document.createElement('div');x.className='ir-toast';x.textContent='คัดลอกแล้ว';document.body.appendChild(x);setTimeout(()=>x.remove(),1400);};
 async function find(){const q=S.q.trim();if(q.length<2)return;if(!on()){S.err='เชื่อม Facebook ก่อน';view();return;}S.err='';S.sgo='';try{S.res=await window.__adInterest(q,'th_TH');}catch(e){S.err='ค้นหาไม่ได้: '+(e.message||e);}view();}
 async function sugg(id){const x=(S.res||[]).concat(S.bk).find(y=>y.id===id);if(!x)return;S.err='';try{const r=await GR().get('search',{type:'adinterestsuggestion',interest_list:JSON.stringify([x.name]),limit:'15',locale:'th_TH'});
  S.res=(Array.isArray(r)?r:[]).map(y=>({id:String(y.id),name:y.name,lo:+y.audience_size_lower_bound||0,hi:+y.audience_size_upper_bound||0,path:Array.isArray(y.path)?y.path:[],topic:y.topic||''}));S.sgo=x.name;}catch(e){S.err='หาตัวใกล้เคียงไม่ได้: '+(e.message||e);}view();}
 const root=()=>document.getElementById('v-interest');
 document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('#v-interest button');if(!t||!root().contains(t))return;const d=t.dataset;
- if(d.irt){S.tab=d.irt;S.err='';save();view();return;}if(d.irs){S.ps=null;const i=S.sv.indexOf(d.irs);if(i<0)S.sv.push(d.irs);else S.sv.splice(i,1);
+ if(d.irt){S.tab=d.irt;S.err='';save();view();if(S.tab==='lib')libLoad();return;}
+ if(d.irlk){LB.cls=d.irlk;LB.cat='';LB.sub='';LB.n=120;view();libLoad();return;}if(d.irl==='pull'){libPull();return;}if(d.irl==='csv'){libCsv();return;}if(d.irl==='more'){LB.n+=300;view();return;}
+ if(d.irlc!=null){LB.cat=d.irlc&&LB.cat===d.irlc?'':d.irlc;LB.sub='';LB.n=120;view();return;}if(d.irls!=null){LB.sub=LB.sub===d.irls?'':d.irls;LB.n=120;view();return;}
+ if(d.irlcp||d.irla){const v=LB.d[LB.cls],x=v&&v.rows.find(y=>y.id===(d.irlcp||d.irla));if(!x)return;if(d.irlcp){cp(x.name);return;}const i=S.bk.findIndex(y=>y.id===x.id);if(i>=0)S.bk.splice(i,1);else if(S.bk.length<8)S.bk.push({id:x.id,name:x.name,lo:x.lo,hi:x.hi,path:x.path});else{LB.err='เลือกได้สูงสุด 8 ตัว เอาออกในแท็บค้นหาเองก่อน';}S.ov=null;save();view();return;}if(d.irs){S.ps=null;const i=S.sv.indexOf(d.irs);if(i<0)S.sv.push(d.irs);else S.sv.splice(i,1);
   const sv=SV.filter(x=>S.sv.includes(x.k));if(sv.length){S.a0=Math.min(...sv.map(x=>x.a[0]));S.a1=Math.max(...sv.map(x=>x.a[1]));const gs=[...new Set(sv.map(x=>x.g||'all'))];S.g=gs.length===1?gs[0]:'all';}save();view();return;}
  if(d.irg){S.g=d.irg;save();S.sets?build():(S.ov&&S.ov.all?runOv():view());return;}
  if(d.ir==='go'){build();return;}if(d.ir==='find'){find();return;}if(d.ir==='ov'){runOv();return;}if(d.ir==='clr'){S.bk=[];S.ov=null;save();view();return;}
@@ -19830,9 +19867,9 @@ document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest
  if(d.irbk!=null){const s=!S.sets?null:d.irbk==='g'?S.sets.base:S.sets.cards[+d.irbk];if(!s)return;S.bk=s.L.slice(0,8);S.ov=null;S.tab='sr';save();view();runOv();return;}
  if(d.irc){const k=d.irc;const L=k[1]==='b'?S.bk:!S.sets?[]:k[1]==='g'?S.sets.base.L:(S.sets.cards[+k[1]]||{}).L||[];cp(k[0]==='n'?L.map(x=>x.name).join(', '):L.map(x=>x.id).join(', '));}});
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target&&e.target.id==='irQ'){S.q=e.target.value;find();}});
-document.addEventListener('input',e=>{const t=e.target;if(!t||!t.id)return;if(t.id==='irQ')S.q=t.value;if(t.id==='irOther'){S.other=t.value;save();}});
+document.addEventListener('input',e=>{const t=e.target;if(!t||!t.id)return;if(t.id==='irQ')S.q=t.value;if(t.id==='irOther'){S.other=t.value;save();}if(t.id==='irLq'){LB.q=t.value;LB.n=120;if(t.value){LB.cat='';LB.sub='';}clearTimeout(LB.tm);LB.tm=setTimeout(()=>{view();const i=document.getElementById('irLq');if(i){i.focus();i.setSelectionRange(i.value.length,i.value.length);}},250);}});
 document.addEventListener('change',e=>{const t=e.target;if(!t)return;if(t.id==='irA0'||t.id==='irA1'){S[t.id==='irA0'?'a0':'a1']=+t.value;if(+S.a0>+S.a1){const x=S.a0;S.a0=S.a1;S.a1=x;}save();if(S.tab==='ai'&&S.sets)build();else if(S.ov&&S.ov.all)runOv();else view();}});
-window.__irRoute=()=>view();})();
+window.__irRoute=()=>{view();if(S.tab==='lib')libLoad();};})();
 </script>
 <style id="irCSS">
 /* R907 interest search */
@@ -19969,5 +20006,20 @@ html[data-theme=dark] #v-interest .ir-pps button{background:#16141f;border-color
 #v-interest details.ir-how ol{margin:6px 0 0;padding-left:20px;display:flex;flex-direction:column;gap:3px;line-height:1.55}
 html[data-theme=dark] #v-interest .ir-note{background:#2a2114;color:#f3e3c7}
 html[data-theme=dark] #v-interest details.ir-how{color:#cfcbe3}
+
+#v-interest .ir-lbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+#v-interest .ir-lbar .ir-mu{margin-right:auto}
+#v-interest .ir-lg{display:grid;grid-template-columns:260px minmax(0,1fr);gap:12px;align-items:start}
+@media(max-width:900px){#v-interest .ir-lg{grid-template-columns:1fr}}
+#v-interest .ir-cat{padding:8px;display:flex;flex-direction:column;gap:2px;position:sticky;top:12px;max-height:calc(100vh - 140px);overflow:auto}
+#v-interest .ir-cat button{display:flex;justify-content:space-between;align-items:center;gap:6px;text-align:left;padding:7px 10px;border:0;border-radius:10px;background:none;color:#1e1b4b;font:500 13px Prompt,sans-serif;cursor:pointer}
+#v-interest .ir-cat button small{font-size:11px;color:#6f6b8f}
+#v-interest .ir-cat button:hover{background:#f7f5ff}
+#v-interest .ir-cat button.on{background:#efebff;color:#3d2bb0;font-weight:600}
+#v-interest .ir-cat .ir-sub{padding-left:22px;font-size:12.5px;font-weight:400}
+#v-interest .ir-lt .ir-rl li{grid-template-columns:minmax(0,1fr) 70px 110px auto auto}
+#v-interest .ir-more{margin-top:10px}
+html[data-theme=dark] #v-interest .ir-cat button{color:#e8e6f3}
+html[data-theme=dark] #v-interest .ir-cat button.on,html[data-theme=dark] #v-interest .ir-cat button:hover{background:#1d1a2a}
 </style>
 
