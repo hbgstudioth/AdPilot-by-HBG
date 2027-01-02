@@ -19689,65 +19689,110 @@ const SV=[{k:'nose',n:'เสริมจมูก',q:['Rhinoplasty','Nose job']
  {k:'botox',n:'โบท็อกซ์',q:['Botulinum toxin','Botox'],a:[25,55]},{k:'filler',n:'ฟิลเลอร์',q:['Dermal filler','Lip augmentation'],a:[20,45]},
  {k:'skin',n:'เลเซอร์ / ผิว',q:['Laser hair removal','Dermatology'],a:[20,50]},{k:'hair',n:'ปลูกผม',q:['Hair transplantation','Hair loss'],g:'m',a:[25,55]},
  {k:'sex',n:'แปลงเพศ',q:['Sex reassignment surgery','Transgender'],a:[18,45]}];
-const CORE=['Plastic surgery','Cosmetic surgery','Aesthetic medicine'];
-const BEAUTY=['Beauty','Cosmetics','Skin care','K-Beauty','Beauty salon','Facial'];
-const ADJ={lipo:['Weight loss','Dieting','Physical fitness'],breast:['Lingerie','Bikini'],hair:["Men's grooming",'Hair care'],face:['Anti-aging'],botox:['Anti-aging','Wrinkle'],skin:['Sunscreen','Acne'],filler:['Lipstick'],nose:['Selfie'],eye:['Eyelash extensions'],sex:['LGBT community']};
-const LIFE=['Luxury goods','Fashion','Designer clothing','Online shopping','Spa','Travel','Wedding','Korean drama'];
-const SC=[{c:'#6c4df6',t:'ชุด 1 · ตรงบริการ',s:'ตั้งใจสูง กลุ่มเล็ก'},{c:'#4c5fd7',t:'ชุด 2 · ความงามและดูแลตัวเอง',s:'กลุ่มกลาง'},{c:'#b5179e',t:'ชุด 3 · ไลฟ์สไตล์ กำลังซื้อ',s:'กลุ่มกว้าง ขยายสเกล'}];
-const S={tab:'ai',sv:[],other:'',a0:20,a1:45,g:'f',sets:null,busy:'',err:'',q:'',res:null,bk:[],ov:null,sg:{},sgo:''};
-try{const o=JSON.parse(localStorage.getItem('ap-ir')||'null');if(o){['sv','other','a0','a1','g','tab','bk'].forEach(k=>{if(o[k]!=null)S[k]=o[k];});}}catch(_){}
-const save=()=>{try{localStorage.setItem('ap-ir',JSON.stringify({sv:S.sv,other:S.other,a0:S.a0,a1:S.a1,g:S.g,tab:S.tab,bk:S.bk}));}catch(_){}};
+/* R908 Audi: the 3 sets looked alike. Sets are now built around TYPES OF PEOPLE (office workers, travellers, brides...).
+   Each service lists the people it suits and why; each persona card shows the whole group and the same group narrowed
+   to people who also like beauty / cosmetic surgery (Ads Manager: "จำกัดกลุ่มเป้าหมายให้แคบลง"). */
+const BASEQ=['Cosmetic surgery','Plastic surgery','Beauty'];
+const PS=[
+ {k:'office',n:'คนทำงานออฟฟิศ',ic:'building',q:['Office','Business','Marketing','Human resources','Coffee','Online shopping'],a:[23,40],d:'เงินเดือนประจำ ใส่ใจภาพลักษณ์ตอนทำงาน มีเวลาพักฟื้นน้อย',hook:'ทำเสร็จกลับไปทำงานได้ไว พักฟื้นสั้น ผ่อน 0% ผ่านบัตร'},
+ {k:'owner',n:'เจ้าของกิจการ / ผู้บริหาร',ic:'coin',q:['Entrepreneurship','Small business','Investment','Stock market','Real estate','Golf'],a:[30,55],d:'กำลังซื้อสูง ตัดสินใจเร็ว ให้ความสำคัญกับคุณภาพและความเป็นส่วนตัว',hook:'หมอเฉพาะทาง ห้องพักส่วนตัว ผลดูเป็นธรรมชาติ ไม่มีใครรู้ว่าทำ'},
+ {k:'travel',n:'สายเที่ยว',ic:'pin',q:['Travel','Adventure travel','Beaches','Hotels','Air travel','Tourism'],a:[22,45],d:'ถ่ายรูปเยอะ ใส่ชุดว่ายน้ำ วางแผนทริปล่วงหน้า',hook:'ทำก่อนทริป พร้อมถ่ายรูปและใส่ชุดว่ายน้ำ นับถอยหลังวันเดินทาง'},
+ {k:'lux',n:'สายแฟชั่น ลักชัวรี่',ic:'star',q:['Luxury goods','Designer clothing','Handbags','Fashion','Jewelry','Shopping'],a:[23,45],g:'f',d:'ใช้จ่ายกับภาพลักษณ์ ยอมจ่ายแพงเพื่อของดี',hook:'ลุคแพงแบบเป็นธรรมชาติ แพ็กเกจพรีเมียม'},
+ {k:'fit',n:'สายออกกำลังกาย',ic:'bolt',q:['Physical fitness','Gyms','Yoga','Running','Bodybuilding','Healthy diet'],a:[20,45],d:'ดูแลหุ่นอยู่แล้ว แต่มีบางส่วนที่ออกกำลังเท่าไรก็ไม่หาย',hook:'เก็บส่วนที่ออกกำลังไม่หาย ให้หุ่นจบ เห็นสัดส่วนชัดขึ้น'},
+ {k:'bride',n:'ว่าที่เจ้าสาว',ic:'heart',q:['Wedding','Wedding dress','Engagement','Bridal shower','Honeymoon'],a:[24,38],g:'f',d:'มีวันสำคัญชัดเจน ยอมลงทุนให้สวยที่สุดในวันแต่งงาน',hook:'สวยทันวันแต่ง นับถอยหลังวันงาน แพ็กเกจเจ้าสาว'},
+ {k:'kpop',n:'สายเกาหลี K-pop',ic:'spark',q:['K-pop','Korean drama','Korean culture','K-Beauty','BLACKPINK'],a:[18,35],g:'f',d:'อยากได้หน้าแบบไอดอลเกาหลี ตามเทรนด์เร็ว',hook:'หน้าแบบเกาหลี จมูกโด่งละมุน หน้าเรียว V-line'},
+ {k:'creator',n:'สายโซเชียล ครีเอเตอร์',ic:'img',q:['Selfie','Instagram','Photography','TikTok','Influencer marketing','Vlog'],a:[18,35],d:'หน้าต้องออกกล้องทุกวัน รายได้ผูกกับหน้าตา',hook:'สวยทุกมุมกล้อง หน้าชัดในรูปและวิดีโอ รีวิวจากครีเอเตอร์จริง'},
+ {k:'student',n:'นักศึกษา / First Jobber',ic:'users',q:['University','Students','Graduation','Job hunting','Café'],a:[18,26],d:'งบจำกัด ตัดสินใจก่อนรับปริญญาหรือเริ่มงาน',hook:'ทำก่อนรับปริญญาหรือสัมภาษณ์งาน ราคานักศึกษา ผ่อนได้'},
+ {k:'mom',n:'คุณแม่หลังคลอด',ic:'heart',q:['Motherhood','Parenting','Pregnancy','Breastfeeding','Baby products'],a:[27,45],g:'f',d:'อยากได้หุ่นและหน้าอกกลับมาหลังมีลูก',hook:'Mommy Makeover กลับมาหุ่นเดิมหลังคลอด'},
+ {k:'age',n:'วัย 35+ ดูแลตัวเอง',ic:'clock',q:['Anti-aging','Wellness','Spa','Skin care','Dermatology'],a:[35,60],d:'เริ่มเห็นริ้วรอยและหน้าหย่อน มีกำลังซื้อ',hook:'ดูเด็กลงโดยไม่ดูทำ ยกกระชับ ไม่ต้องพักฟื้นนาน'},
+ {k:'man',n:'ผู้ชายดูแลตัวเอง',ic:'male',q:["Men's grooming",'Football','Cars','Watches','Barbershop'],a:[25,50],g:'m',d:'ไม่อยากให้ใครรู้ว่าทำ ต้องการผลที่ดูแมน',hook:'ดูแมน เป็นธรรมชาติ ไม่มีใครรู้ว่าทำ'},
+ {k:'lgbt',n:'LGBTQ+',ic:'gender',q:['LGBT community','Gay pride','Drag queen','Transgender'],a:[18,40],d:'ใส่ใจรูปลักษณ์สูง เปิดรับศัลยกรรมมากกว่ากลุ่มอื่น',hook:'เป็นตัวเองได้เต็มที่ กับทีมหมอที่เข้าใจ'},
+ {k:'night',n:'สายปาร์ตี้ คอนเสิร์ต',ic:'play',q:['Nightlife','Bars','Concerts','Music festivals'],a:[20,35],d:'ออกงาน ถ่ายรูป แต่งตัวบ่อย',hook:'พร้อมออกงานทุกคืน สวยในแสงไฟและในรูป'}];
+const PK=Object.fromEntries(PS.map(p=>[p.k,p]));
+/* which people each service suits, best first, with the reason */
+const FIT={
+ nose:[['creator','หน้าออกกล้องทุกวัน จมูกคือจุดที่เห็นชัดสุดในรูปด้านข้าง'],['kpop','อยากได้จมูกโด่งละมุนแบบไอดอล'],['student','นิยมทำก่อนรับปริญญาหรือเริ่มงาน'],['office','อยากดูดีขึ้นตอนทำงาน แต่ต้องพักฟื้นสั้น'],['bride','ทำล่วงหน้า 3–6 เดือนก่อนวันแต่ง']],
+ eye:[['student','ตาสองชั้นเป็นศัลยกรรมแรกที่วัยเรียนนิยม ราคาเข้าถึงได้'],['kpop','ตาหวานแบบเกาหลี'],['office','ตาดูสดชื่น ไม่ดูง่วงตอนประชุม'],['age','ตาหย่อนตามวัย ทำแล้วดูเด็กลงชัด']],
+ face:[['age','หน้าหย่อนตามวัย คือกลุ่มหลักของดึงหน้า'],['owner','กำลังซื้อสูง ต้องการผลที่ดูเป็นธรรมชาติ'],['lux','ยอมจ่ายแพงเพื่อดูดีแบบไม่ดูทำ']],
+ chin:[['kpop','หน้าเรียว V-line ตามเทรนด์เกาหลี'],['creator','หน้าเรียวขึ้นกล้อง'],['lgbt','ปรับโครงหน้าให้ตรงกับตัวตน']],
+ breast:[['bride','อยากใส่ชุดแต่งงานได้สวย'],['travel','ใส่ชุดว่ายน้ำมั่นใจในทริปทะเล'],['mom','หน้าอกเปลี่ยนหลังให้นม'],['fit','หุ่นฟิตแล้ว อยากได้สัดส่วนที่ครบ'],['lux','ใส่เสื้อผ้าแบรนด์ได้สวย']],
+ lipo:[['fit','เก็บไขมันส่วนที่ออกกำลังกายไม่หาย'],['mom','ไขมันหน้าท้องหลังคลอด'],['bride','อยากหุ่นเป๊ะในชุดแต่งงาน'],['travel','อยากใส่ชุดว่ายน้ำได้มั่นใจ'],['office','นั่งทำงานนาน ไขมันสะสมหน้าท้องและต้นขา']],
+ botox:[['office','ไม่ต้องพักฟื้น ทำช่วงพักเที่ยงได้'],['owner','ลดริ้วรอยให้ดูสดตอนพบลูกค้า'],['age','ริ้วรอยเริ่มชัด เป็นกลุ่มที่กลับมาทำซ้ำสม่ำเสมอ'],['man','ผู้ชายวัยทำงานเริ่มทำมากขึ้น ผลดูเป็นธรรมชาติ']],
+ filler:[['creator','ปาก คาง ใต้ตา ขึ้นกล้องชัด'],['kpop','หน้าสวยแบบเกาหลี'],['bride','ปรับหน้าก่อนวันงานโดยไม่ต้องผ่าตัด'],['office','ไม่ต้องพักฟื้น'],['night','ออกงานบ่อย อยากหน้าสวยทันที']],
+ skin:[['travel','ผิวเสียจากแดดหลังเที่ยว'],['office','ผิวหมองจากงานหนัก อยากผิวดีแบบไม่ต้องแต่งหน้าเยอะ'],['student','สิวและรอยสิว'],['bride','ผิวใสทันวันแต่ง'],['man','ผู้ชายเริ่มดูแลผิวมากขึ้น']],
+ hair:[['man','ผมบางคือปัญหาหลักของผู้ชายวัยทำงาน'],['owner','ภาพลักษณ์ผู้บริหาร มีกำลังซื้อ']],
+ sex:[['lgbt','กลุ่มหลักโดยตรง'],['creator','ครีเอเตอร์สายนี้มีผู้ติดตามที่สนใจเรื่องเดียวกัน']]};
+const FB=[['office','กลุ่มใหญ่ มีรายได้ประจำ'],['creator','ใส่ใจหน้าตาในรูป'],['travel','ถ่ายรูปบ่อย']];
+const PC=['#6c4df6','#4c5fd7','#b5179e','#d9822b'];
+const S={tab:'ai',sv:[],other:'',a0:20,a1:45,g:'f',ps:null,sets:null,busy:'',err:'',q:'',res:null,bk:[],ov:null,sgo:''};
+try{const o=JSON.parse(localStorage.getItem('ap-ir')||'null');if(o){['sv','other','a0','a1','g','tab','bk','ps'].forEach(k=>{if(o[k]!=null)S[k]=o[k];});}}catch(_){}
+const save=()=>{try{localStorage.setItem('ap-ir',JSON.stringify({sv:S.sv,other:S.other,a0:S.a0,a1:S.a1,g:S.g,tab:S.tab,bk:S.bk,ps:S.ps}));}catch(_){}};
 const GR=()=>window.__apGraph;const on=()=>!!(GR()&&GR().on()&&typeof window.__adInterest==='function');
 const acc=()=>{try{const a=JSON.parse(localStorage.getItem('ap-live-accs')||'[]');return String((Array.isArray(a)&&a[0])||'').replace(/^act_/,'');}catch(_){return'';}};
 const pool=async(xs,f,n)=>{let i=0;await Promise.all(Array.from({length:Math.min(n,xs.length)},async()=>{while(i<xs.length){const k=i++;try{await f(xs[k],k);}catch(_){}}}));};
-/* Meta reach estimate for AND-of-OR interest groups, with the chosen country / age / sex. Cached a day. */
+/* Meta reach estimate for AND-of-OR interest groups (country TH). o = {a0,a1,g}; cached a day */
 const EC=new Map();
-async function est(groups){const a=acc();if(!a)throw new Error('ยังไม่ได้เลือกบัญชีโฆษณา');const ts={geo_locations:{countries:['TH']},age_min:+S.a0,age_max:+S.a1,flexible_spec:groups.map(g=>({interests:g.map(x=>({id:x.id,name:x.name}))}))};
- if(S.g==='f')ts.genders=[2];if(S.g==='m')ts.genders=[1];const K='ap-ies-'+JSON.stringify([a,ts.age_min,ts.age_max,ts.genders||0,groups.map(g=>g.map(x=>x.id).sort())]);
+async function est(groups,o){o=o||{a0:S.a0,a1:S.a1,g:S.g};const a=acc();if(!a)throw new Error('ยังไม่ได้เลือกบัญชีโฆษณา');const ts={geo_locations:{countries:['TH']},age_min:+o.a0,age_max:+o.a1,flexible_spec:groups.map(g=>({interests:g.map(x=>({id:x.id,name:x.name}))}))};
+ if(o.g==='f')ts.genders=[2];if(o.g==='m')ts.genders=[1];const K='ap-ies-'+JSON.stringify([a,ts.age_min,ts.age_max,ts.genders||0,groups.map(g=>g.map(x=>x.id).sort())]);
  if(EC.has(K))return EC.get(K);try{const c=JSON.parse(localStorage.getItem(K)||'null');if(c&&Date.now()-c.t<864e5){EC.set(K,c.d);return c.d;}}catch(_){}
  const r=await GR().get('act_'+a+'/delivery_estimate',{targeting_spec:JSON.stringify(ts),optimization_goal:'REACH'});const d0=Array.isArray(r)?r[0]:r&&Array.isArray(r.data)?r.data[0]:r;
  const d={lo:+(d0&&d0.estimate_mau_lower_bound)||0,hi:+(d0&&d0.estimate_mau_upper_bound)||0};EC.set(K,d);try{localStorage.setItem(K,JSON.stringify({t:Date.now(),d}));}catch(_){}return d;}
-/* overlap of two groups: people in both / the smaller group */
-async function ovl(A,B){const[a,b,x]=await Promise.all([est([A]),est([B]),est([A,B])]);const m=Math.min(mid(a),mid(b));return{a,b,x,p:m?Math.min(100,mid(x)/m*100):0};}
 const szL=n=>n<2e5?['แคบมาก','#c0344c']:n<1e6?['แคบ','#d9822b']:n<6e6?['พอดี','#17794a']:n<15e6?['กว้าง','#4c5fd7']:['กว้างมาก','#6f6b8f'];
 const ovL=p=>p<20?['แยกกันดี รันพร้อมกันได้','#17794a']:p<40?['ทับกันบ้าง ระวังแย่งกันประมูล','#d9822b']:['ทับกันเยอะ ไม่ควรรันพร้อมกัน','#c0344c'];
 const bar=(v,c,mx)=>{const w=v>0?Math.max(3,Math.min(100,v/(mx||v)*100)):0;return'<i class="ir-sb"><i style="width:'+w.toFixed(0)+'%;background:'+c+'"></i></i>';};
 async function top(q){const r=await window.__adInterest(q,'th_TH');return(r||[]).filter(x=>x.hi||x.lo)[0]||null;}
-/* the 3 sets: direct service words, beauty / self-care, lifestyle with spending power. Each interest sits in one set only. */
+const gN=g=>g==='f'?'หญิง':g==='m'?'ชาย':'ทุกเพศ';
+/* people ranked by how many of the chosen services they suit (earlier in a service's list = stronger) */
+function rank(){const sc={},why={};S.sv.forEach(k=>(FIT[k]||[]).forEach(([p,r],i)=>{sc[p]=(sc[p]||0)+(5-i);(why[p]=why[p]||[]).push([k,r]);}));
+ if(!Object.keys(sc).length)FB.forEach(([p,r],i)=>{sc[p]=3-i;why[p]=[['',r]];});return{sc,why,order:Object.keys(sc).sort((a,b)=>sc[b]-sc[a])};}
+const shown=R=>(S.ps&&S.ps.length?S.ps.filter(k=>PK[k]):R.order.slice(0,3)).slice(0,4);
+/* a persona's own age/sex, kept inside the age range chosen at the top when the two overlap */
+const pOpt=p=>{let a0=Math.max(p.a[0],+S.a0),a1=Math.min(p.a[1],+S.a1);if(a0>a1){a0=p.a[0];a1=p.a[1];}return{a0,a1,g:p.g||S.g};};
 async function build(){if(!on()){S.err='เชื่อม Facebook ก่อน ระบบถึงจะค้นหา Interest จาก Meta ได้';view();return;}
  const sv=SV.filter(x=>S.sv.includes(x.k));const oth=String(S.other||'').split(/[,\n]/).map(x=>x.trim()).filter(x=>x.length>1);
  if(!sv.length&&!oth.length){S.err='เลือกบริการอย่างน้อย 1 อย่าง หรือพิมพ์เองในช่องอื่นๆ';view();return;}
- S.err='';S.busy='กำลังค้นหา Interest จาก Meta…';S.sets=null;view();
- const W=[sv.flatMap(x=>x.q).concat(oth,CORE),BEAUTY.concat(...sv.map(x=>ADJ[x.k]||[])),LIFE];const seen=new Set();const sets=[[],[],[]];
- for(let i=0;i<3;i++){const found=[];await pool(W[i],async(q,k)=>{const x=await top(q);if(x)found[k]=x;},4);found.forEach(x=>{if(x&&!seen.has(x.id)&&sets[i].length<10){seen.add(x.id);sets[i].push(x);}});}
- S.sets=sets.map((L,i)=>({i,L,sz:null,ov:{}}));S.busy='กำลังคำนวณขนาดกลุ่มและ Overlap…';view();
- try{await pool(S.sets.filter(s=>s.L.length),async s=>{s.sz=await est([s.L]);},3);
-  const P=[[0,1],[0,2],[1,2]].filter(([a,b])=>S.sets[a].L.length&&S.sets[b].L.length);await pool(P,async([a,b])=>{const x=await est([S.sets[a].L,S.sets[b].L]);const m=Math.min(mid(S.sets[a].sz),mid(S.sets[b].sz));const p=m?Math.min(100,mid(x)/m*100):0;S.sets[a].ov[b]=S.sets[b].ov[a]={x,p};},3);}
+ S.err='';S.busy='กำลังค้นหา Interest จาก Meta…';view();const R=rank(),keys=shown(R);
+ const base=[],seen=new Set();const bw=sv.flatMap(x=>x.q).concat(oth,BASEQ);const bf=[];await pool(bw,async(q,k)=>{bf[k]=await top(q);},4);bf.forEach(x=>{if(x&&!seen.has(x.id)&&base.length<10){seen.add(x.id);base.push(x);}});
+ const cards=keys.map((k,i)=>({k,i,p:PK[k],L:[],all:null,nar:null,ov:{}}));
+ await pool(cards,async c=>{const f=[];await pool(c.p.q,async(q,j)=>{f[j]=await top(q);},3);const s2=new Set();f.forEach(x=>{if(x&&!s2.has(x.id)&&!seen.has(x.id)){s2.add(x.id);c.L.push(x);}});},2);
+ S.sets={base:{L:base,sz:null},cards,R};S.busy='กำลังคำนวณขนาดกลุ่มและ Overlap…';view();
+ try{const B=base;if(B.length)S.sets.base.sz=await est([B]);
+  await pool(cards.filter(c=>c.L.length),async c=>{const o=pOpt(c.p);c.all=await est([c.L],o);if(B.length)c.nar=await est([c.L,B],o);},3);view();
+  const P=[];for(let i=0;i<cards.length;i++)for(let j=i+1;j<cards.length;j++)if(cards[i].L.length&&cards[j].L.length)P.push([i,j]);
+  await pool(P,async([i,j])=>{const a=cards[i],b=cards[j];const g=B.length?[B]:[];const[x,sa,sb]=await Promise.all([est([a.L,b.L].concat(g)),est([a.L].concat(g)),est([b.L].concat(g))]);const m=Math.min(mid(sa),mid(sb));const p=m?Math.min(100,mid(x)/m*100):0;a.ov[j]=b.ov[i]={x,p};},2);}
  catch(e){S.err='Meta ไม่ตอบเรื่องขนาดกลุ่ม: '+(e.message||e);}
  S.busy='';view();}
-function why(i,sv){const n=sv.map(x=>x.n).join(', ')||'บริการที่พิมพ์';return[
- 'คนที่สนใจ'+n+' และศัลยกรรมความงามโดยตรง ตั้งใจซื้อสูงสุด เหมาะกับแอดขายหรือโปรโมชัน ใช้ครีเอทีฟรีวิวเคสจริง กลุ่มเล็กจึงแพงต่อคนเห็นกว่า แต่ได้แชทคุณภาพ',
- 'คนที่ดูแลผิว หน้า หุ่น อยู่แล้ว ยังไม่ได้หาศัลยกรรมตรงๆ แต่พร้อมเปลี่ยนตัวเอง เหมาะกับครีเอทีฟ Before-After หรือให้ความรู้ ดึงคนเข้ามาก่อนแล้วค่อย Retarget',
- 'คนมีกำลังซื้อและใส่ใจภาพลักษณ์ กลุ่มกว้าง ใช้ขยายสเกลเมื่อชุด 1 และ 2 เริ่มแพง หรือใช้ทดสอบเทียบกับ Broad'][i];}
-function card(s){const C=SC[s.i],sv=SV.filter(x=>S.sv.includes(x.k));if(!s.L.length)return'<div class="ir-sc" style="--c:'+C.c+'"><div class="ir-sh"><b>'+C.t+'</b></div><p class="ir-mu">Meta ไม่มี Interest ที่ตรงกับชุดนี้</p></div>';
- const m=mid(s.sz),L=s.sz?szL(m):null;const ov=Object.entries(s.ov);
- return'<div class="ir-sc" style="--c:'+C.c+'"><div class="ir-sh"><b>'+C.t+'</b><small>'+C.s+'</small></div>'
-  +'<div class="ir-kp"><div><small>คนที่ยิงถึงได้ (ประมาณ)</small><b>'+(s.sz?rg(s.sz.lo,s.sz.hi):'…')+'</b></div>'+(L?'<span class="ir-pl" style="--p:'+L[1]+'">'+L[0]+'</span>':'')+'<div><small>Interest</small><b>'+s.L.length+'</b></div></div>'
-  +(ov.length?'<div class="ir-ovs">'+ov.map(([j,o])=>'<span style="--p:'+ovL(o.p)[1]+'">ทับกับชุด '+(+j+1)+' <b>'+o.p.toFixed(0)+'%</b></span>').join('')+'</div>':'')
-  +'<p class="ir-why">'+IC('bulb','s')+'<span>'+E(why(s.i,sv))+'</span></p>'
-  +'<ul class="ir-il">'+s.L.map(x=>'<li title="'+E((x.path||[]).join(' › '))+'"><span>'+E(x.name)+'</span>'+bar(mid(x),C.c,Math.max(...s.L.map(mid)))+'<em>'+rg(x.lo,x.hi)+'</em></li>').join('')+'</ul>'
-  +'<div class="ir-ac"><button type="button" class="btn sec sm" data-irc="n'+s.i+'">'+IC('copy','s')+'คัดลอกชื่อ</button><button type="button" class="btn sec sm" data-irc="i'+s.i+'">'+IC('copy','s')+'คัดลอก ID</button><button type="button" class="btn sec sm" data-irbk="'+s.i+'">'+IC('edit','s')+'แก้ชุดนี้</button></div></div>';}
+function card(c){const p=c.p,col=PC[c.i%4],o=pOpt(p),R=S.sets.R,why=(R.why[c.k]||[]);const svN=k=>(SV.find(x=>x.k===k)||{}).n||'';
+ const L=c.nar?szL(mid(c.nar)):null;const mx=Math.max(1,...c.L.map(mid));const ov=Object.entries(c.ov);
+ return'<div class="ir-sc ir-pc" style="--c:'+col+'"><div class="ir-sh"><b>'+IC(p.ic,'s')+E(p.n)+'</b><small>อายุ '+o.a0+'–'+(o.a1>=65?'65+':o.a1)+' · '+gN(o.g)+'</small></div>'
+  +'<p class="ir-who">'+E(p.d)+'</p>'
+  +(why.filter(w=>w[0]).length?'<div class="ir-fit">'+why.filter(w=>w[0]).map(w=>'<span>'+E(svN(w[0]))+'</span>').join('')+'</div>':'')
+  +'<div class="ir-kp2"><div><small>ทั้งกลุ่ม</small><b>'+(c.all?rg(c.all.lo,c.all.hi):'…')+'</b></div><div class="ir-rec"><small>กรองเฉพาะคนสนใจความงาม '+IC('star','s')+'แนะนำ</small><b>'+(c.nar?rg(c.nar.lo,c.nar.hi):S.sets.base.L.length?'…':'-')+'</b>'+(L?'<span class="ir-pl" style="--p:'+L[1]+'">'+L[0]+'</span>':'')+'</div></div>'
+  +(ov.length?'<div class="ir-ovs">'+ov.map(([j,x])=>'<span style="--p:'+ovL(x.p)[1]+'">ทับกับ '+E(S.sets.cards[+j].p.n)+' <b>'+x.p.toFixed(0)+'%</b></span>').join('')+'</div>':'')
+  +'<div class="ir-wy"><b>'+IC('bulb','s')+'ทำไมกลุ่มนี้</b><ul>'+why.map(w=>'<li>'+(w[0]?'<em>'+E(svN(w[0]))+'</em> ':'')+E(w[1])+'</li>').join('')+'</ul></div>'
+  +'<div class="ir-hk"><b>'+IC('msg','s')+'มุมครีเอทีฟ</b><span>'+E(p.hook)+'</span></div>'
+  +(c.L.length?'<ul class="ir-il">'+c.L.map(x=>'<li title="'+E((x.path||[]).join(' › '))+'"><span>'+E(x.name)+'</span>'+bar(mid(x),col,mx)+'<em>'+rg(x.lo,x.hi)+'</em></li>').join('')+'</ul>':'<p class="ir-mu">Meta ไม่มี Interest ของกลุ่มนี้</p>')
+  +'<p class="ir-how">ตั้งใน Ads Manager: ใส่ Interest กลุ่มนี้ แล้วกด "จำกัดกลุ่มเป้าหมายให้แคบลง" ใส่ Interest ความงามด้านบน</p>'
+  +'<div class="ir-ac"><button type="button" class="btn sec sm" data-irc="n'+c.i+'">'+IC('copy','s')+'คัดลอกชื่อ</button><button type="button" class="btn sec sm" data-irc="i'+c.i+'">'+IC('copy','s')+'คัดลอก ID</button><button type="button" class="btn sec sm" data-irbk="'+c.i+'">'+IC('edit','s')+'แก้ชุดนี้</button></div></div>';}
 function ctl(){return'<div class="ir-ctl"><label>อายุ<select id="irA0" class="inp">'+[18,20,22,25,28,30,35,40,45].map(a=>'<option'+(+S.a0===a?' selected':'')+'>'+a+'</option>').join('')+'</select>–<select id="irA1" class="inp">'+[30,35,40,45,50,55,60,65].map(a=>'<option value="'+a+'"'+(+S.a1===a?' selected':'')+'>'+(a===65?'65+':a)+'</option>').join('')+'</select></label>'
  +'<div class="ir-seg">'+[['all','ทุกเพศ'],['f','หญิง'],['m','ชาย']].map(([k,t])=>'<button type="button" data-irg="'+k+'" class="'+(S.g===k?'on':'')+'">'+t+'</button>').join('')+'</div><span class="ir-mu">ประเทศไทย · ตัวเลขประมาณจาก Meta</span></div>';}
-function aiV(){const sv=SV.filter(x=>S.sv.includes(x.k));
- let h='<section class="card ir-pn"><h3>'+IC('target','s')+'จะขายอะไร</h3><div class="ir-svs">'+SV.map(x=>'<button type="button" data-irs="'+x.k+'" class="'+(S.sv.includes(x.k)?'on':'')+'">'+(S.sv.includes(x.k)?IC('check','s'):'')+x.n+'</button>').join('')+'</div>'
-  +'<div class="ir-row"><input id="irOther" class="inp" value="'+E(S.other)+'" placeholder="บริการอื่นที่ไม่มีในปุ่ม พิมพ์เป็นคำค้น คั่นด้วยจุลภาค"><button type="button" class="btn pri" data-ir="go"'+(S.busy?' disabled':'')+'>'+IC('wand','s')+'เลือก Interest ให้ 3 ชุด</button></div>'+ctl()+'</section>';
+/* services x people: which surgery suits which people */
+function mx(){const R=rank(),sv=SV.filter(x=>S.sv.includes(x.k));if(!sv.length)return'';const cols=R.order.slice(0,9),sh=shown(R);
+ return'<section class="card ir-pn"><h3>'+IC('users','s')+'ศัลยกรรมไหน เหมาะกับคนกลุ่มไหน</h3><p class="ir-mu">● เหมาะมาก ○ เหมาะ · ชี้ที่จุดเพื่อดูเหตุผล · กดชื่อกลุ่มด้านล่างเพื่อเลือกกลุ่มที่จะวิเคราะห์ (สูงสุด 4)</p><div class="ir-mx ir-fm"><table><thead><tr><th></th>'+cols.map(k=>'<th class="'+(sh.includes(k)?'on':'')+'">'+IC(PK[k].ic,'s')+'<span>'+E(PK[k].n)+'</span></th>').join('')+'</tr></thead><tbody>'
+  +sv.map(s=>'<tr><th>'+E(s.n)+'</th>'+cols.map(k=>{const L=FIT[s.k]||[],i=L.findIndex(x=>x[0]===k);return i<0?'<td></td>':'<td title="'+E(L[i][1])+'" class="'+(i<2?'s':'m')+'">'+(i<2?'●':'○')+'</td>';}).join('')+'</tr>').join('')+'</tbody></table></div>'
+  +'<div class="ir-pps">'+PS.map(p=>'<button type="button" data-irp="'+p.k+'" class="'+(sh.includes(p.k)?'on':'')+'">'+IC(p.ic,'s')+E(p.n)+(R.sc[p.k]?'<small>'+R.sc[p.k]+'</small>':'')+'</button>').join('')+(S.ps?'<button type="button" class="ir-rs" data-irp="">ให้ระบบเลือก</button>':'')+'</div></section>';}
+function aiV(){let h='<section class="card ir-pn"><h3>'+IC('target','s')+'จะขายอะไร</h3><div class="ir-svs">'+SV.map(x=>'<button type="button" data-irs="'+x.k+'" class="'+(S.sv.includes(x.k)?'on':'')+'">'+(S.sv.includes(x.k)?IC('check','s'):'')+x.n+'</button>').join('')+'</div>'
+  +'<div class="ir-row"><input id="irOther" class="inp" value="'+E(S.other)+'" placeholder="บริการอื่นที่ไม่มีในปุ่ม พิมพ์เป็นคำค้น คั่นด้วยจุลภาค"><button type="button" class="btn pri" data-ir="go"'+(S.busy?' disabled':'')+'>'+IC('wand','s')+'วิเคราะห์กลุ่มคนและ Interest</button></div>'+ctl()+'</section>'+mx();
  if(S.err)h+='<p class="ir-err">'+IC('alert','s')+E(S.err)+'</p>';if(S.busy)h+='<p class="ir-busy"><i></i>'+E(S.busy)+'</p>';
- if(S.sets){const ok=S.sets.filter(s=>s.sz);h+='<div class="ir-g3">'+S.sets.map(card).join('')+'</div>';
-  const P=[[0,1],[0,2],[1,2]].filter(([a,b])=>S.sets[a].ov[b]);if(P.length)h+='<section class="card ir-pn"><h3>'+IC('layers','s')+'Overlap ระหว่างชุด</h3><p class="ir-mu">% ของกลุ่มที่เล็กกว่า ที่อยู่ในอีกชุดด้วย ยิ่งน้อยยิ่งดี ไม่แย่งคนกันเอง</p>'
-   +P.map(([a,b])=>{const o=S.sets[a].ov[b],l=ovL(o.p);return'<div class="ir-or"><span><i style="background:'+SC[a].c+'"></i>ชุด '+(a+1)+' × <i style="background:'+SC[b].c+'"></i>ชุด '+(b+1)+'</span><i class="ir-ob"><i style="width:'+o.p.toFixed(0)+'%;background:'+l[1]+'"></i></i><b>'+o.p.toFixed(0)+'%</b><small>คนซ้ำประมาณ '+rg(o.x.lo,o.x.hi)+' · '+l[0]+'</small></div>';}).join('')+'</section>';
-  if(!ok.length&&!S.busy)h+='';}
- else if(!S.busy)h+='<p class="ir-empty">'+IC('bulb','s')+'เลือกบริการ แล้วกด "เลือก Interest ให้ 3 ชุด" ระบบจะค้นใน Meta คำนวณขนาดกลุ่มและ Overlap ให้</p>';return h;}
+ if(S.sets){const B=S.sets.base,C=S.sets.cards;
+  h+='<section class="card ir-pn ir-base"><div class="ir-bh"><h3>'+IC('target','s')+'ฐาน: คนที่สนใจศัลยกรรมและความงามอยู่แล้ว</h3><div class="ir-kp"><div><small>ยิงถึงได้ประมาณ</small><b>'+(B.sz?rg(B.sz.lo,B.sz.hi):'…')+'</b></div>'+(B.sz?'<span class="ir-pl" style="--p:'+szL(mid(B.sz))[1]+'">'+szL(mid(B.sz))[0]+'</span>':'')+'</div></div>'
+   +'<p class="ir-mu">ใช้เป็นชุดตรงบริการ และใช้กรองซ้อนกับทุกกลุ่มคนด้านล่าง ให้เหลือเฉพาะคนที่สนใจความงาม</p><div class="ir-chips">'+B.L.map(x=>'<span title="'+E(rg(x.lo,x.hi))+'">'+E(x.name)+' <em>'+rg(x.lo,x.hi)+'</em></span>').join('')+'</div>'
+   +'<div class="ir-ac"><button type="button" class="btn sec sm" data-irc="ng">'+IC('copy','s')+'คัดลอกชื่อ</button><button type="button" class="btn sec sm" data-irc="ig">'+IC('copy','s')+'คัดลอก ID</button><button type="button" class="btn sec sm" data-irbk="g">'+IC('edit','s')+'แก้ชุดนี้</button></div></section>';
+  h+='<div class="ir-g3">'+C.map(card).join('')+'</div>';
+  const P=[];for(let i=0;i<C.length;i++)for(let j=i+1;j<C.length;j++)if(C[i].ov[j])P.push([i,j]);
+  if(P.length)h+='<section class="card ir-pn"><h3>'+IC('layers','s')+'Overlap ระหว่างกลุ่มคน (หลังกรองความงามแล้ว)</h3><p class="ir-mu">% ของกลุ่มที่เล็กกว่า ที่อยู่ในอีกกลุ่มด้วย ยิ่งน้อยยิ่งดี แยกชุดโฆษณาแล้วไม่แย่งคนกันเอง</p>'
+   +P.map(([a,b])=>{const o=C[a].ov[b],l=ovL(o.p);return'<div class="ir-or"><span><i style="background:'+PC[a%4]+'"></i>'+E(C[a].p.n)+' × <i style="background:'+PC[b%4]+'"></i>'+E(C[b].p.n)+'</span><i class="ir-ob"><i style="width:'+o.p.toFixed(0)+'%;background:'+l[1]+'"></i></i><b>'+o.p.toFixed(0)+'%</b><small>คนซ้ำประมาณ '+rg(o.x.lo,o.x.hi)+' · '+l[0]+'</small></div>';}).join('')+'</section>';}
+ else if(!S.busy)h+='<p class="ir-empty">'+IC('bulb','s')+'เลือกบริการ แล้วกด "วิเคราะห์กลุ่มคนและ Interest" ระบบจะหา Interest ของแต่ละกลุ่มคนใน Meta คำนวณขนาดกลุ่มและ Overlap ให้</p>';return h;}
 function srV(){let h='<section class="card ir-pn"><div class="ir-row"><label class="ir-q">'+IC('search','s')+'<input id="irQ" value="'+E(S.q)+'" placeholder="พิมพ์ชื่อ Interest ไทยหรืออังกฤษ แล้วกด Enter"></label><button type="button" class="btn pri" data-ir="find">ค้นหา</button></div>'+ctl()+'</section>';
  if(S.err)h+='<p class="ir-err">'+IC('alert','s')+E(S.err)+'</p>';
  h+='<div class="ir-g2"><section class="card ir-pn"><h3>'+IC('search','s')+'ผลค้นหา'+(S.sgo?' · ใกล้เคียงกับ '+E(S.sgo):'')+'</h3>'+(S.res==null?'<p class="ir-mu">ยังไม่ได้ค้นหา</p>':!S.res.length?'<p class="ir-mu">ไม่เจอ ลองคำภาษาอังกฤษ</p>':'<ul class="ir-rl">'+S.res.map(x=>{const inb=S.bk.some(y=>y.id===x.id);return'<li><div><b>'+E(x.name)+'</b><small>'+E((x.path||[]).slice(0,-1).join(' › ')||x.topic||'')+'</small></div>'+bar(mid(x),'#6c4df6',Math.max(...S.res.map(mid)))+'<em>'+rg(x.lo,x.hi)+'</em><button type="button" class="btn sec sm" data-irsg="'+E(x.id)+'" title="หา Interest ที่ใกล้เคียง">ใกล้เคียง</button><button type="button" class="btn sm'+(inb?' sec':'')+'" data-iradd="'+E(x.id)+'">'+(inb?IC('check','s')+'เลือกแล้ว':IC('plus','s')+'เลือก')+'</button></li>';}).join('')+'</ul>')+'</section>';
@@ -19772,14 +19817,15 @@ async function sugg(id){const x=(S.res||[]).concat(S.bk).find(y=>y.id===id);if(!
  S.res=(Array.isArray(r)?r:[]).map(y=>({id:String(y.id),name:y.name,lo:+y.audience_size_lower_bound||0,hi:+y.audience_size_upper_bound||0,path:Array.isArray(y.path)?y.path:[],topic:y.topic||''}));S.sgo=x.name;}catch(e){S.err='หาตัวใกล้เคียงไม่ได้: '+(e.message||e);}view();}
 const root=()=>document.getElementById('v-interest');
 document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('#v-interest button');if(!t||!root().contains(t))return;const d=t.dataset;
- if(d.irt){S.tab=d.irt;S.err='';save();view();return;}if(d.irs){const i=S.sv.indexOf(d.irs);if(i<0)S.sv.push(d.irs);else S.sv.splice(i,1);
+ if(d.irt){S.tab=d.irt;S.err='';save();view();return;}if(d.irs){S.ps=null;const i=S.sv.indexOf(d.irs);if(i<0)S.sv.push(d.irs);else S.sv.splice(i,1);
   const sv=SV.filter(x=>S.sv.includes(x.k));if(sv.length){S.a0=Math.min(...sv.map(x=>x.a[0]));S.a1=Math.max(...sv.map(x=>x.a[1]));const gs=[...new Set(sv.map(x=>x.g||'all'))];S.g=gs.length===1?gs[0]:'all';}save();view();return;}
- if(d.irg){S.g=d.irg;save();S.sets&&S.sets.length?build():(S.ov&&S.ov.all?runOv():view());return;}
+ if(d.irg){S.g=d.irg;save();S.sets?build():(S.ov&&S.ov.all?runOv():view());return;}
  if(d.ir==='go'){build();return;}if(d.ir==='find'){find();return;}if(d.ir==='ov'){runOv();return;}if(d.ir==='clr'){S.bk=[];S.ov=null;save();view();return;}
  if(d.iradd){const x=(S.res||[]).find(y=>y.id===d.iradd);if(!x)return;const i=S.bk.findIndex(y=>y.id===x.id);if(i>=0)S.bk.splice(i,1);else if(S.bk.length<8)S.bk.push(x);else{S.err='เลือกได้สูงสุด 8 ตัว';}S.ov=null;save();view();return;}
  if(d.irdel){S.bk=S.bk.filter(y=>y.id!==d.irdel);S.ov=null;save();view();return;}if(d.irsg){sugg(d.irsg);return;}
- if(d.irbk!=null){const s=S.sets&&S.sets[+d.irbk];if(!s)return;S.bk=s.L.slice(0,8);S.ov=null;S.tab='sr';save();view();runOv();return;}
- if(d.irc){const k=d.irc;const L=k[1]==='b'?S.bk:((S.sets||[])[+k[1]]||{}).L||[];cp(k[0]==='n'?L.map(x=>x.name).join(', '):L.map(x=>x.id).join(', '));}});
+ if(d.irp!=null){const R=rank();let L=S.ps&&S.ps.length?S.ps.slice():shown(R);if(!d.irp)L=null;else{const i=L.indexOf(d.irp);if(i>=0)L.splice(i,1);else{if(L.length>=4)L.shift();L.push(d.irp);}if(!L.length)L=null;}S.ps=L;save();if(S.sets)build();else view();return;}
+ if(d.irbk!=null){const s=!S.sets?null:d.irbk==='g'?S.sets.base:S.sets.cards[+d.irbk];if(!s)return;S.bk=s.L.slice(0,8);S.ov=null;S.tab='sr';save();view();runOv();return;}
+ if(d.irc){const k=d.irc;const L=k[1]==='b'?S.bk:!S.sets?[]:k[1]==='g'?S.sets.base.L:(S.sets.cards[+k[1]]||{}).L||[];cp(k[0]==='n'?L.map(x=>x.name).join(', '):L.map(x=>x.id).join(', '));}});
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target&&e.target.id==='irQ'){S.q=e.target.value;find();}});
 document.addEventListener('input',e=>{const t=e.target;if(!t||!t.id)return;if(t.id==='irQ')S.q=t.value;if(t.id==='irOther'){S.other=t.value;save();}});
 document.addEventListener('change',e=>{const t=e.target;if(!t)return;if(t.id==='irA0'||t.id==='irA1'){S[t.id==='irA0'?'a0':'a1']=+t.value;if(+S.a0>+S.a1){const x=S.a0;S.a0=S.a1;S.a1=x;}save();if(S.tab==='ai'&&S.sets)build();else if(S.ov&&S.ov.all)runOv();else view();}});
@@ -19864,5 +19910,52 @@ html[data-theme=dark] #v-interest .ir-kp,html[data-theme=dark] #v-interest .ir-s
 html[data-theme=dark] #v-interest .ir-kp b,html[data-theme=dark] #v-interest .ir-il li span,html[data-theme=dark] #v-interest .ir-rl li b,html[data-theme=dark] #v-interest .ir-bl li span,html[data-theme=dark] #v-interest .ir-pn h3,html[data-theme=dark] #v-interest .ir-or span,html[data-theme=dark] #v-interest .ir-q input{color:#f1effa}
 html[data-theme=dark] #v-interest .ir-why,html[data-theme=dark] #v-interest .ir-il em,html[data-theme=dark] #v-interest .ir-rl em,html[data-theme=dark] #v-interest .ir-bl em,html[data-theme=dark] #v-interest .ir-ctl{color:#cfcbe3}
 html[data-theme=dark] #v-interest .ir-tabs button.on{background:#6d55f0;color:#fff}
+
+#v-interest .ir-pc .ir-sh b{display:inline-flex;align-items:center;gap:6px;font-size:15px}
+#v-interest .ir-who{margin:0;font-size:12.5px;color:#3b3566}
+#v-interest .ir-fit{display:flex;gap:5px;flex-wrap:wrap}
+#v-interest .ir-fit span{font-size:11.5px;padding:2px 9px;border-radius:999px;background:color-mix(in srgb,var(--c) 12%,#fff);color:var(--c);font-weight:600}
+#v-interest .ir-kp2{display:grid;grid-template-columns:auto 1fr;gap:8px}
+#v-interest .ir-kp2>div{display:flex;flex-direction:column;gap:2px;padding:8px 12px;border-radius:12px;background:#f7f5ff}
+#v-interest .ir-kp2 small{font-size:11px;color:#6f6b8f;display:inline-flex;align-items:center;gap:3px}
+#v-interest .ir-kp2 b{font-size:16px;color:#1e1b4b}
+#v-interest .ir-kp2 .ir-rec{background:color-mix(in srgb,var(--c) 10%,#fff);border:1px solid color-mix(in srgb,var(--c) 30%,#fff)}
+#v-interest .ir-kp2 .ir-rec b{color:var(--c);font-size:18px}
+#v-interest .ir-kp2 .ir-rec .ir-pl{align-self:flex-start;margin:2px 0 0}
+#v-interest .ir-wy{font-size:12.5px;color:#3b3566}
+#v-interest .ir-wy>b,#v-interest .ir-hk>b{display:inline-flex;align-items:center;gap:5px;font-size:12px;color:var(--c)}
+#v-interest .ir-wy ul{margin:4px 0 0;padding-left:18px;display:flex;flex-direction:column;gap:2px;line-height:1.5}
+#v-interest .ir-wy em{font-style:normal;font-weight:600;color:#1e1b4b}
+#v-interest .ir-hk{display:flex;flex-direction:column;gap:3px;padding:8px 12px;border-radius:12px;background:#fff8ee;font-size:12.5px;color:#4a3410}
+#v-interest .ir-hk>b{color:#8a4a0c}
+#v-interest .ir-how{margin:0;font-size:11.5px;color:#6f6b8f;line-height:1.5}
+#v-interest .ir-base{border-left:4px solid #17794a}
+#v-interest .ir-bh{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+#v-interest .ir-bh h3{margin:0}
+#v-interest .ir-bh .ir-kp{margin:0}
+#v-interest .ir-chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 4px}
+#v-interest .ir-chips span{font-size:12px;padding:3px 10px;border-radius:999px;background:#eef8f2;color:#125f3a}
+#v-interest .ir-chips em{font-style:normal;color:#4b7a61;font-size:11px}
+#v-interest .ir-fm table{width:100%}
+#v-interest .ir-fm thead th{font-size:11px;font-weight:600;color:#6f6b8f;vertical-align:bottom;padding:4px 2px;min-width:70px}
+#v-interest .ir-fm thead th svg{display:block;margin:0 auto 2px}
+#v-interest .ir-fm thead th span{display:block;line-height:1.3}
+#v-interest .ir-fm thead th.on{color:#3d2bb0}
+#v-interest .ir-fm tbody th{font-size:12.5px;color:#1e1b4b;padding-right:10px}
+#v-interest .ir-fm td{background:#faf9ff;font-size:15px;min-width:auto;padding:5px 2px;cursor:default}
+#v-interest .ir-fm td.s{background:#efebff;color:#6c4df6}
+#v-interest .ir-fm td.m{background:#f7f5ff;color:#8b7cf0}
+#v-interest .ir-pps{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+#v-interest .ir-pps button{display:inline-flex;align-items:center;gap:5px;padding:5px 11px;border-radius:999px;border:1px solid #e3ddfb;background:#fff;color:#3b3566;font:500 12px Prompt,sans-serif;cursor:pointer}
+#v-interest .ir-pps button small{font-size:10.5px;color:#6f6b8f;background:#f3f0ff;border-radius:999px;padding:0 6px}
+#v-interest .ir-pps button.on{background:#6c4df6;border-color:#6c4df6;color:#fff}
+#v-interest .ir-pps button.on small{background:rgba(255,255,255,.22);color:#fff}
+#v-interest .ir-pps .ir-rs{border-style:dashed;color:#6c4df6}
+#v-interest .ir-g3{grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}
+html[data-theme=dark] #v-interest .ir-kp2>div,html[data-theme=dark] #v-interest .ir-fm td{background:#1d1a2a}
+html[data-theme=dark] #v-interest .ir-kp2 b,html[data-theme=dark] #v-interest .ir-wy em,html[data-theme=dark] #v-interest .ir-fm tbody th{color:#f1effa}
+html[data-theme=dark] #v-interest .ir-who,html[data-theme=dark] #v-interest .ir-wy{color:#cfcbe3}
+html[data-theme=dark] #v-interest .ir-hk{background:#2a2114;color:#f3e3c7}
+html[data-theme=dark] #v-interest .ir-pps button{background:#16141f;border-color:rgba(255,255,255,.09);color:#e8e6f3}
 </style>
 
