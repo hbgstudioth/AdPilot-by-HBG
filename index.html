@@ -7784,6 +7784,11 @@ window.__avPic=function(){const a=document.getElementById('uAv');if(!a)return;le
 (()=>{
 const OWNER_SENTINEL='owner.adpilot@gmail.com';/* local-only placeholder: the Facebook login above is the real gate */
 const APP_ID='1185369740732140',CFG='',V='v27.0',GR='https://graph.facebook.com/'+V+'/';
+/* R913 login without a popup: Chrome can drop the SDK popup's answer, so the person can go to Facebook in this tab and come back with #access_token */
+const RDU=()=>location.origin+location.pathname;
+let RTOK=null,RERR='';try{const h=new URLSearchParams(location.hash.replace(/^#/,''));if(h.get('access_token')||h.get('error')){const ok=h.get('state')&&h.get('state')===sessionStorage.getItem('ap-fbst');if(ok&&h.get('access_token'))RTOK=h.get('access_token');else if(h.get('error'))RERR=h.get('error_description')||h.get('error_reason')||h.get('error');sessionStorage.removeItem('ap-fbst');history.replaceState(null,'',location.pathname+location.search);}}catch(e){}
+function fbRedirect(){const st=Math.random().toString(36).slice(2)+Date.now().toString(36);try{sessionStorage.setItem('ap-fbst',st);}catch(e){}
+ const q=new URLSearchParams(Object.assign({client_id:APP_ID,redirect_uri:RDU(),response_type:'token',state:st},CFG?{config_id:CFG}:{scope:'ads_read'}));location.href='https://www.facebook.com/'+V+'/dialog/oauth?'+q;}
 const $g=id=>document.getElementById(id);let TOK=null,ME='',PROG=()=>{};const BOT=window.__apSyncBot&&window.__apSyncBot.tok&&Array.isArray(window.__apSyncBot.accs)?window.__apSyncBot:null;
 /* R783 Audi: every new visit (new browser session) starts at the account picker; reloads in the same session and account switches open straight away */
 if(!BOT){try{if(!sessionStorage.getItem('ap-sess')){sessionStorage.setItem('ap-sess','1');if(!sessionStorage.getItem('ap-swapto'))sessionStorage.setItem('ap-pick','1');}}catch(e){}}
@@ -9031,11 +9036,12 @@ async function afterLogin(){st('กำลังตรวจสิทธิ์บ
   const cur=LS.get('ap-live-acc','');go(C.find(a=>a.account_id===cur)||C[0],C);
  }catch(e){st('ตรวจสิทธิ์ไม่สำเร็จ: '+e.message,1);}}
 const FBI='<svg width="18" height="18" viewBox="0 0 24 24" fill="#fff"><path d="M13.5 22v-8h2.7l.4-3.2h-3.1V8.8c0-.9.3-1.5 1.6-1.5h1.6V4.4c-.3 0-1.3-.1-2.4-.1-2.4 0-4 1.4-4 4.1v2.4H7.6V14h2.7v8z"/></svg>';
-function fbBtn(label){gmOff();{let me='';try{me=localStorage.getItem('ap-fbme')||'';}catch(e){}const pp=$g('fbgBody')&&$g('fbgBody').parentNode.querySelector(':scope>p');if(me&&pp)pp.innerHTML='การเชื่อมต่อ Facebook หมดอายุ<br>กรุณาเข้าสู่ระบบอีกครั้งเพื่อดูข้อมูลต่อ';}st('');$g('fbgBody').innerHTML='<button class="fbb" id="fbgLogin">'+FBI+'<span>'+esc(label)+'</span></button>';
+function fbBtn(label){gmOff();{let me='';try{me=localStorage.getItem('ap-fbme')||'';}catch(e){}const pp=$g('fbgBody')&&$g('fbgBody').parentNode.querySelector(':scope>p');if(me&&pp)pp.innerHTML='การเชื่อมต่อ Facebook หมดอายุ<br>กรุณาเข้าสู่ระบบอีกครั้งเพื่อดูข้อมูลต่อ';}st('');$g('fbgBody').innerHTML='<button class="fbb" id="fbgLogin">'+FBI+'<span>'+esc(label)+'</span></button><button type="button" id="fbgRd" style="display:block;margin:12px auto 0;background:none;border:0;font:inherit;font-size:14px;color:#5b3fd6;text-decoration:underline;cursor:pointer">กดแล้วไม่ไปต่อ? เข้าสู่ระบบแบบไม่ใช้ป๊อปอัป</button>';$g('fbgRd').onclick=fbRedirect;
  $g('fbgLogin').onclick=()=>{if(!window.FB){st('โหลด Facebook ไม่สำเร็จ ลองปิดตัวบล็อกโฆษณาแล้วรีเฟรช',1);return;}$g('fbgLogin').disabled=true;st('กำลังเปิดหน้าต่าง Facebook...');
   /* R912 the Facebook popup can be blocked, hidden behind the window or closed without a callback: never leave the button dead */
-  let fbDone=false;const fbT=setTimeout(()=>{if(fbDone)return;$g('fbgLogin').disabled=false;st('ไม่เห็นหน้าต่าง Facebook? ดูว่ามีหน้าต่างซ่อนอยู่ด้านหลัง หรือเบราว์เซอร์บล็อกป๊อปอัปไว้ (ไอคอนที่ช่องที่อยู่) แล้วกดปุ่มเข้าสู่ระบบอีกครั้ง',1);},20000);
-  FB.login(r=>{fbDone=true;clearTimeout(fbT);if(r&&r.authResponse){TOK=r.authResponse.accessToken;afterLogin();}else{st('ยังไม่ได้อนุญาต',1);$g('fbgLogin').disabled=false;}},CFG?{config_id:CFG}:{scope:'ads_read'});};}
+  let fbDone=false;const fbChk=()=>{if(fbDone)return;try{FB.getLoginStatus(r=>{if(fbDone||!r||r.status!=='connected')return;fbDone=true;clearTimeout(fbT);window.removeEventListener('focus',fbChk);TOK=r.authResponse.accessToken;afterLogin();},true);}catch(e){}};window.addEventListener('focus',fbChk);
+  const fbT=setTimeout(()=>{if(fbDone)return;fbChk();$g('fbgLogin').disabled=false;st('Facebook ไม่ส่งผลกลับมา กด "เข้าสู่ระบบแบบไม่ใช้ป๊อปอัป" ด้านล่าง หรือกดปุ่มม่วงอีกครั้ง',1);},15000);
+  FB.login(r=>{if(fbDone)return;fbDone=true;clearTimeout(fbT);window.removeEventListener('focus',fbChk);if(r&&r.authResponse){TOK=r.authResponse.accessToken;afterLogin();}else{st('ยังไม่ได้อนุญาต',1);$g('fbgLogin').disabled=false;}},CFG?{config_id:CFG}:{scope:'ads_read'});};}
 let FBR;const FBREADY=new Promise(r=>FBR=r);
 window.fbAsyncInit=()=>{FB.init({appId:APP_ID,cookie:true,xfbml:false,version:V});FBR(true);};
 async function botRun(){try{const L=await G('me/adaccounts',{fields:'account_id,name,currency,account_status',limit:200});const C=BOT.accs.map(id=>L.find(a=>a.account_id===String(id))).filter(Boolean);
@@ -9054,13 +9060,15 @@ async function earlyHold(){if(BOT)return;let pk=false;try{pk=sessionStorage.getI
  /* the app script below may still be loading on a slow device: wait for the page to finish parsing */
  if(document.readyState==='loading')await new Promise(r=>document.addEventListener('DOMContentLoaded',r,{once:true}));if(!$g('appMain')||window.__apStarted)return;
  window.__apEarly={t:c.t,k:LK};st('');try{start(c.d);}catch(e){window.__apEarly=null;throw e;}}
-function earlyNoFb(msg,login){const o=$g('apUpd');if(o)o.remove();const b=document.createElement('div');b.id='apUpd';b.className='ap-upd ap-upd-sy';b.innerHTML='<span>'+esc(msg)+'</span>'+(login?'<button type="button" id="apFbIn">เข้าสู่ระบบ Facebook</button>':'')+'<button type="button" class="x" aria-label="ปิด">✕</button>';document.body.appendChild(b);b.querySelector('.x').onclick=()=>b.remove();
- const bt=$g('apFbIn');if(bt)bt.onclick=()=>{if(!window.FB)return;bt.disabled=true;FB.login(r=>{if(r&&r.authResponse){TOK=r.authResponse.accessToken;b.remove();afterLogin();}else bt.disabled=false;},CFG?{config_id:CFG}:{scope:'ads_read'});};}
+function earlyNoFb(msg,login){const o=$g('apUpd');if(o)o.remove();const b=document.createElement('div');b.id='apUpd';b.className='ap-upd ap-upd-sy';b.innerHTML='<span>'+esc(msg)+'</span>'+(login?'<button type="button" id="apFbIn">เข้าสู่ระบบ Facebook</button><button type="button" id="apFbRd" title="ใช้เมื่อกดแล้ว Facebook ไม่ส่งผลกลับมา">แบบไม่ใช้ป๊อปอัป</button>':'')+'<button type="button" class="x" aria-label="ปิด">✕</button>';document.body.appendChild(b);b.querySelector('.x').onclick=()=>b.remove();
+ const rd=$g('apFbRd');if(rd)rd.onclick=fbRedirect;const bt=$g('apFbIn');if(bt)bt.onclick=()=>{if(!window.FB)return;bt.disabled=true;FB.login(r=>{if(r&&r.authResponse){TOK=r.authResponse.accessToken;b.remove();afterLogin();}else bt.disabled=false;},CFG?{config_id:CFG}:{scope:'ads_read'});};}
 async function boot(){
  if(BOT){TOK=BOT.tok;return botRun();}
  try{gmInit();}catch(e){}
  try{if(PERM_ON&&!(await permBoot())){gmOff();return;}}catch(e){st('ตรวจสิทธิ์ไม่สำเร็จ: '+e.message,1);return;}
  try{await earlyHold();}catch(e){console.warn('early hold',e);}
+ if(RTOK){TOK=RTOK;RTOK=null;return afterLogin();}
+ if(RERR){fbBtn(PERM_ON?'อนุญาตให้อ่านข้อมูลโฆษณา':'เข้าสู่ระบบด้วย Facebook');st('Facebook แจ้งว่า: '+RERR,1);RERR='';return;}
  st('กำลังเชื่อมต่อ Facebook...');const ok=await Promise.race([FBREADY,new Promise(r=>setTimeout(()=>r(false),8000))]);
  if(!ok||!window.FB){if(PTOK){TOK=PTOK;return afterLogin();}if(window.__apEarly)return earlyNoFb('โหลด Facebook ไม่สำเร็จ ข้อมูลที่เห็นเป็นชุดที่เก็บไว้');st('โหลด Facebook ไม่สำเร็จ ลองปิดตัวบล็อกโฆษณาแล้วรีเฟรช',1);return;}
  FB.getLoginStatus(r=>{if(r&&r.status==='connected'){TOK=r.authResponse.accessToken;afterLogin();}else if(PTOK){TOK=PTOK;afterLogin();}else if(window.__apEarly)earlyNoFb('การเชื่อมต่อ Facebook หมดอายุ ข้อมูลที่เห็นเป็นชุดที่เก็บไว้',1);else fbBtn(PERM_ON?'อนุญาตให้อ่านข้อมูลโฆษณา':'เข้าสู่ระบบด้วย Facebook');});}
